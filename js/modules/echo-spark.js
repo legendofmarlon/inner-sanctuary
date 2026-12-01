@@ -551,7 +551,7 @@
           if (typeof window.openZeffyModal === 'function') {
             window.openZeffyModal();
           } else {
-            window.open('https://www.zeffy.com/en-US/donation-form/plant-a-seed-make-it-grow', '_blank', 'noopener,noreferrer');
+            window.open('https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation', '_blank', 'noopener,noreferrer');
           }
           break;
         case 'open_bracelet': {

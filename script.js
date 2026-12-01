@@ -6452,16 +6452,17 @@ document.addEventListener('DOMContentLoaded', () => {
 // PLANT YOUR SEED: DUAL FREQUENCY (MONTHLY VS ONE-TIME) CONTROLLER
 // =========================================================================
 (function initSeedFrequencyController() {
-  // Verified, active 501(c)(3) Zeffy Embed Form (Supports both One-Time & Monthly)
-  const ZEFFY_FORM_URL = 'https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation';
+  // Primary 501(c)(3) Zeffy Form (note: Zeffy form settings currently lock this campaign to Monthly-only until One-Time is enabled in Zeffy dashboard or a dedicated One-Time URL is set below)
+  const ZEFFY_FORM_URLS = {
+    onetime: 'https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation',
+    monthly: 'https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation'
+  };
 
-  let currentFrequency = localStorage.getItem('sanctuary_seed_freq') || 'monthly';
+  // Always default fresh page loads to One-Time Seed as requested (session selection updates interactively)
+  let currentFrequency = 'onetime';
 
   window.setSeedFrequency = function(freq) {
-    currentFrequency = freq === 'onetime' ? 'onetime' : 'monthly';
-    try {
-      localStorage.setItem('sanctuary_seed_freq', currentFrequency);
-    } catch(err) {}
+    currentFrequency = freq === 'monthly' ? 'monthly' : 'onetime';
 
     // Update Inline Box Buttons
     const btnMonthly = document.getElementById('btnSeedFreqMonthly');
@@ -6506,15 +6507,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Keep iframe rock-solid on the verified working form (never break into 404!)
+    const targetUrl = ZEFFY_FORM_URLS[currentFrequency] || ZEFFY_FORM_URLS.onetime;
     const inlineIframe = document.getElementById('zeffy-inline-iframe');
     const modalIframe = document.getElementById('zeffy-modal-iframe');
 
-    if (inlineIframe && (!inlineIframe.src || !inlineIframe.src.includes('zeffy.com/embed/donation-form/'))) {
-      inlineIframe.src = ZEFFY_FORM_URL;
+    if (inlineIframe && (!inlineIframe.src || !inlineIframe.src.includes('zeffy.com/embed/donation-form/') || (ZEFFY_FORM_URLS.onetime !== ZEFFY_FORM_URLS.monthly && inlineIframe.src !== targetUrl))) {
+      inlineIframe.src = targetUrl;
     }
-    if (modalIframe && (!modalIframe.src || !modalIframe.src.includes('zeffy.com/embed/donation-form/'))) {
-      modalIframe.src = ZEFFY_FORM_URL;
+    if (modalIframe && (!modalIframe.src || !modalIframe.src.includes('zeffy.com/embed/donation-form/') || (ZEFFY_FORM_URLS.onetime !== ZEFFY_FORM_URLS.monthly && modalIframe.src !== targetUrl))) {
+      modalIframe.src = targetUrl;
     }
 
     // Harmonic audio chime feedback

@@ -322,7 +322,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=6.3">
+  <link rel="stylesheet" href="styles.css?v=6.5">
   <!-- Modular Living Architecture Stylesheets -->
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0">
@@ -481,16 +481,15 @@
 
       <div class="nav-actions-group">
         <!-- Institutional Funder & Grantmaker Dossier -->
-        <button type="button" id="btnNavFunderDossier" class="nav-grant-prominent-tab" onclick="openFunderModal(event)" title="Institutional 501(c)(3) &amp; CRA Grantmaker Dossier">
+        <button type="button" id="btnNavFunderDossier" class="nav-grant-prominent-tab" onclick="openFunderModal(event)" title="Institutional 501(c)(3) &amp; Funder Hub">
           <span>🏛️</span>
-          <span>Grants Hub</span>
-          <span class="nav-grant-pill-badge">501(c)(3)</span>
+          <span>Funder Hub</span>
         </button>
         <!-- Living Atmosphere Switcher -->
         <div id="atmosphereSwitcherMount"></div>
 
-        <button type="button" onclick="openZeffyModal(event)" class="btn btn-gold nav-donate-cta btn-liquid-gold pulse-gold weekly-shimmer-cta" style="padding: 9px 17px; font-size: 0.8rem; font-weight: 700; cursor: pointer; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 4px 16px rgba(197, 154, 63, 0.45); letter-spacing: 0.04em;" title="Plant Your $1 Seed in the Sanctuary">
-          <span>🌱 Give $1 Seed</span>
+        <button type="button" onclick="openZeffyModal(event)" class="btn btn-gold nav-donate-cta btn-liquid-gold pulse-gold weekly-shimmer-cta" style="padding: 9px 18px; font-size: 0.82rem; font-weight: 700; cursor: pointer; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 4px 16px rgba(197, 154, 63, 0.45); letter-spacing: 0.04em;" title="Donate to Inner Sanctuary (0% Fee Zeffy)">
+          <span>🌱 Donate</span>
         </button>
         <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" onclick="toggleMobileNavDrawer(event)" aria-label="Toggle Menu" aria-expanded="false">
           ☰
@@ -498,30 +497,20 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Mobile Navigation Drawer (Simplified) -->
     <div id="mobile-nav-drawer" class="hidden" style="display: none; padding: 20px 20px; background: rgba(246, 243, 236, 0.98); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 2px solid var(--sunburst-gold); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);">
-      <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0;">
-        <li style="margin-bottom: 6px;">
-          <button type="button" onclick="openFunderModal(event); document.getElementById('mobile-nav-drawer').style.display='none';" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: rgba(197, 154, 63, 0.18); border: 1.5px solid #F5D77F; color: var(--forest-green); border-radius: 999px; font-weight: 700; font-size: 0.84rem; cursor: pointer;">
-            <span>🏛️ Institutional Grants &amp; Funder Hub</span>
-          </button>
-        </li>
-        <li style="display: flex; gap: 8px; margin-bottom: 6px;">
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0;">
+        <li style="display: flex; gap: 8px; margin-bottom: 4px;">
           <a href="community-hub.html" class="btn-outline-gold" style="flex: 1; padding: 10px 12px; border-radius: 8px; font-size: 0.80rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(30, 49, 39, 0.05); color: var(--forest-green); border: 1.5px solid var(--sunburst-gold);" title="Open Community Hub">
             <span>✨ Community Hub</span>
           </a>
-          <button type="button" onclick="openZeffyModal(event); document.getElementById('mobile-nav-drawer').style.display='none';" class="btn btn-gold btn-liquid-gold pulse-gold" style="flex: 1; padding: 10px 12px; border-radius: 8px; font-size: 0.80rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" title="Plant Your $1 Seed">
-            <span>🌱 Give $1 Seed</span>
+          <button type="button" onclick="openZeffyModal(event); document.getElementById('mobile-nav-drawer').style.display='none';" class="btn btn-gold btn-liquid-gold pulse-gold" style="flex: 1; padding: 10px 12px; border-radius: 8px; font-size: 0.80rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" title="Donate to Inner Sanctuary">
+            <span>🌱 Donate</span>
           </button>
         </li>
-        <li style="margin-bottom: 6px;">
-          <button type="button" id="btnMobileNavSanctuaryOs" onclick="if(window.sanctuaryOS) window.sanctuaryOS.open(); document.getElementById('mobile-nav-drawer').style.display='none';" class="btn-outline-gold" style="width: 100%; padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, rgba(229, 178, 93, 0.2) 0%, rgba(13, 22, 17, 0.85) 100%); color: var(--sunburst-gold); border: 1.5px solid var(--sunburst-gold);" title="Open Sanctuary OS Mission Control">
-            <span>⚡ Sanctuary OS (⌘K)</span>
-          </button>
-        </li>
-        <li style="margin-bottom: 6px;">
-          <button type="button" onclick="window.sanctuaryPauseBooth.open(); document.getElementById('mobile-nav-drawer').style.display='none';" class="btn-outline-gold" style="width: 100%; padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(197, 154, 63, 0.12); color: var(--forest-green); border: 1.5px solid var(--sunburst-gold);" title="Open Digital Pause Booth">
-            <span>🍃 Digital Pause Booth (60s Reset)</span>
+        <li>
+          <button type="button" onclick="openFunderModal(event); document.getElementById('mobile-nav-drawer').style.display='none';" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: rgba(197, 154, 63, 0.16); border: 1.5px solid #F5D77F; color: var(--forest-green); border-radius: 999px; font-weight: 700; font-size: 0.84rem; cursor: pointer;">
+            <span>🏛️ Funder Hub &amp; Grants</span>
           </button>
         </li>
         <li id="mobilePwaInstallItem" style="display: none;">
@@ -530,90 +519,59 @@
           </button>
         </li>
         <li>
-          <a href="#remember" class="mobile-nav-item">
-            <span class="mobile-nav-main">Pause &amp; Remember</span>
-            <span class="mobile-nav-sub">Home</span>
+          <a href="#remember" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+            <span class="mobile-nav-main">1. Come Home to Yourself</span>
+            <span class="mobile-nav-sub">Mission &amp; Philosophy</span>
           </a>
         </li>
         <li>
-          <a href="#core-activations" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
-            <span class="mobile-nav-main" style="color: var(--forest-green); font-weight: 700;">✦ Core Grant Activations</span>
-            <span class="mobile-nav-sub">Open Mic • Jam Sessions • Pause Booths</span>
+          <a href="#method" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+            <span class="mobile-nav-main">2. Approach &amp; Offerings</span>
+            <span class="mobile-nav-sub">Tune In • Express • Connect &amp; Programs</span>
           </a>
         </li>
         <li>
-          <a href="community-hub.html" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
-            <span class="mobile-nav-main" style="color: var(--gold-text); font-weight: 700;">✨ Community Hub (Interactive)</span>
-            <span class="mobile-nav-sub">Sparks • Bracelet • Zen Plinko • Greenroom ↗</span>
+          <a href="#community-story" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+            <span class="mobile-nav-main">3. Community in Living Color</span>
+            <span class="mobile-nav-sub">Gallery, Reel &amp; Impact</span>
           </a>
         </li>
         <li>
-          <a href="#mission" class="mobile-nav-item">
-            <span class="mobile-nav-main">Our Mission &amp; Philosophy</span>
-            <span class="mobile-nav-sub">Sacred Medallion</span>
+          <a href="#experience" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+            <span class="mobile-nav-main">4. Experience Inner Sanctuary</span>
+            <span class="mobile-nav-sub">In Person Gatherings &amp; Online Hub</span>
           </a>
         </li>
         <li>
-          <a href="#method" class="mobile-nav-item">
-            <span class="mobile-nav-main">Our Method</span>
-            <span class="mobile-nav-sub">Tune In • Express • Connect</span>
+          <a href="#horizons" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+            <span class="mobile-nav-main">5. Future Horizons</span>
+            <span class="mobile-nav-sub">Innertunement Studio &amp; Retreat Center</span>
           </a>
         </li>
         <li>
-          <a href="#programs" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
-            <span class="mobile-nav-main">Experiences</span>
-            <span class="mobile-nav-sub">Pause &amp; Reset</span>
+          <a href="#circle-growth" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+            <span class="mobile-nav-main">6. Plant a Seed</span>
+            <span class="mobile-nav-sub">One-Time &amp; Monthly Giving</span>
           </a>
         </li>
         <li>
-          <a href="#openmic-photo-wheel" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
-            <span class="mobile-nav-main" style="color: var(--forest-green); font-weight: 700;">📸 3D Community Gallery</span>
-            <span class="mobile-nav-sub">Real Moments &amp; Impact Reach</span>
-          </a>
-        </li>
-        <li>
-          <a href="#open-mic" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
-            <span class="mobile-nav-main" style="color: var(--forest-green); font-weight: 700;">🎙️ Open Mic &amp; Gatherings</span>
-            <span class="mobile-nav-sub">Community Lineup &amp; RSVP</span>
-          </a>
-        </li>
-        <li>
-          <a href="#horizons" class="mobile-nav-item">
-            <span class="mobile-nav-main">Future Vision</span>
-            <span class="mobile-nav-sub">Studio &amp; Housing</span>
-          </a>
-        </li>
-        <li>
-          <a href="#grant-hub-portal" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
-            <span class="mobile-nav-main" style="color: var(--gold-text); font-weight: 700;">🏛️ Grantmakers &amp; CRA Hub</span>
-            <span class="mobile-nav-sub">501(c)(3) • CRA • Fiduciary Dossier</span>
-          </a>
-        </li>
-        <li>
-          <a href="#sponsorship" class="mobile-nav-item">
-            <span class="mobile-nav-main">Give &amp; Sponsor</span>
-            <span class="mobile-nav-sub">Partner With Us</span>
-          </a>
-        </li>
-        <li>
-          <a href="#connect" class="mobile-nav-item">
+          <a href="#connect" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
             <span class="mobile-nav-main">Connect</span>
-            <span class="mobile-nav-sub">Get Involved</span>
+            <span class="mobile-nav-sub">Get Involved &amp; Partner</span>
           </a>
         </li>
       </ul>
     </div>
 
-    <!-- Contextual Sub-Navigation Bar (Home) -->
+    <!-- Contextual Sub-Navigation Bar (6 Chapters) -->
     <div id="sanctuarySubnavBar" class="sanctuary-subnav-bar" aria-label="Home Section Quick Links">
       <div class="sanctuary-subnav-inner">
-        <a href="index.html" class="subnav-context-badge" style="text-decoration: none;">🏠 Top</a>
-        <a href="#remember" class="subnav-pill-link">📖 Story</a>
-        <a href="#sanctuary-cinema-reel" class="subnav-pill-link">🎬 Reel</a>
-        <a href="#openmic-photo-wheel" class="subnav-pill-link">📸 Gallery</a>
-        <a href="#core-activations" class="subnav-pill-link">✦ Programs</a>
-        <a href="#open-mic" class="subnav-pill-link">📅 Events</a>
-        <a href="#grant-hub-portal" class="subnav-pill-link">🏛️ Grants</a>
+        <a href="#remember" class="subnav-context-badge" style="text-decoration: none;">🏠 Top</a>
+        <a href="#method" class="subnav-pill-link">🌱 Approach</a>
+        <a href="#community-story" class="subnav-pill-link">📸 Community</a>
+        <a href="#experience" class="subnav-pill-link">🎟️ Experience</a>
+        <a href="#horizons" class="subnav-pill-link">🌄 Horizons</a>
+        <a href="#circle-growth" class="subnav-pill-link">💛 Donate</a>
         <a href="#connect" class="subnav-pill-link">✉️ Connect</a>
       </div>
       <div class="cinema-story-progress" id="cinemaStoryProgress" aria-hidden="true"></div>
@@ -722,42 +680,36 @@
 
       <div class="flourish-divider">✦</div>
 
-      <!-- Core Manifesto Box: Pause. Breathe. Remember. -->
+      <!-- Core Unified Intro: Pause. Breathe. Remember. • Our Mission • As Within, So Without -->
       <div id="remember" class="hero-manifesto-box" style="margin-bottom: 28px;">
+        <div id="mission" style="position: relative; top: -90px; visibility: hidden;"></div>
         <div class="manifesto-lead-title">PAUSE. BREATHE. <span>REMEMBER.</span></div>
         <h2 class="hero-inner-headline" style="font-family: var(--font-serif, 'Fraunces', serif); font-size: clamp(2rem, 3.8vw, 2.75rem); color: var(--forest-green); font-weight: 700; margin: 14px 0 6px; letter-spacing: -0.01em;">Come Home to Yourself.</h2>
         <div class="hero-supporting-tagline" style="font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: clamp(0.88rem, 1.4vw, 1.04rem); color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 22px;">Making Sense of the Human Experience, Together.</div>
         
         <div class="manifesto-body-text" style="max-width: 780px; margin: 0 auto;">
-          <p style="font-size: 1.18rem; font-weight: 600; color: var(--forest-green); line-height: 1.65; margin-bottom: 12px;">
-            Inner Sanctuary begins within.
+          <p style="font-size: 1.16rem; font-weight: 600; color: var(--forest-green); line-height: 1.65; margin-bottom: 14px;">
+            The sanctuary you are looking for begins within.
           </p>
-          <p style="font-size: 1.05rem; line-height: 1.8; color: var(--charcoal-muted); margin-bottom: 14px;">
-            It's the space we cultivate when we slow down, listen to ourselves, and remember who we are beneath life's noise and expectations.
+          <p style="font-size: 1.04rem; line-height: 1.82; color: var(--charcoal-muted); margin-bottom: 14px;">
+            Inner Sanctuary Wellness Foundation creates welcoming, substance-free community experiences that support emotional wellness, self-awareness, authentic expression, and meaningful human connection.
           </p>
-          <p style="font-size: 1.05rem; line-height: 1.8; color: var(--charcoal-muted); margin-bottom: 14px;">
-            At Inner Sanctuary Wellness Foundation, we create welcoming community experiences that help people tune into themselves, express their authentic voices, and connect meaningfully with others.
-          </p>
-          <p style="font-size: 1.05rem; line-height: 1.8; color: var(--charcoal-muted); margin-bottom: 16px;">
-            Through our Permission to Pause activations, SoCal Creatives Collective Open Mics, and community gatherings, we create opportunities to be witnessed, heard, and understood—by ourselves and one another.
+          <p style="font-size: 1.04rem; line-height: 1.82; color: var(--charcoal-muted); margin-bottom: 18px;">
+            When we slow down, listen with compassion, and share space through creative expression and unhurried community circles, we remember who we are beneath life’s noise—and walk the journey back home together.
           </p>
           
-          <div class="manifesto-closing" style="margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(197, 154, 63, 0.35);">
-            <p style="font-size: 1.12rem; color: var(--forest-dark); font-weight: 600; margin-bottom: 6px;">
-              Because the journey back home to yourself doesn't have to be walked alone.
-            </p>
-            <div style="font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.12em;">
-              As within, so without.
+          <div class="manifesto-closing" style="margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(197, 154, 63, 0.35);">
+            <div style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.15rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em;">
+              ✦ As within, so without. ✦
             </div>
           </div>
         </div>
 
-        <!-- CTA Buttons (Mission-First Primary + Glowing 60s Pause Orb) -->
-        <div class="hero-cta-group hero-mission-actions" style="margin-top: 26px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-          <a href="#open-mic" class="btn btn-gold hero-primary-mission-cta">🎟️ Attend Free Gathering</a>
-          <button type="button" onclick="openZeffyModal(event)" class="btn btn-liquid-gold pulse-gold" style="cursor: pointer;">🌱 Give $1 Seed</button>
-          <button type="button" onclick="openPauseModal(event)" class="btn btn-outline hero-glow-orb-cta" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><span class="hero-orb-dot" aria-hidden="true"></span><span>60-Sec Glow Pause</span></button>
-          <a href="#programs" class="btn btn-forest">Explore Experiences</a>
+        <!-- Streamlined Primary CTAs -->
+        <div class="hero-cta-group hero-mission-actions" style="margin-top: 24px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <a href="#open-mic" class="btn btn-gold hero-primary-mission-cta">🎟️ Attend a Gathering</a>
+          <button type="button" onclick="openZeffyModal(event)" class="btn btn-liquid-gold pulse-gold" style="cursor: pointer;">🌱 Donate</button>
+          <button type="button" onclick="openPauseModal(event)" class="btn btn-outline hero-glow-orb-cta" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><span class="hero-orb-dot" aria-hidden="true"></span><span>60-Sec Pause</span></button>
         </div>
 
         <!-- 20-Second Guided Voice Grounding Bar -->
@@ -785,63 +737,213 @@
         <span class="funder-qv-pill">🏛️ 501(c)(3) Public Charity</span>
         <span>EIN: <strong>39-3757168</strong></span>
         <span>CA DOJ: <strong style="color: #86EFAC;">Active</strong></span>
-        <span>Outcomes: <strong>94% Stress Drop • 360h Care • ~$18/Seat</strong></span>
       </div>
       <div class="funder-quickview-actions">
         <button type="button" class="funder-qv-link" onclick="copyFunderEIN(event)">📋 Copy EIN</button>
-        <a href="#grantImpactSimulator" class="funder-qv-link">📊 Grant Calculator</a>
         <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="funder-qv-link" style="background: rgba(245, 215, 127, 0.22); border-color: #F5D77F; color: #FCE6A2;">📄 1-Page PDF ↗</a>
         <a href="reports/inner-sanctuary-grant-pitch-deck.pdf" target="_blank" rel="noopener noreferrer" class="funder-qv-link" style="background: rgba(134, 239, 172, 0.16); border-color: rgba(134, 239, 172, 0.5); color: #86EFAC;">📊 Pitch Deck PDF ↗</a>
-        <button type="button" class="funder-qv-link" onclick="toggleFunderQuickView(event, false)" style="border-color: rgba(248, 113, 113, 0.5); color: #FCA5A5;">✕ Exit Funder View</button>
+        <button type="button" class="funder-qv-link" onclick="toggleFunderQuickView(event, false)" style="border-color: rgba(248, 113, 113, 0.5); color: #FCA5A5;">✕ Exit</button>
       </div>
     </div>
   </aside>
   <main id="main-content">
 
-  <!-- ==================== TRUST RIBBON ==================== -->
+  <!-- ==================== CLEAN TRUST RIBBON ==================== -->
   <section class="trust-ribbon">
     <div class="container trust-grid">
       <div class="trust-item">
         <span class="trust-icon">✦</span>
-        <span>Community-Grounded Healing</span>
+        <span>Substance-Free Sanctuary</span>
       </div>
-      <div class="trust-item" onclick="openFunderModal(event)" style="cursor: pointer;" title="Open Institutional 501(c)(3) Funder Dossier">
+      <div class="trust-item">
         <span class="trust-icon">🏛️</span>
-        <span style="font-weight: 700; color: var(--forest-green); text-decoration: underline; text-decoration-color: rgba(197, 154, 63, 0.4);">IRS 501(c)(3) Public Charity (EIN: 39-3757168)</span>
+        <span>IRS 501(c)(3) Public Charity (EIN: 39-3757168)</span>
       </div>
       <div class="trust-item">
         <span class="trust-icon">✦</span>
-        <span>Contributions 100% Tax-Deductible</span>
+        <span>100% Tax-Deductible Contributions</span>
       </div>
-      <div class="trust-item" onclick="openFunderModal(event, 'outcomes')" style="cursor: pointer;" title="View CRA Community Partner Impact">
+      <div class="trust-item">
         <span class="trust-icon">✦</span>
-        <span>CRA-Eligible Community Partner</span>
-      </div>
-    </div>
-    <div class="container adaptive-lens-ribbon" role="region" aria-label="Adaptive Page View Lens">
-      <div class="adaptive-lens-meta">
-        <span class="adaptive-lens-eyebrow">✦ Adaptive Experience</span>
-        <span id="lensStatusReadout" class="adaptive-lens-status">Full Journey View — Mission, Gatherings &amp; Partnerships in story order</span>
-      </div>
-      <div class="adaptive-lens-controls" role="group" aria-label="Choose Visitor Perspective">
-        <button type="button" class="lens-switch-btn active" data-lens="default" aria-pressed="true" onclick="window.sanctuaryLens && window.sanctuaryLens.set('default', true, false)">📖 Full Story</button>
-        <button type="button" class="lens-switch-btn" data-lens="funder" aria-pressed="false" onclick="window.sanctuaryLens && window.sanctuaryLens.set('funder', true, false)">🏛️ Grantmaker Priority</button>
-        <button type="button" class="lens-switch-btn" data-lens="neighbor" aria-pressed="false" onclick="window.sanctuaryLens && window.sanctuaryLens.set('neighbor', true, false)">🌱 Neighbor Priority</button>
+        <span>Orange County &amp; Inland Empire</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== WIDESCREEN SANCTUARY DOCUMENTARY REEL ==================== -->
-  <section id="sanctuary-cinema-reel" class="section-padding cinema-reel-section" aria-label="Sanctuary Documentary Atmosphere Reel">
+  <!-- ==================== CHAPTER 2: OUR APPROACH & COMMUNITY OFFERINGS ==================== -->
+  <section id="method" class="section-padding method-section" style="background: rgba(250, 248, 243, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.2);">
+    <div id="medicine" style="position: relative; top: -90px; visibility: hidden;"></div>
     <div class="container">
+
+      <!-- Part 1: Our Threefold Method -->
+      <div class="section-header" style="max-width: 820px; margin: 0 auto 32px; text-align: center;">
+        <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Our Approach</div>
+        <h2 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(2rem, 3.2vw, 2.5rem);">Our Threefold Method</h2>
+        <div class="flourish-divider">✦</div>
+        <div style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.22rem; color: var(--forest-green); letter-spacing: 0.12em; font-weight: 700; margin-bottom: 12px;">
+          TUNE IN • EXPRESS • CONNECT
+        </div>
+        <p style="font-size: 1.04rem; color: var(--charcoal-muted); line-height: 1.75; margin-bottom: 0;">
+          Three intentional practices that guide every gathering, creative stage, and pause experience.
+        </p>
+      </div>
+
+      <div class="lsd-trio-grid" style="margin-bottom: 24px;">
+        <!-- Tune In -->
+        <div class="lsd-focus-card method-focus-card" data-element="tune-in">
+          <div class="method-card-media">
+            <img src="images/video-frame-sound-bowl.jpg" alt="Conceptual visual representing tuning inward through sound, breath, and reflection" class="method-card-img" width="1376" height="768" loading="lazy">
+            <div class="method-media-overlay"></div>
+            <span class="method-media-badge">🎨 Conceptual Visual</span>
+          </div>
+          <div class="lsd-card-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="lsd-card-header" style="margin-bottom: 12px;">
+                <span class="lsd-letter-badge" style="font-size: 1.35rem;">🌱</span>
+                <div>
+                  <h3 class="lsd-focus-title" style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.35rem; color: var(--forest-green); margin-bottom: 2px;">Tune In</h3>
+                  <span class="lsd-focus-subtitle" style="font-size: 0.84rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">Witness Yourself</span>
+                </div>
+              </div>
+              <p class="lsd-focus-desc" style="font-size: 1rem; font-weight: 600; color: var(--forest-dark); margin-bottom: 8px;">
+                Pause, breathe, and reconnect with your inner voice.
+              </p>
+              <p class="lsd-focus-desc" style="font-size: 0.94rem; color: var(--charcoal-muted); line-height: 1.7;">
+                Through reflection, breathwork, and intentional awareness, we practice noticing our thoughts, emotions, and needs without judgment.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Express (weaving Laugh, Sing, Dance, Storytelling, Movement) -->
+        <div class="lsd-focus-card method-focus-card" data-element="express">
+          <div class="method-card-media">
+            <img src="images/video-frame-acoustic-stage.jpg" alt="Conceptual visual representing soulful expression through music, laughter, storytelling, and movement" class="method-card-img" width="1376" height="768" loading="lazy">
+            <div class="method-media-overlay"></div>
+            <span class="method-media-badge">🎨 Conceptual Visual</span>
+          </div>
+          <div class="lsd-card-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="lsd-card-header" style="margin-bottom: 12px;">
+                <span class="lsd-letter-badge" style="font-size: 1.35rem;">🎶</span>
+                <div>
+                  <h3 class="lsd-focus-title" style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.35rem; color: var(--forest-green); margin-bottom: 2px;">Express</h3>
+                  <span class="lsd-focus-subtitle" style="font-size: 0.84rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">Honor Your Voice</span>
+                </div>
+              </div>
+              <p class="lsd-focus-desc" style="font-size: 1rem; font-weight: 600; color: var(--forest-dark); margin-bottom: 8px;">
+                Give yourself permission to laugh, sing, move, and be heard.
+              </p>
+              <p class="lsd-focus-desc" style="font-size: 0.94rem; color: var(--charcoal-muted); line-height: 1.7;">
+                Whether through shared laughter, song, spoken word, storytelling, or embodied dancing and movement, we create judgment-free room to release and create.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connect -->
+        <div class="lsd-focus-card method-focus-card" data-element="connect">
+          <div class="method-card-media">
+            <img src="images/openmic/openmic-community-joy.jpg" alt="Real community members smiling and connecting warmly together" class="method-card-img" width="1024" height="768" loading="lazy">
+            <div class="method-media-overlay"></div>
+            <span class="method-media-badge">📸 Real Community Moment</span>
+          </div>
+          <div class="lsd-card-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="lsd-card-header" style="margin-bottom: 12px;">
+                <span class="lsd-letter-badge" style="font-size: 1.35rem;">🕊️</span>
+                <div>
+                  <h3 class="lsd-focus-title" style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.35rem; color: var(--forest-green); margin-bottom: 2px;">Connect</h3>
+                  <span class="lsd-focus-subtitle" style="font-size: 0.84rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">Experience Belonging</span>
+                </div>
+              </div>
+              <p class="lsd-focus-desc" style="font-size: 1rem; font-weight: 600; color: var(--forest-dark); margin-bottom: 8px;">
+                Build meaningful bonds in substance-free space.
+              </p>
+              <p class="lsd-focus-desc" style="font-size: 0.94rem; color: var(--charcoal-muted); line-height: 1.7;">
+                We gather across generations and neighborhoods to witness one another with warmth, honesty, and genuine belonging.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2: Transition into Consolidated Community Offerings -->
+      <div id="programs" style="position: relative; top: -90px; visibility: hidden;"></div>
+      <div id="core-activations" style="margin-top: 52px; padding-top: 44px; border-top: 1px solid rgba(197, 154, 63, 0.25);">
+        <div class="section-header" style="max-width: 800px; margin: 0 auto 30px; text-align: center;">
+          <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Our Community Offerings</div>
+          <h3 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(1.75rem, 2.8vw, 2.2rem); margin-bottom: 10px;">Bringing Our Approach to Life</h3>
+          <p style="font-size: 1.02rem; color: var(--charcoal-muted); line-height: 1.75; margin: 0;">
+            Welcoming, alcohol- and substance-free spaces across Orange County and the Inland Empire where anyone can arrive as they are.
+          </p>
+        </div>
+
+        <div class="programs-trio-grid" style="margin-bottom: 0;">
+          <!-- Offering 1: SoCal Creatives Collective — Open Mics -->
+          <div class="program-spotlight-card" style="background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(197, 154, 63, 0.32); border-radius: 18px; padding: 28px 24px; box-shadow: 0 8px 24px rgba(43, 68, 54, 0.08); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span style="display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--sunburst-gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;">Creative Stage</span>
+              <h4 class="serif-brand" style="font-size: 1.38rem; color: var(--forest-green); margin-bottom: 8px;">SoCal Creatives Collective — Open Mics</h4>
+              <p style="font-size: 0.95rem; color: var(--charcoal-muted); line-height: 1.72; margin-bottom: 18px;">
+                Welcoming open mic evenings for musicians, poets, storytellers, and creatives of every level. No pressure for perfection—just honest voice held with warmth and attentive listening.
+              </p>
+            </div>
+            <a href="#open-mic" class="btn btn-outline" style="text-align: center; font-size: 0.82rem; padding: 10px 14px; text-decoration: none;">See Upcoming Open Mics →</a>
+          </div>
+
+          <!-- Offering 2: The Unplugged Playground — Jam Sessions -->
+          <div class="program-spotlight-card" style="background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(197, 154, 63, 0.32); border-radius: 18px; padding: 28px 24px; box-shadow: 0 8px 24px rgba(43, 68, 54, 0.08); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span style="display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--sunburst-gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;">Acoustic Circle</span>
+              <h4 class="serif-brand" style="font-size: 1.38rem; color: var(--forest-green); margin-bottom: 8px;">The Unplugged Playground — Jam Sessions</h4>
+              <p style="font-size: 0.95rem; color: var(--charcoal-muted); line-height: 1.72; margin-bottom: 18px;">
+                Intimate acoustic sessions built around spontaneity and rhythm. Bring an instrument, hum along, or simply exhale in a relaxed room where neighbors create music together.
+              </p>
+            </div>
+            <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="text-align: center; font-size: 0.82rem; padding: 10px 14px; text-decoration: none;">RSVP for Jam Session ↗</a>
+          </div>
+
+          <!-- Offering 3: Permission to Pause — Community Activations -->
+          <div class="program-spotlight-card" style="background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(197, 154, 63, 0.32); border-radius: 18px; padding: 28px 24px; box-shadow: 0 8px 24px rgba(43, 68, 54, 0.08); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span style="display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--sunburst-gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;">Somatic Wellness</span>
+              <h4 class="serif-brand" style="font-size: 1.38rem; color: var(--forest-green); margin-bottom: 8px;">Permission to Pause — Activations</h4>
+              <p style="font-size: 0.95rem; color: var(--charcoal-muted); line-height: 1.72; margin-bottom: 18px;">
+                Mobile reflection booths bringing 60-second nervous-system resets, guided breath, Spark Cards, and anchor-word bracelets into community walks, campuses, and neighborhood events.
+              </p>
+            </div>
+            <button type="button" onclick="window.sanctuaryPauseBooth && window.sanctuaryPauseBooth.open()" class="btn btn-outline" style="text-align: center; font-size: 0.82rem; padding: 10px 14px; cursor: pointer;">Try 60-Sec Pause →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3: OUR COMMUNITY IN LIVING COLOR ==================== -->
+  <div id="community-story" style="position: relative; top: -85px; visibility: hidden;"></div>
+  <section id="sanctuary-cinema-reel" class="section-padding cinema-reel-section" aria-label="Our Community in Living Color Atmosphere Reel">
+    <div class="container">
+      <div style="text-align: center; max-width: 820px; margin: 0 auto 30px;">
+        <div class="master-eyebrow-tag" style="margin-bottom: 10px;">
+          <span>✦ SANTA ANA &amp; ORANGE COUNTY • REAL MOMENTS IN ACTION ✦</span>
+        </div>
+        <h2 class="master-font-serif coverflow-section-title">Our Community in Living Color</h2>
+        <div class="flourish-divider" style="color: var(--sunburst-gold); font-size: 1.1rem; margin-bottom: 12px;">✦</div>
+        <p class="master-lead-text" style="max-width: 760px; margin: 0 auto;">
+          Step inside our substance-free gatherings—distinguishing conceptual visuals from real community photographs captured at our Open Mics, Permission to Pause activations, and Friendsgiving circle.
+        </p>
+      </div>
+
       <div class="cinema-reel-shell">
         <div class="cinema-reel-topbar">
           <div>
             <div class="cinema-reel-eyebrow">
               <span class="cinema-reel-live-dot" aria-hidden="true"></span>
-              <span>Sanctuary Documentary Reel • Four Rooms of Stillness &amp; Voice</span>
+              <span>Step Inside the Atmosphere • Documentary Reel</span>
             </div>
-            <h2 class="cinema-reel-title">Step Inside the Atmosphere</h2>
+            <h3 class="cinema-reel-title" style="font-size: 1.35rem; margin: 2px 0 0;">Atmosphere &amp; Gathering Highlights</h3>
           </div>
           <div class="cinema-reel-controls">
             <button type="button" class="cinema-reel-play-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.prevScene()" aria-label="Previous scene">‹ Prev</button>
@@ -849,30 +951,29 @@
               <span>⏸</span><span>Pause Reel</span>
             </button>
             <button type="button" class="cinema-reel-play-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.nextScene()" aria-label="Next scene">Next ›</button>
-            <button type="button" class="cinema-reel-play-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(true)" title="Launch Fullscreen Sanctuary Projector Mode">🎭 Theater</button>
           </div>
         </div>
 
         <div class="cinema-reel-viewport">
           <figure class="cinema-reel-slide active" aria-hidden="false">
-            <img src="images/openmic/community-sanctuary-family.jpg" alt="Inner Sanctuary community members, artists, families, and elders gathered smiling together" width="1024" height="595" style="object-position: center 22%;" />
+            <img src="images/openmic/community-sanctuary-family.jpg" alt="Real gathering photograph of Inner Sanctuary community members smiling together" width="1024" height="595" style="object-position: center 22%;" />
           </figure>
           <figure class="cinema-reel-slide" aria-hidden="true">
-            <img src="images/video-frame-acoustic-stage.jpg" alt="Intimate acoustic open mic stage bathed in golden hearth light" width="1376" height="768" loading="lazy" />
+            <img src="images/video-frame-acoustic-stage.jpg" alt="Conceptual visual of intimate acoustic open mic stage bathed in warm light" width="1376" height="768" loading="lazy" />
           </figure>
           <figure class="cinema-reel-slide" aria-hidden="true">
-            <img src="images/video-frame-bead-weaver.jpg" alt="Handcrafted gemstone intention bracelet weaving station" width="1376" height="768" loading="lazy" />
+            <img src="images/video-frame-bead-weaver.jpg" alt="Conceptual visual of handcrafted intention bracelet weaving station" width="1376" height="768" loading="lazy" />
           </figure>
           <figure class="cinema-reel-slide" aria-hidden="true">
-            <img src="images/video-frame-unhurried-circle.jpg" alt="Unhurried community healing circle gathered together in conversation" width="1376" height="768" loading="lazy" />
+            <img src="images/video-frame-unhurried-circle.jpg" alt="Conceptual visual of an unhurried community healing circle" width="1376" height="768" loading="lazy" />
           </figure>
 
           <div class="cinema-reel-scrim" aria-hidden="true"></div>
 
           <div class="cinema-reel-caption-overlay">
             <div>
-              <span class="cinema-reel-scene-tag" id="cinemaReelTag">Scene 01 • Real Community Warmth</span>
-              <h3 class="cinema-reel-scene-heading" id="cinemaReelHeading">Come As You Are, Together</h3>
+              <span class="cinema-reel-scene-tag" id="cinemaReelTag">📸 Real Gathering Photo • Scene 01</span>
+              <h4 class="cinema-reel-scene-heading" id="cinemaReelHeading">Come As You Are, Together</h4>
               <p class="cinema-reel-scene-desc" id="cinemaReelDesc">Artists, families, youth, and elders sharing the room in substance-free warmth and belonging.</p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -888,19 +989,19 @@
 
         <div class="cinema-reel-chapters" role="tablist" aria-label="Documentary Reel Scenes">
           <button type="button" class="cinema-chapter-btn active" role="tab" aria-selected="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToScene(0)">
-            <span class="cinema-chapter-num">01 • Community</span>
+            <span class="cinema-chapter-num">01 • Real Photo</span>
             <span class="cinema-chapter-label">The Living Circle</span>
           </button>
           <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToScene(1)">
-            <span class="cinema-chapter-num">02 • Expression</span>
-            <span class="cinema-chapter-label">Acoustic Open Mic</span>
+            <span class="cinema-chapter-num">02 • Concept Art</span>
+            <span class="cinema-chapter-label">Acoustic Stage</span>
           </button>
           <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToScene(2)">
-            <span class="cinema-chapter-num">03 • Keepsake</span>
-            <span class="cinema-chapter-label">Intention Bracelets</span>
+            <span class="cinema-chapter-num">03 • Concept Art</span>
+            <span class="cinema-chapter-label">Intention Keepsake</span>
           </button>
           <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToScene(3)">
-            <span class="cinema-chapter-num">04 • Belonging</span>
+            <span class="cinema-chapter-num">04 • Concept Art</span>
             <span class="cinema-chapter-label">Unhurried Circle</span>
           </button>
         </div>
@@ -908,70 +1009,62 @@
     </div>
   </section>
 
-  <!-- ==================== LIVING SANCTUARY 3D COVERFLOW GALLERY & IMPACT REACH ==================== -->
-  <section id="openmic-photo-wheel" class="sanctuary-coverflow-showcase" aria-label="Living Sanctuary 3D Event Photo Carousel and Community Reach">
+  <!-- ==================== INTERACTIVE 3D COMMUNITY PHOTO GALLERY & DOCUMENTED GATHERINGS ==================== -->
+  <section id="openmic-photo-wheel" class="sanctuary-coverflow-showcase" aria-label="Living Sanctuary 3D Event Photo Carousel and Past Highlights">
     <div class="container">
-      <div class="coverflow-section-header">
-        <div class="master-eyebrow-tag" style="margin-bottom: 12px;">
-          <span>✦ REAL PEOPLE • REAL SANCTUARY • SANTA ANA &amp; ORANGE COUNTY ✦</span>
+      <!-- Verified Gathering Highlights (Factual & Open) -->
+      <div class="community-impact-metrics-bar" style="margin-bottom: 26px;">
+        <div class="impact-metric-card">
+          <div class="impact-metric-num" id="metric-headcount-total">120+</div>
+          <div class="impact-metric-label">Verified Attendees</div>
+          <div class="impact-metric-sub">Nov 8 Pause Activation &amp; Nov 15 Open Mic</div>
         </div>
-        <h2 class="master-font-serif coverflow-section-title">
-          Our Community in Living Color
-        </h2>
-        <div class="flourish-divider" style="color: var(--sunburst-gold); font-size: 1.1rem; margin-bottom: 14px;">✦</div>
-        <p class="master-lead-text coverflow-section-lead" style="max-width: 820px; margin: 0 auto;">
-          Every statistic represents real neighbors choosing substance-free connection—spoken word artists, acoustic musicians, youth, and elders sharing the room together.
-        </p>
+        <div class="impact-metric-card">
+          <div class="impact-metric-num" id="metric-performers-total">24</div>
+          <div class="impact-metric-label">Featured Creatives</div>
+          <div class="impact-metric-sub">Poets, musicians &amp; storytellers shared the mic</div>
+        </div>
+        <div class="impact-metric-card">
+          <div class="impact-metric-num">100%</div>
+          <div class="impact-metric-label">Substance-Free Rooms</div>
+          <div class="impact-metric-sub">Alcohol-free, trauma-informed community spaces</div>
+        </div>
+        <div class="impact-metric-card">
+          <div class="impact-metric-num">$0</div>
+          <div class="impact-metric-label">Barrier to Entry</div>
+          <div class="impact-metric-sub">Free neighborhood admission &amp; open stage</div>
+        </div>
       </div>
 
-        <!-- Community Impact Metrics Bar -->
-        <div class="community-impact-metrics-bar">
-          <div class="impact-metric-card">
-            <div class="impact-metric-num" id="metric-headcount-total">120+</div>
-            <div class="impact-metric-label">Documented Community Attendees</div>
-            <div class="impact-metric-sub">Across 2 verified Santa Ana &amp; OC circles</div>
-          </div>
-          <div class="impact-metric-card">
-            <div class="impact-metric-num" id="metric-performers-total">24+</div>
-            <div class="impact-metric-label">Featured Performers &amp; Healers</div>
-            <div class="impact-metric-sub">Poets, singers, acoustic sets &amp; comedians</div>
-          </div>
-          <div class="impact-metric-card">
-            <div class="impact-metric-num" id="metric-hours-total">360h</div>
-            <div class="impact-metric-label">Trauma-Informed Care Delivered</div>
-            <div class="impact-metric-sub">Substance-free somatic wellness sanctuary</div>
-          </div>
-          <div class="impact-metric-card">
-            <div class="impact-metric-num">$0</div>
-            <div class="impact-metric-label">Barrier to Entry</div>
-            <div class="impact-metric-sub">100% free community admission for all</div>
-          </div>
-        </div>
-
-      <!-- Story-Driven Funder & Neighbor Impact Gallery -->
-      <div class="impact-story-gallery" aria-label="Verified Impact Stories and Open Receipts">
+      <!-- Recent Gathering Recap Strip (Open Mics, Permission to Pause & Friendsgiving) -->
+      <div class="impact-story-gallery" aria-label="Recent Gathering Highlights">
         <div class="impact-story-header">
           <div>
-            <span class="impact-story-eyebrow">🏛️ Grantmaker &amp; Community Impact Gallery</span>
-            <h3 class="impact-story-heading">Verified Voices &amp; Open Ledger Proof</h3>
+            <span class="impact-story-eyebrow">📸 Real Gatherings &amp; Receipts</span>
+            <h3 class="impact-story-heading">Highlights from Recent Circles</h3>
           </div>
-          <a href="#sponsorship" class="impact-story-funder-btn" onclick="openFunderModal(event, 'outcomes')">📊 Inspect 501(c)(3) Logic Model ↗</a>
         </div>
         <div class="impact-story-grid">
           <article class="impact-story-card">
-            <div class="impact-story-meta">🔥 Nov 15 • Sanctuary Clubhouse • 52 Neighbors</div>
-            <blockquote class="impact-story-quote">"In a room full of strangers, I felt safer than I have in months. No pressure, no substances—just pure voice, breath, and neighborhood warmth."</blockquote>
-            <a href="reports/receipts/2026-11-15-sanctuary-clubhouse-openmic-impact-receipt.html" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">📄 Inspect Open Ledger Receipt ↗</a>
+            <div class="impact-story-meta">🍂 Nov 22 • Friendsgiving Gathering • 📸 Photos Coming</div>
+            <p style="font-size: 0.9rem; color: #DCEEE2; line-height: 1.6; margin: 0 0 10px;">
+              Co-hosted with RECONNECT &amp; Inner Sanctuary — shared table nourishment, unhurried conversation, and alcohol-free neighborhood fellowship.
+            </p>
+            <a href="https://www.meetup.com/socal-creatives-collective/events/317482553/" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">View Event Recap on Meetup ↗</a>
           </article>
           <article class="impact-story-card">
-            <div class="impact-story-meta">🕊️ Nov 8 • Santa Ana Artists Village • 68 Neighbors</div>
-            <blockquote class="impact-story-quote">"The 60-second breathing orb stopped me in my tracks in the middle of a hectic art walk. It literally changed the tone of my entire weekend."</blockquote>
-            <a href="reports/receipts/2026-11-08-santa-ana-artists-village-pause-booth-impact-receipt.html" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">📄 Inspect Pause Booth Receipt ↗</a>
+            <div class="impact-story-meta">🔥 Nov 15 • Sanctuary Clubhouse Open Mic • 52 Attendees</div>
+            <p style="font-size: 0.9rem; color: #DCEEE2; line-height: 1.6; margin: 0 0 10px;">
+              16 local artists, live spoken word, acoustic sets, and djembe circles featured in the 12 real event moments below.
+            </p>
+            <a href="reports/receipts/2026-11-15-sanctuary-clubhouse-openmic-impact-receipt.html" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">📄 View Nov 15 Gathering Receipt ↗</a>
           </article>
           <article class="impact-story-card">
-            <div class="impact-story-meta">🎶 Dec 10 Next • Unplugged Playground • Free 501(c)(3)</div>
-            <blockquote class="impact-story-quote">"Ten humans, a few acoustic instruments, zero alcohol, and endless room for local creatives to be witnessed without judgment."</blockquote>
-            <a href="https://www.canva.com/d/FNQlnZbLs64t8K8" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">🖥️ Open Live Venue Stage Loop ↗</a>
+            <div class="impact-story-meta">🕊️ Nov 8 • Artists Village Pause Booth • 68 Neighbors</div>
+            <p style="font-size: 0.9rem; color: #DCEEE2; line-height: 1.6; margin: 0 0 10px;">
+              Over 50 guided pause interactions and 30+ hands-on intention activities brought into Santa Ana’s art walk.
+            </p>
+            <a href="reports/receipts/2026-11-08-santa-ana-artists-village-pause-booth-impact-receipt.html" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">📄 View Nov 8 Activation Receipt ↗</a>
           </article>
         </div>
       </div>
@@ -980,8 +1073,8 @@
       <div class="photo-wheel-card">
         <div class="photo-wheel-header">
           <div>
-            <span class="photo-wheel-tag">✦ Interactive 3D Living Sanctuary Stage</span>
-            <h3 class="photo-wheel-title">Real Moments from Our Sanctuary Clubhouse Open Mic (Nov 15 Gathering)</h3>
+            <span class="photo-wheel-tag">📸 Actual Gathering Photography</span>
+            <h3 class="photo-wheel-title">Real Moments: Sanctuary Clubhouse Open Mic &amp; Community Gatherings</h3>
           </div>
           <div class="coverflow-header-actions">
             <button type="button" class="btn-coverflow-auto" id="btnCoverflowAutoToggle" aria-pressed="true" onclick="togglePhotoWheelAutoPlay()" title="Pause or resume automatic 3D orbit">
@@ -1203,510 +1296,34 @@
     </div>
   </section>
 
-  <!-- ==================== CORE GRANT-FUNDED COMMUNITY ACTIVATIONS ==================== -->
-  <section id="core-activations" class="core-activations-section">
-    <div class="container">
-      
-      <div class="section-header" style="max-width: 920px; margin: 0 auto; text-align: center;">
-        <div class="master-eyebrow-tag" style="margin-bottom: 12px;">
-          <span>✦ WHAT WE ACTIVATE &amp; FUND • 501(c)(3) CHARITABLE INITIATIVES ✦</span>
-        </div>
-        <h2 class="master-font-serif" style="color: var(--forest-green); font-size: var(--type-h2); line-height: 1.25; margin-bottom: 14px;">
-          Our Core Grant-Funded Community Activations
-        </h2>
-        <div class="flourish-divider" style="color: var(--sunburst-gold); font-size: 1.1rem; margin-bottom: 16px;">✦</div>
-        <p class="master-lead-text" style="max-width: 840px; margin: 0 auto;">
-          Three signature, substance-free spaces created to help our neighbors pause, express, jam, and connect—funded through public charity grants, CRA bank investments, and grassroots community seeds.
-        </p>
-      </div>
 
-      <!-- 3-Column Core Activations Grid -->
-      <div class="core-activations-grid">
 
-        <!-- Pillar 1: Open Mic & Creative Expression -->
-        <div class="core-activation-card">
-          <div class="core-activation-card-top">
-            <div class="activation-tag-row">
-              <span class="activation-grant-pill">🎙️ Arts-in-Healing</span>
-              <span class="activation-metric-badge">100% Free Admission</span>
-            </div>
-            <h3 class="activation-card-title">SoCal Creatives Collective Open Mic</h3>
-            <div class="activation-card-tagline">Safe Stage • Unhurried Poetry &amp; Acoustic Music • Bi-Weekly Hearth</div>
-            <p class="activation-card-desc">
-              A substance-free creative haven for youth, emerging poets, songwriters, and community voices to share raw truth without performance pressure. We provide warm herbal tea, active listening, and somatic ground rules so every voice is held with dignity.
-            </p>
-            <div class="activation-target-box">
-              <strong>🏛️ Grant Focus:</strong> California Arts Council, Arts-in-Corrections/Re-entry Prevention, Youth Mental Health &amp; Creative Expression.
-            </div>
-          </div>
-          <div class="activation-card-actions">
-            <a href="#open-mic" class="activation-btn-primary" title="View Open Mic Lineup and RSVP">
-              <span>🎙️ View Lineup &amp; RSVP</span>
-            </a>
-            <button type="button" class="activation-btn-secondary" onclick="openFunderModal(event, 'outcomes')" title="View Open Mic Logic Model">
-              <span>🏛️ Funder Logic Model</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Pillar 2: Jam Sessions: The Unplugged Playground -->
-        <div class="core-activation-card">
-          <div class="core-activation-card-top">
-            <div class="activation-tag-row">
-              <span class="activation-grant-pill">🎵 Acoustic Jam Sessions</span>
-              <span class="activation-metric-badge">Unplugged &amp; Free</span>
-            </div>
-            <h3 class="activation-card-title">Jam Sessions: The Unplugged Playground</h3>
-            <div class="activation-card-tagline">10 Humans • A Few Instruments • Endless Possibilities</div>
-            <p class="activation-card-desc">
-              An intimate, unplugged community jam hosted by SoCal Creatives Collective. Bring an acoustic instrument or just your ears. A welcoming, substance-free hearth where local musicians, songwriters, and neighbors create spontaneous rhythm, harmony, and authentic connection together.
-            </p>
-            <div class="activation-target-box">
-              <strong>🏛️ Grant Focus:</strong> California Arts Council, Substance-Free Cultural Sanctuaries, Community Music Equity, Youth &amp; Emerging Musician Development.
-            </div>
-          </div>
-          <div class="activation-card-actions">
-            <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="activation-btn-primary" title="RSVP for Jam Session on Meetup">
-              <span>🎵 RSVP for Jam Session ↗</span>
-            </a>
-            <a href="#open-mic" class="activation-btn-secondary" title="View Full Gathering Schedule &amp; Dates">
-              <span>View Schedule ↓</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Pillar 3: Permission to Pause Activations -->
-        <div class="core-activation-card">
-          <div class="core-activation-card-top">
-            <div class="activation-tag-row">
-              <span class="activation-grant-pill">🍃 Somatic De-Escalation</span>
-              <span class="activation-metric-badge">94% Stress Reduction</span>
-            </div>
-            <h3 class="activation-card-title">Permission to Pause Mobile Activations</h3>
-            <div class="activation-card-tagline">60-Second Nervous System Resets • Pop-Up Booths &amp; Campuses</div>
-            <p class="activation-card-desc">
-              High-impact mobile pop-up installations bringing immediate somatic relief into high-stress spaces—community college campuses, civic gatherings, workplaces, and neighborhood fairs. Features sensory grounding prompts and guided acoustic resets.
-            </p>
-            <div class="activation-target-box">
-              <strong>🏛️ Grant Focus:</strong> Public Health Innovation, Workplace Resilience, Community Violence Prevention &amp; Somatic First Aid.
-            </div>
-          </div>
-          <div class="activation-card-actions">
-            <button type="button" class="activation-btn-primary" onclick="window.sanctuaryPauseBooth.open()" title="Launch Digital Pause Booth">
-              <span>🍃 Try 60-Sec Pause Now</span>
-            </button>
-            <a href="#connect" class="activation-btn-secondary" title="Request a Mobile Pop-Up for Your Space">
-              <span>Request Pop-Up</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Quick Institutional Funder Strip -->
-      <div class="core-activations-funder-strip">
-        <div class="core-funder-strip-info">
-          <div class="core-funder-strip-title">🏛️ Looking to Fund or Sponsor One of These Three Activations?</div>
-          <div class="core-funder-strip-meta">
-            IRS 501(c)(3) Public Charity • EIN: <strong>39-3757168</strong> • Eligible for CRA Qualified Community Development Investments
-          </div>
-        </div>
-        <div class="core-funder-strip-actions">
-          <a href="#grantImpactSimulator" class="activation-btn-primary" style="background: var(--sunburst-gold); color: #1C1B18 !important;" title="Open Interactive Grant Impact Projections Simulator">
-            <span>📊 Grant Calculator</span>
-          </a>
-          <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="activation-btn-secondary" style="border-color: rgba(245, 215, 127, 0.5); color: #FFFDF7 !important; background: rgba(255,255,255,0.08);" title="Open Official 1-Page Grantmaker Fiduciary Dossier">
-            <span>📑 1-Page Dossier (PDF) ↗</span>
-          </a>
-          <button type="button" onclick="openFunderModal(event, 'summary')" class="activation-btn-secondary" style="border-color: rgba(245, 215, 127, 0.5); color: #FFFDF7 !important; background: rgba(255,255,255,0.08);" title="Open Interactive Institutional Dossier">
-            <span>🏛️ Funder Modal</span>
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== OUR MISSION ==================== -->
-  <section id="mission" class="section-padding mission-section" style="background: rgba(250, 248, 243, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.2);">
-    <div class="container" style="max-width: 900px; text-align: center;">
-      <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Our Sacred Purpose</div>
-      <h2 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(2rem, 3.2vw, 2.5rem); margin-bottom: 8px;">Our Mission</h2>
-      <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--forest-green); background: rgba(197, 154, 63, 0.14); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 999px; padding: 6px 18px; margin-bottom: 14px; flex-wrap: wrap; justify-content: center;">
-        <span>✦ IRS 501(c)(3) Public Charity</span>
-        <span>•</span>
-        <span>EIN: 39-3757168</span>
-        <span>•</span>
-        <span>Teshia Campbell, Founder</span>
-        <span>•</span>
-        <span>Marlon Smith, President</span>
-      </div>
-      <div class="flourish-divider">✦</div>
-      <p style="font-family: 'Cinzel', serif; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--forest-dark); font-weight: 600; line-height: 1.7; margin-bottom: 18px;">
-        Inner Sanctuary Wellness Foundation creates welcoming community experiences that support emotional wellness, self-awareness, authentic expression, and meaningful human connection.
-      </p>
-      <p style="font-size: 1.08rem; color: var(--charcoal-muted); line-height: 1.85; max-width: 780px; margin: 0 auto 26px;">
-        Through reflection, creativity, and shared experiences, we help people tune into themselves, feel witnessed and understood, and cultivate a greater sense of belonging—within themselves and with others.
-      </p>
-      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <a href="#method" class="btn btn-gold">Our Threefold Method</a>
-        <a href="#programs" class="btn btn-outline">Explore Our Programs</a>
-      </div>
-
-        <!-- ==================== OUR PHILOSOPHY: THE SANCTUARY BEGINS WITHIN (SACRED MEDALLION THEME) ==================== -->
-        <div class="medallion-philosophy-portal" id="sanctuary-philosophy-medallion" aria-label="Our Philosophy: The Sanctuary Begins Within">
-          
-          <!-- Outer Breathing Golden-Sapphire Halo -->
-          <div class="medallion-portal-halo" aria-hidden="true"></div>
-          
-          <!-- Dashed Celestial Orbiting Ring -->
-          <div class="medallion-portal-ring" aria-hidden="true"></div>
-          
-          <!-- Metallic Light Sweep Shimmer -->
-          <div class="medallion-portal-shimmer" aria-hidden="true"></div>
-
-          <div class="medallion-portal-inner">
-            
-            <div class="medallion-portal-header">
-              <div class="medallion-portal-crest">
-                <span class="crest-icon">🏛️</span>
-                <span class="crest-badge">✦ Our Core Philosophy ✦</span>
-              </div>
-              <h3 class="serif-brand medallion-portal-title" style="font-size: clamp(1.6rem, 3.2vw, 2.3rem); color: #FFFFFF; margin-top: 10px; letter-spacing: 0.06em;">
-                The Sanctuary Begins Within.
-              </h3>
-            </div>
-            
-            <div class="foundation-truth-body" style="max-width: 820px; margin: 0 auto; text-align: center;">
-              <p style="font-size: 1.15rem; line-height: 1.85; color: #F1F5F9; margin-bottom: 14px; font-weight: 500;">
-                Inner Sanctuary isn't somewhere we go. It's something we cultivate within ourselves.
-              </p>
-              <p style="font-size: 1.05rem; line-height: 1.8; color: #CBD5E1; margin-bottom: 14px;">
-                It's the space where we learn to listen to our own experiences, meet ourselves with compassion, and feel at home in who we are.
-              </p>
-              <p style="font-size: 1.05rem; line-height: 1.8; color: #CBD5E1; margin-bottom: 22px;">
-                And while that journey begins within, we don't have to make it alone. Through reflection, creative expression, and authentic connection, we create opportunities to nurture that sanctuary together.
-              </p>
-              
-              <div class="philosophy-medallion-seal">
-                ✦ As within, so without. ✦
-              </div>
-            </div>
-
-            <div class="medallion-portal-actions" style="margin-top: 16px;">
-              <a href="#method" class="medallion-btn-gold">
-                <span>Explore Our Threefold Method</span>
-              </a>
-              <button type="button" onclick="openZeffyModal(event)" class="medallion-btn-cyan" style="cursor: pointer;">
-                <span>🌱 Support The Foundation</span>
-              </button>
-            </div>
-
-          </div>
-        </div>
-    </div>
-  </section>
-
-  <!-- ==================== OUR METHOD: THE THREEFOLD METHOD & JOYFUL EMBODIMENT ==================== -->
-  <section id="method" class="section-padding method-section" style="background: rgba(250, 248, 243, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.2);">
-    <!-- Anchor alias for legacy #medicine bookmarks -->
-    <div id="medicine" style="position: relative; top: -90px; visibility: hidden;"></div>
-    <div class="container">
-      
-      <!-- Part 1: Primary Framework: Tune In • Express • Connect -->
-      <div class="section-header" style="max-width: 860px; margin: 0 auto 36px; text-align: center;">
-        <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Our Core Framework</div>
-        <h2 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(2rem, 3.2vw, 2.5rem);">Our Threefold Method</h2>
-        <div class="flourish-divider">✦</div>
-        <div style="font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--forest-green); letter-spacing: 0.16em; font-weight: 700; margin-bottom: 14px;">
-          TUNE IN • EXPRESS • CONNECT
-        </div>
-        <p style="font-size: 1.08rem; color: var(--charcoal-muted); line-height: 1.8; margin-bottom: 0;">
-          Inner Sanctuary works through three intentional practices that guide every gathering, activation, and experience.
-        </p>
-      </div>
-
-      <!-- 3-Column Card Layout for Tune In, Express, Connect -->
-      <div class="lsd-trio-grid" style="margin-bottom: 24px;">
-        
-        <!-- Card 1: Tune In -->
-        <div class="lsd-focus-card method-focus-card" data-element="tune-in">
-          <div class="lsd-card-content" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div class="lsd-card-header" style="margin-bottom: 16px;">
-                <span class="lsd-letter-badge" style="font-size: 1.4rem;">🌱</span>
-                <div>
-                  <h3 class="lsd-focus-title" style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: var(--forest-green); margin-bottom: 4px;">TUNE IN</h3>
-                  <span class="lsd-focus-subtitle" style="font-size: 0.92rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">Witness Yourself</span>
-                </div>
-              </div>
-              <p class="lsd-focus-desc" style="font-size: 1.05rem; font-weight: 600; color: var(--forest-dark); margin-bottom: 10px;">
-                Pause, breathe, and reconnect with your inner voice.
-              </p>
-              <p class="lsd-focus-desc" style="font-size: 0.98rem; color: var(--charcoal-muted); line-height: 1.75;">
-                Through reflection and intentional awareness, we practice noticing our thoughts, emotions, and needs without judgment.
-              </p>
-            </div>
-            <div class="lsd-vibe-tag" style="margin-top: 18px;">✦ Pillar 1 • Self-Awareness</div>
-          </div>
-        </div>
-
-        <!-- Card 2: Express -->
-        <div class="lsd-focus-card method-focus-card" data-element="express">
-          <div class="lsd-card-content" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div class="lsd-card-header" style="margin-bottom: 16px;">
-                <span class="lsd-letter-badge" style="font-size: 1.4rem;">🎶</span>
-                <div>
-                  <h3 class="lsd-focus-title" style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: var(--forest-green); margin-bottom: 4px;">EXPRESS</h3>
-                  <span class="lsd-focus-subtitle" style="font-size: 0.92rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">Honor Your Voice</span>
-                </div>
-              </div>
-              <p class="lsd-focus-desc" style="font-size: 1.05rem; font-weight: 600; color: var(--forest-dark); margin-bottom: 10px;">
-                Give yourself permission to be seen and heard.
-              </p>
-              <p class="lsd-focus-desc" style="font-size: 0.98rem; color: var(--charcoal-muted); line-height: 1.75;">
-                Through music, poetry, storytelling, creativity, and movement, we create room for authentic expression.
-              </p>
-            </div>
-            <div class="lsd-vibe-tag" style="margin-top: 18px;">✦ Pillar 2 • Creative Release</div>
-          </div>
-        </div>
-
-        <!-- Card 3: Connect -->
-        <div class="lsd-focus-card method-focus-card" data-element="connect">
-          <div class="lsd-card-content" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div class="lsd-card-header" style="margin-bottom: 16px;">
-                <span class="lsd-letter-badge" style="font-size: 1.4rem;">🕊️</span>
-                <div>
-                  <h3 class="lsd-focus-title" style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: var(--forest-green); margin-bottom: 4px;">CONNECT</h3>
-                  <span class="lsd-focus-subtitle" style="font-size: 0.92rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">Experience Belonging</span>
-                </div>
-              </div>
-              <p class="lsd-focus-desc" style="font-size: 1.05rem; font-weight: 600; color: var(--forest-dark); margin-bottom: 10px;">
-                Build meaningful connections through shared experiences.
-              </p>
-              <p class="lsd-focus-desc" style="font-size: 0.98rem; color: var(--charcoal-muted); line-height: 1.75;">
-                We create opportunities to be witnessed and understood by others while remaining connected to ourselves.
-              </p>
-            </div>
-            <div class="lsd-vibe-tag" style="margin-top: 18px;">✦ Pillar 3 • True Belonging</div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Closing statement for Threefold Method -->
-      <div class="method-mantra-pill" style="text-align: center; margin: 20px auto 52px; padding: 14px 24px; background: #FAF7F0; border-radius: 999px; max-width: 640px; border: 1.5px solid rgba(197, 154, 63, 0.45); box-shadow: 0 10px 26px rgba(11, 51, 37, 0.12);">
-        <span style="font-family: 'Cinzel', serif; font-size: 1.08rem; color: var(--forest-green); font-weight: 700; letter-spacing: 0.12em;">
-          ✦ Witness yourself. Express your truth. Connect with others. ✦
-        </span>
-      </div>
-
-      <!-- Part 2: Preserve Laugh. Sing. Dance. as Joyful Ways to Experience the Method -->
-      <div class="section-header" style="max-width: 860px; margin: 0 auto 30px; text-align: center;">
-        <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Joyful Embodiment</div>
-        <h3 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(1.8rem, 2.8vw, 2.2rem);">Sometimes, Coming Home to Yourself Looks Like Joy.</h3>
-        <div class="flourish-divider">✦</div>
-        <p style="font-size: 1.05rem; color: var(--charcoal-muted); line-height: 1.85; max-width: 780px; margin: 0 auto 10px;">
-          Not every moment of self-discovery has to be serious.<br>
-          Sometimes we reconnect through laughter. Sometimes we find our voice through song. Sometimes we express what words cannot through movement and dance.
-        </p>
-        <p style="font-size: 1.05rem; color: var(--forest-green); font-weight: 600; line-height: 1.8; margin-bottom: 0;">
-          <strong>Laugh. Sing. Dance.</strong> is our invitation to experience joy, freedom, creativity, and connection along the way.
-        </p>
-      </div>
-
-      <div class="lsdc-flow-container">
-        <!-- 3 Prominent Focused Release Cards with Real Media -->
-        <div class="lsd-trio-grid">
-          
-          <!-- Card 1: Laughing -->
-          <div class="lsd-focus-card method-focus-card" data-element="laughing">
-            <div class="method-card-media">
-              <img src="images/method-laughing.jpg" alt="Heartfelt community joy and authentic laughter" class="method-card-img" width="1200" height="896">
-              <div class="method-media-overlay"></div>
-              <span class="method-media-badge">🌿 Joy Medicine</span>
-            </div>
-            <div class="lsd-card-content">
-              <div class="lsd-card-header">
-                <span class="lsd-letter-badge">🌿</span>
-                <div>
-                  <h4 class="lsd-focus-title">Laughing</h4>
-                  <span class="lsd-focus-subtitle">Nervous System Reset</span>
-                </div>
-              </div>
-              <p class="lsd-focus-desc">
-                Shared belly joy that instantly dissolves fight-or-flight survival mode, releases endorphins, and reminds us that lightness is our natural state.
-              </p>
-              <div class="lsd-vibe-tag">✦ Joy Medicine</div>
-            </div>
-          </div>
-
-          <!-- Card 2: Singing -->
-          <div class="lsd-focus-card method-focus-card" data-element="singing">
-            <div class="method-card-media">
-              <img src="images/method-singing.jpg" alt="Soulful community singer sharing raw vocal resonance at vintage microphone" class="method-card-img" width="1200" height="896">
-              <div class="method-media-overlay"></div>
-              <span class="method-media-badge">🎶 Voice Medicine</span>
-            </div>
-            <div class="lsd-card-content">
-              <div class="lsd-card-header">
-                <span class="lsd-letter-badge">🎶</span>
-                <div>
-                  <h4 class="lsd-focus-title">Singing</h4>
-                  <span class="lsd-focus-subtitle">Vibrational Sound Release</span>
-                </div>
-              </div>
-              <p class="lsd-focus-desc">
-                Sounding your sacred voice and giving breath to frequencies words alone cannot carry. No choir training needed; just raw, unfiltered vocal resonance.
-              </p>
-              <div class="lsd-vibe-tag">✦ Voice Medicine</div>
-            </div>
-          </div>
-
-          <!-- Card 3: Dancing -->
-          <div class="lsd-focus-card method-focus-card" data-element="dancing">
-            <div class="method-card-media">
-              <img src="images/method-dancing.jpg" alt="Embodied somatic dance and expressive movement in sunlit sanctuary" class="method-card-img" width="1200" height="896">
-              <div class="method-media-overlay"></div>
-              <span class="method-media-badge">💃 Motion Medicine</span>
-            </div>
-            <div class="lsd-card-content">
-              <div class="lsd-card-header">
-                <span class="lsd-letter-badge">💃</span>
-                <div>
-                  <h4 class="lsd-focus-title">Dancing</h4>
-                  <span class="lsd-focus-subtitle">Embodied Somatic Motion</span>
-                </div>
-              </div>
-              <p class="lsd-focus-desc">
-                Moving energy freely without choreography, performance anxiety, or permission. Shaking off heavy weeks and reconnecting your root back to soil.
-              </p>
-              <div class="lsd-vibe-tag">✦ Motion Medicine</div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Sweet reassurance note for Crying, Connecting, Creating -->
-        <div class="lsd-companion-note">
-          <span style="color: var(--sunburst-gold); font-size: 1.1rem;">🕊️</span>
-          <span><strong>And don't worry — we hold plenty of space for the rest of being human, too:</strong> the tears (Crying), authentic belonging (Connecting), and honest storytelling (Creating). Whatever is in your heart, the circle holds.</span>
-        </div>
-
-        </div>
-    </div>
-  </section>
-
-  <!-- ==================== CURRENT COMMUNITY PROGRAMS ==================== -->
-  <section id="programs" class="section-padding programs-section" style="background: rgba(240, 236, 225, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.25);">
-    <div class="container">
-      <div class="section-header" style="max-width: 860px; margin: 0 auto 36px; text-align: center;">
-        <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Active Community Experiences</div>
-        <h2 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(2rem, 3.2vw, 2.5rem);">Our Current Programs</h2>
-        <div class="flourish-divider">✦</div>
-        <p style="font-size: 1.08rem; color: var(--charcoal-muted); line-height: 1.8; margin-bottom: 0;">
-          Welcoming, substance-free spaces designed to help people tune into themselves, express authentically, and experience genuine belonging.
-        </p>
-      </div>
-
-      <!-- 2-Column Program Cards Grid -->
-      <div class="programs-trio-grid">
-        
-        <!-- Program 1: Permission to Pause -->
-        <div class="program-spotlight-card" style="background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(197, 154, 63, 0.35); border-radius: 18px; padding: 32px 28px; box-shadow: 0 8px 24px rgba(43, 68, 54, 0.08); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-              <span style="background: rgba(197, 154, 63, 0.15); color: var(--forest-green); font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase;">✦ Somatic Wellness</span>
-              <span style="font-size: 0.8rem; color: var(--sunburst-gold); font-weight: 600;">Active Community Activation</span>
-            </div>
-            <h3 class="serif-brand" style="font-size: 1.55rem; color: var(--forest-green); margin-bottom: 6px;">Permission to Pause</h3>
-            <div style="font-family: 'Cinzel', serif; font-size: 0.98rem; color: var(--sunburst-gold); font-weight: 600; margin-bottom: 14px;">A Moment to Reconnect With Yourself.</div>
-            <p style="font-size: 1.02rem; color: var(--charcoal-muted); line-height: 1.75; margin-bottom: 16px;">
-              Permission to Pause brings moments of reflection and emotional wellness into everyday community spaces.
-            </p>
-            <p style="font-size: 0.96rem; color: var(--charcoal-muted); line-height: 1.7; margin-bottom: 18px;">
-              Through guided breathing, Spark Cards, anchor-word bracelets, and other interactive reflection activities, participants are invited to slow down, tune into themselves, and reconnect with what matters.
-            </p>
-            
-            <div style="background: rgba(246, 243, 236, 0.9); border-left: 3px solid var(--sunburst-gold); padding: 12px 16px; border-radius: 6px; margin-bottom: 22px;">
-              <div style="font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; color: var(--forest-green); text-transform: uppercase; margin-bottom: 4px;">Documented Impact:</div>
-              <div style="font-size: 0.92rem; color: var(--forest-dark); font-weight: 600;">
-                More than 50 pause interactions during one three-hour activation, with over 30 hands-on activity engagements.
-              </div>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="community-hub.html#bracelet-creator" class="btn btn-gold" style="flex: 1; text-align: center; font-size: 0.82rem; padding: 10px 14px; text-decoration: none;">📿 Weave Bracelet in Hub ↗</a>
-            <a href="#connect" class="btn btn-outline" style="flex: 1; text-align: center; font-size: 0.82rem; padding: 10px 14px; text-decoration: none;">Bring to Your Community</a>
-          </div>
-        </div>
-
-        <!-- Program 2: SoCal Creatives Collective -->
-        <div class="program-spotlight-card" style="background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(197, 154, 63, 0.35); border-radius: 18px; padding: 32px 28px; box-shadow: 0 8px 24px rgba(43, 68, 54, 0.08); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-              <span style="background: rgba(197, 154, 63, 0.15); color: var(--forest-green); font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase;">✦ Creative Stage</span>
-              <span style="font-size: 0.8rem; color: var(--sunburst-gold); font-weight: 600;">Monthly Gathering</span>
-            </div>
-            <h3 class="serif-brand" style="font-size: 1.55rem; color: var(--forest-green); margin-bottom: 6px;">SoCal Creatives Collective</h3>
-            <div style="font-family: 'Cinzel', serif; font-size: 0.98rem; color: var(--sunburst-gold); font-weight: 600; margin-bottom: 14px;">Your Voice Deserves to Be Heard.</div>
-            <p style="font-size: 1.02rem; color: var(--charcoal-muted); line-height: 1.75; margin-bottom: 16px;">
-              Our community open mics create welcoming spaces for musicians, poets, storytellers, comedians, and creatives of all experience levels.
-            </p>
-            <p style="font-size: 0.96rem; color: var(--charcoal-muted); line-height: 1.7; margin-bottom: 18px;">
-              We believe expression isn't about perfection. It's about showing up authentically, sharing our experiences, and allowing ourselves to be witnessed by others.
-            </p>
-            
-            <div style="background: rgba(246, 243, 236, 0.9); border-left: 3px solid var(--sunburst-gold); padding: 12px 16px; border-radius: 6px; margin-bottom: 22px;">
-              <div style="font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; color: var(--forest-green); text-transform: uppercase; margin-bottom: 4px;">Typical Participation:</div>
-              <div style="font-size: 0.92rem; color: var(--forest-dark); font-weight: 600;">
-                25–50 attendees and approximately 12 creative expressors per gathering.
-              </div>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="#open-mic" class="btn btn-gold" style="flex: 1; text-align: center; font-size: 0.82rem; padding: 10px 14px; text-decoration: none;">Explore Our Open Mics</a>
-            <a href="#connect" class="btn btn-outline" style="flex: 1; text-align: center; font-size: 0.82rem; padding: 10px 14px; text-decoration: none;">Attend or Perform</a>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== UPCOMING COMMUNITY OPEN MIC & PAUSE ACTIVATIONS ==================== -->
+  <!-- ==================== CHAPTER 4: EXPERIENCE INNER SANCTUARY (IN PERSON & ONLINE) ==================== -->
+  <div id="experience" style="position: relative; top: -85px; visibility: hidden;"></div>
   <section id="open-mic" class="section-padding" style="background: rgba(240, 236, 225, 0.90); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.25);">
     <div class="container">
       <div id="neighborElevatedNotice" class="lens-elevated-notice" hidden>
-        <span>🌱 Neighbor Priority Active — Upcoming Open Mic Gatherings &amp; Dec 10 Countdown elevated directly beneath the 3D Community Gallery</span>
+        <span>🌱 Neighbor Priority Active — Upcoming Gatherings elevated</span>
         <button type="button" class="lens-notice-reset" onclick="window.sanctuaryLens && window.sanctuaryLens.set('default', true, false)">Reset Order</button>
       </div>
-      
-      <div class="section-header" style="max-width: 860px; margin: 0 auto 20px;">
-        <div class="section-subtitle">Get Into Your Element • Community Gathering</div>
-        <h2 class="section-title">Community Open Mic</h2>
-        <!-- Stage Curator & Host Actions -->
-        <div style="display: flex; justify-content: center; gap: 10px; margin: 10px 0 14px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-outline" onclick="window.sanctuaryStageBoard.open()" style="border-color: rgba(197, 154, 63, 0.5); color: var(--forest-green); font-size: 0.78rem; padding: 6px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;" title="Open Live Run-of-Show Stage Command Board">
-            <span>🗝️ Stage Command Board</span>
-          </button>
-          <button type="button" class="btn btn-outline" onclick="window.sanctuaryPromoCard.open()" style="border-color: rgba(197, 154, 63, 0.5); color: var(--forest-green); font-size: 0.78rem; padding: 6px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;" title="Open Artist Promo Graphic Studio">
-            <span>🎨 Artist Promo Studio</span>
-          </button>
-          <button type="button" id="btnPreviewLiveTonight" class="btn btn-outline" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleLiveTonightPreview()" style="border-color: rgba(197, 154, 63, 0.5); color: var(--forest-green); font-size: 0.78rem; padding: 6px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;" title="Preview what this card switches to on Dec 10 Event Night">
-            <span>🔴 Preview Live Tonight</span>
-          </button>
-        </div>
+
+      <div class="section-header" style="max-width: 860px; margin: 0 auto 24px; text-align: center;">
+        <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Two Ways to Join Us</div>
+        <h2 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(2rem, 3.2vw, 2.5rem);">Experience Inner Sanctuary</h2>
         <div class="flourish-divider">✦</div>
-        <p style="font-size: 1.08rem; color: var(--charcoal-muted); line-height: 1.8;">
-          An unhurried space for artists, neighbors, and truth-tellers to share space, breathe together, process life's journey, and be truly heard. Co-presented with <strong>SoCal Creatives Collective</strong>.
+        <p style="font-size: 1.04rem; color: var(--charcoal-muted); line-height: 1.8; margin-bottom: 14px;">
+          Whether sitting together in a welcoming neighborhood room or pausing from home, there is always a doorway into the circle.
         </p>
+        <div style="display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+          <a href="#upcomingCalendarCardsContainer" class="btn btn-gold" style="padding: 8px 18px; font-size: 0.82rem; text-decoration: none;">🎟️ 1. In Person Gatherings ↓</a>
+          <a href="#community-hub" class="btn btn-outline" style="padding: 8px 18px; font-size: 0.82rem; text-decoration: none;">✨ 2. Online Community Hub ↓</a>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 18px;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(197, 154, 63, 0.15); border: 1px solid rgba(197, 154, 63, 0.4); border-radius: 999px; padding: 5px 16px; font-size: 0.76rem; font-weight: 800; color: var(--forest-green); letter-spacing: 0.1em; text-transform: uppercase;">
+          🌿 Pathway One • In Person in Orange County
+        </span>
       </div>
 
       <!-- Featured Event Card -->
@@ -1793,12 +1410,6 @@
             <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openInviteFlyer()" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.8rem; border-color: rgba(245, 215, 127, 0.5); color: #FCE6A2; cursor: pointer;">📲 Share Invite Flyer</button>
             <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(true)" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.8rem; border-color: rgba(245, 215, 127, 0.5); color: #FCE6A2; cursor: pointer;">🎭 Projector Mode</button>
           </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 16px;">
-          <a href="#openmic-photo-wheel" class="btn-open-wheel-modal" style="text-decoration: none;">
-            <span>📸 View 120+ Neighbors &amp; 360h Care in the 3D Gallery Showcase ↑</span>
-          </a>
         </div>
       </div>
 
@@ -1891,132 +1502,6 @@
 
         </div>
       </div>
-
-      <!-- ==================== PAST GATHERINGS & VERIFIED IMPACT ARCHIVE ==================== -->
-      <div class="past-gatherings-showcase" style="margin: 40px 0 36px;">
-        <div style="text-align: center; max-width: 720px; margin: 0 auto 28px;">
-          <div style="display: inline-flex; align-items: center; gap: 8px; background: #1E3127; border: 1px solid #C59A3F; border-radius: 999px; padding: 5px 16px; font-size: 0.76rem; font-weight: 700; color: #F8D98C; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">
-            <span>🌿</span> Git-Backed Community Impact Ledger
-          </div>
-          <h3 class="serif-brand" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--forest-green); letter-spacing: 0.04em; margin-bottom: 8px;">
-            Past Gatherings &amp; Verified Impact
-          </h3>
-          <p style="color: #D3DFD8; font-size: 1.02rem; line-height: 1.7; margin: 0 auto; max-width: 680px; font-weight: 500; text-shadow: 0 1px 4px rgba(0,0,0,0.4);">
-            Every gathering is archived in our transparent open ledger. Review documented community participation, attendee voices, and download official 1-page sponsor receipts for CRA and corporate partner tax verification.
-          </p>
-        </div>
-
-        <div class="calendar-cards-grid" id="past-gatherings-cards-container">
-
-            <!-- Event Card: 2026-11-22-friendsgiving (Archived automatically past end date) -->
-            <div class="calendar-event-card" data-event-id="friendsgiving" data-event-start="2026-11-22T14:00:00-08:00" data-event-end="2026-11-22T18:00:00-08:00" style="background: rgba(30, 49, 39, 0.96); border: 1.5px solid rgba(197, 154, 63, 0.45); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
-              <div style="position: relative; height: 180px; overflow: hidden;">
-                <img src="images/openmic/openmic-nov15-reconnect-sisterhood.jpg" alt="RECONNECT community leaders gathered at Our Sanctuary Clubhouse" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%;" width="722" height="1024">
-                <div style="position: absolute; top: 12px; left: 12px; background: rgba(18, 30, 24, 0.90); border: 1px solid #86EFAC; color: #86EFAC; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;">
-                  ✓ COMPLETED GATHERING • NOV 22
-                </div>
-              </div>
-              <div style="padding: 20px; display: flex; flex-direction: column; flex: 1;">
-                <div style="font-size: 0.76rem; color: #F5D77F; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;">
-                  Nov 22, 2026 • Our Sanctuary Clubhouse, Orange County, CA
-                </div>
-                <h4 style="font-family: 'Cinzel', serif; font-size: 1.25rem; color: #FFFFFF; font-weight: 700; margin-bottom: 10px; line-height: 1.35;">
-                  🍂 Friendsgiving: Good Food, Good Humans &amp; Good Vibes
-                </h4>
-                <p style="color: #CBD7D0; font-size: 0.84rem; line-height: 1.55; margin-bottom: 14px;">
-                  Co-hosted with RECONNECT &amp; Inner Sanctuary — shared table nourishment, unhurried conversation, and substance-free neighborhood fellowship.
-                </p>
-                <div style="margin-top: auto; display: flex; gap: 8px;">
-                  <a href="https://www.meetup.com/socal-creatives-collective/events/317482553/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="border-color: rgba(197, 154, 63, 0.45); color: #F8D98C; font-size: 0.78rem; padding: 6px 14px; border-radius: 999px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>✓ View Event Recap on Meetup</span> <span>↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Event Card: 2026-11-15-sanctuary-clubhouse-openmic -->
-            <div class="calendar-event-card" style="background: rgba(30, 49, 39, 0.96); border: 1.5px solid rgba(197, 154, 63, 0.45); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
-              <div style="position: relative; height: 180px; overflow: hidden;">
-                <img src="images/openmic/openmic-nov15-living-room-sanctuary.jpg" alt="Our Sanctuary Clubhouse Open Mic & Somatic Circle" style="width: 100%; height: 100%; object-fit: cover;" width="1024" height="576">
-                <div style="position: absolute; top: 12px; left: 12px; background: rgba(18, 30, 24, 0.90); border: 1px solid #C59A3F; color: #F8D98C; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;">
-                  ✦ Substance-Free Open Mic & Somatic Circle
-                </div>
-              </div>
-              <div style="padding: 20px; display: flex; flex-direction: column; flex: 1;">
-                <div style="font-size: 0.76rem; color: #F5D77F; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;">
-                  Nov 15, 2026 • Our Sanctuary Clubhouse, Orange County, CA
-                </div>
-                <h4 style="font-family: 'Cinzel', serif; font-size: 1.25rem; color: #FFFFFF; font-weight: 700; margin-bottom: 10px; line-height: 1.35;">
-                  Our Sanctuary Clubhouse Open Mic & Somatic Circle
-                </h4>
-                <div style="display: flex; gap: 12px; margin-bottom: 14px; font-size: 0.82rem; color: #CBD7D0;">
-                  <span>👥 <strong>52</strong> Neighbors</span>
-                  <span>🎙️ <strong>16</strong> Artists</span>
-                  <span>⏳ <strong>156</strong> Care Hrs</span>
-                </div>
-                
-                <div style="background: rgba(0, 0, 0, 0.22); border-left: 2px solid #C59A3F; padding: 8px 12px; border-radius: 4px; font-size: 0.82rem; color: #EDE8DD; font-style: italic; margin-bottom: 16px;">
-                  "In a room full of strangers, I felt safer than I have in months. No pressure, no substances—just pure voice, breath, and neighborhood warmth."
-                </div>
-                <div style="margin-top: auto; display: flex; gap: 8px;">
-                  <a href="reports/receipts/2026-11-15-sanctuary-clubhouse-openmic-impact-receipt.html" target="_blank" class="btn btn-outline" style="border-color: #C59A3F; color: #F8D98C; font-size: 0.78rem; padding: 6px 14px; border-radius: 999px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>📄 Sponsor &amp; Impact Receipt</span>
-                    <span>↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Event Card: 2026-11-08-santa-ana-artists-village-pause-booth -->
-            <div class="calendar-event-card" style="background: rgba(30, 49, 39, 0.96); border: 1.5px solid rgba(197, 154, 63, 0.45); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
-              <div style="position: relative; height: 180px; overflow: hidden;">
-                <img src="images/openmic/openmic-nov15-living-room-sanctuary.jpg" alt="Downtown Santa Ana Artists Village Pause Activation" style="width: 100%; height: 100%; object-fit: cover;" width="1024" height="576">
-                <div style="position: absolute; top: 12px; left: 12px; background: rgba(18, 30, 24, 0.90); border: 1px solid #C59A3F; color: #F8D98C; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;">
-                  ✦ Digital & Physical Pause Booth Activation
-                </div>
-              </div>
-              <div style="padding: 20px; display: flex; flex-direction: column; flex: 1;">
-                <div style="font-size: 0.76rem; color: #F5D77F; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;">
-                  Nov 8, 2026 • Artists Village Promenade, Santa Ana, CA
-                </div>
-                <h4 style="font-family: 'Cinzel', serif; font-size: 1.25rem; color: #FFFFFF; font-weight: 700; margin-bottom: 10px; line-height: 1.35;">
-                  Downtown Santa Ana Artists Village Pause Activation
-                </h4>
-                <div style="display: flex; gap: 12px; margin-bottom: 14px; font-size: 0.82rem; color: #CBD7D0;">
-                  <span>👥 <strong>68</strong> Neighbors</span>
-                  <span>🎙️ <strong>8</strong> Artists</span>
-                  <span>⏳ <strong>204</strong> Care Hrs</span>
-                </div>
-                
-                <div style="background: rgba(0, 0, 0, 0.22); border-left: 2px solid #C59A3F; padding: 8px 12px; border-radius: 4px; font-size: 0.82rem; color: #EDE8DD; font-style: italic; margin-bottom: 16px;">
-                  "The 60-second breathing orb stopped me in my tracks in the middle of a hectic art walk. It literally changed the tone of my entire weekend."
-                </div>
-                <div style="margin-top: auto; display: flex; gap: 8px;">
-                  <a href="reports/receipts/2026-11-08-santa-ana-artists-village-pause-booth-impact-receipt.html" target="_blank" class="btn btn-outline" style="border-color: #C59A3F; color: #F8D98C; font-size: 0.78rem; padding: 6px 14px; border-radius: 999px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-                    <span>📄 Sponsor &amp; Impact Receipt</span>
-                    <span>↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-        </div>
-      </div>
-
-      <!-- Quick Portal Callout to Hero 3D Gallery Showcase -->
-        <div class="openmic-gallery-callout">
-          <div>
-            <h4 class="openmic-gallery-callout-title">📸 Nov 15 Sanctuary Clubhouse Gallery (12 Documented Moments)</h4>
-            <p class="openmic-gallery-callout-sub">Now showcased prominently at the top of the page in our interactive 3D Coverflow Stage.</p>
-          </div>
-          <div class="coverflow-header-actions">
-            <a href="#openmic-photo-wheel" class="btn-open-wheel-modal" style="text-decoration: none;">
-              <span>🎥 Jump to 3D Photo Stage ↑</span>
-            </a>
-            <button type="button" class="btn-coverflow-auto" onclick="openPhotoWheelModal(currentPhotoWheelIndex)">
-              <span>🎡 Fullscreen Lightbox ↗</span>
-            </button>
-          </div>
-        </div>
 
         <!-- ==================== LIVE OPEN MIC STAGE ROSTER (10-SLOT GATHERING PIPELINE) ==================== -->
         <div class="openmic-roster-card" id="openmic-roster-stage">
@@ -2184,305 +1669,241 @@
     </div>
   </section>
 
-  <!-- ==================== OUR FUTURE VISION ==================== -->
-  <section id="horizons" class="section-padding" style="background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.2);">
+  <!-- ==================== CHAPTER 4 PART 2: ONLINE — OUR LIVING COMMUNITY HUB ==================== -->
+  <section id="community-hub" class="community-hub-section" style="padding: 44px 0 64px;">
     <div class="container">
-      
-      <div class="section-header" style="max-width: 860px; margin: 0 auto 36px; text-align: center;">
-        <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Long-Term Strategic Horizons</div>
-        <h2 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(2rem, 3.2vw, 2.5rem);">Our Future Vision</h2>
-        <div class="flourish-divider">✦</div>
-        <div style="font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--forest-green); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 14px;">
-          Spaces to Create. Places to Belong. Room to Breathe.
-        </div>
-        <p style="font-size: 1.06rem; color: var(--charcoal-muted); line-height: 1.8; max-width: 800px; margin: 0 auto 10px;">
-          Our work begins with moments of reflection and connection today, but our vision extends beyond individual events.
-        </p>
-        <p style="font-size: 1.02rem; color: var(--forest-dark); font-weight: 500; line-height: 1.8; margin-bottom: 0;">
-          We're exploring ways to create physical environments that support creativity, housing stability, community, and intentional living.
-        </p>
-      </div>
-
-      <div class="horizons-grid">
-        
-        <!-- A. Innertunement Studio -->
-        <div class="horizon-card">
-          <div class="horizon-card-media">
-            <img src="images/horizon-studio.jpg" alt="Aesthetic white-oak acoustic recording studio and conscious podcast haven" class="horizon-card-img" width="1376" height="768">
-            <div class="horizon-media-overlay"></div>
-            <span class="horizon-media-badge">✦ Proposed Future Development</span>
-          </div>
-          <div class="horizon-card-content">
-            <div>
-              <span class="horizon-status-pill studio">✦ Proposed Development</span>
-              <h3 class="horizon-title serif-brand">Innertunement Studio</h3>
-              <div style="font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--sunburst-gold); font-weight: 600; margin-bottom: 10px;">Create. Express. Stay.</div>
-              <p class="horizon-desc">
-                Our vision for the Innertunement Studio is a multifunctional creative space where individuals can explore artistic expression, collaborate, and bring their ideas to life. Proposed features include podcast recording and production space, film and video production studio, music recording facilities, creative workspaces, and short-term accommodations ranging from 1 night to 30 days.
-              </p>
-            </div>
-            <div style="margin-top: 22px;">
-              <a href="#connect" class="btn btn-gold" style="width: 100%; font-size: 0.82rem; padding: 11px 16px; text-decoration: none; text-align: center;">Explore Studio Vision →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- B. Affordable Housing Projects -->
-        <div class="horizon-card">
-          <div class="horizon-card-media">
-            <img src="images/horizon-housing.jpg" alt="Sustainable timber-frame community retreat sanctuary in misty pines" class="horizon-card-img" width="1376" height="768">
-            <div class="horizon-media-overlay"></div>
-            <span class="horizon-media-badge">✦ Seeking Development Partners</span>
-          </div>
-          <div class="horizon-card-content">
-            <div>
-              <span class="horizon-status-pill housing">✦ Exploring Opportunities</span>
-              <h3 class="horizon-title serif-brand">Affordable Housing Projects</h3>
-              <div style="font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--sunburst-gold); font-weight: 600; margin-bottom: 10px;">A Place to Call Home.</div>
-              <p class="horizon-desc">
-                We believe the conditions in which people live matter to their overall well-being. Our long-term affordable housing vision focuses on exploring community-centered housing opportunities that support stability, dignity, and belonging. We are seeking relationships with developers, architects, and grant collaborators (including the Block Party Grant) to evaluate opportunities and build feasible project plans.
-              </p>
-            </div>
-            <div style="margin-top: 22px;">
-              <a href="#connect" class="btn btn-gold" style="width: 100%; font-size: 0.82rem; padding: 11px 16px; text-decoration: none; text-align: center;">Partner on Housing Development →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- C. Future Retreat Center -->
-        <div class="horizon-card">
-          <div class="horizon-card-media">
-            <img src="images/horizon-pause.jpg" alt="Nature-based restorative sanctuary with warm light and mindful reflection spaces" class="horizon-card-img" width="1376" height="768">
-            <div class="horizon-media-overlay"></div>
-            <span class="horizon-media-badge">✦ Long-Term Vision</span>
-          </div>
-          <div class="horizon-card-content">
-            <div>
-              <span class="horizon-status-pill coming-soon">✦ Long-Term Vision</span>
-              <h3 class="horizon-title serif-brand">Future Retreat Center</h3>
-              <div style="font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--sunburst-gold); font-weight: 600; margin-bottom: 10px;">Live. Visit. Stay.</div>
-              <p class="horizon-desc">
-                Our future retreat center is envisioned as a welcoming environment where people can live, visit, or stay while experiencing reflection, creativity, intentional living, and meaningful human connection. Potential features include residential living opportunities, short-term and extended accommodations, wellness retreats, creative workshops, and nature-based restorative spaces.
-              </p>
-            </div>
-            <div style="margin-top: 22px;">
-              <a href="#connect" class="btn btn-outline" style="width: 100%; font-size: 0.82rem; padding: 11px 16px; text-decoration: none; text-align: center;">Explore Retreat Center Vision →</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== SACRED COMMUNITY HUB & INTERACTIVE SANCTUARY GATEWAY ==================== -->
-  <section id="community-hub" class="community-hub-section">
-    <div class="container">
-      <div class="community-hub-gateway">
+      <div class="community-hub-gateway" style="max-width: 920px; margin: 0 auto;">
         <div class="master-eyebrow-tag" style="margin-bottom: 10px;">
-          <span>✦ SEPARATE INTERACTIVE SANCTUARY TAB ✦</span>
+          <span>🌐 Pathway Two • Online Digital Sanctuary</span>
         </div>
-        <h2 class="master-font-serif" style="color: var(--forest-green); font-size: var(--type-h2); line-height: 1.25; margin-bottom: 12px;">
+        <h3 class="master-font-serif" style="color: var(--forest-green); font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.25; margin-bottom: 12px;">
           Our Living Community Hub
-        </h2>
+        </h3>
         <div class="flourish-divider" style="color: var(--sunburst-gold); font-size: 1.1rem; margin-bottom: 14px;">✦</div>
-        <p class="master-lead-text" style="max-width: 720px; margin: 0 auto;">
-          To keep our sanctuary homepage simple, calm, and focused on community gatherings and grant partnerships, all of our interactive tools live together inside our dedicated Community Hub tab.
+        <p class="master-lead-text" style="max-width: 680px; margin: 0 auto 24px;">
+          Take Inner Sanctuary with you anytime. Step into our dedicated Digital Sanctuary to explore guided breathwork, daily grounding reflections, our Hearth Mirror, and creative reflection spaces—keeping everything interactive in one calm, welcoming home.
         </p>
 
-        <div class="community-hub-gateway-grid">
-          <a href="community-hub.html#sanctuary-reflection" class="community-gateway-tile">
-            <span class="community-gateway-tile-icon">✨</span>
-            <div>
-              <div class="community-gateway-tile-title">Daily Sanctuary Sparks</div>
-              <div class="community-gateway-tile-desc">Draw a 3D grounding reflection card or generate one with Gemini.</div>
-            </div>
-          </a>
-          <a href="community-hub.html#breath" class="community-gateway-tile">
-            <span class="community-gateway-tile-icon">🕊️</span>
-            <div>
-              <div class="community-gateway-tile-title">Breath Orb &amp; Labyrinth</div>
-              <div class="community-gateway-tile-desc">Guided nervous system breath pacer and contemplative labyrinth walk.</div>
-            </div>
-          </a>
-          <a href="community-hub.html#bracelet-creator" class="community-gateway-tile">
-            <span class="community-gateway-tile-icon">📿</span>
-            <div>
-              <div class="community-gateway-tile-title">Intention Bracelet</div>
-              <div class="community-gateway-tile-desc">Weave 3 intention stones into a digital wearable keepsake.</div>
-            </div>
-          </a>
-          <a href="community-hub.html#zen-plinko" class="community-gateway-tile">
-            <span class="community-gateway-tile-icon">🎯</span>
-            <div>
-              <div class="community-gateway-tile-title">Zen Plinko Seed Ritual</div>
-              <div class="community-gateway-tile-desc">Drop a virtual golden seed and celebrate grassroots impact.</div>
-            </div>
-          </a>
-          <a href="community-hub.html#hearth-mirror-portal" class="community-gateway-tile">
-            <span class="community-gateway-tile-icon">🕯️</span>
-            <div>
-              <div class="community-gateway-tile-title">The Hearth Mirror</div>
-              <div class="community-gateway-tile-desc">Share what is on your heart for a personalized grounding note.</div>
-            </div>
-          </a>
-          <a href="community-hub.html#greenroom-vault" class="community-gateway-tile">
-            <span class="community-gateway-tile-icon">🗝️</span>
-            <div>
-              <div class="community-gateway-tile-title">The Greenroom Vault</div>
-              <div class="community-gateway-tile-desc">Unlock backstage notes, midnight vinyl, and gathering perks.</div>
-            </div>
-          </a>
-        </div>
-
-        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-          <a href="community-hub.html" class="activation-btn-primary" style="flex: 0 1 auto; padding: 14px 28px; font-size: 0.92rem;">
-            <span>✨ Enter Interactive Community Hub</span>
+        <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <a href="community-hub.html" class="activation-btn-primary" style="flex: 0 1 auto; padding: 14px 28px; font-size: 0.94rem;">
+            <span>✨ Enter the Digital Sanctuary</span>
             <span>↗</span>
           </a>
-          <button type="button" onclick="window.sanctuaryPauseBooth.open()" class="activation-btn-secondary" style="padding: 14px 22px; font-size: 0.9rem;">
-            <span>🍃 Try 60-Sec Pause Here</span>
+          <button type="button" onclick="openPauseModal(event)" class="activation-btn-secondary" style="padding: 14px 22px; font-size: 0.9rem;">
+            <span>🍃 Try a 60-Sec Pause Here</span>
           </button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ==================== CHAPTER 5: FUTURE HORIZONS & PARTNERSHIPS ==================== -->
+  <section id="horizons" class="section-padding" style="background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.2);">
+    <div class="container">
+      
+      <div class="section-header" style="max-width: 820px; margin: 0 auto 32px; text-align: center;">
+        <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">What We Are Building Next</div>
+        <h2 class="section-title serif-brand" style="color: var(--forest-green); font-size: clamp(2rem, 3.2vw, 2.5rem);">Future Horizons &amp; Partnerships</h2>
+        <div class="flourish-divider">✦</div>
+        <p style="font-size: 1.04rem; color: var(--charcoal-muted); line-height: 1.8; margin-bottom: 0;">
+          Our gatherings today are planting the roots for permanent, substance-free sanctuaries where creativity, rest, and stability live side by side.
+        </p>
+      </div>
+
+      <div class="horizons-grid">
+        
+        <!-- Horizon 1: Innertunement Studio -->
+        <div class="horizon-card">
+          <div class="horizon-card-media">
+            <img src="images/horizon-inbetween-studio.jpg" alt="Conceptual rendering of The In-Between Podcast Studio and creative healing haven for Innertunement Studio" class="horizon-card-img" width="1376" height="768" loading="lazy">
+            <div class="horizon-media-overlay"></div>
+            <span class="horizon-media-badge">🎨 Conceptual Rendering</span>
+          </div>
+          <div class="horizon-card-content">
+            <div>
+              <span class="horizon-status-pill studio">✦ Anticipated Opening — January 2027</span>
+              <h3 class="horizon-title serif-brand">Innertunement Studio</h3>
+              <div style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 0.96rem; color: var(--sunburst-gold); font-weight: 600; margin-bottom: 10px;">Our Immediate Next Chapter</div>
+              <p class="horizon-desc" style="margin-bottom: 12px;">
+                An intimate sanctuary designed to support creativity, reflection, and personal restoration—bridging sound, storytelling, and intentional rest.
+              </p>
+              <ul style="margin: 0; padding-left: 18px; font-size: 0.92rem; color: var(--charcoal-muted); line-height: 1.7;">
+                <li>Podcasting &amp; storytelling booth (<em>The In-Between</em> prototype)</li>
+                <li>Music recording &amp; creative expression rooms</li>
+                <li>1–30 day restorative digital detox experiences</li>
+              </ul>
+              <div class="horizon-concept-caption">🎨 Conceptual rendering • Anticipated January 2027</div>
+            </div>
+            <div style="margin-top: 22px;">
+              <a href="#connect" class="btn btn-gold" style="width: 100%; font-size: 0.84rem; padding: 11px 16px; text-decoration: none; text-align: center;">Support Innertunement Studio →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizon 2: Affordable Housing & Wellness Retreat Center -->
+        <div class="horizon-card">
+          <div class="horizon-card-media">
+            <img src="images/horizon-retreat-center.jpg" alt="Conceptual rendering of Stay Visit Live Affordable Housing and Wellness Retreat Center" class="horizon-card-img" width="1376" height="768" loading="lazy">
+            <div class="horizon-media-overlay"></div>
+            <span class="horizon-media-badge">🎨 Conceptual Rendering</span>
+          </div>
+          <div class="horizon-card-content">
+            <div>
+              <span class="horizon-status-pill housing">✦ Long-Term Vision</span>
+              <h3 class="horizon-title serif-brand">Affordable Housing &amp; Wellness Retreat Center</h3>
+              <div style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 0.96rem; color: var(--sunburst-gold); font-weight: 600; margin-bottom: 10px;">Stay • Visit • Live — Rest. Recharge. Belong.</div>
+              <p class="horizon-desc" style="margin-bottom: 12px;">
+                An accessible environment where individuals and families can experience safety, nature, and community care under one roof:
+              </p>
+              <ul style="margin: 0; padding-left: 18px; font-size: 0.92rem; color: var(--charcoal-muted); line-height: 1.7;">
+                <li><strong>Stay:</strong> Restorative short-term or extended stays</li>
+                <li><strong>Visit:</strong> Wellness retreats, creative workshops &amp; community gatherings</li>
+                <li><strong>Live:</strong> Affordable housing supporting stability, dignity &amp; belonging</li>
+              </ul>
+              <div class="horizon-concept-caption">🎨 Conceptual rendering • Long-term community vision</div>
+            </div>
+            <div style="margin-top: 22px;">
+              <a href="#connect" class="btn btn-outline" style="width: 100%; font-size: 0.84rem; padding: 11px 16px; text-decoration: none; text-align: center;">Partner on Housing &amp; Retreat Vision →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Clean Partnership & Funder Invitation -->
+      <div class="core-activations-funder-strip" style="margin-top: 32px;">
+        <div class="core-funder-strip-info">
+          <div class="core-funder-strip-title">🏛️ Partnering as a Grantmaker, Sponsor, or Development Collaborator?</div>
+          <div class="core-funder-strip-meta">
+            IRS 501(c)(3) Public Charity (EIN: 39-3757168) • Explore our due diligence dossier, outcomes model, and partnership opportunities.
+          </div>
+        </div>
+        <div class="core-funder-strip-actions">
+          <button type="button" onclick="openFunderModal(event, 'summary')" class="activation-btn-primary" style="background: var(--sunburst-gold); color: #1C1B18 !important;" title="Open Institutional Funder Hub">
+            <span>🏛️ Open Funder Hub</span>
+          </button>
+          <a href="#sponsorship" class="activation-btn-secondary" style="border-color: rgba(245, 215, 127, 0.5); color: #FFFDF7 !important; background: rgba(255,255,255,0.08);">
+            <span>🤝 Sponsorship Tiers ↓</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- Anchor for #donate queries -->
   <div id="donate" style="position: relative; top: -80px; visibility: hidden;"></div>
 
-  <!-- ==================== HELP US KEEP THE CIRCLE GROWING (GIVING & SPONSORSHIP) ==================== -->
+  <!-- ==================== CHAPTER 6: PLANT A SEED — COMMUNITY GIVING ==================== -->
   <section id="circle-growth" data-section="donate" class="section-padding reveal-on-scroll" style="background: rgba(240, 236, 225, 0.90); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.25); overflow-x: hidden; max-width: 100%; box-sizing: border-box;">
     <div class="container">
       
-      <div class="section-header" style="max-width: 860px; margin: 0 auto 40px; text-align: center;">
-        <div class="section-subtitle">Grassroots Care &amp; Community Giving</div>
+      <div class="section-header" style="max-width: 820px; margin: 0 auto 36px; text-align: center;">
+        <div class="section-subtitle">Plant a Seed • Community Giving</div>
         <h2 class="section-title serif-brand">Help Us Keep The Circle Growing</h2>
         <div class="flourish-divider">✦</div>
-        <p style="font-size: 1.2rem; color: var(--forest-green); font-weight: 600; line-height: 1.8; margin-bottom: 14px;">
+        <p style="font-size: 1.08rem; color: var(--forest-green); font-weight: 600; line-height: 1.75; margin-bottom: 10px;">
           "Support spaces where people can pause, express, connect, and remember."
         </p>
-        <p style="font-size: 1.02rem; color: var(--charcoal-muted); line-height: 1.8; margin-bottom: 22px;">
-          Whether you are planting a <strong>$1 Community Seed</strong> or a community-minded corporate/banking partner fulfilling <strong>CRA (Community Reinvestment Act)</strong> objectives, your gift directly sustains unhurried healing spaces and authentic stages.
+        <p style="font-size: 1rem; color: var(--charcoal-muted); line-height: 1.75; margin-bottom: 0;">
+          Give a <strong>One-Time</strong> gift or become a <strong>Monthly</strong> sustainer—every contribution helps keep gatherings free, substance-free, and open to all.
         </p>
-        <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-          <a href="#dollar-campaign-anchor" class="btn btn-gold btn-liquid-gold pulse-gold" style="text-decoration: none;">🌱 Give $1 Community Seed</a>
-          <a href="community-hub.html#zen-plinko" class="btn btn-outline" style="text-decoration: none;">🎮 Drop a Seed in Hub ↗</a>
-          <a href="#sponsorship" class="btn btn-forest">🏢 Become a Sponsor</a>
-        </div>
       </div>
 
       <div id="dollar-campaign-anchor" class="dollar-campaign-wrapper" style="overflow: hidden; max-width: 100%; box-sizing: border-box;">
         <div class="dollar-grid">
           
-          <!-- Left Column: The Pure $1 Community Seed Story & Direct Impact -->
+          <!-- Left Column: The $1 Seed Story & Direct Impact -->
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <div>
               <div class="dollar-badge-flair" style="margin-bottom: 14px;">
                 <span>🌱 Grassroots Movement</span>
                 <span>•</span>
-                <span>The Power of One Dollar</span>
+                <span>0% Platform Fees</span>
               </div>
               
-              <h2 class="dollar-title serif-brand" style="color: #FFFFFF; text-shadow: 0 2px 12px rgba(0,0,0,0.45); margin-bottom: 14px; font-size: clamp(1.85rem, 3vw, 2.35rem); line-height: 1.25;">
+              <h3 class="dollar-title serif-brand" style="color: #FFFFFF; text-shadow: 0 2px 12px rgba(0,0,0,0.45); margin-bottom: 14px; font-size: clamp(1.85rem, 3vw, 2.35rem); line-height: 1.25;">
                 Plant a Seed in the Sanctuary.
-              </h2>
+              </h3>
               
-              <p class="dollar-desc" style="color: #DCEEE2; text-shadow: 0 1px 4px rgba(0,0,0,0.3); font-size: 0.98rem; line-height: 1.7; margin-bottom: 18px;">
-                True community thrives from the ground up. It isn't built from afar—it is held by everyday people, local artists, and neighbors who care. When a thousand of us give just <strong>$1</strong> a month, we cultivate a living sanctuary: keeping stages free, supporting unplugged community jams, and protecting spaces where local poets, musicians, and youth can exhale.
+              <p class="dollar-desc" style="color: #DCEEE2; text-shadow: 0 1px 4px rgba(0,0,0,0.3); font-size: 0.98rem; line-height: 1.75; margin-bottom: 18px;">
+                True community thrives from the ground up. Whether you plant a single <strong>$1 Seed</strong> today, enter a custom one-time gift, or give monthly, 100% of your contribution goes directly to neighborhood stages, unplugged jams, and healing circles.
               </p>
 
               <!-- Quick Impact Stats Trio -->
               <div class="dollar-impact-trio" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;">
                 <div class="dollar-stat-box" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px; padding: 12px 8px; text-align: center;">
-                  <div class="dollar-stat-num" style="font-family: 'Cinzel', serif; font-size: 1.75rem; font-weight: 700; color: #FAD277; text-shadow: 0 2px 8px rgba(0,0,0,0.4);">$1</div>
-                  <div class="dollar-stat-label" style="font-size: 0.72rem; color: #C2DEC9; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-top: 2px;">Minimum Seed</div>
+                  <div class="dollar-stat-num" style="font-family: 'Cinzel', serif; font-size: 1.75rem; font-weight: 700; color: #FAD277; text-shadow: 0 2px 8px rgba(0,0,0,0.4);">$1+</div>
+                  <div class="dollar-stat-label" style="font-size: 0.72rem; color: #C2DEC9; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-top: 2px;">Custom Amount</div>
                 </div>
                 <div class="dollar-stat-box" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px; padding: 12px 8px; text-align: center;">
                   <div class="dollar-stat-num" style="font-family: 'Cinzel', serif; font-size: 1.75rem; font-weight: 700; color: #FAD277; text-shadow: 0 2px 8px rgba(0,0,0,0.4);">100%</div>
-                  <div class="dollar-stat-label" style="font-size: 0.72rem; color: #C2DEC9; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-top: 2px;">To Local Stages</div>
+                  <div class="dollar-stat-label" style="font-size: 0.72rem; color: #C2DEC9; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-top: 2px;">To Community</div>
                 </div>
                 <div class="dollar-stat-box" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px; padding: 12px 8px; text-align: center;">
                   <div class="dollar-stat-num" style="font-family: 'Cinzel', serif; font-size: 1.75rem; font-weight: 700; color: #FAD277; text-shadow: 0 2px 8px rgba(0,0,0,0.4);">0%</div>
-                  <div class="dollar-stat-label" style="font-size: 0.72rem; color: #C2DEC9; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-top: 2px;">Platform Fees</div>
+                  <div class="dollar-stat-label" style="font-size: 0.72rem; color: #C2DEC9; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-top: 2px;">Zeffy Fee</div>
                 </div>
               </div>
 
-              <!-- Tangible Community Impact Milestones -->
+              <!-- Where Your Seed Goes -->
               <div style="background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(197, 154, 63, 0.3); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px;">
                 <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #FCE6A2; display: flex; align-items: center; gap: 6px;">
-                  <span>🌿 Where Your Community Seed Goes</span>
+                  <span>🌿 How Your Gift Helps</span>
                 </div>
-                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.83rem; color: #DCEEE2;">
-                  <span style="color: #FAD277; font-weight: 800; min-width: 62px;">$1 / mo</span>
-                  <span>Covers 1 free youth healing journal &amp; anchor bracelet.</span>
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: #DCEEE2;">
+                  <span style="color: #FAD277; font-weight: 800; min-width: 56px;">$1 Seed</span>
+                  <span>Helps provide reflection journals &amp; anchor bracelet supplies.</span>
                 </div>
-                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.83rem; color: #DCEEE2; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 8px;">
-                  <span style="color: #FAD277; font-weight: 800; min-width: 62px;">$10 / mo</span>
-                  <span>Sustains stage sound equipment, microphones, &amp; artist care kits.</span>
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: #DCEEE2; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 8px;">
+                  <span style="color: #FAD277; font-weight: 800; min-width: 56px;">$10+</span>
+                  <span>Supports sound gear, microphones, herbal tea &amp; hospitality.</span>
                 </div>
-                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.83rem; color: #DCEEE2; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 8px;">
-                  <span style="color: #FAD277; font-weight: 800; min-width: 62px;">$25 / mo</span>
-                  <span>Directly funds an unhurried performance stipend to grassroots artists.</span>
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: #DCEEE2; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 8px;">
+                  <span style="color: #FAD277; font-weight: 800; min-width: 56px;">$25+</span>
+                  <span>Supports free community gathering venues &amp; local artist stipends.</span>
                 </div>
               </div>
             </div>
 
-            <!-- Instant Checkout Reassurance Strip -->
             <div style="text-align: center; font-size: 0.82rem; color: #C2DEC9; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-weight: 600; padding: 2px 0;">
-              <span>🔒 100% Tax Deductible 501(c)(3)</span>
+              <span>🔒 501(c)(3) Tax-Deductible (EIN: 39-3757168)</span>
               <span>•</span>
-              <span>Instant 1-Tap Giving via Form →</span>
+              <span>Receipts Sent Automatically via Zeffy</span>
             </div>
-
           </div>
 
-          <!-- Right Column: Clean Inline Zeffy Giving Box -->
+          <!-- Right Column: Clean Inline Zeffy Giving Box (One-Time Default) -->
           <div style="display: flex; flex-direction: column;">
-            
-            <!-- Live Inline Zeffy Giving Box -->
             <div id="zeffy-inline-box" class="card-3d-hover zeffy-live-box-card" style="background: rgba(13, 30, 21, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 2px solid rgba(197, 154, 63, 0.55); border-radius: 20px; padding: 20px 18px; box-shadow: 0 16px 44px rgba(0, 0, 0, 0.38), 0 0 24px rgba(197, 154, 63, 0.15); color: #F6F3EC;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-                <h3 style="font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; color: #FFFFFF; margin: 0; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 8px rgba(0,0,0,0.4);">
-                  <span>🌱 Plant Your $1 Seed</span>
+                <h3 style="font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 700; color: #FFFFFF; margin: 0; display: flex; align-items: center; gap: 8px;">
+                  <span>🌱 Plant a Community Seed</span>
                 </h3>
                 <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FCE6A2; background: rgba(197, 154, 63, 0.25); padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(197, 154, 63, 0.45);">
-                  100% Direct • 0% Fees
+                  0% Fees
                 </span>
               </div>
-              <p style="font-size: 0.86rem; color: #CFE3D6; line-height: 1.45; margin-bottom: 10px;">
-                Every single dollar directly powers unhurried healing spaces and creative community stages:
-              </p>
 
-              <!-- Monthly vs One-Time Seed Frequency Toggle -->
+              <!-- One-Time (Default) vs Monthly Toggle -->
               <div class="seed-frequency-toggle-wrap" style="margin-bottom: 10px;">
                 <div class="seed-frequency-segmented-control" role="tablist" aria-label="Donation Frequency" style="background: rgba(0, 0, 0, 0.32); border: 1.5px solid rgba(197, 154, 63, 0.45);">
-                  <button type="button" class="seed-freq-btn active" id="btnSeedFreqMonthly" data-frequency="monthly" role="tab" aria-selected="true" onclick="setSeedFrequency('monthly')">
-                    <span class="freq-icon">🌿</span>
-                    <span class="freq-label">Monthly Sustainer</span>
-                    <span class="freq-tag">Most Popular</span>
-                  </button>
-                  <button type="button" class="seed-freq-btn" id="btnSeedFreqOnetime" data-frequency="onetime" role="tab" aria-selected="false" onclick="setSeedFrequency('onetime')">
+                  <button type="button" class="seed-freq-btn active" id="btnSeedFreqOnetime" data-frequency="onetime" role="tab" aria-selected="true" onclick="setSeedFrequency('onetime')">
                     <span class="freq-icon">🌱</span>
                     <span class="freq-label">One-Time Seed</span>
+                    <span class="freq-tag">Default</span>
+                  </button>
+                  <button type="button" class="seed-freq-btn" id="btnSeedFreqMonthly" data-frequency="monthly" role="tab" aria-selected="false" onclick="setSeedFrequency('monthly')">
+                    <span class="freq-icon">🌿</span>
+                    <span class="freq-label">Monthly Giving</span>
                   </button>
                 </div>
                 <div class="seed-freq-explanation" id="seedFreqExplanation" style="background: rgba(197, 154, 63, 0.16); border: 1px solid rgba(197, 154, 63, 0.35); color: #CFE3D6; margin-top: 6px; padding: 6px 10px; font-size: 0.76rem;">
-                  <span class="seed-freq-pill-badge" id="seedFreqBadge" style="background: rgba(197, 154, 63, 0.3); color: #FCE6A2; font-size: 0.65rem;">✨ Monthly Sustaining Care</span>
-                  <span class="seed-freq-text" id="seedFreqText">Sustains free community open mic stages, unplugged jam sessions, artist stipends, and healing spaces month after month.</span>
+                  <span class="seed-freq-pill-badge" id="seedFreqBadge" style="background: rgba(197, 154, 63, 0.3); color: #FCE6A2; font-size: 0.65rem;">🌱 One-Time Gift</span>
+                  <span class="seed-freq-text" id="seedFreqText">Plant a single $1 Seed or enter any custom amount. Note: Enable One-Time gifts on this campaign inside Zeffy to switch from recurring inside the embed.</span>
                 </div>
               </div>
 
-              <!-- Live Embedded Zeffy Giving Box -->
-              <!-- $1 Seed Quick Helper Banner -->
-              <div class="zeffy-seed-helper-bar" style="background: rgba(197, 154, 63, 0.2); border: 1px solid rgba(197, 154, 63, 0.45); border-radius: 10px; padding: 7px 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.80rem; color: #FFFFFF;">
-                <span style="font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-                  <span>🌱</span> <span>Plant $1 Seed:</span>
-                  <span style="font-weight: 500; color: #CFE3D6;">Select <strong>$1</strong> in form below</span>
-                </span>
-                <span style="font-size: 0.70rem; font-weight: 800; color: #FCE6A2; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(0,0,0,0.3); padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(197,154,63,0.45);">100% Tax Deductible</span>
-              </div>
               <div class="zeffy-inline-frame-wrap" style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(197, 154, 63, 0.45); background: #F6F2E9; box-shadow: inset 0 2px 8px rgba(0,0,0,0.12); margin-bottom: 10px;">
                 <iframe
                   id="zeffy-inline-iframe"
@@ -2495,200 +1916,32 @@
                 </iframe>
               </div>
 
-              <!-- Prominent Apple Pay & Google Pay Badges -->
               <div class="donation-payment-pill-row" style="margin-top: 6px;">
                 <div class="pay-badge-group">
-                  <button type="button" class="pay-method-badge apple-pay-badge" onclick="openZeffyModal(event)" title="Instant 1-Tap Apple Pay (Opens Seamless Checkout)">
-                    <svg width="14" height="14" viewBox="0 0 170 170" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:2px;">
-                      <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.69-7.85-12-14.42-6.19-9.35-11.05-20.22-14.58-32.61-3.53-12.39-5.3-24.08-5.3-35.08 0-14.89 3.81-27.42 11.44-37.59 7.63-10.16 17.15-15.35 28.56-15.57 4.58 0 9.84 1.25 15.78 3.75 5.94 2.5 9.84 3.86 11.7 4.08 2.07-.33 6.09-1.74 12.06-4.24 5.98-2.5 11.23-3.64 15.78-3.43 11.2.65 20.33 4.89 27.4 12.72-9.79 5.87-14.57 14.13-14.35 24.78.22 8.26 3.48 15.33 9.78 21.2 6.3 5.87 13.91 9.24 22.83 10.11-2.07 6.3-4.57 12.5-7.5 18.6zM119.22 31.85c0-7.17 2.61-13.91 7.83-20.22 5.22-6.3 11.85-10.43 19.89-12.4 1.09 7.39-1.09 14.46-6.52 21.2-5.43 6.74-12.17 10.76-20.22 12.06-.33-.22-.65-.43-.98-.64z"/>
-                    </svg>
-                     Pay
-                  </button>
-                  <button type="button" class="pay-method-badge google-pay-badge" onclick="openZeffyModal(event)" title="Instant 1-Tap Google Pay (Opens Seamless Checkout)">
-                    <span style="font-weight:900;letter-spacing:-0.05em;color:#4285F4;">G</span><span style="font-weight:700;color:#5F6368;margin-left:2px;">Pay</span>
-                  </button>
-                  <button type="button" class="pay-method-badge card-pay-badge" onclick="openZeffyModal(event)" title="Credit / Debit Cards">
-                    💳 Card
-                  </button>
+                  <button type="button" class="pay-method-badge apple-pay-badge" onclick="openZeffyModal(event)" title="Apple Pay"> Pay</button>
+                  <button type="button" class="pay-method-badge google-pay-badge" onclick="openZeffyModal(event)" title="Google Pay"><span style="font-weight:900;color:#4285F4;">G</span><span style="font-weight:700;color:#5F6368;margin-left:2px;">Pay</span></button>
+                  <button type="button" class="pay-method-badge card-pay-badge" onclick="openZeffyModal(event)" title="Card">💳 Card</button>
                 </div>
                 <span class="pay-guarantee-note" style="color: #CFE3D6; font-size: 0.78rem;">
-                  ⚡ 1-Tap Guest Checkout • 0% Fees
+                  ⚡ Custom Amounts • 0% Platform Fees
                 </span>
               </div>
             </div>
-
           </div>
         </div>
-
-        <!-- Full-Width Bottom Fiduciary Trust & Sponsor Link Banner -->
-        <div class="dollar-fiduciary-bottom-strip">
-          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #FFFFFF;">
-              <span>🔒</span> <span>IRS 501(c)(3) Public Charity</span>
-              <span style="font-size: 11px; font-weight: 700; color: #FCE6A2; background: rgba(197, 154, 63, 0.25); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(197, 154, 63, 0.45); margin-left: 4px;">EIN: 39-3757168</span>
-            </span>
-            <span style="color: rgba(197, 154, 63, 0.5);">•</span>
-            <span style="color: #C2DEC9;">✓ IRS 501(c)(3) Public Charity</span>
-            <span style="color: rgba(197, 154, 63, 0.5);">•</span>
-            <span style="color: #C2DEC9;">✓ 100% Tax Deductible (IRC § 170)</span>
-            <span style="color: rgba(197, 154, 63, 0.5);">•</span>
-            <span style="color: #C2DEC9;">✓ 0% Platform Fees (Keeps 100%)</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size: 0.76rem; padding: 6px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 10px rgba(197, 154, 63, 0.3);">
-              <span>📄 View 1-Page Fiduciary Dossier</span> <span>↗</span>
-            </a>
-            <span style="color: #CFE3D6; font-size: 0.82rem;">Foundation Grantmaker or CRA Partner?</span>
-            <a href="#sponsorship" style="color: #FAD277; font-weight: 700; text-decoration: underline; font-size: 0.82rem;">
-              Institutional Grants &amp; CRA Packets ↓
-            </a>
-          </div>
-        </div>
-
       </div>
 
     </div>
   </section>
 
-  <!-- ==================== INSTITUTIONAL GIVING, GRANTS & CORPORATE PARTNERSHIPS ==================== -->
+  <!-- ==================== SPONSORSHIP & PARTNERSHIPS ==================== -->
   <section id="sponsorship" class="section-padding" style="background: rgba(240, 236, 225, 0.90); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.25);">
     <div class="container">
       <div id="funderElevatedNotice" class="lens-elevated-notice" hidden>
-        <span>🏛️ Grantmaker Priority Active — Partnership Tiers &amp; Grant Impact Simulator elevated directly beneath the 3D Community Gallery</span>
+        <span>🏛️ Grantmaker Priority Active — Partnership Tiers elevated</span>
         <button type="button" class="lens-notice-reset" onclick="window.sanctuaryLens && window.sanctuaryLens.set('default', true, false)">Reset Order</button>
       </div>
 
-      <!-- ==================== PROMINENT INSTITUTIONAL GRANT & FUNDER TAB BAR ==================== -->
-      <div id="grant-hub-portal" class="grant-funder-prominent-bar" style="margin-top: 0; margin-bottom: 24px;" aria-label="Institutional Grants and CRA Fiduciary Hub">
-        <div class="grant-tab-inner">
-          <div class="grant-tab-left">
-            <div class="grant-tab-badge-row">
-              <span class="grant-tab-pill">🏛️ IRS 501(c)(3) Public Charity • § 509(a)(1)</span>
-              <span class="grant-tab-cra-tag">🏦 Bank CRA Qualified Community Partner</span>
-            </div>
-            <h3 class="grant-tab-title">
-              Institutional Funder Hub &amp; <span class="gold-accent">Fiduciary Due Diligence</span>
-            </h3>
-            <div class="grant-tab-fiduciary-meta">
-              <span>EIN: <strong>39-3757168</strong></span> • 
-              <span>State: <strong>California Active Charity</strong></span> • 
-              <span>Teshia Campbell, Founder &amp; ED</span> • 
-              <span>100% Tax-Deductible</span>
-            </div>
-          </div>
-
-          <div class="grant-tab-actions">
-            <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="grant-tab-btn-primary" title="Open Official 1-Page Grantmaker Fiduciary Dossier (Printable PDF)">
-              <span>📑</span>
-              <span>1-Page Fiduciary Dossier (PDF)</span>
-              <span style="font-size: 0.85em; opacity: 0.85;">↗</span>
-            </a>
-            <a href="reports/inner-sanctuary-grant-pitch-deck.pdf" target="_blank" rel="noopener noreferrer" class="grant-tab-btn-sub" title="Open 7-Slide Partner &amp; Grant Pitch Deck (PDF)">
-              <span>📊</span>
-              <span>7-Slide Pitch Deck (PDF) ↗</span>
-            </a>
-            <button type="button" onclick="copyFunderEIN(event)" class="grant-tab-btn-copy" title="Copy Federal EIN: 39-3757168 to Clipboard">
-              <span>📋</span>
-              <span>Copy EIN</span>
-            </button>
-            <button type="button" id="btnFunderQuickViewToggle" onclick="toggleFunderQuickView(event)" class="grant-tab-btn-quickview" aria-pressed="false" title="Switch page into streamlined 30-second Grant Program Officer executive brief">
-              <span>⚡ 30-Sec Funder Quick-View</span>
-            </button>
-            <button type="button" onclick="openFunderModal(event, 'summary')" class="grant-tab-btn-sub" title="Open Interactive Institutional Dossier">
-              <span>🏛️</span>
-              <span>Interactive Dossier</span>
-            </button>
-            <a href="#institutional-verification" class="grant-tab-btn-scroll" title="Scroll to Full Institutional Due Diligence &amp; Board Governance">
-              <span>Full Due Diligence &amp; Metrics ↓</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== SACRED MEDALLION EXECUTIVE LEADERSHIP & BOARD STEWARDSHIP ==================== -->
-      <div id="leadership-stewardship" class="medallion-leadership-portal" style="margin-bottom: 28px;" aria-label="Executive Leadership and Board Stewardship">
-        <div class="medallion-portal-halo" aria-hidden="true"></div>
-        <div class="medallion-portal-ring" aria-hidden="true"></div>
-        <div class="medallion-portal-shimmer" aria-hidden="true"></div>
-
-        <div class="medallion-portal-inner">
-          <div class="medallion-portal-header">
-            <div class="medallion-portal-crest">
-              <span class="crest-icon">👥</span>
-              <span class="crest-badge">✦ Black-Founded &amp; Community-Governed ✦</span>
-            </div>
-            <h3 class="serif-brand medallion-portal-title">
-              Executive Leadership &amp; Board Stewardship
-            </h3>
-            <p class="medallion-verification-sub">
-              Grounded in grassroots accountability, lived experience, and trauma-informed somatic care. Overseeing California 501(c)(3) public charity governance, community health equity, and CRA banking compliance.
-            </p>
-            <div class="medallion-portal-ein-strip">
-              <span>Federal EIN: <strong class="medallion-portal-ein">39-3757168</strong></span>
-              <span class="medallion-portal-dot">•</span>
-              <span>CA 501(c)(3) Public Charity</span>
-              <span class="medallion-portal-dot">•</span>
-              <span>100% Substance-Free Spaces</span>
-              <span class="medallion-portal-dot desktop-only">•</span>
-              <span class="desktop-only" style="color: #CBD5E1;">Contributions 100% Tax-Deductible</span>
-            </div>
-          </div>
-
-          <div class="medallion-leadership-grid">
-            <div class="funder-inline-leader-card">
-              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
-                <div class="leader-avatar-orb" style="width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, rgba(197, 154, 63, 0.28) 0%, rgba(10, 22, 36, 0.9) 100%); border: 1.5px solid #D4AF37; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 0 16px rgba(212, 175, 55, 0.35); flex-shrink: 0;">🌿</div>
-                <div>
-                  <h4 style="font-family: 'Cinzel', serif; font-size: 1.22rem; color: #FFFDF7; margin: 0 0 3px;">Teshia Campbell</h4>
-                  <div style="font-size: 0.78rem; color: #F8D98C; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Founder &amp; Executive Director</div>
-                </div>
-              </div>
-              <p style="font-size: 0.86rem; color: #CBD5E1; line-height: 1.6; margin: 0 0 14px;">
-                Visionary architect of community care programs, youth mental health initiatives, and institutional grant management. Teshia oversees operational governance, CRA banking compliance, and trauma-informed somatic curriculum design.
-              </p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                <span class="fiduciary-badge-pill">✦ Operational Governance</span>
-                <span class="fiduciary-badge-pill">✦ CRA Banking Compliance</span>
-                <span class="fiduciary-badge-pill">✦ Somatic Curriculum</span>
-              </div>
-            </div>
-
-            <div class="funder-inline-leader-card">
-              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
-                <div class="leader-avatar-orb" style="width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 215, 127, 0.3) 0%, rgba(10, 22, 36, 0.9) 100%); border: 1.5px solid #F5D77F; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 0 16px rgba(245, 215, 127, 0.35); flex-shrink: 0;">🎙️</div>
-                <div>
-                  <h4 style="font-family: 'Cinzel', serif; font-size: 1.22rem; color: #FFFDF7; margin: 0 0 3px;">Marlon Smith</h4>
-                  <div style="font-size: 0.78rem; color: #F8D98C; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">President &amp; Primary Host</div>
-                </div>
-              </div>
-              <p style="font-size: 0.86rem; color: #CBD5E1; line-height: 1.6; margin: 0 0 14px;">
-                Cultural connector and community facilitator championing restorative open mic stages, artist development, and somatic stillness. Marlon directs community partnership activations, staging logistics, and civic neighborhood engagement.
-              </p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                <span class="fiduciary-badge-pill">✦ Restorative Open Mic</span>
-                <span class="fiduciary-badge-pill">✦ Artist Development</span>
-                <span class="fiduciary-badge-pill">✦ Civic Engagement</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="medallion-portal-actions">
-            <button type="button" class="medallion-btn-gold" onclick="openFunderModal(event, 'leadership')">
-              <span>👥</span> View Board Stewardship in Dossier
-            </button>
-            <button type="button" class="medallion-btn-cyan" onclick="openFunderModal(event, 'summary')">
-              <span>🏛️</span> Institutional Dossier (PDF &amp; CRA)
-            </button>
-            <a href="#grant-hub-portal" class="medallion-btn-cyan">
-              <span>📜</span> Institutional Grants Bar
-            </a>
-            <button type="button" class="medallion-btn-copy" onclick="copyFunderEIN(event)">
-              <span>📋</span> Copy EIN: 39-3757168
-            </button>
-          </div>
-        </div>
-      </div>
-      
       <!-- Luminous Sanctuary Forest Green & Gold Outlined Sponsorship Container -->
       <div class="sponsorship-campaign-wrapper">
         
@@ -2865,430 +2118,13 @@
 
         </div>
 
-        <!-- ==================== INSTITUTIONAL VERIFICATION & DUE DILIGENCE MEDALLION PORTAL ==================== -->
-        <div class="medallion-verification-portal" id="institutional-verification">
-          
-          <!-- Outer Breathing Golden-Sapphire Halo -->
-          <div class="medallion-portal-halo" aria-hidden="true"></div>
-          
-          <!-- Dashed Celestial Orbiting Ring -->
-          <div class="medallion-portal-ring" aria-hidden="true"></div>
-          
-          <!-- Metallic Light Sweep Shimmer -->
-          <div class="medallion-portal-shimmer" aria-hidden="true"></div>
-
-          <div class="medallion-portal-inner">
-            
-            <!-- Section Header in Sacred Medallion Style -->
-            <div class="medallion-portal-header">
-              <div class="medallion-portal-crest">
-                <span class="crest-icon">✦</span>
-                <span class="crest-badge">Institutional Verification &amp; Due Diligence</span>
-                <span class="crest-icon">✦</span>
-              </div>
-              <h3 class="serif-brand medallion-portal-title">
-                Fiduciary Transparency &amp; Grantmaker Assurance
-              </h3>
-              <p class="medallion-verification-sub">
-                Official tax exemption, bank CRA community development qualifications, state entity standings, and governance standards for foundation program officers, corporate CSR directors, and bank compliance leads.
-              </p>
-              
-              <!-- Quick-Reference Fiduciary Strip -->
-              <div class="medallion-portal-ein-strip">
-                <span>Federal EIN: <strong class="medallion-portal-ein">39-3757168</strong></span>
-                <span class="medallion-portal-dot">•</span>
-                <span>CA DOJ Registry: <strong style="color: #7DD3FC;">Active Good Standing</strong></span>
-                <span class="medallion-portal-dot">•</span>
-                <span>Tax Exemption: <strong style="color: #FDE047;">501(c)(3) Public Charity</strong></span>
-              </div>
-            </div>
-
-            <!-- 6 Institutional Verification & Governance Cards -->
-            <div class="fiduciary-badge-grid">
-              
-              <!-- Fact 1: Federal Exemption & Demographic Leadership -->
-              <div class="fiduciary-card">
-                <div>
-                  <div class="fiduciary-header">
-                    <span class="fiduciary-icon">🏛️</span>
-                    <span class="fiduciary-title">Federal Exemption &amp; Leadership</span>
-                  </div>
-                  <div class="fiduciary-value">501(c)(3) Public Charity</div>
-                  <p class="fiduciary-desc">
-                    Affirmed tax-exempt public charity under Internal Revenue Code § 501(c)(3). Contributions are fully tax-deductible to the extent allowed by law under IRC § 170(b)(1)(A)(vi). Purpose-built for community wellness, mindful open mics, somatic health equity, and transparent grassroots stewardship.
-                  </p>
-                </div>
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
-                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                    <span class="fiduciary-badge-pill">✦ IRS Tax-Exempt Status</span>
-                    <span class="fiduciary-badge-pill">✦ EIN: 39-3757168</span>
-                  </div>
-                  <button type="button" class="copy-ein-btn" onclick="copyFunderEIN(event)">Copy EIN</button>
-                </div>
-              </div>
-
-              <!-- Fact 2: Bank CRA Eligibility -->
-              <div class="fiduciary-card">
-                <div>
-                  <div class="fiduciary-header">
-                    <span class="fiduciary-icon">📈</span>
-                    <span class="fiduciary-title">Bank CRA Eligibility</span>
-                  </div>
-                  <div class="fiduciary-value">CRA Community Development</div>
-                  <p class="fiduciary-desc">
-                    Direct community service delivery targeting Low-to-Moderate Income (LMI) creators, workers, and families in Santa Ana and the Inland Empire. Comprehensive CRA audit documentation provided.
-                  </p>
-                </div>
-                <span class="fiduciary-badge-pill" style="align-self: flex-start;">✦ CRA Qualified Service</span>
-              </div>
-
-              <!-- Fact 3: State Entity Standing -->
-              <div class="fiduciary-card">
-                <div>
-                  <div class="fiduciary-header">
-                    <span class="fiduciary-icon">🌴</span>
-                    <span class="fiduciary-title">State Entity Standing</span>
-                  </div>
-                  <div class="fiduciary-value">California Public Benefit Corp</div>
-                  <p class="fiduciary-desc">
-                    Registered in active good standing with the California Attorney General Registry of Charitable Trusts (CA DOJ), California Secretary of State, and Franchise Tax Board.
-                  </p>
-                </div>
-                <span class="fiduciary-badge-pill" style="align-self: flex-start;">✦ CA DOJ Registry Verified</span>
-              </div>
-
-              <!-- Fact 4: IRS Foundation Taxonomy -->
-              <div class="fiduciary-card">
-                <div>
-                  <div class="fiduciary-header">
-                    <span class="fiduciary-icon">🏷️</span>
-                    <span class="fiduciary-title">IRS Foundation Taxonomy</span>
-                  </div>
-                  <div class="fiduciary-value">NTEE Codes E20 &amp; A20</div>
-                  <p class="fiduciary-desc">
-                    Standardized classification under National Taxonomy of Exempt Entities: <strong>E20</strong> (Community Mental Health &amp; Somatic Wellness) and <strong>A20</strong> (Arts, Culture &amp; Humanities).
-                  </p>
-                </div>
-                <span class="fiduciary-badge-pill" style="align-self: flex-start;">✦ Aligned RFP Criteria</span>
-              </div>
-
-              <!-- Fact 5: Fiduciary Transparency -->
-              <div class="fiduciary-card">
-                <div>
-                  <div class="fiduciary-header">
-                    <span class="fiduciary-icon">🛡️</span>
-                    <span class="fiduciary-title">Fiduciary Transparency</span>
-                  </div>
-                  <div class="fiduciary-value">100% Program Allocation</div>
-                  <p class="fiduciary-desc">
-                    Form 990 available for public inspection. Powered by 0% platform fee infrastructure (Zeffy), ensuring 100% of community gifts reach program operations. Zero data selling or sharing.
-                  </p>
-                </div>
-                <span class="fiduciary-badge-pill" style="align-self: flex-start;">✦ AFP Donor Bill of Rights</span>
-              </div>
-
-              <!-- Fact 6: Workplace Giving -->
-              <div class="fiduciary-card">
-                <div>
-                  <div class="fiduciary-header">
-                    <span class="fiduciary-icon">💼</span>
-                    <span class="fiduciary-title">Workplace Giving</span>
-                  </div>
-                  <div class="fiduciary-value">Corporate Matching Ready</div>
-                  <p class="fiduciary-desc">
-                    Eligible on major enterprise corporate giving platforms including Benevity, CyberGrants, YourCause, Blackbaud, Deed, and United Way.
-                  </p>
-                </div>
-                <div style="display: flex; flex-wrap: wrap; gap: 4px;">
-                  <span class="workplace-badge">Benevity</span>
-                  <span class="workplace-badge">CyberGrants</span>
-                  <span class="workplace-badge">YourCause</span>
-                  <span class="workplace-badge">Blackbaud</span>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Medallion Verification Actions -->
-            <div class="medallion-portal-actions">
-              <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="medallion-btn-gold" title="Open Official 1-Page Printable Fiduciary Dossier &amp; Due Diligence Sheet">
-                <span>📑</span> 1-Page Fiduciary Dossier (Printable PDF) ↗
-              </a>
-              <button type="button" class="medallion-btn-cyan" onclick="openFunderModal(event, 'summary')" title="Open Interactive Institutional Dossier with Audit Tabs">
-                <span>🏛️</span> Interactive Funder Dossier
-              </button>
-              <button type="button" class="medallion-btn-copy" onclick="copyFunderEIN(event)" title="Copy Federal EIN 39-3757168 to Clipboard">
-                <span>📋</span> Copy EIN: 39-3757168
-              </button>
-            </div>
-
+        <!-- Clean Funder & Equal Access Assurance Note -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding: 14px 18px; background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px;">
+          <div style="font-size: 0.84rem; color: #DCEEE2;">
+            🏛️ <strong style="color: #F8D98C;">IRS 501(c)(3) Public Charity (EIN: 39-3757168)</strong> — View IRS Verification, Form W-9, and Grant Resources inside our Funder Hub.
           </div>
+          <button type="button" onclick="openFunderModal(event, 'summary')" class="btn btn-outline" style="font-size: 0.80rem; padding: 8px 16px; border-color: rgba(245, 215, 127, 0.55); color: #FCE6A2; cursor: pointer;">Open Funder Hub →</button>
         </div>
-
-        <!-- ==================== INLINE FIDUCIARY GOVERNANCE & OUTCOME SHOWCASE ==================== -->
-        <div class="funder-inline-dossier-wrap">
-          
-          <!-- Leadership & Board Stewardship -->
-          <div>
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
-              <h4 style="font-family: 'Cinzel', serif; font-size: 1.25rem; color: #FFFFFF; margin: 0; display: flex; align-items: center; gap: 8px;">
-                <span>👥</span> Executive Leadership &amp; Board Stewardship
-              </h4>
-              <span style="font-size: 0.74rem; color: #F8D98C; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
-                ✦ Black-Founded &amp; Community-Governed
-              </span>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
-              <!-- Leader 1: Teshia Campbell -->
-              <div class="funder-inline-leader-card">
-                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-                  <span style="font-size: 2rem;">🌿</span>
-                  <div>
-                    <h5 style="font-family: 'Cinzel', serif; font-size: 1.15rem; color: #FFFDF7; margin: 0;">Teshia Campbell</h5>
-                    <div style="font-size: 0.78rem; color: #F8D98C; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Founder &amp; Executive Director</div>
-                  </div>
-                </div>
-                <p style="font-size: 0.85rem; color: #CBD7D0; line-height: 1.6; margin: 0;">
-                  Visionary architect of community care programs, youth mental health initiatives, and institutional grant management. Teshia oversees operational governance, CRA banking compliance, and trauma-informed somatic curriculum design.
-                </p>
-              </div>
-
-              <!-- Leader 2: Marlon Smith -->
-              <div class="funder-inline-leader-card">
-                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-                  <span style="font-size: 2rem;">🎙️</span>
-                  <div>
-                    <h5 style="font-family: 'Cinzel', serif; font-size: 1.15rem; color: #FFFDF7; margin: 0;">Marlon Smith</h5>
-                    <div style="font-size: 0.78rem; color: #F8D98C; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">President &amp; Primary Host</div>
-                  </div>
-                </div>
-                <p style="font-size: 0.85rem; color: #CBD7D0; line-height: 1.6; margin: 0;">
-                  Cultural connector and community facilitator championing restorative open mic stages, artist development, and somatic stillness. Marlon directs community partnership activations, staging logistics, and civic neighborhood engagement.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Verified Community Outcome Metrics Grid -->
-          <div>
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
-              <h4 style="font-family: 'Cinzel', serif; font-size: 1.25rem; color: #FFFFFF; margin: 0; display: flex; align-items: center; gap: 8px;">
-                <span>📊</span> Documented Community Impact Metrics
-              </h4>
-              <span style="font-size: 0.74rem; color: #86EFAC; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">
-                ✦ Verified by Open Community Ledger
-              </span>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
-              <div class="funder-stat-card" style="padding: 14px 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px; text-align: center;">
-                <div style="font-family: 'Cinzel', serif; font-size: 1.7rem; font-weight: 800; color: #F5D77F; margin-bottom: 2px;">120+</div>
-                <div style="font-size: 0.78rem; font-weight: 700; color: #FFFDF7; margin-bottom: 2px;">Documented Neighbors</div>
-                <div style="font-size: 0.70rem; color: #CBD7D0;">Across OC gatherings</div>
-              </div>
-              <div class="funder-stat-card" style="padding: 14px 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px; text-align: center;">
-                <div style="font-family: 'Cinzel', serif; font-size: 1.7rem; font-weight: 800; color: #86EFAC; margin-bottom: 2px;">100%</div>
-                <div style="font-size: 0.78rem; font-weight: 700; color: #FFFDF7; margin-bottom: 2px;">Substance-Free</div>
-                <div style="font-size: 0.70rem; color: #CBD7D0;">Harm-reduction safe space</div>
-              </div>
-              <div class="funder-stat-card" style="padding: 14px 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px; text-align: center;">
-                <div style="font-family: 'Cinzel', serif; font-size: 1.7rem; font-weight: 800; color: #F5D77F; margin-bottom: 2px;">94%</div>
-                <div style="font-size: 0.78rem; font-weight: 700; color: #FFFDF7; margin-bottom: 2px;">Stress Reduction</div>
-                <div style="font-size: 0.70rem; color: #CBD7D0;">Self-reported drop in tension</div>
-              </div>
-              <div class="funder-stat-card" style="padding: 14px 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px; text-align: center;">
-                <div style="font-family: 'Cinzel', serif; font-size: 1.7rem; font-weight: 800; color: #F8D98C; margin-bottom: 2px;">360h</div>
-                <div style="font-size: 0.78rem; font-weight: 700; color: #FFFDF7; margin-bottom: 2px;">Care Hours Delivered</div>
-                <div style="font-size: 0.70rem; color: #CBD7D0;">Somatic &amp; acoustic release</div>
-              </div>
-              <div class="funder-stat-card" style="padding: 14px 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(197, 154, 63, 0.35); border-radius: 12px; text-align: center;">
-                <div style="font-family: 'Cinzel', serif; font-size: 1.7rem; font-weight: 800; color: #86EFAC; margin-bottom: 2px;">72%</div>
-                <div style="font-size: 0.78rem; font-weight: 700; color: #FFFDF7; margin-bottom: 2px;">BIPOC Served</div>
-                <div style="font-size: 0.70rem; color: #CBD7D0;">Centering local creators</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Clinical & Grantmaker Theory of Change Matrix -->
-          <div class="funder-inline-leader-card">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
-              <h4 style="font-family: 'Cinzel', serif; font-size: 1.15rem; color: #FFFFFF; margin: 0; display: flex; align-items: center; gap: 8px;">
-                <span>💡</span> Clinical Translation Matrix (RFP &amp; Public Health Framework)
-              </h4>
-              <span style="font-size: 0.74rem; color: #F5D77F; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">
-                ✦ How Our Culture Maps to Grant Guidelines
-              </span>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div class="funder-matrix-row" style="border-left: 3px solid var(--sunburst-gold);">
-                <div><strong style="color: #F8D98C;">Community Language:</strong> "Unhurried Circles"</div>
-                <div><strong style="color: #86EFAC;">Clinical / Grant Framework:</strong> Non-Clinical Somatic Vagus Nerve Regulation &amp; Community Co-Regulation</div>
-              </div>
-              <div class="funder-matrix-row" style="border-left: 3px solid var(--turquoise-soft);">
-                <div><strong style="color: #F8D98C;">Community Language:</strong> "Substance-Free Open Mic"</div>
-                <div><strong style="color: #86EFAC;">Clinical / Grant Framework:</strong> Community Harm Reduction &amp; Sustainable Recovery Protection Ecosystem</div>
-              </div>
-              <div class="funder-matrix-row" style="border-left: 3px solid #86EFAC;">
-                <div><strong style="color: #F8D98C;">Community Language:</strong> "Permission to Pause / No Masks"</div>
-                <div><strong style="color: #86EFAC;">Clinical / Grant Framework:</strong> Psychological Safety, Somatic Stress Release &amp; Social Isolation Reduction</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Interactive Grantmaker Impact Simulator ("What Your Grant Funds") -->
-        <div id="grantImpactSimulator" class="grant-simulator-card">
-          <div class="grant-sim-header">
-            <div>
-              <div class="sim-planning-badge">📊 Illustrative Planning Estimate • Co-Designed Per Grant Agreement</div>
-              <h3 style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: #FFFFFF; margin: 0 0 6px;">
-                What Your Grant or CRA Sponsorship Can Support
-              </h3>
-              <p style="font-size: 0.84rem; color: #D3DFD8; margin: 0; max-width: 640px; line-height: 1.55;">
-                Explore realistic, non-binding capacity ranges across Orange County &amp; the Inland Empire. Funds divide cleanly across budget lines (no double-counting) with an 85% program / 15% insurance &amp; oversight split.
-              </p>
-            </div>
-            <div class="grant-sim-amount-readout">
-              <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: #CBD7D0; font-weight: 700;">Illustrative Grant Tier</div>
-              <div class="grant-sim-amount-val" id="simGrantAmountVal">$5,000</div>
-            </div>
-          </div>
-
-          <div class="grant-sim-tiers" role="group" aria-label="Select Grant Tier Amount">
-            <button type="button" class="sim-tier-pill" data-grant-amount="1000" onclick="updateGrantImpactSimulator(1000)">$1,000 Micro-Grant</button>
-            <button type="button" class="sim-tier-pill active" data-grant-amount="5000" onclick="updateGrantImpactSimulator(5000)">$5,000 CRA Catalyst</button>
-            <button type="button" class="sim-tier-pill" data-grant-amount="10000" onclick="updateGrantImpactSimulator(10000)">$10,000 Season Anchor</button>
-            <button type="button" class="sim-tier-pill" data-grant-amount="25000" onclick="updateGrantImpactSimulator(25000)">$25,000 Regional Partner</button>
-          </div>
-
-          <div class="grant-sim-focus-row" role="group" aria-label="Select Grant Priority Focus">
-            <span class="sim-focus-label">Priority Lens:</span>
-            <button type="button" class="sim-focus-pill active" data-sim-focus="balanced" onclick="setGrantSimulatorFocus('balanced')">🤝 Balanced Care Mix</button>
-            <button type="button" class="sim-focus-pill" data-sim-focus="stage" onclick="setGrantSimulatorFocus('stage')">🎤 Open Mic &amp; Jam Stage</button>
-            <button type="button" class="sim-focus-pill" data-sim-focus="pause" onclick="setGrantSimulatorFocus('pause')">🍃 Mobile Pause Booths</button>
-          </div>
-
-          <div class="grant-sim-slider-wrap">
-            <label for="grantImpactSlider" class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden;">Custom Grant Amount</label>
-            <input type="range" id="grantImpactSlider" class="sim-slider" min="500" max="25000" step="250" value="5000" oninput="updateGrantImpactSimulator(this.value)" />
-            <div class="grant-sim-range-labels">
-              <span>$500 Seed</span>
-              <span>$5,000 Catalyst</span>
-              <span>$15,000 Series</span>
-              <span>$25,000 Regional Expansion</span>
-            </div>
-          </div>
-
-          <div class="sim-metrics-grid">
-            <div class="sim-metric-box">
-              <div class="sim-metric-val" id="simNeighborsVal">~132–185</div>
-              <div class="sim-metric-label">Est. Total Reach (Visits)</div>
-              <div class="sim-metric-sub">Conservative ~$23–$32 blended program range</div>
-            </div>
-            <div class="sim-metric-box">
-              <div class="sim-metric-val" id="simGatheringsVal">~1–3</div>
-              <div class="sim-metric-label">Open Mic &amp; Jam Events</div>
-              <div class="sim-metric-sub" id="simGatherSub">50% slice ($2,125) • venue &amp; tea</div>
-            </div>
-            <div class="sim-metric-box">
-              <div class="sim-metric-val" id="simStipendsVal">~8–13</div>
-              <div class="sim-metric-label">Artist / Facilitator Pay</div>
-              <div class="sim-metric-sub" id="simStipendSub">30% slice ($1,275) • artist honorariums</div>
-            </div>
-            <div class="sim-metric-box">
-              <div class="sim-metric-val" id="simPauseKitsVal">~1–3</div>
-              <div class="sim-metric-label">Mobile Pause Supplies</div>
-              <div class="sim-metric-sub" id="simPauseSub">20% slice ($850) • mobile booth supplies</div>
-            </div>
-          </div>
-
-          <div class="sim-allocation-strip">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; font-weight: 700;">
-              <span style="color: #86EFAC;" id="simDirectDollarsText">$4,250 Est. Direct Programs (85% Slice)</span>
-              <span style="color: #CBD5E1;" id="simAdminDollarsText">$750 Insurance, Compliance &amp; Admin Buffer (15%)</span>
-            </div>
-            <div class="sim-allocation-bar" aria-hidden="true">
-              <div class="sim-alloc-program" style="width: 85%;"></div>
-              <div class="sim-alloc-admin" style="width: 15%;"></div>
-            </div>
-            <div style="font-size: 0.71rem; color: #CBD7D0;">
-              <strong>Planning Estimate Only (Non-Binding):</strong> Budget slices above partition program dollars cleanly with zero double-counting. Final venue costs, artist stipends, and reporting milestones are scoped mutually in your Grant Agreement.
-            </div>
-          </div>
-
-          <div class="grant-sim-actions">
-            <button type="button" class="btn btn-gold" onclick="applyGrantTierToIntake()" style="font-size: 0.82rem; padding: 10px 18px; cursor: pointer;">
-              <span>🤝 Request Custom Scope With This Scenario ↓</span>
-            </button>
-            <button type="button" class="btn btn-outline" onclick="toggleFunderQuickView(event, true)" style="border-color: rgba(245, 215, 127, 0.55); color: #FCE6A2; font-size: 0.78rem; padding: 9px 14px; cursor: pointer;">
-              <span>⚡ Activate 30-Sec Funder Quick-View</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Grantmaker & Corporate Due Diligence Kit Banner -->
-        <div class="funder-action-banner" style="background: radial-gradient(circle at 45% 20%, rgba(32, 54, 43, 0.98) 0%, rgba(14, 26, 20, 1) 100%); border: 1.5px solid var(--sunburst-gold); border-radius: 16px; padding: 24px 26px; margin: 0 0 18px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);">
-          <div class="funder-banner-grid" style="display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 24px; align-items: center;">
-            <div>
-              <div class="funder-banner-tag" style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #F8D98C; margin-bottom: 6px;">
-                ✦ Grantmaker &amp; Corporate Due Diligence Kit
-              </div>
-              <h3 class="funder-banner-title" style="font-family: 'Cinzel', serif; font-size: 1.35rem; color: #FFFFFF; margin-bottom: 8px; letter-spacing: 0.04em;">
-                Institutional Partnership &amp; Verification Packet
-              </h3>
-              <p class="funder-banner-desc" style="font-size: 0.85rem; color: #D3DFD8; line-height: 1.6; margin-bottom: 12px;">
-                Are you a corporate social responsibility (CSR) director, foundation program officer, or bank CRA compliance lead seeking a verified California 501(c)(3) public charity partner? Access our formal verification packet, including our IRS determination letter, signed Form W-9, programmatic logic model, and CRA community development narrative.
-              </p>
-
-              <!-- Direct Leadership Inboxes Display & Copy Bar -->
-              <div style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(197, 154, 63, 0.4); border-radius: 10px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.78rem;">
-                  <span style="color: #F8D98C; font-weight: 700;">📬 Direct Inboxes:</span>
-                  <a href="mailto:hello@innersanctuarywellnessfoundation.org" style="color: #FFFFFF; text-decoration: underline; font-weight: 500;">hello@innersanctuarywellnessfoundation.org</a>
-                  <span style="color: #F8D98C;">•</span>
-                  <a href="mailto:innersanctuary0@gmail.com" style="color: #CBD7D0; text-decoration: underline;">innersanctuary0@gmail.com</a>
-                </div>
-                <button type="button" class="copy-ein-btn" onclick="navigator.clipboard.writeText('hello@innersanctuarywellnessfoundation.org, innersanctuary0@gmail.com'); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy Inboxes', 2000)">Copy Inboxes</button>
-              </div>
-            </div>
-
-            <div class="funder-action-buttons" style="display: flex; flex-direction: column; gap: 10px;">
-              <!-- 1-Page Fiduciary Dossier Instant Download -->
-              <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; font-size: 0.82rem; font-weight: 700; text-decoration: none; box-shadow: 0 4px 18px rgba(197, 154, 63, 0.35);">
-                <span>📄 Instant 1-Page Fiduciary Dossier (Printable / PDF)</span> <span>↗</span>
-              </a>
-              <!-- 7-Slide Partner & Grant Pitch Deck Download -->
-              <a href="reports/inner-sanctuary-grant-pitch-deck.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; font-size: 0.82rem; font-weight: 700; text-decoration: none; border-color: rgba(245, 215, 127, 0.65); color: #FCE6A2; background: rgba(197, 154, 63, 0.12);">
-                <span>📊 7-Slide Partner &amp; Grant Pitch Deck (PDF)</span> <span>↗</span>
-              </a>
-              <!-- Primary 1-Click Mailto -->
-              <a href="mailto:hello@innersanctuarywellnessfoundation.org?cc=innersanctuary0@gmail.com&subject=Due%20Diligence%20Request%3A%20IRS%20501(c)(3)%20Letter%20%26%20W-9%20-%20Inner%20Sanctuary&body=Hello%20Inner%20Sanctuary%20Leadership%2C%0A%0AWe%20are%20reviewing%20community%20partnerships%20%2F%20grant%20opportunities%20and%20would%20like%20to%20request%20your%20official%20due%20diligence%20packet%20(IRS%20Letter%2C%20Form%20W-9%2C%20Logic%20Model).%0A%0AOrganization%3A%20%0AName%20%2F%20Title%3A%20%0AContact%20Email%3A%20" class="btn-funder-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; font-size: 0.82rem;">
-                <span>✉️ Email Us Directly for W-9 &amp; IRS Letter</span>
-              </a>
-
-              <!-- Webmail & Quick Form Split Row -->
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@innersanctuarywellnessfoundation.org&cc=innersanctuary0@gmail.com&su=Due%20Diligence%20Request%3A%20IRS%20501(c)(3)%20Letter%20%26%20W-9%20-%20Inner%20Sanctuary&body=Hello%20Inner%20Sanctuary%20Leadership%2C%0A%0AWe%20are%20reviewing%20community%20partnerships%20%2F%20grant%20opportunities%20and%20would%20like%20to%20request%20your%20official%20due%20diligence%20packet%20(IRS%20Letter%2C%20Form%20W-9%2C%20Logic%20Model).%0A%0AOrganization%3A%0AName%20%2F%20Title%3A%0AContact%20Email%3A" target="_blank" rel="noopener noreferrer" class="btn-funder-outline" style="font-size: 0.74rem; padding: 9px 8px; text-align: center; justify-content: center;">
-                  <span>🌐 Open in Gmail</span>
-                </a>
-                <button type="button" class="btn-funder-outline" onclick="requestDueDiligenceForm()" style="font-size: 0.74rem; padding: 9px 8px; text-align: center; justify-content: center; cursor: pointer;">
-                  <span>📝 Request via Form ↓</span>
-                </button>
-              </div>
-
-              
-
-              <a href="#connect" onclick="selectIntakeTab('sponsor')" style="color: #F8D98C; font-size: 0.76rem; text-align: center; text-decoration: underline; font-weight: 600;">
-                🤝 Submit Corporate Partnership / RFP →
-              </a>
-            </div>
-          </div>
-        </div>
-
-        
 
         <!-- Non-Discrimination Policy & Equal Access Assurance Card -->
         <div style="background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(197, 154, 63, 0.35); border-radius: 12px; padding: 18px 22px; backdrop-filter: blur(8px); color: #F6F3EC; margin-top: 14px;">
@@ -3645,7 +2481,7 @@
     </div>
   </footer>
   <!-- Main Script File & 3D Sanctuary Discovery OS -->
-  <script src="script.js?v=6.2"></script>
+  <script src="script.js?v=6.4"></script>
   <!-- Living Atmosphere, Digital Pause Booth & Pulse Wall Modules -->
   <script src="js/modules/adaptive-atmosphere.js?v=1.0"></script>
   <script src="js/modules/pause-booth.js?v=1.0"></script>
@@ -3655,7 +2491,7 @@
   <script src="js/modules/run-of-show.js?v=1.0"></script>
   <script src="js/modules/promo-card-generator.js?v=1.0"></script>
   <script src="js/modules/sanctuary-cinema.js?v=3.0"></script>
-  <script src="js/modules/echo-spark.js?v=2.0"></script>
+  <script src="js/modules/echo-spark.js?v=2.1"></script>
 
   <!-- Hidden Netlify Form Definition for Community Circle Newsletter Alerts -->
   <form name="sanctuary-newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -3677,11 +2513,11 @@
         </div>
         <div class="modal-seed-frequency">
           <div class="seed-frequency-segmented-control" role="tablist" aria-label="Modal Donation Frequency">
-            <button type="button" class="seed-freq-btn active modal-freq-monthly" id="modalBtnSeedFreqMonthly" data-frequency="monthly" onclick="setSeedFrequency('monthly')">
-              <span class="freq-icon">🌿</span> Monthly Sustainer
-            </button>
-            <button type="button" class="seed-freq-btn modal-freq-onetime" id="modalBtnSeedFreqOnetime" data-frequency="onetime" onclick="setSeedFrequency('onetime')">
+            <button type="button" class="seed-freq-btn active modal-freq-onetime" id="modalBtnSeedFreqOnetime" data-frequency="onetime" onclick="setSeedFrequency('onetime')">
               <span class="freq-icon">🌱</span> One-Time Seed
+            </button>
+            <button type="button" class="seed-freq-btn modal-freq-monthly" id="modalBtnSeedFreqMonthly" data-frequency="monthly" onclick="setSeedFrequency('monthly')">
+              <span class="freq-icon">🌿</span> Monthly Giving
             </button>
           </div>
         </div>
@@ -3703,7 +2539,7 @@
 
       <div class="zeffy-modal-footer">
         <div class="zeffy-footer-tip">
-          💡 <strong>1-Tap Pro-Tip:</strong> Select $1, tap <em>'Other → $0'</em> on optional tip to pay <strong>$1.00 flat</strong>.
+          💡 <strong>Tip:</strong> Enter $1 or any custom amount. Note: Enable One-Time gifts in Zeffy dashboard so the embed defaults to One-Time.
         </div>
         <a href="https://www.zeffy.com/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="zeffy-direct-link">
           Direct Window ↗
@@ -3714,9 +2550,9 @@
 
   
 
-  <!-- Floating $1 Seed Action Button on the Side of the Screen -->
-  <button id="floating-seed-pill" type="button" onclick="openZeffyModal(event)" class="floating-seed-pill btn-liquid-gold pulse-gold weekly-shimmer-cta" aria-label="Plant Your $1 Seed in the Sanctuary" title="Plant Your $1 Seed in the Sanctuary">
-    <span>🌱 Give $1 Seed</span>
+  <!-- Floating Donate Action Button on the Side of the Screen -->
+  <button id="floating-seed-pill" type="button" onclick="openZeffyModal(event)" class="floating-seed-pill btn-liquid-gold pulse-gold weekly-shimmer-cta" aria-label="Donate to Inner Sanctuary" title="Donate to Inner Sanctuary">
+    <span>🌱 Donate</span>
   </button>
 
   <!-- Floating Back-to-Top Medallion -->
