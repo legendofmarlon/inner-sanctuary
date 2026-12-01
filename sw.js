@@ -1,7 +1,7 @@
 // Inner Sanctuary Wellness Foundation — Progressive Web App Service Worker
 // Version: 1.0.0 (Sanctuary in Your Pocket)
 
-const CACHE_NAME = 'inner-sanctuary-cache-v54';
+const CACHE_NAME = 'inner-sanctuary-cache-v55';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -13,12 +13,12 @@ const PRECACHE_ASSETS = [
   './emblem.jpg',
   './images/openmic/community-sanctuary-family.jpg',
   './images/openmic/openmic-nov15-acoustic-duo-harmony.jpg',
-  './images/openmic/openmic-nov15-stone-hearth-celebration.jpg',
+  './images/openmic/openmic-nov15-stone-hearth-celebration.gif',
   './images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg',
   './images/openmic/openmic-nov15-spoken-word-circle.jpg',
   './images/openmic/openmic-nov15-storyteller-reflection.jpg',
-  './images/openmic/openmic-nov15-djembe-poolside-rhythm.jpg',
-  './images/openmic/openmic-nov15-reconnect-sisterhood.jpg',
+  './images/openmic/openmic-acoustic-band.jpg',
+  './images/openmic/openmic-performer-singing.jpg',
   './js/modules/adaptive-atmosphere.js',
   './js/modules/clubhouse-community-sync.js',
   './js/modules/community-hub-wings.js',

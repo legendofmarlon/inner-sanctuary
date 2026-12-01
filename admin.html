@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leadership Studio &amp; Stage Operations | Inner Sanctuary Wellness Foundation</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#14231B" />
+  <link rel="icon" type="image/png" href="emblem.png" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Core & Private Operator Modules CSS -->
+  <link rel="stylesheet" href="styles.css?v=6.5" />
+  <link rel="stylesheet" href="styles/modules/sanctuary-os.css" />
+  <link rel="stylesheet" href="styles/modules/run-of-show.css?v=1.0" />
+  <link rel="stylesheet" href="styles/modules/promo-card-generator.css?v=1.0" />
+
+  <style>
+    body.admin-studio-body {
+      min-height: 100vh;
+      margin: 0;
+      background: radial-gradient(circle at 20% 10%, rgba(197, 154, 63, 0.14) 0%, transparent 45%),
+                  linear-gradient(155deg, #101D16 0%, #1B2F23 55%, #122119 100%);
+      color: #F6F3EC;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 28px;
+      background: rgba(12, 22, 16, 0.85);
+      border-bottom: 1px solid rgba(197, 154, 63, 0.28);
+      backdrop-filter: blur(12px);
+    }
+    .admin-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .admin-brand-wrap img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid #C59A3F;
+      object-fit: cover;
+    }
+    .admin-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #F6F3EC;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(197, 154, 63, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .admin-nav-link:hover {
+      border-color: #F5D77F;
+      transform: translateY(-1px);
+    }
+    .admin-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 22px 64px;
+    }
+    .admin-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .admin-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(197, 154, 63, 0.16);
+      border: 1px solid rgba(197, 154, 63, 0.45);
+      color: #F8D98C;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .admin-title {
+      font-family: 'Cinzel', 'Fraunces', serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      color: #FFFDF7;
+      margin: 0 0 10px;
+    }
+    .admin-sub {
+      color: #CBD7D0;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+    @media (max-width: 920px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .admin-card {
+      background: rgba(20, 34, 26, 0.92);
+      border: 1.5px solid rgba(197, 154, 63, 0.38);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .admin-card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .admin-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: #FFFDF7;
+      margin: 0 0 8px;
+    }
+    .admin-card p {
+      color: #CBD7D0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0 0 20px;
+    }
+    .admin-docs-bar {
+      background: rgba(14, 24, 18, 0.85);
+      border: 1px solid rgba(197, 154, 63, 0.25);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .admin-docs-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body class="admin-studio-body">
+  <header class="admin-topbar">
+    <div class="admin-brand-wrap">
+      <img src="emblem.png" alt="Inner Sanctuary emblem" width="40" height="40" onerror="this.src='emblem.jpg'" />
+      <div>
+        <div style="font-family: 'Cinzel', serif; font-weight: 700; color: #FFFDF7; font-size: 0.96rem;">INNER SANCTUARY</div>
+        <div style="font-size: 0.72rem; color: #F8D98C; letter-spacing: 0.08em; text-transform: uppercase;">Leadership Studio</div>
+      </div>
+    </div>
+    <nav class="admin-nav-actions" aria-label="Studio Navigation">
+      <a href="index.html" class="admin-nav-link">← Public Website</a>
+      <a href="community-hub.html" class="admin-nav-link">✨ Community Hub ↗</a>
+    </nav>
+  </header>
+
+  <main class="admin-container">
+    <div class="admin-header">
+      <div class="admin-eyebrow">🔒 Private Host, Stage &amp; Grant Operations</div>
+      <h1 class="admin-title">Sanctuary Leadership Studio</h1>
+      <p class="admin-sub">
+        Separated from the public homepage so visitors experience an unhurried sanctuary while hosts, facilitators, and officers retain instant access to run-of-show, check-in, and grant tools.
+      </p>
+    </div>
+
+    <div class="admin-grid">
+      <article class="admin-card">
+        <div>
+          <div class="admin-card-icon">⚡</div>
+          <h2>Sanctuary OS Console</h2>
+          <p>
+            Passkey-protected MC Stage Timer, 528Hz Solfeggio stage chime, Door Check-In CSV ledger, CRA Funder copy toolkit, and Spotlight Search (<kbd style="background: rgba(0,0,0,0.45); padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(197,154,63,0.4);">⌘K</kbd>).
+          </p>
+        </div>
+        <button type="button" id="btnLaunchSanctuaryOS" class="btn btn-gold" onclick="if(window.sanctuaryOS) window.sanctuaryOS.open();" style="width: 100%; justify-content: center;">
+          <span>⚡ Launch Sanctuary OS</span>
+        </button>
+      </article>
+
+      <article class="admin-card">
+        <div>
+          <div class="admin-card-icon">🎤</div>
+          <h2>Live Stage Command Board</h2>
+          <p>
+            Manage the 10-slot open mic performer lineup, reorder acts live at Alton Studio, update on-deck statuses, and copy spoken stage introductions.
+          </p>
+        </div>
+        <button type="button" id="btnLaunchStageBoard" class="btn btn-gold" onclick="if(window.sanctuaryStageBoard) window.sanctuaryStageBoard.open();" style="width: 100%; justify-content: center;">
+          <span>🎙️ Open Stage Board</span>
+        </button>
+      </article>
+
+      <article class="admin-card">
+        <div>
+          <div class="admin-card-icon">🎨</div>
+          <h2>Artist Promo Card Studio</h2>
+          <p>
+            Generate downloadable 1080×1080 Instagram feed squares and 1080×1920 vertical story cards for upcoming Unplugged Playground featured artists.
+          </p>
+        </div>
+        <button type="button" id="btnLaunchPromoStudio" class="btn btn-gold" onclick="if(window.sanctuaryPromoCard) window.sanctuaryPromoCard.open();" style="width: 100%; justify-content: center;">
+          <span>🎨 Open Promo Studio</span>
+        </button>
+      </article>
+    </div>
+
+    <section class="admin-docs-bar" aria-label="Executive & Governance Reports">
+      <div>
+        <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #F8D98C; margin-bottom: 4px;">
+          📑 Governance &amp; Discovery Archives
+        </div>
+        <div style="font-size: 0.88rem; color: #CBD7D0;">
+          Direct links to board due-diligence dossiers, grant digests, and the standalone 3D Discovery Kiosk.
+        </div>
+      </div>
+      <div class="admin-docs-links">
+        <a href="reports/inner-sanctuary-board-dossier.html" class="admin-nav-link">Board Dossier ↗</a>
+        <a href="reports/executive-grant-digest-nov2026.html" class="admin-nav-link">Grant Digest ↗</a>
+        <a href="sanctuary-discovery-os.html" class="admin-nav-link">3D Discovery Kiosk ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/modules/run-of-show.js?v=1.0"></script>
+  <script src="js/modules/promo-card-generator.js?v=1.0"></script>
+  <script src="js/modules/sanctuary-os.js?v=1.1"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.location.hash === '#open-os' && window.sanctuaryOS) {
+        setTimeout(function() { window.sanctuaryOS.open(); }, 180);
+      }
+    });
+  </script>
+</body>
+</html>

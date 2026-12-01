@@ -1919,10 +1919,23 @@ body.community-hub-page #sanctuary-nav .nav-subtitle {
   letter-spacing: 0.22em;
 }
 
+body.community-hub-page #sanctuary-nav .container.nav-inner {
+  max-width: 1400px;
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body.community-hub-page #sanctuary-nav .nav-title {
+  font-size: 0.94rem !important;
+}
+
 .hub-top-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 12px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1932,9 +1945,9 @@ body.community-hub-page #sanctuary-nav .nav-subtitle {
   color: rgba(255, 253, 247, 0.86);
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.69rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 6px 2px;
   border-bottom: 1.5px solid transparent;
@@ -1952,24 +1965,35 @@ body.community-hub-page #sanctuary-nav .nav-subtitle {
 body.community-hub-page #sanctuary-nav .nav-actions-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+body.community-hub-page #sanctuary-nav .cinema-theater-toggle-btn,
+body.community-hub-page #sanctuary-nav #spotify-toggle-btn {
+  padding: 6px 10px !important;
+  font-size: 0.72rem !important;
+  white-space: nowrap;
 }
 
 body.community-hub-page .atmosphere-switcher-btn {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(250, 210, 119, 0.35) !important;
   color: #FFFDF7 !important;
-  padding: 7px 12px !important;
-  font-size: 0.74rem !important;
+  padding: 6px 10px !important;
+  font-size: 0.72rem !important;
+  white-space: nowrap;
 }
 
 body.community-hub-page #btnSpeakeasyNav {
   background: rgba(250, 210, 119, 0.12) !important;
   border: 1px solid rgba(250, 210, 119, 0.45) !important;
   color: #FAD277 !important;
-  padding: 7px 12px !important;
-  font-size: 0.74rem !important;
+  padding: 6px 10px !important;
+  font-size: 0.72rem !important;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .hub-nav-join-btn {
@@ -1977,11 +2001,11 @@ body.community-hub-page #btnSpeakeasyNav {
   color: #FFFDF7;
   border: 1.5px solid #FAD277;
   border-radius: 999px;
-  padding: 8px 18px;
+  padding: 6px 14px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
@@ -2647,7 +2671,7 @@ body.community-hub-page footer {
   z-index: 2;
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1200px) {
   body.community-hub-page #sanctuary-nav .container.nav-inner {
     height: auto;
     min-height: 64px;

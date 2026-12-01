@@ -186,13 +186,13 @@
   const SITE_OMNISEARCH_INDEX = [
     {
       id: 'sec-mission',
-      title: 'Our Mission & Vision',
+      title: 'Come Home to Yourself (Mission & Philosophy)',
       category: 'Section',
       badge: 'Core Story',
       keywords: 'mission vision history non-profit 501c3 sanctuary teshia campbell marlon smith officers board',
       snippet: 'Grassroots somatic healing, unhurried community spaces, Black-led 501(c)(3) public charity.',
       actionType: 'navigate',
-      target: '#mission'
+      target: '#remember'
     },
     {
       id: 'sec-reflection',
@@ -200,9 +200,9 @@
       category: 'Tool & Practice',
       badge: 'Somatic',
       keywords: 'pause breath breathwork breathing orb reflection spark somatic stillness meditation calm nervous system',
-      snippet: 'Interactive breathing orb and sacred daily grounding spark cards.',
-      actionType: 'navigate',
-      target: '#sanctuary-reflection'
+      snippet: 'Interactive breathing orb and sacred daily grounding spark cards inside the Community Hub.',
+      actionType: 'link',
+      target: 'community-hub.html#breath'
     },
     {
       id: 'tool-pause-modal',
@@ -221,12 +221,12 @@
       badge: 'Crafting',
       keywords: 'bracelet intention beads gemstone artisan grounding keepsake craft',
       snippet: 'Weave digital gemstone intention bracelets acting as physical mindfulness anchors.',
-      actionType: 'navigate',
-      target: '#bracelet-creator'
+      actionType: 'link',
+      target: 'community-hub.html#bracelet-creator'
     },
     {
       id: 'sec-open-mic',
-      title: 'Our Sanctuary Clubhouse Open Mic',
+      title: 'Experience Inner Sanctuary (In Person & Online)',
       category: 'Stage & Events',
       badge: 'Live Event',
       keywords: 'open mic stage schedule poetry music acoustic artists spoken word sound orange county irvine santa ana',
@@ -240,49 +240,49 @@
       category: 'Speakeasy',
       badge: 'VIP & Backstage',
       keywords: 'greenroom speakeasy wheel raffle gacha 3 knocks secret session passkey prizes in-n-out headphones',
-      snippet: 'Secret speakeasy unlocked by 3 knocks on the medallion. Spin for prizes and story cards.',
+      snippet: 'Secret speakeasy inside the Community Hub. Spin for prizes and story cards.',
       actionType: 'function',
       target: 'openSpeakeasyRaffle'
     },
     {
       id: 'sec-funders',
-      title: 'Funder & CRA Impact Metrics',
+      title: 'Grantmakers & Corporate Funder Hub (CRA)',
       category: 'Governance & CRA',
       badge: '501(c)(3)',
       keywords: 'funder cra due diligence community reinvestment act banks corporate tax exempt ein 39-3757168 logic model',
       snippet: 'Institutional CRA investment data, LMI focus, logic model, and dual-channel routing.',
       actionType: 'navigate',
-      target: '#funder-metrics'
+      target: '#sponsorship'
     },
     {
       id: 'sec-dollar-impact',
-      title: 'The $1 Community Seed Movement',
+      title: 'Plant a Seed — Community Giving',
       category: 'Grassroots Giving',
       badge: 'Donate $1',
-      keywords: 'dollar seed donate contribution zeffy 0% fees recurring monthly community fund',
-      snippet: '100% of grassroots funds power sound equipment, free stages, and artist stipends.',
+      keywords: 'dollar seed donate contribution zeffy 0% fees recurring monthly one-time community fund',
+      snippet: 'One-time & monthly community giving through Zeffy with zero platform fees.',
       actionType: 'navigate',
-      target: '#dollar-impact'
+      target: '#dollar-campaign-anchor'
     },
     {
       id: 'sec-stories',
-      title: 'Sanctuary Voices & Community Stories',
+      title: 'Our Community in Living Color (Reel & Gallery)',
       category: 'Community',
       badge: 'Testimonials',
-      keywords: 'voices stories testimonials community words healing impact artists officers',
-      snippet: 'Real words from neighbors, poets, and musicians finding grounding in our circle.',
+      keywords: 'voices stories testimonials community words healing impact artists officers friendsgiving',
+      snippet: 'Documentary atmosphere reel, interactive Friendsgiving gallery, and authentic stories.',
       actionType: 'navigate',
-      target: '#stories'
+      target: '#sanctuary-cinema-reel'
     },
     {
       id: 'sec-ethics',
-      title: 'Ethics, Accessibility & Non-Discrimination',
-      category: 'Governance',
-      badge: 'Policy',
-      keywords: 'ethics accessibility non-discrimination radical inclusion equal access policy',
-      snippet: 'Zero tolerance for discrimination. Trauma-informed, alcohol-free, equal access for all.',
+      title: 'Future Horizons & Institutional Partnerships',
+      category: 'Horizons',
+      badge: 'Vision',
+      keywords: 'ethics accessibility horizons studio retreat housing partnership grantmaker',
+      snippet: 'Innertunement Studio (Jan 2027) and Affordable Housing & Wellness Retreat Center.',
       actionType: 'navigate',
-      target: '#ethics'
+      target: '#horizons'
     },
     {
       id: 'sec-connect',
@@ -1370,21 +1370,29 @@
 
     if (item.actionType === 'navigate') {
       setTimeout(() => {
-        window.location.hash = item.target;
         const targetEl = document.querySelector(item.target);
         if (targetEl) {
+          window.location.hash = item.target;
           targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (item.target && item.target.startsWith('#')) {
+          window.location.href = 'index.html' + item.target;
         }
       }, 150);
     } else if (item.actionType === 'function') {
       setTimeout(() => {
         if (item.target === 'openPauseModal') {
-          if (typeof window.openPauseModal === 'function') window.openPauseModal();
+          if (typeof window.openPauseModal === 'function') {
+            window.openPauseModal();
+          } else {
+            window.location.href = 'index.html#open-mic';
+          }
         } else if (item.target === 'openSpeakeasyRaffle') {
           if (window.sanctuaryRaffleWheel && typeof window.sanctuaryRaffleWheel.open === 'function') {
             window.sanctuaryRaffleWheel.open();
           } else if (typeof window.handleSpeakeasyKnock === 'function') {
             window.handleSpeakeasyKnock();
+          } else {
+            window.location.href = 'community-hub.html#zen-plinko';
           }
         } else if (item.target === 'playChime') {
           play528HzBellChime();

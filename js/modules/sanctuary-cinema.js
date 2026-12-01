@@ -392,10 +392,10 @@
           type: 'video',
           tag: 'Film 01 • Stone Hearth Gathering',
           title: 'Nov 15 Stone Hearth Circle',
-          poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.jpg',
+          poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
           webm: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
           mp4: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
-          thumb: 'images/openmic/openmic-nov15-stone-hearth-celebration.jpg'
+          thumb: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif'
         },
         {
           type: 'image',
@@ -429,12 +429,12 @@
       slideshow: [
         { type: 'image', tag: 'Chapter 01 • Hearth Warmth', title: '52 Neighbors Finding Home in One Room', src: 'images/openmic/community-sanctuary-family.jpg', thumb: 'images/openmic/community-sanctuary-family.jpg' },
         { type: 'image', tag: 'Chapter 02 • Acoustic Harmony', title: 'Unplugged Strings & Pure Breath', src: 'images/openmic/openmic-nov15-acoustic-duo-harmony.jpg', thumb: 'images/openmic/openmic-nov15-acoustic-duo-harmony.jpg' },
-        { type: 'image', tag: 'Chapter 03 • Stone Hearth', title: 'Where Nobody Has to Wear a Mask', src: 'images/openmic/openmic-nov15-stone-hearth-celebration.jpg', thumb: 'images/openmic/openmic-nov15-stone-hearth-celebration.jpg' },
+        { type: 'image', tag: 'Chapter 03 • Stone Hearth', title: 'Where Nobody Has to Wear a Mask', src: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif', thumb: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif' },
         { type: 'image', tag: 'Chapter 04 • Twilight Stillness', title: 'Poolside Dusk & Gathering', src: 'images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg', thumb: 'images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg' },
         { type: 'image', tag: 'Chapter 05 • Spoken Word', title: 'Honoring the Sacred Voice', src: 'images/openmic/openmic-nov15-spoken-word-circle.jpg', thumb: 'images/openmic/openmic-nov15-spoken-word-circle.jpg' },
         { type: 'image', tag: 'Chapter 06 • Storytelling', title: 'Stories That Mend the Spirit', src: 'images/openmic/openmic-nov15-storyteller-reflection.jpg', thumb: 'images/openmic/openmic-nov15-storyteller-reflection.jpg' },
-        { type: 'image', tag: 'Chapter 07 • Ancestral Drum', title: 'Poolside Djembe Rhythm', src: 'images/openmic/openmic-nov15-djembe-poolside-rhythm.jpg', thumb: 'images/openmic/openmic-nov15-djembe-poolside-rhythm.jpg' },
-        { type: 'image', tag: 'Chapter 08 • Belonging', title: 'Tender Presence & Sisterhood', src: 'images/openmic/openmic-nov15-reconnect-sisterhood.jpg', thumb: 'images/openmic/openmic-nov15-reconnect-sisterhood.jpg' }
+        { type: 'image', tag: 'Chapter 07 • Ancestral Drum', title: 'Poolside Djembe Rhythm', src: 'images/openmic/openmic-acoustic-band.jpg', thumb: 'images/openmic/openmic-acoustic-band.jpg' },
+        { type: 'image', tag: 'Chapter 08 • Belonging', title: 'Tender Presence & Sisterhood', src: 'images/openmic/community-sanctuary-family.jpg', thumb: 'images/openmic/community-sanctuary-family.jpg' }
       ],
       nature: [
         { type: 'image', tag: '8K Horizon • Fire', title: 'Warm Ember Hearth', src: 'images/nature-fire-8k.jpg', thumb: 'images/nature-fire-8k.jpg' },
@@ -703,7 +703,7 @@
         chip: '🎬 Stone Hearth Loop',
         title: 'Nov 15 • Stone Hearth Celebration',
         desc: 'Candlelight, laughter, and unplugged instruments in our Orange County circle.',
-        poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.jpg',
+        poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
         webm: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
         mp4: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4'
       },
@@ -726,7 +726,7 @@
         chip: '🥁 Dusk Circle',
         title: 'Poolside Djembe & Rhythm Circle',
         desc: 'Drums, spoken word, and sunset breath across Orange County.',
-        src: 'images/openmic/openmic-nov15-djembe-poolside-rhythm.jpg'
+        src: 'images/openmic/openmic-acoustic-band.jpg'
       },
       {
         type: 'image',

@@ -4204,6 +4204,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // LIVE OPEN MIC STAGE ROSTER & COMMUNITY REEL
   // =========================================================================
+  window.toggleOpenMicRoster = function(forceOpen) {
+    const roster = document.getElementById('openmic-roster-stage');
+    const toggleBtn = document.getElementById('openmicRosterToggleBtn');
+    if (!roster || !toggleBtn) return false;
+
+    const currentlyExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    const nextExpanded = typeof forceOpen === 'boolean' ? forceOpen : !currentlyExpanded;
+
+    toggleBtn.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+    if (nextExpanded) {
+      roster.removeAttribute('hidden');
+      roster.classList.remove('is-collapsed');
+    } else {
+      roster.setAttribute('hidden', '');
+      roster.classList.add('is-collapsed');
+    }
+    playHarmonicTone(528, 0.35, 0.012);
+    return nextExpanded;
+  };
+
   window.claimOpenMicSlot = function(slotNum) {
     playHarmonicTone(639, 1.2, 0.02);
     createHeartFlourish();
@@ -5086,7 +5106,7 @@ document.addEventListener('DOMContentLoaded', () => {
       categories: ["music", "stage"]
     },
     {
-      src: "images/openmic/openmic-nov15-stone-hearth-celebration.jpg",
+      src: "images/openmic/openmic-nov15-stone-hearth-celebration.gif",
       webmSrc: "images/openmic/openmic-nov15-stone-hearth-celebration.webm",
       videoSrc: "images/openmic/openmic-nov15-stone-hearth-celebration.mp4",
       caption: "Joyful Embodiment • Drums, Dancing & Laughter Before the Grand Hearth (Nov 15 • Live Clip)",
@@ -5095,7 +5115,7 @@ document.addEventListener('DOMContentLoaded', () => {
       categories: ["music", "community"]
     },
     {
-      src: "images/openmic/openmic-nov15-djembe-poolside-rhythm.jpg",
+      src: "images/openmic/openmic-acoustic-band.jpg",
       caption: "Heartbeat of the Hearth • Djembe Rhythm & Joy by the Waterside (Nov 15)",
       alt: "Musician playing red djembe drum poolside with smiling friend",
       tag: "🎸 Music & Rhythm",
@@ -5109,7 +5129,7 @@ document.addEventListener('DOMContentLoaded', () => {
       categories: ["stage"]
     },
     {
-      src: "images/openmic/openmic-nov15-reconnect-sisterhood.jpg",
+      src: "images/openmic/community-sanctuary-family.jpg",
       caption: "Radiant Fellowship • Reconnect & Joy at the Clubhouse Loft (Nov 15)",
       alt: "Two smiling community members on the wooden staircase, one wearing Reconnect shirt",
       tag: "🔥 Hearth & Community",
@@ -5130,7 +5150,7 @@ document.addEventListener('DOMContentLoaded', () => {
       categories: ["community"]
     },
     {
-      src: "images/openmic/openmic-nov15-reconnect-portrait.jpg",
+      src: "images/openmic/openmic-performer-singing.jpg",
       caption: "Sacred Welcome • Safe Community Haven & True Belonging (Nov 15)",
       alt: "Close portrait of community members smiling on the wooden lodge balcony",
       tag: "🔥 Hearth & Community",

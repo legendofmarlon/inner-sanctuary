@@ -18,14 +18,14 @@
   <meta name="theme-color" content="#2B4436" />
 
   <!-- Core & Modular Stylesheets -->
-  <link rel="stylesheet" href="styles.css?v=6.3" />
+  <link rel="stylesheet" href="styles.css?v=6.5" />
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/raffle-wheel.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/community-popup.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/promo-card-generator.css?v=1.0" />
-  <link rel="stylesheet" href="styles/modules/community-hub-wings.css?v=2.3" />
+  <link rel="stylesheet" href="styles/modules/community-hub-wings.css?v=2.5" />
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=2.9" />
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=2.0" />
 
@@ -164,11 +164,11 @@
       </div>
 
       <ul class="hub-top-links" role="navigation" aria-label="Sanctuary Sections">
-        <li><a href="index.html" class="hub-home-cta"><span class="home-icon">🏡</span> Sanctuary Home</a></li>
+        <li><a href="index.html" class="hub-home-cta"><span class="home-icon">🏡</span> Home</a></li>
         <li><a href="#clubhouse-map" class="is-active">The Hub</a></li>
         <li><a href="#clubhouse-wing-release">Activities</a></li>
         <li><a href="#clubhouse-wing-stage">Stage &amp; Jam</a></li>
-        <li><a href="index.html#grant-hub-portal">Grants</a></li>
+        <li><a href="index.html#sponsorship">Grants</a></li>
       </ul>
 
       <div class="nav-actions-group">
@@ -186,7 +186,7 @@
           <span class="speakeasy-nav-text">Greenroom</span>
           <span class="speakeasy-knock-counter" id="speakeasyKnockCounter">✦</span>
         </button>
-        <button type="button" onclick="openZeffyModal(event)" class="hub-nav-join-btn" title="Join the Circle / Plant Your $1 Community Seed">Join Us</button>
+        <button type="button" onclick="openZeffyModal(event)" class="hub-nav-join-btn" title="Plant Your Community Seed — One-Time &amp; Monthly Giving">🌱 Donate</button>
         <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" onclick="toggleMobileNavDrawer(event)" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -1617,15 +1617,26 @@
       <button type="button" class="zeffy-modal-close" aria-label="Close modal" onclick="closeZeffyModal()">&times;</button>
       <div class="zeffy-modal-header compact-zeffy-header">
         <div class="zeffy-compact-row">
-          <span class="zeffy-modal-badge">✦ 501(c)(3) PUBLIC CHARITY • ZERO FEES ✦</span>
+          <span class="zeffy-modal-badge">✦ 501(c)(3) PUBLIC CHARITY • ZERO PLATFORM FEES ✦</span>
           <h3 class="zeffy-modal-title serif-brand">🌱 Plant Your Community Seed</h3>
+          <span class="zeffy-pay-pill">⚡ 1-Tap Apple Pay &amp; Google Pay</span>
+        </div>
+        <div class="modal-seed-frequency">
+          <div class="seed-frequency-segmented-control" role="tablist" aria-label="Modal Donation Frequency">
+            <button type="button" class="seed-freq-btn active modal-freq-onetime" id="modalBtnSeedFreqOnetime" data-frequency="onetime" onclick="setSeedFrequency('onetime')">
+              <span class="freq-icon">🌱</span> One-Time Seed
+            </button>
+            <button type="button" class="seed-freq-btn modal-freq-monthly" id="modalBtnSeedFreqMonthly" data-frequency="monthly" onclick="setSeedFrequency('monthly')">
+              <span class="freq-icon">🌿</span> Monthly Giving
+            </button>
+          </div>
         </div>
       </div>
       <div class="zeffy-modal-frame-wrap" style="background:#F6F2E9;">
         <iframe id="zeffy-modal-iframe" title="Inner Sanctuary Wellness Foundation 1-Tap Giving" src="about:blank" data-src="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation" style="border:0; width:1px; min-width:100%; max-width:100%; height:100%; background:#F6F2E9; display:block;" allow="payment; payment-request *; camera; clipboard-write" allowpaymentrequest="true" allowtransparency="true" loading="lazy"></iframe>
       </div>
       <div class="zeffy-modal-footer">
-        <div class="zeffy-footer-tip">💡 Select $1, tap <em>'Other → $0'</em> on optional tip to pay <strong>$1.00 flat</strong>.</div>
+        <div class="zeffy-footer-tip">💡 <strong>Tip:</strong> Enter $1 or any custom amount (One-Time default or Monthly). Zero platform fees.</div>
         <a href="https://www.zeffy.com/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="zeffy-direct-link">Direct Window ↗</a>
       </div>
     </div>
@@ -1756,7 +1767,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=6.2"></script>
+  <script src="script.js?v=6.4"></script>
   <script src="js/modules/adaptive-atmosphere.js?v=1.1"></script>
   <script src="js/modules/pause-booth.js?v=1.0"></script>
   <script src="js/modules/raffle-wheel.js?v=1.0"></script>
@@ -1764,7 +1775,7 @@
   <script src="js/modules/community-hub-wings.js?v=2.1"></script>
   <script src="js/modules/clubhouse-community-sync.js?v=1.0"></script>
   <script src="js/modules/telemetry-lens.js?v=1.0"></script>
-  <script src="js/modules/sanctuary-cinema.js?v=3.0"></script>
-  <script src="js/modules/echo-spark.js?v=2.0"></script>
+  <script src="js/modules/sanctuary-cinema.js?v=3.1"></script>
+  <script src="js/modules/echo-spark.js?v=2.1"></script>
 </body>
 </html>
