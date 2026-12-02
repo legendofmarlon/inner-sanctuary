@@ -6,9 +6,7 @@
  * Falls back cleanly with fallback: true when GEMINI_API_KEY is not configured.
  */
 
-const https = require('https');
-const http = require('http');
-const { corsHeaders, getGeminiRuntimeConfig } = require('./_persistence');
+import { corsHeaders, getGeminiRuntimeConfig } from './_persistence.js';
 
 const TTS_MODEL = (process.env.GEMINI_ECHO_TTS_MODEL || 'gemini-3.8-flash-lite-tts').trim();
 const TTS_FALLBACK_MODEL = 'gemini-3.8-flash-tts';
@@ -27,51 +25,35 @@ function sanitizeForSpeech(rawText) {
     .trim();
 }
 
-function postJsonEndpoint(endpointUrl, payloadObj, extraHeaders = {}, timeoutMs = 15000) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify(payloadObj);
-    const parsedUrl = new URL(endpointUrl);
-    const lib = parsedUrl.protocol === 'http:' ? http : https;
-    const req = lib.request(
-      {
-        hostname: parsedUrl.hostname,
-        port: parsedUrl.port || (parsedUrl.protocol === 'http:' ? 80 : 443),
-        path: parsedUrl.pathname + parsedUrl.search,
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(body),
-          ...extraHeaders
-        }
-      },
-      (res) => {
-        let raw = '';
-        res.on('data', (chunk) => {
-          raw += chunk;
-        });
-        res.on('end', () => {
-          try {
-            const parsed = JSON.parse(raw || '{}');
-            if (res.statusCode < 200 || res.statusCode >= 300) {
-              const msg = (parsed.error && parsed.error.message) || `HTTP ${res.statusCode}`;
-              return reject(new Error(msg));
-            }
-            resolve(parsed);
-          } catch (_) {
-            reject(new Error(`Invalid JSON response (HTTP ${res.statusCode})`));
-          }
-        });
-      }
-    );
-
-    req.setTimeout(timeoutMs, () => {
-      req.destroy();
-      reject(new Error('Gemini TTS request timed out'));
+async function postJsonEndpoint(endpointUrl, payloadObj, extraHeaders = {}, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(endpointUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...extraHeaders },
+      body: JSON.stringify(payloadObj),
+      signal: controller.signal
     });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
+    let parsed = {};
+    try {
+      parsed = await res.json();
+    } catch (_) {
+      throw new Error(`Invalid JSON response (HTTP ${res.status})`);
+    }
+    if (res.status < 200 || res.status >= 300) {
+      const msg = (parsed.error && parsed.error.message) || `HTTP ${res.status}`;
+      throw new Error(msg);
+    }
+    return parsed;
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      throw new Error('Gemini TTS request timed out');
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function requestGeminiTtsInteractions(text, apiKey, baseUrl, model = TTS_MODEL, apiVersion = 'v1') {
@@ -180,44 +162,43 @@ async function requestGeminiTtsGenerateContent(text, apiKey, baseUrl, model = TT
   };
 }
 
-exports.handler = async function (event) {
+export default async function handler(req) {
   const headers = {
     'Content-Type': 'application/json',
     ...corsHeaders('POST, OPTIONS')
   };
 
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 200, headers, body: '' };
+  if (req.method === 'OPTIONS') {
+    return new Response('', { status: 200, headers });
   }
 
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method Not Allowed' }) };
+  if (req.method !== 'POST') {
+    return Response.json({ error: 'Method Not Allowed' }, { status: 405, headers });
   }
 
   let body = {};
   try {
-    body = JSON.parse(event.body || '{}');
+    body = JSON.parse(await req.text() || '{}');
   } catch (_) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid JSON body' }) };
+    return Response.json({ error: 'Invalid JSON body' }, { status: 400, headers });
   }
 
   const cleanText = sanitizeForSpeech(body.text);
   if (!cleanText) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Text is required for speech synthesis' }) };
+    return Response.json({ error: 'Text is required for speech synthesis' }, { status: 400, headers });
   }
 
   const { apiKey, baseUrl } = getGeminiRuntimeConfig();
   if (!apiKey) {
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
+    return Response.json(
+      {
         ok: false,
         fallback: true,
         voice: TTS_VOICE,
         reason: 'GEMINI_API_KEY not configured'
-      })
-    };
+      },
+      { status: 200, headers }
+    );
   }
 
   const attempts = [
@@ -231,32 +212,30 @@ exports.handler = async function (event) {
   for (const runAttempt of attempts) {
     try {
       const audio = await runAttempt();
-      return {
-        statusCode: 200,
-        headers,
-        body: JSON.stringify({
+      return Response.json(
+        {
           ok: true,
           model: audio.modelUsed || TTS_MODEL,
           voice: TTS_VOICE,
           mimeType: audio.mimeType,
           audioBase64: audio.audioBase64
-        })
-      };
+        },
+        { status: 200, headers }
+      );
     } catch (err) {
       lastErr = err;
     }
   }
 
   console.warn('[echo-tts] All live TTS attempts fell back to bowl chime:', lastErr ? lastErr.message : 'unknown');
-  return {
-    statusCode: 200,
-    headers,
-    body: JSON.stringify({
+  return Response.json(
+    {
       ok: false,
       fallback: true,
       voice: TTS_VOICE,
       reason: 'transient-tts-error',
       detail: lastErr ? String(lastErr.message).slice(0, 180) : ''
-    })
-  };
-};
+    },
+    { status: 200, headers }
+  );
+}

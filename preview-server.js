@@ -177,12 +177,38 @@ function startServer(port) {
       if (fs.existsSync(functionFile)) {
         try {
           loadDotEnv();
-          delete require.cache[require.resolve(functionFile)];
-          const fnModule = require(functionFile);
           let bodyData = '';
           req.on('data', chunk => { bodyData += chunk; });
           req.on('end', async () => {
             try {
+              let fnModule = null;
+              try {
+                delete require.cache[require.resolve(functionFile)];
+                fnModule = require(functionFile);
+              } catch (requireErr) {
+                if (requireErr && (requireErr.code === 'ERR_REQUIRE_ESM' || /must use import/i.test(String(requireErr.message)))) {
+                  fnModule = await import(`${functionFile}?t=${Date.now()}`);
+                } else {
+                  throw requireErr;
+                }
+              }
+              if (fnModule && typeof fnModule.default === 'function') {
+                // Modern v2 function: (Request) => Response, same default route.
+                const url = `http://${req.headers.host || 'localhost'}${req.url}`;
+                const init = { method: req.method, headers: { ...req.headers } };
+                delete init.headers.host;
+                if (bodyData && req.method !== 'GET' && req.method !== 'HEAD') {
+                  init.body = bodyData;
+                }
+                const v2Res = await fnModule.default(new Request(url, init), {});
+                const outHeaders = {};
+                v2Res.headers.forEach((v, k) => { outHeaders[k] = v; });
+                const outBody = await v2Res.text();
+                res.writeHead(v2Res.status || 200, outHeaders);
+                res.end(outBody);
+                return;
+              }
+              // Legacy v1 function: handler(event).
               const event = {
                 httpMethod: req.method,
                 headers: req.headers,

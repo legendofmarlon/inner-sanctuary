@@ -5,9 +5,7 @@
  * Inner Sanctuary Wellness Foundation site knowledge & interactive UI actions.
  */
 
-const https = require('https');
-const http = require('http');
-const { corsHeaders, getGeminiRuntimeConfig } = require('./_persistence');
+import { corsHeaders, getGeminiRuntimeConfig } from './_persistence.js';
 
 const DEFAULT_MODEL = (process.env.GEMINI_ECHO_MODEL || 'gemini-4-hydrogen').trim();
 
@@ -87,54 +85,40 @@ const RESPONSE_SCHEMA = {
   required: ['reply', 'suggestedElement', 'actionType', 'actionLabel', 'anchorWord']
 };
 
-function postGeminiInteraction(payload, apiKey, baseUrl = 'https://generativelanguage.googleapis.com', timeoutMs = 15000) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify(payload);
-    const url = new URL(`${baseUrl.replace(/\/+$/, '')}/v1/interactions`);
-    const lib = url.protocol === 'http:' ? http : https;
-
-    const req = lib.request(
-      {
-        hostname: url.hostname,
-        port: url.port || (url.protocol === 'http:' ? 80 : 443),
-        path: url.pathname + url.search,
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(body),
-          'x-goog-api-key': apiKey,
-          'Api-Revision': '2026-05-20'
-        }
+async function postGeminiInteraction(payload, apiKey, baseUrl = 'https://generativelanguage.googleapis.com', timeoutMs = 15000) {
+  const url = `${baseUrl.replace(/\/+$/, '')}/v1/interactions`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+        'Api-Revision': '2026-05-20'
       },
-      (res) => {
-        let raw = '';
-        res.on('data', (chunk) => {
-          raw += chunk;
-        });
-        res.on('end', () => {
-          try {
-            const parsed = JSON.parse(raw || '{}');
-            if (res.statusCode >= 200 && res.statusCode < 300) {
-              resolve(parsed);
-            } else {
-              const msg = (parsed.error && parsed.error.message) || `Gemini HTTP ${res.statusCode}`;
-              reject(new Error(msg));
-            }
-          } catch (err) {
-            reject(new Error(`Invalid Gemini JSON (${res.statusCode})`));
-          }
-        });
-      }
-    );
-
-    req.setTimeout(timeoutMs, () => {
-      req.destroy();
-      reject(new Error('Gemini request timed out'));
+      body: JSON.stringify(payload),
+      signal: controller.signal
     });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
+    let parsed = {};
+    try {
+      parsed = await res.json();
+    } catch (_) {
+      throw new Error(`Invalid Gemini JSON (${res.status})`);
+    }
+    if (res.status >= 200 && res.status < 300) {
+      return parsed;
+    }
+    const msg = (parsed.error && parsed.error.message) || `Gemini HTTP ${res.status}`;
+    throw new Error(msg);
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      throw new Error('Gemini request timed out');
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function extractInteractionText(interaction) {
@@ -475,42 +459,41 @@ function buildLocalEchoReply(userText, context = {}) {
   };
 }
 
-exports.handler = async function (event) {
+export default async function handler(req) {
   const headers = {
     'Content-Type': 'application/json',
-    ...corsHeaders('POST, OPTIONS')
+    ...corsHeaders('POST, GET, OPTIONS')
   };
 
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 200, headers, body: '' };
+  if (req.method === 'OPTIONS') {
+    return new Response('', { status: 200, headers });
   }
 
-  if (event.httpMethod === 'GET') {
+  if (req.method === 'GET') {
     const runtime = getGeminiRuntimeConfig();
     const hasGemini = Boolean(runtime.apiKey);
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
+    return Response.json(
+      {
         ok: true,
         companion: 'Echo',
         liveGeminiConfigured: hasGemini,
         hasGatewayEnv: runtime.hasGatewayEnv,
         capabilities: ['google_search', 'multi_turn', 'website_encyclopedia', 'vega_tts'],
         model: hasGemini ? DEFAULT_MODEL : 'sanctuary-built-in'
-      })
-    };
+      },
+      { status: 200, headers }
+    );
   }
 
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method Not Allowed' }) };
+  if (req.method !== 'POST') {
+    return Response.json({ error: 'Method Not Allowed' }, { status: 405, headers });
   }
 
   let body = {};
   try {
-    body = JSON.parse(event.body || '{}');
+    body = JSON.parse(await req.text() || '{}');
   } catch (_) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid JSON body' }) };
+    return Response.json({ error: 'Invalid JSON body' }, { status: 400, headers });
   }
 
   const message = typeof body.message === 'string' ? body.message.trim().slice(0, 1500) : '';
@@ -518,21 +501,20 @@ exports.handler = async function (event) {
   const context = body.context && typeof body.context === 'object' ? body.context : {};
 
   if (!message) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Message is required' }) };
+    return Response.json({ error: 'Message is required' }, { status: 400, headers });
   }
 
   if (CRISIS_PATTERN.test(message)) {
-    return { statusCode: 200, headers, body: JSON.stringify({ ok: true, ...buildCrisisResponse() }) };
+    return Response.json({ ok: true, ...buildCrisisResponse() }, { status: 200, headers });
   }
 
   const { apiKey, baseUrl } = getGeminiRuntimeConfig();
   if (!apiKey) {
     const local = buildLocalEchoReply(message, context);
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({ ok: true, liveGeminiConfigured: false, interactionId: '', ...local })
-    };
+    return Response.json(
+      { ok: true, liveGeminiConfigured: false, interactionId: '', ...local },
+      { status: 200, headers }
+    );
   }
 
   const activeEl = context.element || 'fire';
@@ -591,31 +573,29 @@ exports.handler = async function (event) {
 
     const rawText = extractInteractionText(interaction);
     const parsed = parseEchoPayload(rawText);
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
+    return Response.json(
+      {
         ok: true,
         liveGeminiConfigured: true,
         mode: 'gemini-live',
         model: DEFAULT_MODEL,
         interactionId: interaction.id || '',
         ...parsed
-      })
-    };
+      },
+      { status: 200, headers }
+    );
   } catch (err) {
     console.warn('[echo-companion] Gemini fallback triggered:', err.message);
     const fallback = buildLocalEchoReply(message, context);
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
+    return Response.json(
+      {
         ok: true,
         liveGeminiConfigured: false,
         interactionId: '',
         fallbackReason: String(err.message || 'transient-error').slice(0, 140),
         ...fallback
-      })
-    };
+      },
+      { status: 200, headers }
+    );
   }
-};
+}

@@ -5,11 +5,9 @@
  * Apps Script webhook, or Resend email automatically when configured.
  */
 
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
-const http = require('http');
-const https = require('https');
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
 
 function loadLocalEnvOnce() {
   if (process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.NETLIFY || process.env.NODE_ENV === 'test') return;
@@ -52,51 +50,38 @@ function getWebhookUrl() {
   return (process.env.SANCTUARY_SHEETS_WEBHOOK_URL || process.env.SANCTUARY_WEBHOOK_URL || '').trim();
 }
 
-function postJson(targetUrl, payload, headers = {}, timeoutMs = 4500) {
-  return new Promise((resolve) => {
-    if (!targetUrl) return resolve({ ok: false, reason: 'missing-url' });
-    let parsed;
-    try {
-      parsed = new URL(targetUrl);
-    } catch (err) {
-      return resolve({ ok: false, reason: err.message });
-    }
-
-    const body = JSON.stringify(payload);
-    const lib = parsed.protocol === 'http:' ? http : https;
-    const req = lib.request(
-      {
-        hostname: parsed.hostname,
-        port: parsed.port || (parsed.protocol === 'http:' ? 80 : 443),
-        path: parsed.pathname + parsed.search,
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(body),
-          ...headers
-        }
-      },
-      (res) => {
-        res.resume();
-        resolve({ ok: res.statusCode >= 200 && res.statusCode < 400, statusCode: res.statusCode });
-      }
-    );
-
-    req.setTimeout(timeoutMs, () => {
-      req.destroy();
-      resolve({ ok: false, reason: 'timeout' });
+async function postJson(targetUrl, payload, headers = {}, timeoutMs = 4500) {
+  if (!targetUrl) return { ok: false, reason: 'missing-url' };
+  let parsed;
+  try {
+    parsed = new URL(targetUrl);
+  } catch (err) {
+    return { ok: false, reason: err.message };
+  }
+  void parsed;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(targetUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify(payload),
+      signal: controller.signal
     });
-    req.on('error', (err) => resolve({ ok: false, reason: err.message }));
-    req.write(body);
-    req.end();
-  });
+    return { ok: res.status >= 200 && res.status < 400, statusCode: res.status };
+  } catch (err) {
+    return { ok: false, reason: err && err.name === 'AbortError' ? 'timeout' : String((err && err.message) || err) };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function getBlobStore(storeName = 'sanctuary-ledger') {
   try {
-    const blobs = require('@netlify/blobs');
-    if (blobs && typeof blobs.getStore === 'function') {
-      return blobs.getStore(storeName);
+    const blobs = await import('@netlify/blobs');
+    const getStore = blobs.getStore || (blobs.default && blobs.default.getStore);
+    if (typeof getStore === 'function') {
+      return getStore(storeName);
     }
   } catch (_) {}
   return null;
@@ -211,7 +196,7 @@ function getGeminiRuntimeConfig() {
   };
 }
 
-module.exports = {
+export {
   corsHeaders,
   postJson,
   getBlobStore,
