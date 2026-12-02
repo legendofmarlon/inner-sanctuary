@@ -174,6 +174,36 @@ function startServer(port) {
     if (pathname.startsWith('/.netlify/functions/')) {
       const functionName = pathname.replace('/.netlify/functions/', '').split('/')[0];
       const functionFile = path.join(ROOT_DIR, 'netlify', 'functions', `${functionName}.js`);
+      const mjsFile = path.join(ROOT_DIR, 'netlify', 'functions', `${functionName}.mjs`);
+
+      if (fs.existsSync(mjsFile)) {
+        loadDotEnv();
+        let bodyData = '';
+        req.on('data', chunk => { bodyData += chunk; });
+        req.on('end', async () => {
+          try {
+            const { pathToFileURL } = require('url');
+            const mod = await import(`${pathToFileURL(mjsFile).href}?t=${Date.now()}`);
+            const fn = mod.default;
+            const webReq = new Request(`http://${req.headers.host || 'localhost'}${req.url}`, {
+              method: req.method,
+              headers: req.headers,
+              body: ['GET', 'HEAD'].includes(req.method) ? undefined : bodyData
+            });
+            const webRes = await fn(webReq, {});
+            const outHeaders = {};
+            webRes.headers.forEach((v, k) => { outHeaders[k] = v; });
+            const text = await webRes.text();
+            res.writeHead(webRes.status || 200, outHeaders);
+            res.end(text);
+          } catch (execErr) {
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: execErr.message }));
+          }
+        });
+        return;
+      }
+
       if (fs.existsSync(functionFile)) {
         try {
           loadDotEnv();
