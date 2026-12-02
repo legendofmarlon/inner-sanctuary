@@ -105,15 +105,6 @@
       labelEl.textContent = currentPref === 'auto' ? 'Auto' : config.name;
     }
 
-    // Also sync Floating Atmosphere Dock collapsed indicator
-    const dockIconEl = document.getElementById('dockLightingIcon');
-    const dockLabelEl = document.getElementById('dockLightingLabel');
-    if (dockIconEl) dockIconEl.textContent = config.icon;
-    if (dockLabelEl) {
-      const shortLabels = { dawn: 'Dawn', day: 'Daylight', golden: 'Golden', night: 'Night' };
-      dockLabelEl.textContent = currentPref === 'auto' ? 'Auto' : (shortLabels[config.id] || config.name);
-    }
-
     // Update option buttons in dropdown if present
     document.querySelectorAll('.atmosphere-option-btn').forEach(btn => {
       const mode = btn.getAttribute('data-mode');
@@ -125,28 +116,9 @@
   }
 
   function renderSwitcherComponent() {
-    const switcherOptionsBound = document.documentElement.dataset.atmosphereDelegated === '1';
-    if (!switcherOptionsBound) {
-      document.documentElement.dataset.atmosphereDelegated = '1';
-      document.addEventListener('click', (e) => {
-        const opt = e.target.closest('.atmosphere-option-btn');
-        if (!opt) return;
-        const mode = opt.getAttribute('data-mode');
-        if (mode && window.sanctuaryAtmosphere) {
-          window.sanctuaryAtmosphere.set(mode);
-        }
-        const navMenu = document.getElementById('atmosphereMenu');
-        const navToggle = document.getElementById('atmosphereToggleBtn');
-        if (navMenu) navMenu.classList.remove('active');
-        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-      });
-    }
-
+    // Check if placeholder exists or mount in nav-actions-group
     const existing = document.getElementById('atmosphereSwitcherMount');
-    if (!existing) {
-      updateSwitcherUI(resolveEffectiveAtmosphere());
-      return;
-    }
+    if (!existing) return;
 
     existing.innerHTML = `
       <div class="atmosphere-switcher-wrap" style="position: relative; display: inline-block;">
@@ -195,6 +167,15 @@
       });
 
       document.addEventListener('click', () => {
+        menu.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      menu.addEventListener('click', (e) => {
+        const opt = e.target.closest('.atmosphere-option-btn');
+        if (!opt) return;
+        const mode = opt.getAttribute('data-mode');
+        window.sanctuaryAtmosphere.set(mode);
         menu.classList.remove('active');
         toggleBtn.setAttribute('aria-expanded', 'false');
       });
