@@ -1,0 +1,45 @@
+# Inner Sanctuary Wellness Foundation
+
+> Official Black-founded & Black-led California 501(c)(3) public charity (Federal EIN: 39-3757168) creating trauma-informed somatic wellness, substance-free creative stages, and unhurried community sanctuaries across Orange County and the Inland Empire, California.
+
+- **Website:** https://innersanctuarywellnessfoundation.org/
+- **Interactive Community Hub:** https://innersanctuarywellnessfoundation.org/community-hub.html
+- **Contact:** hello@innersanctuarywellnessfoundation.org
+- **Leadership:** Teshia Campbell (Founder & Executive Director), Marlon Smith (President & Primary MC)
+- **Instagram:** https://www.instagram.com/ourinnersanctuary/
+
+## Homepage Overview (`index.html`)
+
+The homepage is organized into six intentional chapters:
+
+1. **Come Home to Yourself** (`#remember`)
+   - Core hero (*Pause. Breathe. Remember.*, *Making Sense of the Human Experience, Together.*, *As Within, So Without.*) paired with our consolidated Mission and Core Philosophy.
+2. **Our Approach & Community Offerings** (`#method`)
+   - Threefold method: **Tune In** (witness yourself), **Express** (honor your voice through music, laughter, spoken word, storytelling, and movement), and **Connect** (experience belonging in substance-free space).
+   - Featured programs: **SoCal Creatives Collective — Open Mics**, **The Unplugged Playground — Jam Sessions**, and **Permission to Pause** community activations.
+3. **Our Community in Living Color** (`#sanctuary-cinema-reel`, `#openmic-photo-wheel`)
+   - Documentary atmosphere reel, interactive coverflow photo gallery, and authentic community voices.
+4. **Experience Inner Sanctuary** (`#experience`, `#open-mic`, `#community-hub`)
+   - Paired side-by-side pathways:
+     - **In Person:** Upcoming Orange County gatherings (including Thursday, December 10, 2026 at 1501 W Alton Ave, Santa Ana, CA, 6:00 PM–8:00 PM PST) with live countdown and expandable 10-slot Community Stage Roster.
+     - **Online:** Gateway into our Living Community Hub (`community-hub.html`) and quick 60-Second Pause reset.
+5. **Future Horizons & Partnerships** (`#horizons`, `#sponsorship`)
+   - **Innertunement Studio** *(Anticipated Opening — January 2027)*: Conceptual rendering of *The In-Between* podcast studio, music recording, and 1–30 day restorative digital detox experiences.
+   - **Affordable Housing & Wellness Retreat Center** *(Long-Term Vision)*: Conceptual rendering of *Stay • Visit • Live — Rest. Recharge. Belong.*, combining restorative stays, wellness retreats, and dignified affordable housing.
+   - Institutional partnerships & CRA due diligence via the **Funder Hub**.
+6. **Plant a Seed — Community Giving** (`#circle-growth`, `#donor-spinwheel`)
+   - **The $1 Community Seed Movement** via Zeffy (0% platform fees, defaulting to **One-Time** giving alongside **Monthly**, with custom amounts).
+   - **Sanctuary Gratitude Spinwheel** (`#donor-spinwheel`): Server-verified SVG prize wheel backed by `@netlify/blobs` (`netlify/functions/raffle-spin.mjs`) featuring our gathering gifts (Intention Stone Bracelet, In-N-Out Meal Card, Clubhouse Herbal Elixir, Inner Sanctuary Official Gear, Studio Audio Headphones, and Bonus Raffle Entry), plus `?mode=booth` for live in-person event spins.
+
+## Living Community Hub (`community-hub.html`)
+
+Dedicated interactive digital sanctuary featuring:
+- Frosted dark-emerald navigation with Theme/Atmosphere switcher, Spotify Vibe tray, and fullscreen **Theater Mode** (with guided breathwork and soundscapes)
+- **Daily Sanctuary Sparks** & **60-Second Pause** breathing orb
+- **Sacred Labyrinth**, **Intention Bracelet Weaver**, **Zen Plinko Seed Ritual**, **Hearth Mirror**, **Gratitude & Photo Wall**, **Stage & Jam Lounge**, and **The Greenroom**
+
+## Technical & Compliance Notes
+
+- **Hosting & Routing (`netlify.toml`):** Apex HTTPS 301 canonical redirects (`www` → non-`www`), pretty URLs enabled, security headers (`X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`), and `X-Robots-Tag: noindex` applied on `deploy-preview` and `branch-deploy` contexts.
+- **Forms & Email Sync:** Netlify Forms (`sanctuary-intake`, `community-loop`, `sanctuary-newsletter`) submit inline via URL-encoded fetch and trigger `netlify/functions/submission-created.js` for priority triage, Brevo contact list sync (`FIRSTNAME`, `LASTNAME`, `SOURCE_FORM`), and automated welcome emails for `community-loop` and `sanctuary-newsletter`.
+- **Private Leadership Console:** `admin.html` is marked `noindex, nofollow` and separated from public pages.
