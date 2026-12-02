@@ -15,44 +15,203 @@
   const SCENES = [
     {
       index: 0,
-      tag: 'Scene 01 • Real Community Warmth',
+      chapter: 0,
+      durationMs: 7500,
+      tag: '01 • COMMUNITY — THE LIVING CIRCLE',
       title: 'Come As You Are, Together',
-      desc: 'Artists, families, youth, and elders sharing the room in substance-free warmth and belonging.'
+      desc: '“In a room full of strangers, I felt safer than I have in months. No pressure, no substances—just pure voice, breath, and neighborhood warmth.”',
+      attrib: '— Elena S., Orange County • Nov 15 Sanctuary Clubhouse (52 Neighbors)',
+      type: 'image'
     },
     {
       index: 1,
-      tag: 'Scene 02 • The Unhurried Stage',
-      title: 'Raw Voices, Zero Competition',
-      desc: 'An alcohol-free stage where poets, musicians, and first-timers are witnessed with care.'
+      chapter: 0,
+      durationMs: 8500,
+      tag: '01 • COMMUNITY — NOV 15 LIVE HEARTH CLIP',
+      title: 'Live Stone Hearth Rhythm',
+      desc: '“Drums, spoken word, and unhurried joy echoing before the stone hearth—zero alcohol, 100% human presence.”',
+      attrib: '— Live Gathering Clip • Nov 15 Sanctuary Clubhouse Open Mic',
+      type: 'video'
     },
     {
       index: 2,
-      tag: 'Scene 03 • Anchor-Word Keepsakes',
-      title: 'Intention Woven by Hand',
-      desc: 'Neighbors craft personal gemstone anchor bracelets to carry calm back into daily life.'
+      chapter: 1,
+      durationMs: 8500,
+      tag: '02 • EXPRESSION — ACOUSTIC OPEN MIC',
+      title: 'Raw Voices, Zero Competition',
+      desc: '“An unhurried microphone where poets, musicians, and first-timers are witnessed with care.”',
+      attrib: '— The Unplugged Playground • Substance-Free Stage',
+      type: 'image'
     },
     {
       index: 3,
-      tag: 'Scene 04 • Shared Hearth Circle',
+      chapter: 2,
+      durationMs: 8500,
+      tag: '03 • KEEPSAKE — INTENTION BRACELETS',
+      title: 'Intention Woven by Hand',
+      desc: '“The 60-second breathing orb stopped me in my tracks in the middle of a hectic art walk. It literally changed the tone of my entire weekend.”',
+      attrib: '— Marcus T., Santa Ana Resident • Nov 8 Artists Village Pause Booth (68 Neighbors)',
+      type: 'image'
+    },
+    {
+      index: 4,
+      chapter: 3,
+      durationMs: 8500,
+      tag: '04 • BELONGING — UNHURRIED CIRCLE',
       title: 'Because No One Should Heal Alone',
-      desc: 'Youth, elders, and local creators gathering in Santa Ana and across Orange County.'
+      desc: '“Come laugh, sing, share, listen, cry, create, or simply be—because no one in Orange County should heal alone.”',
+      attrib: '— Inner Sanctuary Wellness Foundation • Black-Founded 501(c)(3)',
+      type: 'image'
     }
   ];
 
+  const REEL_SUBTITLE_DELAY = prefersReducedMotion ? 40 : 600;
+  const REEL_STILLNESS_MS = prefersReducedMotion ? 250 : 2000;
+
   let activeScene = 0;
   let isPlaying = !prefersReducedMotion;
-  let reelTimer = null;
+  let reelRaf = null;
+  let reelLastTs = 0;
+  let reelElapsedMs = 0;
+  let reelSubtitleTimer = null;
+  let reelStillnessTimer = null;
+  let isReelStillness = false;
+  let isReelCurtain = false;
+  let reelAudioDucked = false;
+  let reelBaseVol = 0.65;
+
+  function syncReelScrubber() {
+    const meta = SCENES[activeScene] || SCENES[0];
+    const activeChapter = meta.chapter;
+
+    document.querySelectorAll('#reelScrubberSegments .reel-seg-btn').forEach((btn) => {
+      const ch = Number(btn.getAttribute('data-chapter'));
+      btn.classList.toggle('is-active', ch === activeChapter && !isReelCurtain && !isReelStillness);
+    });
+
+    for (let chIdx = 0; chIdx < 4; chIdx++) {
+      const fill = document.getElementById(`reelSegFill${chIdx}`);
+      if (!fill) continue;
+      let pct = 0;
+      if (isReelStillness || isReelCurtain || chIdx < activeChapter) {
+        pct = 100;
+      } else if (chIdx === activeChapter) {
+        const chScenes = SCENES.filter((s) => s.chapter === chIdx);
+        const totalMs = chScenes.reduce((sum, s) => sum + s.durationMs, 0) || 1;
+        let doneMs = 0;
+        for (let i = 0; i < SCENES.length; i++) {
+          if (SCENES[i].chapter === chIdx && i < activeScene) doneMs += SCENES[i].durationMs;
+        }
+        pct = Math.min(100, Math.max(0, ((doneMs + reelElapsedMs) / totalMs) * 100));
+      }
+      fill.style.width = `${pct.toFixed(1)}%`;
+    }
+  }
+
+  function updateReelSoundUI() {
+    const btn = document.getElementById('reelAudioBtn');
+    const ssPlaying = Boolean(window.soundscape && window.soundscape.isPlaying);
+    if (btn) {
+      btn.setAttribute('aria-pressed', ssPlaying ? 'true' : 'false');
+      btn.innerHTML = ssPlaying ? '<span>🔊</span><span>432Hz On</span>' : '<span>🔈</span><span>432Hz</span>';
+    }
+  }
+
+  function setInlineReelDucking(duck) {
+    const ss = window.soundscape;
+    if (!ss || !ss.isPlaying || !ss.activeAudio) return;
+    if (duck && !reelAudioDucked) {
+      reelBaseVol = Number(ss.volume) || 0.65;
+      reelAudioDucked = true;
+      if (typeof ss.rampVolume === 'function') {
+        ss.rampVolume(ss.activeAudio, Math.max(0.1, reelBaseVol * 0.7), 400);
+      } else {
+        ss.setVolume(Math.max(0.1, reelBaseVol * 0.7));
+      }
+    } else if (!duck && reelAudioDucked) {
+      reelAudioDucked = false;
+      if (typeof ss.rampVolume === 'function') {
+        ss.rampVolume(ss.activeAudio, reelBaseVol, 500);
+      } else {
+        ss.setVolume(reelBaseVol);
+      }
+    }
+  }
+
+  function triggerReelCurtainCall() {
+    isPlaying = false;
+    stopReelTimer();
+    const viewport = document.getElementById('cinemaReelViewport');
+    const reel = document.getElementById('sanctuary-cinema-reel');
+    const lower = document.getElementById('reelLowerThird');
+    const curtain = document.getElementById('reelCurtainCall');
+
+    if (lower) lower.classList.remove('is-subtitle-visible');
+    if (reel) {
+      reel.querySelectorAll('.cinema-reel-slide').forEach((sl) => {
+        sl.classList.remove('active');
+        sl.setAttribute('aria-hidden', 'true');
+        const vid = sl.querySelector('video');
+        if (vid) {
+          vid.pause();
+          vid.muted = true;
+        }
+      });
+    }
+    setInlineReelDucking(false);
+
+    isReelStillness = true;
+    isReelCurtain = false;
+    if (viewport) {
+      viewport.classList.add('is-stillness-active');
+      viewport.classList.remove('is-curtain-active');
+    }
+    if (curtain) curtain.setAttribute('aria-hidden', 'true');
+    updatePlayToggleUI();
+    syncReelScrubber();
+
+    if (reelStillnessTimer) clearTimeout(reelStillnessTimer);
+    reelStillnessTimer = setTimeout(() => {
+      isReelStillness = false;
+      isReelCurtain = true;
+      if (viewport) {
+        viewport.classList.remove('is-stillness-active');
+        viewport.classList.add('is-curtain-active');
+      }
+      if (curtain) curtain.setAttribute('aria-hidden', 'false');
+      syncReelScrubber();
+    }, REEL_STILLNESS_MS);
+  }
 
   function updateReelUI(nextIndex) {
     const reel = document.getElementById('sanctuary-cinema-reel');
     if (!reel) return;
 
+    if (nextIndex >= SCENES.length) {
+      triggerReelCurtainCall();
+      return;
+    }
+
+    isReelStillness = false;
+    isReelCurtain = false;
+    reelElapsedMs = 0;
+    if (reelStillnessTimer) {
+      clearTimeout(reelStillnessTimer);
+      reelStillnessTimer = null;
+    }
+
+    const viewport = document.getElementById('cinemaReelViewport');
+    const curtain = document.getElementById('reelCurtainCall');
+    if (viewport) viewport.classList.remove('is-stillness-active', 'is-curtain-active');
+    if (curtain) curtain.setAttribute('aria-hidden', 'true');
+
     const slides = reel.querySelectorAll('.cinema-reel-slide');
     const chapters = reel.querySelectorAll('.cinema-chapter-btn');
-    const progress = document.getElementById('cinemaReelProgress');
     const tagEl = document.getElementById('cinemaReelTag');
     const titleEl = document.getElementById('cinemaReelHeading');
     const descEl = document.getElementById('cinemaReelDesc');
+    const attribEl = document.getElementById('reelQuoteAttrib');
+    const lowerEl = document.getElementById('reelLowerThird');
 
     activeScene = ((nextIndex % SCENES.length) + SCENES.length) % SCENES.length;
     const meta = SCENES[activeScene];
@@ -61,7 +220,24 @@
       const active = idx === activeScene;
       slide.classList.toggle('active', active);
       slide.setAttribute('aria-hidden', active ? 'false' : 'true');
-      // Restart subtle Ken Burns animation cleanly on reveal
+      const vid = slide.querySelector('video');
+      if (vid) {
+        if (active) {
+          vid.currentTime = 0;
+          const soundActive = Boolean(window.soundscape && window.soundscape.isPlaying);
+          vid.muted = !soundActive;
+          vid.play().then(() => {
+            if (!vid.muted) setInlineReelDucking(true);
+          }).catch(() => {
+            vid.muted = true;
+            vid.play().catch(() => {});
+            setInlineReelDucking(false);
+          });
+        } else {
+          vid.pause();
+          vid.muted = true;
+        }
+      }
       if (active && !prefersReducedMotion) {
         const img = slide.querySelector('img');
         if (img) {
@@ -72,53 +248,85 @@
       }
     });
 
+    if (meta.type !== 'video') {
+      setInlineReelDucking(false);
+    }
+
     chapters.forEach((btn, idx) => {
-      const active = idx === activeScene;
+      const active = idx === meta.chapter;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
 
-    if (progress) {
-      progress.style.width = `${((activeScene + 1) / SCENES.length) * 100}%`;
+    if (lowerEl) lowerEl.classList.remove('is-subtitle-visible');
+    if (reelSubtitleTimer) {
+      clearTimeout(reelSubtitleTimer);
+      reelSubtitleTimer = null;
     }
     if (tagEl) tagEl.textContent = meta.tag;
     if (titleEl) titleEl.textContent = meta.title;
     if (descEl) descEl.textContent = meta.desc;
+    if (attribEl) attribEl.textContent = meta.attrib || '';
+
+    reelSubtitleTimer = setTimeout(() => {
+      if (lowerEl && !isReelStillness && !isReelCurtain) {
+        lowerEl.classList.add('is-subtitle-visible');
+      }
+    }, REEL_SUBTITLE_DELAY);
+
+    syncReelScrubber();
   }
 
   function updatePlayToggleUI() {
-    const btn = document.getElementById('cinemaReelPlayBtn');
+    const btn = document.getElementById('reelPlayBtn');
     if (!btn) return;
     btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
     btn.innerHTML = isPlaying
-      ? '<span>⏸</span><span>Pause Reel</span>'
-      : '<span>▶</span><span>Play Reel</span>';
+      ? '<span>⏸</span><span>Pause</span>'
+      : '<span>▶</span><span>Play</span>';
   }
 
   function stopReelTimer() {
-    if (reelTimer) {
-      clearInterval(reelTimer);
-      reelTimer = null;
+    if (reelRaf) {
+      window.cancelAnimationFrame(reelRaf);
+      reelRaf = null;
     }
+  }
+
+  function stepReelLoop(now) {
+    if (!isPlaying || prefersReducedMotion || isReelStillness || isReelCurtain) {
+      reelRaf = null;
+      return;
+    }
+    if (!reelLastTs) reelLastTs = now;
+    const dt = Math.min(120, Math.max(0, now - reelLastTs));
+    reelLastTs = now;
+    reelElapsedMs += dt;
+
+    const meta = SCENES[activeScene] || SCENES[0];
+    if (reelElapsedMs >= meta.durationMs) {
+      updateReelUI(activeScene + 1);
+      reelLastTs = performance.now();
+      if (isReelStillness || isReelCurtain) {
+        reelRaf = null;
+        return;
+      }
+    } else {
+      syncReelScrubber();
+    }
+    reelRaf = window.requestAnimationFrame(stepReelLoop);
   }
 
   function startReelTimer() {
     stopReelTimer();
-    if (!isPlaying || prefersReducedMotion) return;
-    reelTimer = setInterval(() => {
-      updateReelUI(activeScene + 1);
-    }, REEL_INTERVAL_MS);
+    if (!isPlaying || prefersReducedMotion || isReelStillness || isReelCurtain) return;
+    reelLastTs = performance.now();
+    reelRaf = window.requestAnimationFrame(stepReelLoop);
   }
 
   function initReel() {
     const reel = document.getElementById('sanctuary-cinema-reel');
     if (!reel) return;
-
-    const viewport = reel.querySelector('.cinema-reel-viewport');
-    if (viewport) {
-      viewport.addEventListener('mouseenter', stopReelTimer);
-      viewport.addEventListener('mouseleave', startReelTimer);
-    }
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopReelTimer();
@@ -127,6 +335,7 @@
 
     updateReelUI(0);
     updatePlayToggleUI();
+    updateReelSoundUI();
     startReelTimer();
   }
 
@@ -212,19 +421,52 @@
       updateReelUI(idx);
       if (isPlaying) startReelTimer();
     },
+    goToChapter: function (chIdx) {
+      const targetIdx = SCENES.findIndex((s) => s.chapter === Number(chIdx));
+      if (targetIdx < 0) return;
+      isPlaying = true;
+      updatePlayToggleUI();
+      updateReelUI(targetIdx);
+      startReelTimer();
+    },
     nextScene: function () {
       updateReelUI(activeScene + 1);
       if (isPlaying) startReelTimer();
     },
     prevScene: function () {
-      updateReelUI(activeScene - 1);
+      updateReelUI(Math.max(0, activeScene - 1));
       if (isPlaying) startReelTimer();
     },
     togglePlay: function () {
+      if (isReelCurtain) {
+        window.sanctuaryCinema.replayInlineReel();
+        return;
+      }
       isPlaying = !isPlaying;
       updatePlayToggleUI();
       if (isPlaying) startReelTimer();
       else stopReelTimer();
+    },
+    replayInlineReel: function () {
+      isPlaying = true;
+      updatePlayToggleUI();
+      updateReelUI(0);
+      startReelTimer();
+    },
+    toggleReelSound: function () {
+      if (window.soundscape) {
+        window.soundscape.toggle();
+        reelAudioDucked = false;
+        updateReelSoundUI();
+        const activeSlide = document.querySelector('#sanctuary-cinema-reel .cinema-reel-slide.active');
+        const vid = activeSlide ? activeSlide.querySelector('video') : null;
+        if (vid && window.soundscape.isPlaying) {
+          vid.muted = false;
+          setInlineReelDucking(true);
+        } else if (vid) {
+          vid.muted = true;
+        }
+      }
     }
   };
 
@@ -377,12 +619,74 @@
     let showTheaterSpotify = false;
     let cachedNotes = [];
 
-    // 4-Mode Backdrop & Visual Stage Engine ('living' DEFAULT | 'video' | 'slideshow' | 'nature')
+    // 4-Mode Backdrop & Unified Screening Engine ('screening' DEFAULT | 'living' | 'video' | 'nature')
     const SLIDE_INTERVAL_MS = 8500;
+    const SUBTITLE_DELAY_MS = prefersReducedMotion ? 40 : 600;
+    const CURTAIN_STILLNESS_MS = prefersReducedMotion ? 250 : 2000;
+    const IDLE_AUTOHIDE_MS = 3000;
+
+    const SCREENING_CHAPTERS = [
+      { id: 0, label: '01 Community', shortTitle: 'The Living Circle' },
+      { id: 1, label: '02 Expression', shortTitle: 'Acoustic Open Mic' },
+      { id: 2, label: '03 Keepsake', shortTitle: 'Intention Bracelets' },
+      { id: 3, label: '04 Belonging', shortTitle: 'Unhurried Circle' }
+    ];
+
+    const SCREENING_BEATS = [
+      {
+        chapter: 0,
+        type: 'image',
+        durationMs: 7500,
+        src: 'images/openmic/community-sanctuary-family.jpg',
+        eyebrow: '01 • COMMUNITY — THE LIVING CIRCLE',
+        quote: '“In a room full of strangers, I felt safer than I have in months. No pressure, no substances—just pure voice, breath, and neighborhood warmth.”',
+        attribution: '— Elena S., Orange County • Nov 15 Sanctuary Clubhouse (52 Neighbors)'
+      },
+      {
+        chapter: 0,
+        type: 'video',
+        durationMs: 8500,
+        poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+        webm: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
+        mp4: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
+        hasLiveAudio: true,
+        eyebrow: '01 • COMMUNITY — NOV 15 LIVE HEARTH CLIP',
+        quote: '“Drums, spoken word, and unhurried joy echoing before the stone hearth—zero alcohol, 100% human presence.”',
+        attribution: '— Live Gathering Film Clip • Nov 15 Sanctuary Clubhouse Open Mic'
+      },
+      {
+        chapter: 1,
+        type: 'image',
+        durationMs: 8500,
+        src: 'images/video-frame-acoustic-stage.jpg',
+        eyebrow: '02 • EXPRESSION — ACOUSTIC OPEN MIC',
+        quote: '“An unhurried stage where poets, guitarists, and first-time voices are heard without competition or rush.”',
+        attribution: '— The Unplugged Playground • Substance-Free Creative Sanctuary'
+      },
+      {
+        chapter: 2,
+        type: 'image',
+        durationMs: 8500,
+        src: 'images/video-frame-bead-weaver.jpg',
+        eyebrow: '03 • KEEPSAKE — INTENTION BRACELETS',
+        quote: '“The 60-second breathing orb stopped me in my tracks in the middle of a hectic art walk. It literally changed the tone of my entire weekend.”',
+        attribution: '— Marcus T., Santa Ana Resident • Nov 8 Artists Village Pause Booth (68 Neighbors)'
+      },
+      {
+        chapter: 3,
+        type: 'image',
+        durationMs: 8500,
+        src: 'images/video-frame-unhurried-circle.jpg',
+        eyebrow: '04 • BELONGING — UNHURRIED CIRCLE',
+        quote: '“Come laugh, sing, share, listen, cry, create, or simply be—because no one in Orange County should have to heal alone.”',
+        attribution: '— Inner Sanctuary Wellness Foundation • Black-Founded 501(c)(3)'
+      }
+    ];
+
     const BACKDROP_MODES = [
+      { key: 'screening', label: '🎬 4-Chapter Doc' },
       { key: 'living', label: '✨ Living Sky' },
-      { key: 'video', label: '🎬 Motion Video' },
-      { key: 'slideshow', label: '📸 Story Slides' },
+      { key: 'video', label: '🎥 Hearth Reel' },
       { key: 'nature', label: '🏔️ 8K Horizons' }
     ];
 
@@ -447,15 +751,323 @@
       ]
     };
 
-    let backdropMode = 'living'; // Preserve original Living Sky atmosphere by default
+    let backdropMode = 'living'; // Preserve beloved Living Sky & Medallion Theater Mode by default
     let currentSlideIdx = 0;
     let isSlideshowPlaying = !prefersReducedMotion;
     let slideTimer = null;
     let stageDrawerOpen = false;
     let mountedPlaylistKey = null;
 
+    // Documentary Screening Timeline & Soundstage Ducking State
+    let docBeatIdx = 0;
+    let docElapsedMs = 0;
+    let docLastTickTs = 0;
+    let docRaf = null;
+    let isDocPlaying = true;
+    let isDocMuted = false;
+    let isCurtainStillness = false;
+    let isCurtainVisible = false;
+    let subtitleRevealTimer = null;
+    let curtainStillnessTimer = null;
+    let volumeRampRaf = null;
+    const activeSpeechSources = new Set();
+    const preTheaterAudio = { wasPlaying: false, volume: 0.7, activeTarget: 0.56 };
+
     function getActivePlaylist() {
+      if (backdropMode === 'screening') return SCREENING_BEATS;
       return BACKDROP_PLAYLISTS[backdropMode] || [];
+    }
+
+    function rampSoundscapeVolume(targetVol, durationMs = 400, onDone) {
+      if (volumeRampRaf) {
+        window.cancelAnimationFrame(volumeRampRaf);
+        volumeRampRaf = null;
+      }
+      const ss = window.soundscape;
+      const clamped = Math.max(0, Math.min(1, Number(targetVol) || 0));
+      if (!ss || !ss.activeAudio) {
+        if (ss && typeof ss.setVolume === 'function') ss.setVolume(clamped);
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+      const audio = ss.activeAudio;
+      const startVol = Number(audio.volume) || 0;
+      if (Math.abs(clamped - startVol) < 0.01 || durationMs <= 0) {
+        audio.volume = clamped;
+        ss.volume = clamped;
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+      const startTs = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - startTs) / durationMs);
+        const eased = 1 - Math.pow(1 - t, 2);
+        const next = Math.max(0, Math.min(1, startVol + (clamped - startVol) * eased));
+        audio.volume = next;
+        ss.volume = next;
+        if (t < 1) {
+          volumeRampRaf = window.requestAnimationFrame(step);
+        } else {
+          volumeRampRaf = null;
+          if (typeof onDone === 'function') onDone();
+        }
+      };
+      volumeRampRaf = window.requestAnimationFrame(step);
+    }
+
+    function applyTheaterAudioLevel(durationMs = 400) {
+      const ss = window.soundscape;
+      if (!ss) return;
+      if (isDocMuted) {
+        rampSoundscapeVolume(0, durationMs);
+        return;
+      }
+      const base = preTheaterAudio.activeTarget;
+      const target = activeSpeechSources.size > 0 ? Math.max(0.08, base * 0.7) : base;
+      rampSoundscapeVolume(target, durationMs);
+    }
+
+    function setSpeechDucking(sourceKey, isDucking, durationMs = 400) {
+      if (!sourceKey) return;
+      if (isDucking) activeSpeechSources.add(sourceKey);
+      else activeSpeechSources.delete(sourceKey);
+      if (isTheater) applyTheaterAudioLevel(durationMs);
+    }
+
+    function clearScreeningTimers() {
+      if (docRaf) {
+        window.cancelAnimationFrame(docRaf);
+        docRaf = null;
+      }
+      if (subtitleRevealTimer) {
+        clearTimeout(subtitleRevealTimer);
+        subtitleRevealTimer = null;
+      }
+      if (curtainStillnessTimer) {
+        clearTimeout(curtainStillnessTimer);
+        curtainStillnessTimer = null;
+      }
+    }
+
+    function pauseAllScreeningVideos() {
+      document.querySelectorAll('#theaterBackdropSlides video').forEach((vid) => {
+        try {
+          vid.pause();
+          vid.muted = true;
+        } catch (_) {}
+      });
+      setSpeechDucking('video', false, 450);
+    }
+
+    function syncScreeningTransportUI() {
+      const playBtn = document.getElementById('theaterDocPlayBtn');
+      const muteBtn = document.getElementById('theaterDocMuteBtn');
+      const counterEl = document.getElementById('theaterChapterCounter');
+      const stageEl = document.getElementById('cinemaTheaterStage');
+      const curtainEl = document.getElementById('theaterCurtainCall');
+
+      const beat = SCREENING_BEATS[docBeatIdx] || SCREENING_BEATS[0];
+      const activeChapter = beat ? beat.chapter : 0;
+
+      if (stageEl) {
+        stageEl.classList.toggle('is-screening-mode', backdropMode === 'screening');
+        stageEl.classList.toggle('is-stillness-active', backdropMode === 'screening' && isCurtainStillness);
+        stageEl.classList.toggle('is-curtain-active', backdropMode === 'screening' && isCurtainVisible);
+      }
+      if (curtainEl) {
+        curtainEl.setAttribute('aria-hidden', backdropMode === 'screening' && isCurtainVisible ? 'false' : 'true');
+      }
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', isDocPlaying ? 'true' : 'false');
+        playBtn.classList.toggle('is-on', isDocPlaying);
+        playBtn.textContent = isDocPlaying ? '⏸ Pause' : '▶ Play';
+      }
+      if (muteBtn) {
+        muteBtn.setAttribute('aria-pressed', isDocMuted ? 'true' : 'false');
+        muteBtn.classList.toggle('is-on', !isDocMuted);
+        muteBtn.textContent = isDocMuted ? '🔇 Muted' : '🔊 432Hz On';
+      }
+      if (counterEl) {
+        counterEl.textContent = `0${activeChapter + 1} / 0${SCREENING_CHAPTERS.length}`;
+      }
+
+      document.querySelectorAll('.theater-seg-btn').forEach((btn) => {
+        const segIdx = Number(btn.getAttribute('data-chapter-idx'));
+        const isCurrent = segIdx === activeChapter && !isCurtainVisible && !isCurtainStillness;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+
+      SCREENING_CHAPTERS.forEach((_, chIdx) => {
+        const fill = document.getElementById(`theaterSegFill${chIdx}`);
+        if (!fill) return;
+        let pct = 0;
+        if (isCurtainVisible || isCurtainStillness || chIdx < activeChapter) {
+          pct = 100;
+        } else if (chIdx === activeChapter) {
+          const chapterBeats = SCREENING_BEATS.filter((b) => b.chapter === chIdx);
+          const totalChapterMs = chapterBeats.reduce((sum, b) => sum + b.durationMs, 0) || 1;
+          let completedBeforeBeat = 0;
+          for (let i = 0; i < SCREENING_BEATS.length; i++) {
+            if (SCREENING_BEATS[i].chapter !== chIdx) continue;
+            if (i < docBeatIdx) completedBeforeBeat += SCREENING_BEATS[i].durationMs;
+          }
+          pct = Math.min(100, Math.max(0, ((completedBeforeBeat + docElapsedMs) / totalChapterMs) * 100));
+        }
+        fill.style.width = `${pct.toFixed(1)}%`;
+      });
+    }
+
+    function updateLowerThirdForBeat(beat) {
+      const box = document.getElementById('theaterLowerThird');
+      const chapterEl = document.getElementById('theaterLowerChapter');
+      const quoteEl = document.getElementById('theaterLowerQuote');
+      const attrEl = document.getElementById('theaterLowerAttribution');
+      if (!box || !beat) return;
+
+      box.classList.remove('is-subtitle-visible');
+      if (subtitleRevealTimer) {
+        clearTimeout(subtitleRevealTimer);
+        subtitleRevealTimer = null;
+      }
+
+      if (chapterEl) chapterEl.textContent = beat.eyebrow;
+      if (quoteEl) quoteEl.textContent = beat.quote;
+      if (attrEl) attrEl.textContent = beat.attribution;
+
+      subtitleRevealTimer = setTimeout(() => {
+        if (isTheater && backdropMode === 'screening' && !isCurtainStillness && !isCurtainVisible) {
+          box.classList.add('is-subtitle-visible');
+        }
+      }, SUBTITLE_DELAY_MS);
+    }
+
+    function triggerCurtainCallFinale() {
+      isDocPlaying = false;
+      if (docRaf) {
+        window.cancelAnimationFrame(docRaf);
+        docRaf = null;
+      }
+      pauseAllScreeningVideos();
+      isCurtainStillness = true;
+      isCurtainVisible = false;
+      const box = document.getElementById('theaterLowerThird');
+      if (box) box.classList.remove('is-subtitle-visible');
+
+      document.querySelectorAll('#theaterBackdropSlides .cinema-theater-slide').forEach((sl) => {
+        sl.classList.remove('active');
+        sl.setAttribute('aria-hidden', 'true');
+      });
+
+      syncScreeningTransportUI();
+      wakeDockIdleTimer();
+
+      if (curtainStillnessTimer) clearTimeout(curtainStillnessTimer);
+      curtainStillnessTimer = setTimeout(() => {
+        if (!isTheater || backdropMode !== 'screening') return;
+        isCurtainStillness = false;
+        isCurtainVisible = true;
+        syncScreeningTransportUI();
+        document.body.classList.remove('cinema-theater-idle');
+        if (idleTimer) clearTimeout(idleTimer);
+      }, CURTAIN_STILLNESS_MS);
+    }
+
+    function activateScreeningBeat(nextBeatIdx, resetElapsed = true) {
+      if (nextBeatIdx >= SCREENING_BEATS.length) {
+        triggerCurtainCallFinale();
+        return;
+      }
+
+      isCurtainStillness = false;
+      isCurtainVisible = false;
+      if (curtainStillnessTimer) {
+        clearTimeout(curtainStillnessTimer);
+        curtainStillnessTimer = null;
+      }
+
+      docBeatIdx = Math.max(0, Math.min(SCREENING_BEATS.length - 1, nextBeatIdx));
+      currentSlideIdx = docBeatIdx;
+      if (resetElapsed) docElapsedMs = 0;
+
+      const beat = SCREENING_BEATS[docBeatIdx];
+      const slides = document.querySelectorAll('#theaterBackdropSlides .cinema-theater-slide');
+      slides.forEach((slide, idx) => {
+        const active = idx === docBeatIdx;
+        slide.classList.toggle('active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        const vid = slide.querySelector('video');
+        if (vid) {
+          if (active) {
+            vid.currentTime = 0;
+            vid.muted = isDocMuted;
+            vid.volume = isDocMuted ? 0 : 0.85;
+            const playRes = vid.play();
+            if (playRes && typeof playRes.then === 'function') {
+              playRes.then(() => {
+                if (beat.hasLiveAudio && !isDocMuted) {
+                  setSpeechDucking('video', true, 400);
+                }
+              }).catch(() => {
+                vid.muted = true;
+                vid.play().catch(() => {});
+                setSpeechDucking('video', false, 450);
+              });
+            }
+          } else {
+            vid.pause();
+            vid.muted = true;
+          }
+        }
+        if (active && !prefersReducedMotion) {
+          const img = slide.querySelector('.theater-slide-img');
+          if (img) {
+            img.style.animation = 'none';
+            void img.offsetWidth;
+            img.style.animation = '';
+          }
+        }
+      });
+
+      if (beat.type !== 'video') {
+        // Swell 432Hz bed back smoothly on non-video crossfades
+        setSpeechDucking('video', false, 500);
+      }
+
+      updateLowerThirdForBeat(beat);
+      syncScreeningTransportUI();
+    }
+
+    function runScreeningLoop(now) {
+      if (!isTheater || backdropMode !== 'screening' || !isDocPlaying || isCurtainStillness || isCurtainVisible) {
+        docRaf = null;
+        return;
+      }
+      if (!docLastTickTs) docLastTickTs = now;
+      const dt = Math.min(120, Math.max(0, now - docLastTickTs));
+      docLastTickTs = now;
+      docElapsedMs += dt;
+
+      const beat = SCREENING_BEATS[docBeatIdx];
+      if (!beat || docElapsedMs >= beat.durationMs) {
+        activateScreeningBeat(docBeatIdx + 1, true);
+        docLastTickTs = performance.now();
+        if (isCurtainStillness || isCurtainVisible) {
+          docRaf = null;
+          return;
+        }
+      } else {
+        syncScreeningTransportUI();
+      }
+      docRaf = window.requestAnimationFrame(runScreeningLoop);
+    }
+
+    function startScreeningPlayback() {
+      if (docRaf) window.cancelAnimationFrame(docRaf);
+      docRaf = null;
+      if (!isTheater || backdropMode !== 'screening' || !isDocPlaying || isCurtainStillness || isCurtainVisible) return;
+      docLastTickTs = performance.now();
+      docRaf = window.requestAnimationFrame(runScreeningLoop);
     }
 
     function mountTheaterSlides(forceRebuild) {
@@ -475,13 +1087,15 @@
       const list = getActivePlaylist();
 
       if (mountedPlaylistKey !== backdropMode || forceRebuild) {
-        currentSlideIdx = ((currentSlideIdx % list.length) + list.length) % list.length;
+        const startIdx = backdropMode === 'screening' ? docBeatIdx : currentSlideIdx;
+        const safeIdx = ((startIdx % list.length) + list.length) % list.length;
+        if (backdropMode !== 'screening') currentSlideIdx = safeIdx;
         container.innerHTML = list.map((s, idx) => `
-          <div class="cinema-theater-slide${idx === currentSlideIdx ? ' active' : ''}" data-slide-idx="${idx}" aria-hidden="${idx === currentSlideIdx ? 'false' : 'true'}">
+          <div class="cinema-theater-slide${idx === safeIdx ? ' active' : ''}" data-slide-idx="${idx}" aria-hidden="${idx === safeIdx ? 'false' : 'true'}">
             ${
               s.type === 'video'
-                ? `<video class="theater-slide-video" autoplay muted loop playsinline poster="${s.poster}"><source src="${s.webm}" type="video/webm" /><source src="${s.mp4}" type="video/mp4" /></video>`
-                : `<img src="${s.src}" alt="${escapeHtml(s.title)}" class="theater-slide-img ken-burns-${(idx % 2) + 1}" loading="${idx === 0 ? 'eager' : 'lazy'}" />`
+                ? `<video class="theater-slide-video" ${backdropMode === 'screening' ? 'playsinline' : 'autoplay muted loop playsinline'} poster="${s.poster}"><source src="${s.webm}" type="video/webm" /><source src="${s.mp4}" type="video/mp4" /></video>`
+                : `<img src="${s.src}" alt="${escapeHtml(s.title || s.eyebrow || '')}" class="theater-slide-img ken-burns-${(idx % 2) + 1}" loading="${idx === 0 ? 'eager' : 'lazy'}" />`
             }
             <div class="theater-slide-overlay" aria-hidden="true"></div>
           </div>
@@ -489,7 +1103,11 @@
         mountedPlaylistKey = backdropMode;
       }
 
-      updateSlideUI();
+      if (backdropMode === 'screening') {
+        syncScreeningTransportUI();
+      } else {
+        updateSlideUI();
+      }
       renderStageDrawer();
     }
 
@@ -520,7 +1138,7 @@
         </div>
 
         ${
-          backdropMode !== 'living' && list.length
+          backdropMode !== 'living' && backdropMode !== 'screening' && list.length
             ? `
               <div class="theater-stage-transport">
                 <div class="theater-action-row">
@@ -821,12 +1439,12 @@
     function wakeDockIdleTimer() {
       document.body.classList.remove('cinema-theater-idle');
       if (idleTimer) clearTimeout(idleTimer);
-      if (!isTheater) return;
+      if (!isTheater || isCurtainVisible) return;
       idleTimer = setTimeout(() => {
-        if (isTheater && !document.body.classList.contains('cinema-theater-typing')) {
+        if (isTheater && !isCurtainVisible && !document.body.classList.contains('cinema-theater-typing')) {
           document.body.classList.add('cinema-theater-idle');
         }
-      }, 4500);
+      }, IDLE_AUTOHIDE_MS);
     }
 
     function syncElementCopy() {
@@ -871,10 +1489,19 @@
       document.body.classList.toggle('cinema-theater-stargaze', isTheater && isStargaze);
       document.body.classList.toggle('cinema-theater-breathing', isTheater && breathRunning);
       const stage = document.getElementById('cinemaTheaterStage');
-      if (stage) stage.setAttribute('aria-hidden', isTheater ? 'false' : 'true');
+      if (stage) {
+        stage.setAttribute('aria-hidden', isTheater ? 'false' : 'true');
+        stage.classList.toggle('is-screening-mode', backdropMode === 'screening');
+        if (backdropMode !== 'screening') {
+          stage.classList.remove('is-stillness-active', 'is-curtain-active');
+        }
+      }
 
       const toggleBtn = document.getElementById('cinemaTheaterToggleBtn');
       if (toggleBtn) toggleBtn.setAttribute('aria-pressed', isTheater ? 'true' : 'false');
+
+      const dockQuickTheater = document.getElementById('dockTheaterQuickBtn');
+      if (dockQuickTheater) dockQuickTheater.setAttribute('aria-pressed', isTheater ? 'true' : 'false');
 
       const stargazeBtn = document.getElementById('theaterStargazeBtn');
       if (stargazeBtn) {
@@ -905,13 +1532,21 @@
       const activeKey = getActiveElementKey();
       const modeMeta = BACKDROP_MODES.find((m) => m.key === backdropMode);
       if (hudText) {
-        const elLabel = (ELEMENT_LORE[activeKey] || ELEMENT_LORE.fire).badge.split('•')[0].trim();
-        hudText.textContent = `${elLabel} • ${(modeMeta ? modeMeta.label.replace(/^[^A-Za-z]+/, '') : 'Living Sky').toUpperCase()}`;
+        if (backdropMode === 'screening') {
+          hudText.textContent = 'FOUR ROOMS OF STILLNESS & VOICE';
+        } else {
+          const elLabel = (ELEMENT_LORE[activeKey] || ELEMENT_LORE.fire).badge.split('•')[0].trim();
+          hudText.textContent = `${elLabel} • ${(modeMeta ? modeMeta.label.replace(/^[^A-Za-z]+/, '') : 'Living Sky').toUpperCase()}`;
+        }
       }
 
       syncElementCopy();
       syncDockPopupButtons();
-      updateSlideUI();
+      if (backdropMode === 'screening') {
+        syncScreeningTransportUI();
+      } else {
+        updateSlideUI();
+      }
     };
 
     // Ambient Element-Reactive Theater Particles
@@ -1943,32 +2578,84 @@
       syncTheaterUI();
     };
 
-    window.sanctuaryCinema.toggleTheater = function (forceState) {
-      isTheater = typeof forceState === 'boolean' ? forceState : !isTheater;
+    window.sanctuaryCinema.toggleTheater = function (forceState, opts) {
+      const nextState = typeof forceState === 'boolean' ? forceState : !isTheater;
+      if (nextState === isTheater && !(opts && opts.replay)) return;
+      isTheater = nextState;
       const isMobileViewport = window.innerWidth <= 768;
+
       if (!isTheater) {
         isStargaze = false;
         stopBreathTimer();
         stopParticleLoop();
         stopSlideTimer();
+        clearScreeningTimers();
+        pauseAllScreeningVideos();
+        isCurtainStillness = false;
+        isCurtainVisible = false;
+        activeSpeechSources.clear();
+        if (idleTimer) {
+          clearTimeout(idleTimer);
+          idleTimer = null;
+        }
         if (window.sanctuaryCinema.toggleStageDrawer) window.sanctuaryCinema.toggleStageDrawer(false);
+        document.documentElement.classList.remove('cinema-theater-scroll-lock');
         document.body.classList.remove('cinema-theater-idle', 'cinema-theater-typing', 'cinema-theater-has-popup', 'cinema-theater-stage-drawer-open', 'cinema-theater-breathing');
+        if (isPlaying && !isReelStillness && !isReelCurtain) startReelTimer();
+
+        // Restore 432Hz Soundscape cleanly to pre-theater level
+        if (window.soundscape) {
+          if (preTheaterAudio.wasPlaying) {
+            rampSoundscapeVolume(preTheaterAudio.volume, 500);
+          } else if (window.soundscape.isPlaying) {
+            rampSoundscapeVolume(0, 450, () => {
+              if (!isTheater && window.soundscape && !preTheaterAudio.wasPlaying && window.soundscape.isPlaying) {
+                window.soundscape.stop();
+                window.soundscape.setVolume(preTheaterAudio.volume);
+              }
+            });
+          } else {
+            window.soundscape.setVolume(preTheaterAudio.volume);
+          }
+        }
       } else {
+        stopReelTimer();
+        document.documentElement.classList.add('cinema-theater-scroll-lock');
+        backdropMode = (opts && opts.mode) || 'living';
+        docBeatIdx = 0;
+        docElapsedMs = 0;
+        isDocPlaying = true;
+        isDocMuted = false;
+        isCurtainStillness = false;
+        isCurtainVisible = false;
+        activeSpeechSources.clear();
+
+        if (window.soundscape) {
+          preTheaterAudio.wasPlaying = Boolean(window.soundscape.isPlaying);
+          preTheaterAudio.volume = Number(window.soundscape.volume ?? 0.7);
+          preTheaterAudio.activeTarget = Math.max(0.5, Math.min(0.75, preTheaterAudio.volume || 0.58));
+          try {
+            if (!window.soundscape.isPlaying) {
+              window.soundscape.setVolume(0.05);
+              window.soundscape.start();
+            }
+            rampSoundscapeVolume(preTheaterAudio.activeTarget, 600);
+          } catch (_) {}
+        }
+
         ambientCycleStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
-        mountTheaterSlides();
+        mountTheaterSlides(true);
         startParticleLoop();
-        startSlideTimer();
+        if (backdropMode === 'screening') {
+          activateScreeningBeat(0, true);
+          startScreeningPlayback();
+        } else {
+          startSlideTimer();
+        }
         wakeDockIdleTimer();
       }
 
       syncTheaterUI();
-
-      if (isTheater && window.soundscape && !window.soundscape.isPlaying) {
-        try {
-          window.soundscape.start();
-          setTimeout(syncTheaterUI, 90);
-        } catch (_) {}
-      }
 
       if (!isMobileViewport && isTheater && document.documentElement.requestFullscreen && !document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
@@ -1978,18 +2665,94 @@
     };
 
     window.sanctuaryCinema.setBackdropMode = function (mode) {
-      if (!['living', 'video', 'slideshow', 'nature'].includes(mode)) return;
+      if (!['screening', 'living', 'video', 'nature'].includes(mode)) return;
       backdropMode = mode;
+      clearScreeningTimers();
+      pauseAllScreeningVideos();
+      isCurtainStillness = false;
+      isCurtainVisible = false;
       currentSlideIdx = 0;
       mountTheaterSlides(true);
       if (mode === 'living') {
         stopSlideTimer();
+      } else if (mode === 'screening') {
+        stopSlideTimer();
+        isDocPlaying = true;
+        activateScreeningBeat(0, true);
+        startScreeningPlayback();
       } else {
         startSlideTimer();
       }
       syncTheaterUI();
       wakeDockIdleTimer();
     };
+
+    window.sanctuaryCinema.jumpToChapter = function (chapterIdx) {
+      if (!isTheater || backdropMode !== 'screening') return;
+      const beatIndex = SCREENING_BEATS.findIndex((b) => b.chapter === Number(chapterIdx));
+      if (beatIndex < 0) return;
+      isDocPlaying = true;
+      activateScreeningBeat(beatIndex, true);
+      startScreeningPlayback();
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.toggleDocPlay = function () {
+      if (!isTheater || backdropMode !== 'screening') return;
+      if (isCurtainVisible) {
+        window.sanctuaryCinema.replayScreening();
+        return;
+      }
+      isDocPlaying = !isDocPlaying;
+      const activeSlide = document.querySelector('#theaterBackdropSlides .cinema-theater-slide.active');
+      const vid = activeSlide ? activeSlide.querySelector('video') : null;
+      if (vid) {
+        if (isDocPlaying) vid.play().catch(() => {});
+        else vid.pause();
+      }
+      if (isDocPlaying) {
+        startScreeningPlayback();
+      } else if (docRaf) {
+        window.cancelAnimationFrame(docRaf);
+        docRaf = null;
+      }
+      syncScreeningTransportUI();
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.toggleDocMute = function () {
+      isDocMuted = !isDocMuted;
+      const activeSlide = document.querySelector('#theaterBackdropSlides .cinema-theater-slide.active');
+      const vid = activeSlide ? activeSlide.querySelector('video') : null;
+      if (vid) {
+        vid.muted = isDocMuted;
+        vid.volume = isDocMuted ? 0 : 0.85;
+      }
+      applyTheaterAudioLevel(350);
+      syncScreeningTransportUI();
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.replayScreening = function () {
+      clearScreeningTimers();
+      isCurtainStillness = false;
+      isCurtainVisible = false;
+      backdropMode = 'screening';
+      isDocPlaying = true;
+      activateScreeningBeat(0, true);
+      startScreeningPlayback();
+      syncTheaterUI();
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.openCurtainSeed = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (typeof window.openZeffyModal === 'function') {
+        window.openZeffyModal(e);
+      }
+    };
+
+    window.sanctuaryCinema.setSpeechDucking = setSpeechDucking;
 
     window.sanctuaryCinema.stepSlide = function (delta) {
       const list = getActivePlaylist();
@@ -2046,11 +2809,20 @@
       }
     };
 
-    // Track pointer activity & input focus inside Theater stage
+    // Track pointer/mouse/touch activity & input focus inside Theater stage
     const stageEl = document.getElementById('cinemaTheaterStage');
     if (stageEl) {
+      stageEl.addEventListener('wheel', (e) => {
+        if (!isTheater) return;
+        if (e.target && e.target.closest && e.target.closest('.theater-stage-drawer, .theater-pop-window, .theater-curtain-call')) {
+          return;
+        }
+        e.preventDefault();
+      }, { passive: false });
+      stageEl.addEventListener('mousemove', wakeDockIdleTimer, { passive: true });
       stageEl.addEventListener('pointermove', wakeDockIdleTimer, { passive: true });
       stageEl.addEventListener('pointerdown', wakeDockIdleTimer, { passive: true });
+      stageEl.addEventListener('touchstart', wakeDockIdleTimer, { passive: true });
       stageEl.addEventListener('focusin', (e) => {
         if (/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) {
           document.body.classList.add('cinema-theater-typing');
@@ -2110,6 +2882,22 @@
       } else if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) {
         if (document.getElementById('cinemaTheaterStage')) {
           window.sanctuaryCinema.toggleTheater();
+        }
+      } else if (isTheater && backdropMode === 'screening') {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const curCh = (SCREENING_BEATS[docBeatIdx] && SCREENING_BEATS[docBeatIdx].chapter) || 0;
+          window.sanctuaryCinema.jumpToChapter(Math.min(SCREENING_CHAPTERS.length - 1, curCh + 1));
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const curCh = (SCREENING_BEATS[docBeatIdx] && SCREENING_BEATS[docBeatIdx].chapter) || 0;
+          window.sanctuaryCinema.jumpToChapter(Math.max(0, curCh - 1));
+        } else if (e.key === ' ' || e.code === 'Space') {
+          e.preventDefault();
+          window.sanctuaryCinema.toggleDocPlay();
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          window.sanctuaryCinema.toggleDocMute();
         }
       } else if (isTheater && backdropMode !== 'living') {
         if (e.key === 'ArrowRight') {
@@ -2375,6 +3163,7 @@
     function updateUI() {
       const btn = document.getElementById('voiceGroundingToggleBtn');
       const status = document.getElementById('voiceGroundingStatus');
+      const theaterVoiceBtn = document.getElementById('theaterDocVoiceBtn');
       const dots = document.querySelectorAll('#voicePhaseDots .voice-phase-dot');
 
       if (btn) {
@@ -2383,6 +3172,12 @@
         btn.innerHTML = isPlaying
           ? '<span>⏹</span><span>Stop Voice</span>'
           : '<span>🎙️</span><span>20s Voice Grounding</span>';
+      }
+
+      if (theaterVoiceBtn) {
+        theaterVoiceBtn.classList.toggle('is-on', isPlaying);
+        theaterVoiceBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+        theaterVoiceBtn.textContent = isPlaying ? '⏹ Stop Voice' : '🎙️ Voice Reset';
       }
 
       if (status) {
@@ -2410,7 +3205,9 @@
       if (window.sanctuaryBreathSync) {
         window.sanctuaryBreathSync.active = false;
       }
-      if (priorSoundscapeVol !== null && window.soundscape && window.soundscape.isPlaying) {
+      if (window.sanctuaryCinema && typeof window.sanctuaryCinema.setSpeechDucking === 'function' && document.body.classList.contains('cinema-theater-mode')) {
+        window.sanctuaryCinema.setSpeechDucking('voice', false, 500);
+      } else if (priorSoundscapeVol !== null && window.soundscape && window.soundscape.isPlaying) {
         window.soundscape.setVolume(priorSoundscapeVol);
       }
       priorSoundscapeVol = null;
@@ -2456,7 +3253,9 @@
         return;
       }
       isPlaying = true;
-      if (window.soundscape && window.soundscape.isPlaying) {
+      if (window.sanctuaryCinema && typeof window.sanctuaryCinema.setSpeechDucking === 'function' && document.body.classList.contains('cinema-theater-mode')) {
+        window.sanctuaryCinema.setSpeechDucking('voice', true, 400);
+      } else if (window.soundscape && window.soundscape.isPlaying) {
         priorSoundscapeVol = window.soundscape.volume;
         window.soundscape.setVolume(Math.max(0.12, priorSoundscapeVol * 0.45));
       }

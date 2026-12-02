@@ -14735,19 +14735,51 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 }
 
 .dock-pill-audio,
+.dock-pill-theater,
 .dock-pill-expand {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   border: none;
   border-radius: 999px;
   background: transparent;
   color: #FFFDF7;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   padding: 7px 11px;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.dock-pill-theater {
+  background: rgba(197, 154, 63, 0.22);
+  border: 1px solid rgba(250, 210, 119, 0.45);
+  color: #FCE6A2;
+  padding: 6px 11px;
+}
+
+.dock-pill-theater:hover {
+  background: rgba(197, 154, 63, 0.36);
+  border-color: #FCE6A2;
+  color: #FFFFFF;
+}
+
+.cinema-reel-theater-btn {
+  background: rgba(197, 154, 63, 0.24) !important;
+  border-color: rgba(245, 215, 127, 0.65) !important;
+  color: #FCE6A2 !important;
+}
+
+.cinema-reel-theater-btn:hover {
+  background: linear-gradient(135deg, #C59A3F 0%, #9E741E 100%) !important;
+  color: #FFFFFF !important;
+}
+
+body.cinema-theater-mode .atmosphere-dock {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.6s ease;
 }
 
 .dock-pill-audio {

@@ -322,7 +322,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=7.5">
+  <link rel="stylesheet" href="styles.css?v=7.6">
   <!-- Modular Living Architecture Stylesheets -->
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0">
@@ -331,7 +331,7 @@
   <link rel="stylesheet" href="styles/modules/donor-spinwheel.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/community-popup.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=2.9">
+  <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.3">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=2.0">
 </head>
 <body data-element="fire">
@@ -865,67 +865,108 @@
           <div>
             <div class="cinema-reel-eyebrow">
               <span class="cinema-reel-live-dot" aria-hidden="true"></span>
-              <span>Step Inside the Atmosphere • Documentary Reel</span>
+              <span>Four Rooms of Stillness &amp; Voice • Documentary Reel</span>
             </div>
             <h3 class="cinema-reel-title" style="font-size: 1.35rem; margin: 2px 0 0;">Atmosphere &amp; Gathering Highlights</h3>
           </div>
           <div class="cinema-reel-controls">
-            <button type="button" class="cinema-reel-play-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.prevScene()" aria-label="Previous scene">‹ Prev</button>
-            <button type="button" id="cinemaReelPlayBtn" class="cinema-reel-play-btn" aria-pressed="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.togglePlay()">
-              <span>⏸</span><span>Pause Reel</span>
+            <button type="button" id="reelPlayBtn" class="cinema-reel-play-btn" aria-pressed="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.togglePlay()">
+              <span>⏸</span><span>Pause</span>
             </button>
-            <button type="button" class="cinema-reel-play-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.nextScene()" aria-label="Next scene">Next ›</button>
+            <button type="button" id="reelAudioBtn" class="cinema-reel-play-btn" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleReelSound()" title="Play / Mute 432Hz Soundscape with Auto-Ducking">
+              <span>🔈</span><span>432Hz</span>
+            </button>
+            <button type="button" id="reelTheaterLaunchBtn" class="cinema-reel-play-btn cinema-reel-theater-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(true, { mode: 'screening' })" aria-label="Watch 4-chapter documentary in fullscreen Screening Theater">🎬 Screening Theater</button>
           </div>
         </div>
 
-        <div class="cinema-reel-viewport">
-          <figure class="cinema-reel-slide active" aria-hidden="false">
+        <div class="cinema-reel-viewport" id="cinemaReelViewport">
+          <figure class="cinema-reel-slide active" data-chapter="0" aria-hidden="false">
             <img src="images/openmic/community-sanctuary-family.jpg" alt="Real gathering photograph of Inner Sanctuary community members smiling together" width="1024" height="595" style="object-position: center 22%;" />
           </figure>
-          <figure class="cinema-reel-slide" aria-hidden="true">
+          <figure class="cinema-reel-slide" data-chapter="0" aria-hidden="true">
+            <video class="cinema-reel-video" muted playsinline preload="metadata" poster="images/openmic/openmic-nov15-stone-hearth-celebration.gif">
+              <source src="images/openmic/openmic-nov15-stone-hearth-celebration.webm" type="video/webm" />
+              <source src="images/openmic/openmic-nov15-stone-hearth-celebration.mp4" type="video/mp4" />
+            </video>
+          </figure>
+          <figure class="cinema-reel-slide" data-chapter="1" aria-hidden="true">
             <img src="images/video-frame-acoustic-stage.jpg" alt="Conceptual visual of intimate acoustic open mic stage bathed in warm light" width="1376" height="768" loading="lazy" />
           </figure>
-          <figure class="cinema-reel-slide" aria-hidden="true">
+          <figure class="cinema-reel-slide" data-chapter="2" aria-hidden="true">
             <img src="images/video-frame-bead-weaver.jpg" alt="Conceptual visual of handcrafted intention bracelet weaving station" width="1376" height="768" loading="lazy" />
           </figure>
-          <figure class="cinema-reel-slide" aria-hidden="true">
+          <figure class="cinema-reel-slide" data-chapter="3" aria-hidden="true">
             <img src="images/video-frame-unhurried-circle.jpg" alt="Conceptual visual of an unhurried community healing circle" width="1376" height="768" loading="lazy" />
           </figure>
 
-          <div class="cinema-reel-scrim" aria-hidden="true"></div>
+          <div class="cinema-reel-scrim reel-hearth-vignette" aria-hidden="true"></div>
+          <div class="reel-film-grain" aria-hidden="true"></div>
 
-          <div class="cinema-reel-caption-overlay">
+          <!-- Subtitle-Style Lower-Third Story Beat (fades in 600ms after scene lands) -->
+          <div id="reelLowerThird" class="reel-lower-third is-subtitle-visible" aria-live="polite">
             <div>
-              <span class="cinema-reel-scene-tag" id="cinemaReelTag">📸 Real Gathering Photo • Scene 01</span>
+              <span class="cinema-reel-scene-tag" id="cinemaReelTag">01 • COMMUNITY — THE LIVING CIRCLE</span>
               <h4 class="cinema-reel-scene-heading" id="cinemaReelHeading">Come As You Are, Together</h4>
-              <p class="cinema-reel-scene-desc" id="cinemaReelDesc">Artists, families, youth, and elders sharing the room in substance-free warmth and belonging.</p>
+              <p class="cinema-reel-scene-desc" id="cinemaReelDesc">“In a room full of strangers, I felt safer than I have in months. No pressure, no substances—just pure voice, breath, and neighborhood warmth.”</p>
+              <div class="reel-quote-attrib" id="reelQuoteAttrib">— Elena S., Orange County • Nov 15 Sanctuary Clubhouse</div>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="community-hub.html" class="btn btn-gold" style="padding: 9px 16px; font-size: 0.78rem; text-decoration: none;">✨ Enter Community Hub ↗</a>
-              <button type="button" onclick="openPauseModal(event)" class="cinema-reel-play-btn" style="padding: 9px 14px;">🍃 60s Pause</button>
+              <a href="community-hub.html" class="btn btn-gold" style="padding: 8px 14px; font-size: 0.76rem; text-decoration: none;">✨ Community Hub ↗</a>
+              <button type="button" onclick="openPauseModal(event)" class="cinema-reel-play-btn" style="padding: 8px 12px;">🍃 60s Pause</button>
+            </div>
+          </div>
+
+          <!-- Inline Curtain Call Finale (No Hard Loop — revealed after 2s warm amber stillness at Ch 04 end) -->
+          <div id="reelCurtainCall" class="reel-curtain-call" aria-hidden="true">
+            <div class="reel-curtain-inner">
+              <img src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Sacred Medallion" class="reel-curtain-emblem" onerror="this.src='emblem.jpg'" />
+              <div class="reel-curtain-kicker">Pause. Breathe. Remember.</div>
+              <h4 class="reel-curtain-title">Step Into the Living Sanctuary</h4>
+              <div class="reel-curtain-ctas">
+                <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding: 9px 18px; font-size: 0.8rem; text-decoration: none;">🎟️ Step Into the Room (Dec 10) ↗</a>
+                <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openCurtainSeed(event)" class="cinema-reel-play-btn" style="padding: 9px 16px;">🌱 Plant a $1 Seed</button>
+              </div>
+              <div class="reel-curtain-links">
+                <button type="button" class="reel-curtain-replay" onclick="window.sanctuaryCinema && window.sanctuaryCinema.replayInlineReel()">↺ Replay Screening</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="reel-curtain-replay" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(true, { mode: 'screening' })">⛶ Watch Fullscreen</button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="cinema-reel-progress-track" aria-hidden="true">
-          <div class="cinema-reel-progress-fill" id="cinemaReelProgress"></div>
+        <!-- 4-Segment Whisper Scrubber Bar inside Movie Reel -->
+        <div class="reel-scrubber-segments" id="reelScrubberSegments" role="tablist" aria-label="Documentary Reel Progress">
+          <button type="button" class="reel-seg-btn is-active" data-chapter="0" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToChapter(0)" aria-label="Jump to Chapter 01 Community">
+            <span class="reel-seg-track"><span class="reel-seg-fill" id="reelSegFill0"></span></span>
+          </button>
+          <button type="button" class="reel-seg-btn" data-chapter="1" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToChapter(1)" aria-label="Jump to Chapter 02 Expression">
+            <span class="reel-seg-track"><span class="reel-seg-fill" id="reelSegFill1"></span></span>
+          </button>
+          <button type="button" class="reel-seg-btn" data-chapter="2" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToChapter(2)" aria-label="Jump to Chapter 03 Keepsake">
+            <span class="reel-seg-track"><span class="reel-seg-fill" id="reelSegFill2"></span></span>
+          </button>
+          <button type="button" class="reel-seg-btn" data-chapter="3" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToChapter(3)" aria-label="Jump to Chapter 04 Belonging">
+            <span class="reel-seg-track"><span class="reel-seg-fill" id="reelSegFill3"></span></span>
+          </button>
         </div>
 
         <div class="cinema-reel-chapters" role="tablist" aria-label="Documentary Reel Scenes">
-          <button type="button" class="cinema-chapter-btn active" role="tab" aria-selected="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToScene(0)">
-            <span class="cinema-chapter-num">01 • Real Photo</span>
+          <button type="button" class="cinema-chapter-btn active" role="tab" aria-selected="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToChapter(0)">
+            <span class="cinema-chapter-num">01 • Community</span>
             <span class="cinema-chapter-label">The Living Circle</span>
           </button>
-          <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToScene(1)">
-            <span class="cinema-chapter-num">02 • Concept Art</span>
-            <span class="cinema-chapter-label">Acoustic Stage</span>
+          <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToChapter(1)">
+            <span class="cinema-chapter-num">02 • Expression</span>
+            <span class="cinema-chapter-label">Acoustic Open Mic</span>
           </button>
-          <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToScene(2)">
-            <span class="cinema-chapter-num">03 • Concept Art</span>
-            <span class="cinema-chapter-label">Intention Keepsake</span>
+          <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToChapter(2)">
+            <span class="cinema-chapter-num">03 • Keepsake</span>
+            <span class="cinema-chapter-label">Intention Bracelets</span>
           </button>
-          <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToScene(3)">
-            <span class="cinema-chapter-num">04 • Concept Art</span>
+          <button type="button" class="cinema-chapter-btn" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.goToChapter(3)">
+            <span class="cinema-chapter-num">04 • Belonging</span>
             <span class="cinema-chapter-label">Unhurried Circle</span>
           </button>
         </div>
@@ -2412,7 +2453,7 @@
   <script src="js/modules/raffle-wheel.js?v=1.0"></script>
   <script src="js/modules/donor-spinwheel.js?v=1.0"></script>
   <script src="js/modules/community-popup.js?v=1.0"></script>
-  <script src="js/modules/sanctuary-cinema.js?v=3.1"></script>
+  <script src="js/modules/sanctuary-cinema.js?v=3.4"></script>
   <script src="js/modules/echo-spark.js?v=2.1"></script>
 
   <!-- Hidden Netlify Form Definition for Community Circle Newsletter Alerts -->
@@ -2534,6 +2575,10 @@
     <div id="atmosphereDockPill" class="atmosphere-dock-pill">
       <button type="button" id="dockAudioQuickBtn" class="dock-pill-audio" aria-pressed="false" title="Play / Pause Sanctuary Soundscape">
         <span id="dockAudioIcon">🔈</span>
+      </button>
+      <button type="button" id="dockTheaterQuickBtn" class="dock-pill-theater" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(true)" title="Screen 4-Chapter Documentary in Theater Mode (F)">
+        <span>🎬</span>
+        <span class="dock-theater-label">Theater</span>
       </button>
       <button type="button" id="atmosphereDockExpandBtn" class="dock-pill-expand" aria-expanded="false" aria-controls="atmosphereDockPopover" title="Open Atmosphere &amp; Audio Controls">
         <span id="dockLightingIcon">✨</span>
@@ -2935,26 +2980,66 @@
 
   <!-- ==================== FULLSCREEN SANCTUARY PROJECTOR / THEATER STAGE ==================== -->
   <div id="cinemaTheaterStage" class="cinema-theater-stage" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Sanctuary Theater Mode">
-    <!-- Optional Media Backdrop Stage (Video / Slideshow / 8K Nature; transparent in default Living Atmosphere mode) -->
+    <!-- Unified 2.39:1 Widescreen Cinema Letterbox Viewport -->
+    <div class="theater-letterbox-bar theater-letterbox-bar--top" aria-hidden="true"></div>
+    <div class="theater-letterbox-bar theater-letterbox-bar--bottom" aria-hidden="true"></div>
+
+    <!-- Optional Media Backdrop Stage (Hidden/Transparent in Default Living Sky Theater Mode) -->
     <div id="theaterBackdropSlides" class="cinema-theater-slides is-hidden-media" aria-hidden="true"></div>
+
+    <!-- Warm Amber Hearth Radial Vignette + 35mm SVG Film Grain Overlay -->
+    <div class="theater-hearth-vignette" aria-hidden="true"></div>
+    <div class="theater-film-grain" aria-hidden="true"></div>
     <canvas id="theaterAmbienceCanvas" class="cinema-theater-canvas" aria-hidden="true"></canvas>
 
-    <!-- Subtle Top Media Progress Sliver (visible in Video / Slideshow / 8K modes) -->
-    <div id="theaterSlideProgressBar" class="theater-slide-progress-bar is-hidden" aria-hidden="true">
-      <div id="theaterSlideProgressFill" class="theater-slide-progress-fill"></div>
-    </div>
-
-    <div class="cinema-theater-top-hud">
+    <!-- Minimal Top HUD (Reveals on pointer/touch activity, hides after 3s idle) -->
+    <div class="cinema-theater-top-hud theater-auto-hide-chrome">
       <div class="theater-hud-pill" id="theaterElementHudPill">
         <span class="theater-hud-dot" aria-hidden="true"></span>
-        <span id="theaterHudElementText">🔥 FIRE • LIVING ATMOSPHERE</span>
+        <span id="theaterHudElementText">🔥 FIRE • LIVING SKY</span>
       </div>
       <div class="theater-hud-actions">
         <button type="button" class="theater-hud-btn" id="theaterBowlBtn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.playBowl()" title="Ring warm 432Hz Singing Bowl">🔔 432Hz Bowl</button>
         <button type="button" class="theater-hud-btn" id="theaterStargazeBtn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleStargaze()" aria-pressed="false" title="Dim UI for pure stargaze view">👁️ Stargaze</button>
+        <button type="button" class="theater-hud-btn theater-exit-pill" id="theaterTopExitBtn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(false)" title="Exit Theater Mode (Esc)">✕ Exit</button>
       </div>
     </div>
 
+    <!-- Subtitle-Style Lower-Third Story Beat (Fades in 600ms after scene lands) -->
+    <div id="theaterLowerThird" class="theater-lower-third" aria-live="polite">
+      <div class="theater-lower-chapter" id="theaterLowerChapter">01 • COMMUNITY — THE LIVING CIRCLE</div>
+      <blockquote class="theater-lower-quote" id="theaterLowerQuote">"In a room full of strangers, I felt safer than I have in months. No pressure, no substances—just pure voice, breath, and neighborhood warmth."</blockquote>
+      <div class="theater-lower-attribution" id="theaterLowerAttribution">— Elena S. • Nov 15 Sanctuary Clubhouse</div>
+    </div>
+
+    <!-- Curtain Call Finale Stage (Revealed after 2s warm dark stillness at end of Chapter 04) -->
+    <div id="theaterCurtainCall" class="theater-curtain-call" aria-hidden="true">
+      <div class="theater-curtain-inner">
+        <div class="theater-medallion-wrap theater-curtain-medallion-wrap">
+          <div class="theater-breath-halo" aria-hidden="true"></div>
+          <img src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Sacred Medallion" class="cinema-theater-emblem" onerror="this.src='emblem.jpg'" />
+        </div>
+        <div class="cinema-theater-kicker">Pause. Breathe. Remember.</div>
+        <h2 class="cinema-theater-quote">Come Home to Yourself.</h2>
+        <p class="theater-curtain-sub">Four rooms of stillness and voice — now open in person across Santa Ana &amp; Orange County.</p>
+        <div class="theater-curtain-ctas">
+          <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-gold theater-curtain-cta-primary">
+            <span>🎟️ Step Into the Room</span>
+            <span class="theater-curtain-cta-note">Dec 10 Unplugged Playground RSVP ↗</span>
+          </a>
+          <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openCurtainSeed(event)" class="btn btn-outline theater-curtain-cta-secondary">
+            <span>🌱 Plant a $1 Seed</span>
+          </button>
+        </div>
+        <div class="theater-curtain-secondary-links">
+          <button type="button" class="theater-text-link" onclick="window.sanctuaryCinema && window.sanctuaryCinema.replayScreening()">↺ Replay Screening</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="theater-text-link" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(false)">Exit Theater</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Living Sky / Breath / Center Medallion Layer (Hidden during active Documentary Screening) -->
     <div class="cinema-theater-center" id="theaterCenterMedallion">
       <div class="theater-medallion-wrap" id="theaterMedallionWrap">
         <div class="theater-breath-halo" aria-hidden="true"></div>
@@ -2987,10 +3072,10 @@
       </div>
 
       <h2 class="cinema-theater-quote" id="theaterMainQuote">Come Home to Yourself.</h2>
-      <p class="cinema-theater-subline" id="theaterSubQuote">Use the glass capsule below to switch backdrops (Video, Slides, 8K Nature), breathe, or tune the room.</p>
+      <p class="cinema-theater-subline" id="theaterSubQuote">Select Screening or Living Sky from Stages to begin.</p>
     </div>
 
-    <!-- Discreet Bottom-Left Media Caption (visible in Video / Slideshow / 8K modes) -->
+    <!-- Discreet Bottom-Left Media Caption (visible in auxiliary Backdrop modes) -->
     <div id="theaterStoryCaption" class="theater-story-caption is-hidden" aria-live="polite">
       <span class="theater-caption-tag" id="theaterCaptionTag">Living Atmosphere</span>
       <span class="theater-caption-title" id="theaterCaptionTitle">Sanctuary Glow</span>
@@ -3002,9 +3087,42 @@
     <!-- Sleek Backdrop & Media Stage Selector Drawer -->
     <div id="theaterStageDrawer" class="theater-stage-drawer" role="dialog" aria-label="Backdrop & Media Stage Selector" aria-hidden="true" style="display: none;"></div>
 
-    <!-- Sculpted 5-Action Glass Director Capsule -->
+    <!-- Whisper-Thin 4-Segment Scrubber & Cinema Controls (Anchored on bottom letterbox bar) -->
+    <div id="theaterScreeningBar" class="theater-screening-bar theater-auto-hide-chrome" role="region" aria-label="Documentary Screening Controls">
+      <div class="theater-scrubber-segments" role="tablist" aria-label="Screening Chapters">
+        <button type="button" class="theater-seg-btn is-active" data-chapter-idx="0" role="tab" aria-selected="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.jumpToChapter(0)">
+          <span class="theater-seg-track"><span class="theater-seg-fill" id="theaterSegFill0"></span></span>
+          <span class="theater-seg-label">01 Community</span>
+        </button>
+        <button type="button" class="theater-seg-btn" data-chapter-idx="1" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.jumpToChapter(1)">
+          <span class="theater-seg-track"><span class="theater-seg-fill" id="theaterSegFill1"></span></span>
+          <span class="theater-seg-label">02 Expression</span>
+        </button>
+        <button type="button" class="theater-seg-btn" data-chapter-idx="2" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.jumpToChapter(2)">
+          <span class="theater-seg-track"><span class="theater-seg-fill" id="theaterSegFill2"></span></span>
+          <span class="theater-seg-label">03 Keepsake</span>
+        </button>
+        <button type="button" class="theater-seg-btn" data-chapter-idx="3" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.jumpToChapter(3)">
+          <span class="theater-seg-track"><span class="theater-seg-fill" id="theaterSegFill3"></span></span>
+          <span class="theater-seg-label">04 Belonging</span>
+        </button>
+      </div>
+      <div class="theater-transport-row">
+        <div class="theater-transport-left">
+          <button type="button" id="theaterDocPlayBtn" class="theater-whisper-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleDocPlay()" aria-pressed="true" title="Play / Pause Screening (Space)">⏸ Pause</button>
+          <button type="button" id="theaterDocMuteBtn" class="theater-whisper-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleDocMute()" aria-pressed="false" title="Mute / Unmute 432Hz Soundscape (M)">🔊 432Hz On</button>
+          <button type="button" id="theaterDocVoiceBtn" class="theater-whisper-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleVoiceGrounding()" aria-pressed="false" title="Play 20s Guided Voice Reset (Auto-ducks 432Hz bed)">🎙️ Voice Reset</button>
+        </div>
+        <div class="theater-transport-right">
+          <span class="theater-chapter-counter" id="theaterChapterCounter">01 / 04</span>
+          <button type="button" class="theater-whisper-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleStageDrawer()" title="More Sanctuary Backdrops &amp; Tools">✦ Tools</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auxiliary Studio Capsule (Shown when user switches to Living Sky / Studio mode) -->
     <div class="cinema-theater-dock" id="cinemaTheaterDock" role="toolbar" aria-label="Theater Sanctuary Controls">
-      <button type="button" class="cinema-theater-chip theater-chip-gold" id="theaterStageDrawerBtn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleStageDrawer()" aria-pressed="false" title="Switch Backdrop: Living Atmosphere, Video Reel, Story Slides, 8K Nature">🖼️ Backdrop</button>
+      <button type="button" class="cinema-theater-chip theater-chip-gold" id="theaterStageDrawerBtn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleStageDrawer()" aria-pressed="false" title="Switch Backdrop: Living Sky, 4-Chapter Doc, Video Reel, 8K Nature">🖼️ Backdrop</button>
       <button type="button" class="cinema-theater-chip theater-pop-trigger" data-theater-pop="ritual" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheaterPopup('ritual')" title="Switch Element &amp; Somatic Prompt">🎨 Element</button>
       <button type="button" id="theaterAudioBtn" class="cinema-theater-chip theater-pop-trigger" data-theater-pop="mixer" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheaterPopup('mixer')" title="Sound Desk, Volume &amp; Spotify">🎧 Sound</button>
       <button type="button" class="cinema-theater-chip theater-chip-breath" id="theaterBreathDockBtn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheaterBreath()" title="Start Guided Air Breathing Exercise">🌬️ Breathe</button>
