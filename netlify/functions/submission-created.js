@@ -92,28 +92,30 @@ exports.handler = async function (event) {
   console.log(JSON.stringify(summary));
 
   const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
-  if (brevoApiKey && email) {
-    try {
-      const nameParts = name ? name.split(/\s+/) : [];
-      const firstName = nameParts[0] || '';
-      const lastName = nameParts.slice(1).join(' ');
-      const parsedListId = Number.parseInt((process.env.BREVO_LIST_ID || '').trim(), 10);
+  const isWelcomeForm = formName === 'community-loop' || formName === 'sanctuary-newsletter';
+  const isTrackedBrevoForm = isWelcomeForm || formName === 'sanctuary-intake';
 
+  if (brevoApiKey && email && isTrackedBrevoForm) {
+    const nameParts = name ? name.split(/\s+/) : [];
+    const firstName = nameParts[0] || '';
+    const lastName = nameParts.slice(1).join(' ');
+    const listId = Number(process.env.BREVO_LIST_ID) || 2;
+
+    // 1. Upsert contact into Brevo
+    try {
       const brevoPayload = {
         email,
         attributes: {
           FIRSTNAME: firstName,
           LASTNAME: lastName,
+          SOURCE_FORM: formName,
           ROLE: role,
           PRIORITY_TIER: priorityTier,
-          FORM_NAME: formName,
           CONTACT_INFO: contactInfo
         },
+        listIds: [listId],
         updateEnabled: true
       };
-      if (Number.isInteger(parsedListId) && parsedListId > 0) {
-        brevoPayload.listIds = [parsedListId];
-      }
 
       const brevoRes = await fetch('https://api.brevo.com/v3/contacts', {
         method: 'POST',
@@ -127,12 +129,66 @@ exports.handler = async function (event) {
 
       if (!brevoRes.ok) {
         const errBody = await brevoRes.text().catch(() => '');
-        console.error('[submission-created] Brevo sync returned status:', brevoRes.status, errBody.slice(0, 200));
+        console.error('[submission-created] Brevo contact sync failed:', brevoRes.status, errBody.slice(0, 200));
       } else {
-        console.log('[submission-created] Brevo contact synced:', { status: brevoRes.status, listId: brevoPayload.listIds || null });
+        console.log('[submission-created] Brevo contact synced:', { status: brevoRes.status, listId, sourceForm: formName });
       }
     } catch (err) {
-      console.error('[submission-created] Brevo sync failed:', err.message);
+      console.error('[submission-created] Brevo contact sync error:', err.message);
+    }
+
+    // 2. Automated HTML welcome email for community-loop / sanctuary-newsletter
+    if (isWelcomeForm) {
+      try {
+        const rawGreeting = firstName || 'Friend';
+        const greetingName = rawGreeting.replace(/[&<>"']/g, (ch) => (
+          { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+        ));
+        const htmlContent = `
+          <div style="font-family: 'Plus Jakarta Sans', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #FAF7F0; color: #1E3127; border: 1.5px solid #C59A3F; border-radius: 16px; overflow: hidden;">
+            <div style="background: #17271E; padding: 26px 28px; text-align: center; border-bottom: 2px solid #C59A3F;">
+              <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #F5D77F; font-weight: 700;">Inner Sanctuary Wellness Foundation • 501(c)(3)</div>
+              <h1 style="margin: 8px 0 0; font-size: 24px; color: #FFFDF7; font-family: Georgia, serif;">Welcome Home to the Circle, ${greetingName}</h1>
+            </div>
+            <div style="padding: 26px 28px; line-height: 1.65; font-size: 15px;">
+              <p style="margin-top: 0;">We're honored to have you with us. Inner Sanctuary is a substance-free, trauma-informed creative wellness community—holding unhurried space to breathe, express, and belong without pressure or masks.</p>
+              <p><strong>Need a quiet reset today?</strong> Step into our <a href="https://innersanctuarywellnessfoundation.org/#experience" style="color: #8C6D23; font-weight: 700;">60-Second Pause Booth &amp; Digital Sanctuary</a> anytime you need a moment to ground.</p>
+              <div style="background: #F0ECE1; border-left: 4px solid #C59A3F; padding: 14px 16px; border-radius: 8px; margin: 18px 0;">
+                <div style="font-weight: 700; color: #17271E;">🎶 Upcoming Gathering: Jam Session — The Unplugged Playground</div>
+                <div style="font-size: 14px; margin-top: 4px;">Thursday, Dec 10 • 6:00 PM – 8:00 PM PST • 1501 W Alton Ave, Santa Ana, CA</div>
+              </div>
+              <p style="margin-bottom: 0; font-size: 14px; color: #526359;">With warmth,<br><strong>Teshia Campbell &amp; Marlon Smith</strong><br>Inner Sanctuary Wellness Foundation</p>
+            </div>
+          </div>
+        `.trim();
+
+        const emailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+          method: 'POST',
+          headers: {
+            'api-key': brevoApiKey,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            sender: {
+              name: 'Inner Sanctuary Wellness Foundation',
+              email: 'hello@innersanctuarywellnessfoundation.org'
+            },
+            to: [{ email, name: name || greetingName }],
+            subject: `Welcome to the Sanctuary Circle, ${greetingName} 🌿`,
+            htmlContent
+          })
+        });
+
+        if (!emailRes.ok) {
+          const errBody = await emailRes.text().catch(() => '');
+          console.error('[submission-created] Brevo welcome email failed:', emailRes.status, errBody.slice(0, 200));
+        } else {
+          console.log('[submission-created] Brevo welcome email sent:', { status: emailRes.status, formName });
+        }
+      } catch (err) {
+        console.error('[submission-created] Brevo welcome email error:', err.message);
+      }
     }
   }
 
