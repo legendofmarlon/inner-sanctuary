@@ -91,6 +91,51 @@ exports.handler = async function (event) {
 
   console.log(JSON.stringify(summary));
 
+  const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
+  if (brevoApiKey && email) {
+    try {
+      const nameParts = name ? name.split(/\s+/) : [];
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.slice(1).join(' ');
+      const parsedListId = Number.parseInt((process.env.BREVO_LIST_ID || '').trim(), 10);
+
+      const brevoPayload = {
+        email,
+        attributes: {
+          FIRSTNAME: firstName,
+          LASTNAME: lastName,
+          ROLE: role,
+          PRIORITY_TIER: priorityTier,
+          FORM_NAME: formName,
+          CONTACT_INFO: contactInfo
+        },
+        updateEnabled: true
+      };
+      if (Number.isInteger(parsedListId) && parsedListId > 0) {
+        brevoPayload.listIds = [parsedListId];
+      }
+
+      const brevoRes = await fetch('https://api.brevo.com/v3/contacts', {
+        method: 'POST',
+        headers: {
+          'api-key': brevoApiKey,
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(brevoPayload)
+      });
+
+      if (!brevoRes.ok) {
+        const errBody = await brevoRes.text().catch(() => '');
+        console.error('[submission-created] Brevo sync returned status:', brevoRes.status, errBody.slice(0, 200));
+      } else {
+        console.log('[submission-created] Brevo contact synced:', { status: brevoRes.status, listId: brevoPayload.listIds || null });
+      }
+    } catch (err) {
+      console.error('[submission-created] Brevo sync failed:', err.message);
+    }
+  }
+
   const webhookUrl = process.env.SANCTUARY_WEBHOOK_URL;
   if (webhookUrl) {
     try {
