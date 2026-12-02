@@ -61,6 +61,33 @@ document.addEventListener('DOMContentLoaded', () => {
           if (sanctuaryNav) {
             sanctuaryNav.classList.toggle('is-scrolled', window.scrollY > 40);
           }
+          const glassLinks = document.querySelectorAll('.home-glass-links a[href^="#"]');
+          if (glassLinks.length) {
+            const spyTargetMap = {
+              '#remember': '#remember',
+              '#method': '#method',
+              '#community-story': '#sanctuary-cinema-reel',
+              '#sanctuary-cinema-reel': '#sanctuary-cinema-reel',
+              '#experience': '#open-mic',
+              '#open-mic': '#open-mic',
+              '#horizons': '#horizons'
+            };
+            let activeHref = '#remember';
+            let bestTop = -Infinity;
+            glassLinks.forEach((link) => {
+              const href = link.getAttribute('href');
+              const targetEl = document.querySelector(spyTargetMap[href] || href);
+              if (!targetEl) return;
+              const rect = targetEl.getBoundingClientRect();
+              if ((rect.width > 0 || rect.height > 0) && rect.top <= 180 && rect.top > bestTop) {
+                bestTop = rect.top;
+                activeHref = href;
+              }
+            });
+            glassLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
+            });
+          }
           const subnavBar = document.getElementById('sanctuarySubnavBar');
           if (subnavBar && subnavBar.classList.contains('scroll-reveal-subnav')) {
             if (window.scrollY > 360) {

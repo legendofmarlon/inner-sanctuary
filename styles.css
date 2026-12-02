@@ -14454,6 +14454,67 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 
 #sanctuary-nav.sanctuary-emerald-nav .nav-inner {
   height: 74px;
+  max-width: 1380px;
+  width: 100%;
+  padding-left: 18px;
+  padding-right: 18px;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-glass-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-glass-links a {
+  color: rgba(255, 253, 247, 0.86);
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 2px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+#remember,
+#method,
+#sanctuary-cinema-reel,
+#open-mic,
+#horizons {
+  scroll-margin-top: 86px;
+}
+
+.home-glass-links a:hover,
+.home-glass-links a:focus-visible,
+.home-glass-links a.is-active {
+  color: #FAD277;
+  border-bottom-color: #FAD277;
+}
+
+.home-glass-links a.home-glass-hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(250, 210, 119, 0.14);
+  border: 1px solid rgba(250, 210, 119, 0.45);
+  color: #FFFDF7;
+}
+
+.home-glass-links a.home-glass-hub-cta:hover {
+  background: rgba(250, 210, 119, 0.26);
+  border-color: #FAD277;
+  color: #FAD277;
 }
 
 #sanctuary-nav.sanctuary-emerald-nav .nav-emblem {
@@ -14850,23 +14911,67 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
   width: 100%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1120px) {
   #sanctuary-nav.sanctuary-emerald-nav {
     position: sticky;
   }
   .weekly-focus-slim {
     margin-top: 0;
   }
-  #sanctuary-nav .container.nav-inner {
+  #sanctuary-nav.sanctuary-emerald-nav .nav-inner {
     height: auto !important;
+    min-height: 62px;
+    padding: 8px 14px !important;
+    flex-wrap: wrap;
+    row-gap: 8px !important;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .primary-hub-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .primary-tab-pill {
+    flex: 1;
+    justify-content: center;
+  }
+  .home-glass-links {
+    order: 4;
+    width: 100%;
+    justify-content: center;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 2px 2px;
+    border-top: 1px solid rgba(250, 210, 119, 0.22);
+  }
+  .home-glass-links::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  #sanctuary-nav .container.nav-inner {
     padding: 6px 12px !important;
     gap: 6px !important;
     row-gap: 6px !important;
   }
-  #sanctuary-nav .nav-title { font-size: 0.82rem !important; }
-  #sanctuary-nav .nav-subtitle { font-size: 0.56rem !important; }
-  #sanctuary-nav .nav-donate-cta { padding: 6px 11px !important; font-size: 0.72rem !important; }
-  #sanctuary-nav .primary-tab-pill { padding: 5px 10px !important; font-size: 0.74rem !important; }
+  #sanctuary-nav .nav-emblem { width: 30px !important; height: 30px !important; }
+  #sanctuary-nav .nav-title { font-size: 0.74rem !important; letter-spacing: 0.04em !important; }
+  #sanctuary-nav .nav-subtitle { font-size: 0.5rem !important; letter-spacing: 0.08em !important; }
+  #sanctuary-nav .nav-actions-group { gap: 6px !important; }
+  #sanctuary-nav .nav-donate-cta { padding: 5px 10px !important; font-size: 0.68rem !important; }
+  #sanctuary-nav .mobile-nav-toggle { width: 34px !important; height: 34px !important; }
+  #sanctuary-nav .primary-hub-tabs { padding: 3px !important; }
+  #sanctuary-nav .primary-tab-pill { padding: 5px 10px !important; font-size: 0.72rem !important; }
+  .home-glass-links {
+    gap: 10px !important;
+    padding: 3px 2px 1px !important;
+  }
+  .home-glass-links a {
+    font-size: 0.61rem !important;
+    letter-spacing: 0.05em !important;
+    padding: 4px 1px !important;
+  }
   .hero { padding-bottom: 84px; }
   .hero-emblem-container { width: 152px; height: 152px; margin-bottom: 14px; }
   .hero-voice-grounding-bar { justify-content: center; text-align: center; }
