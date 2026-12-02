@@ -1,0 +1,9 @@
+{
+  "name": "inner-sanctuary-wellness-foundation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inner Sanctuary Wellness Foundation website & Netlify Functions",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
