@@ -36,7 +36,7 @@
     {
       index: 2,
       chapter: 1,
-      durationMs: 8500,
+      durationMs: 8000,
       tag: '02 • EXPRESSION — ACOUSTIC OPEN MIC',
       title: 'Raw Voices, Zero Competition',
       desc: '“An unhurried microphone where poets, musicians, and first-timers are witnessed with care.”',
@@ -45,6 +45,16 @@
     },
     {
       index: 3,
+      chapter: 1,
+      durationMs: 11000,
+      tag: '02 • EXPRESSION — CHILL MUSIC VIDEO REEL',
+      title: 'Unplugged Voices & Guitar',
+      desc: '“Original acoustic guitar, youth spoken word, and community song woven over calm 432Hz warmth.”',
+      attrib: '— Inner Sanctuary Clubhouse Session • Chill Ambient Cut',
+      type: 'video'
+    },
+    {
+      index: 4,
       chapter: 2,
       durationMs: 8500,
       tag: '03 • KEEPSAKE — INTENTION BRACELETS',
@@ -54,7 +64,7 @@
       type: 'image'
     },
     {
-      index: 4,
+      index: 5,
       chapter: 3,
       durationMs: 8500,
       tag: '04 • BELONGING — UNHURRIED CIRCLE',
@@ -657,11 +667,22 @@
       {
         chapter: 1,
         type: 'image',
-        durationMs: 8500,
+        durationMs: 8000,
         src: 'images/video-frame-acoustic-stage.jpg',
         eyebrow: '02 • EXPRESSION — ACOUSTIC OPEN MIC',
         quote: '“An unhurried stage where poets, guitarists, and first-time voices are heard without competition or rush.”',
         attribution: '— The Unplugged Playground • Substance-Free Creative Sanctuary'
+      },
+      {
+        chapter: 1,
+        type: 'video',
+        durationMs: 11000,
+        poster: 'images/openmic/sanctuary-clubhouse-chill-reel.jpg',
+        mp4: 'images/openmic/sanctuary-clubhouse-chill-reel.mp4',
+        hasLiveAudio: true,
+        eyebrow: '02 • EXPRESSION — CHILL MUSIC VIDEO',
+        quote: '“Original acoustic guitar, youth spoken word, and community song woven over calm 432Hz warmth.”',
+        attribution: '— Inner Sanctuary Clubhouse Session • Chill Ambient Cut'
       },
       {
         chapter: 2,
@@ -700,6 +721,14 @@
           webm: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
           mp4: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
           thumb: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif'
+        },
+        {
+          type: 'video',
+          tag: 'Film 02 • Chill Music Video',
+          title: 'Clubhouse Unplugged Mix',
+          poster: 'images/openmic/sanctuary-clubhouse-chill-reel.jpg',
+          mp4: 'images/openmic/sanctuary-clubhouse-chill-reel.mp4',
+          thumb: 'images/openmic/sanctuary-clubhouse-chill-reel.jpg'
         },
         {
           type: 'image',
@@ -1094,7 +1123,7 @@
           <div class="cinema-theater-slide${idx === safeIdx ? ' active' : ''}" data-slide-idx="${idx}" aria-hidden="${idx === safeIdx ? 'false' : 'true'}">
             ${
               s.type === 'video'
-                ? `<video class="theater-slide-video" ${backdropMode === 'screening' ? 'playsinline' : 'autoplay muted loop playsinline'} poster="${s.poster}"><source src="${s.webm}" type="video/webm" /><source src="${s.mp4}" type="video/mp4" /></video>`
+                ? `<video class="theater-slide-video" ${backdropMode === 'screening' ? 'playsinline' : 'autoplay muted loop playsinline'} poster="${s.poster}">${s.webm ? `<source src="${s.webm}" type="video/webm" />` : ''}${s.mp4 ? `<source src="${s.mp4}" type="video/mp4" />` : ''}</video>`
                 : `<img src="${s.src}" alt="${escapeHtml(s.title || s.eyebrow || '')}" class="theater-slide-img ken-burns-${(idx % 2) + 1}" loading="${idx === 0 ? 'eager' : 'lazy'}" />`
             }
             <div class="theater-slide-overlay" aria-hidden="true"></div>

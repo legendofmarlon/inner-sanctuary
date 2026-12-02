@@ -5375,6 +5375,14 @@ document.addEventListener('DOMContentLoaded', () => {
       alt: "Marlon Smith smiling with community",
       tag: "🔥 Hearth & Community",
       categories: ["community"]
+    },
+    {
+      src: "images/openmic/sanctuary-clubhouse-chill-reel.jpg",
+      videoSrc: "images/openmic/sanctuary-clubhouse-chill-reel.mp4",
+      caption: "Unplugged Sanctuary • Acoustic Guitar, Vocals & Chill 432Hz Mix (Music Video)",
+      alt: "Sanctuary Clubhouse Unplugged chill music video featuring guitar, spoken word, and community vocals",
+      tag: "🎸 Music & Rhythm",
+      categories: ["music", "stage", "community"]
     }
   ];
 

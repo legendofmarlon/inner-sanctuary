@@ -893,6 +893,11 @@
           <figure class="cinema-reel-slide" data-chapter="1" aria-hidden="true">
             <img src="images/video-frame-acoustic-stage.jpg" alt="Conceptual visual of intimate acoustic open mic stage bathed in warm light" width="1376" height="768" loading="lazy" />
           </figure>
+          <figure class="cinema-reel-slide" data-chapter="1" aria-hidden="true">
+            <video class="cinema-reel-video" muted playsinline preload="metadata" poster="images/openmic/sanctuary-clubhouse-chill-reel.jpg">
+              <source src="images/openmic/sanctuary-clubhouse-chill-reel.mp4" type="video/mp4" />
+            </video>
+          </figure>
           <figure class="cinema-reel-slide" data-chapter="2" aria-hidden="true">
             <img src="images/video-frame-bead-weaver.jpg" alt="Conceptual visual of handcrafted intention bracelet weaving station" width="1376" height="768" loading="lazy" />
           </figure>
@@ -1186,7 +1191,20 @@
                 <span class="coverflow-expand-hint">🔍 Click to Expand</span>
                 <div class="slide-caption-bar">
                   <span class="slide-caption-text">Authentic Connection &amp; Joy • MC Marlon Smith with Community Members</span>
-                  <span class="slide-counter">Photo 12 of 12</span>
+                  <span class="slide-counter">Photo 12 of 13</span>
+                </div>
+              </div>
+
+              <!-- Slide 13: Clubhouse Unplugged Chill Music Video -->
+              <div class="photo-wheel-slide slot-hidden" data-slide-idx="12" data-categories="music stage community" onclick="handleCoverflowSlideClick(12, event)">
+                <video autoplay muted loop playsinline preload="metadata" poster="images/openmic/sanctuary-clubhouse-chill-reel.jpg" width="1280" height="720" aria-label="Sanctuary Clubhouse Unplugged chill music video featuring guitar, spoken word, and community vocals">
+                  <source src="images/openmic/sanctuary-clubhouse-chill-reel.mp4" type="video/mp4">
+                </video>
+                <span class="coverflow-gif-badge" aria-label="Chill Music Video">🎬 MUSIC VIDEO</span>
+                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
+                <div class="slide-caption-bar">
+                  <span class="slide-caption-text">Unplugged Sanctuary • Acoustic Guitar, Vocals &amp; Chill 432Hz Mix</span>
+                  <span class="slide-counter">Moment 13 of 13</span>
                 </div>
               </div>
           </div>
@@ -1241,6 +1259,9 @@
             <button type="button" class="coverflow-thumb-btn" data-thumb-idx="11" onclick="goToPhotoSlide(11)" aria-label="Jump to Photo 12: Marlon Smith smiling with community members" aria-current="false">
               <img src="images/openmic/openmic-community-joy.jpg" alt="Marlon Smith smiling with community members" width="1024" height="768">
             </button>
+            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="12" onclick="goToPhotoSlide(12)" aria-label="Jump to Video 13: Sanctuary Clubhouse Chill Music Video" aria-current="false">
+              <img src="images/openmic/sanctuary-clubhouse-chill-reel.jpg" alt="Sanctuary Clubhouse Unplugged chill music video" width="1280" height="720">
+            </button>
         </div>
 
         <div class="photo-wheel-dots" id="photoWheelDots">
@@ -1256,6 +1277,7 @@
             <button type="button" class="wheel-dot" onclick="goToPhotoSlide(9)" aria-label="Slide 10"></button>
             <button type="button" class="wheel-dot" onclick="goToPhotoSlide(10)" aria-label="Slide 11"></button>
             <button type="button" class="wheel-dot" onclick="goToPhotoSlide(11)" aria-label="Slide 12"></button>
+            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(12)" aria-label="Slide 13"></button>
         </div>
       </div>
     </div>
@@ -2445,7 +2467,7 @@
     </div>
   </footer>
   <!-- Main Script File & 3D Sanctuary Discovery OS -->
-  <script src="script.js?v=7.1"></script>
+  <script src="script.js?v=7.2"></script>
   <!-- Living Atmosphere, Digital Pause Booth & Pulse Wall Modules -->
   <script src="js/modules/adaptive-atmosphere.js?v=1.2"></script>
   <script src="js/modules/pause-booth.js?v=1.0"></script>
@@ -2453,7 +2475,7 @@
   <script src="js/modules/raffle-wheel.js?v=1.0"></script>
   <script src="js/modules/donor-spinwheel.js?v=1.0"></script>
   <script src="js/modules/community-popup.js?v=1.0"></script>
-  <script src="js/modules/sanctuary-cinema.js?v=3.4"></script>
+  <script src="js/modules/sanctuary-cinema.js?v=3.5"></script>
   <script src="js/modules/echo-spark.js?v=2.1"></script>
 
   <!-- Hidden Netlify Form Definition for Community Circle Newsletter Alerts -->
