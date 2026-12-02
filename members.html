@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members Sanctuary Galaxy | Inner Sanctuary Wellness Foundation</title>
+  <meta name="description" content="Sign in or join the Inner Sanctuary Members Galaxy to set your sanctuary profile, anchor word, gathering RSVPs, and giving ledger." />
+  <link rel="icon" type="image/png" href="emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7.6" />
+  <link rel="stylesheet" href="styles/modules/members-portal.css?v=1.0" />
+</head>
+<body class="members-galaxy-page" data-element="fire">
+  <canvas id="membersGalaxyCanvas" class="members-galaxy-canvas" aria-hidden="true"></canvas>
+  <div class="members-galaxy-nebula" aria-hidden="true"></div>
+
+  <nav id="sanctuary-nav" class="sanctuary-emerald-nav">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-group" style="text-decoration: none;">
+          <img class="nav-emblem" src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Emblem" onerror="this.src='emblem.jpg'" />
+          <div class="brand-text-block">
+            <span class="nav-title serif-brand">INNER SANCTUARY</span>
+            <span class="nav-subtitle">WELLNESS FOUNDATION</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="primary-hub-tabs" role="navigation" aria-label="Main Sanctuary Tabs">
+        <a href="index.html" class="primary-tab-pill">
+          <span>🏛️</span>
+          <span>Home</span>
+        </a>
+        <a href="community-hub.html" class="primary-tab-pill">
+          <span>✨</span>
+          <span>Community Hub</span>
+        </a>
+        <a href="members.html" class="primary-tab-pill active" aria-current="page">
+          <span>🌌</span>
+          <span>Members</span>
+        </a>
+      </div>
+
+      <div class="nav-actions-group">
+        <a href="https://www.zeffy.com/en-US/donation-form/inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn nav-donate-cta" style="padding: 7px 16px; font-size: 0.74rem; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+          <span>🌱 Donate</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container members-main">
+    <header class="members-hero-header">
+      <div class="members-eyebrow">
+        <span>🌌 INNER SANCTUARY GALAXY • MEMBER PORTAL</span>
+      </div>
+      <h1 class="members-title">Your Personal Sanctuary</h1>
+      <p class="members-subtitle">
+        Hold your anchor word, reserve seats for Santa Ana &amp; OC gatherings, and track your community seed giving in one quiet constellation.
+      </p>
+    </header>
+
+    <!-- Signed-Out Auth Card -->
+    <section id="memberAuthCard" class="members-auth-card" aria-label="Member Sign Up and Sign In">
+      <div class="members-auth-tabs" role="tablist" aria-label="Member Account Actions">
+        <button type="button" class="members-auth-tab is-active" data-auth-tab="join" role="tab" aria-selected="true">Join</button>
+        <button type="button" class="members-auth-tab" data-auth-tab="signin" role="tab" aria-selected="false">Sign In</button>
+        <button type="button" class="members-auth-tab" data-auth-tab="recover" role="tab" aria-selected="false">Recovery</button>
+      </div>
+
+      <div id="memberAuthNotice" class="members-notice" role="status" aria-live="polite" hidden></div>
+
+      <!-- Join Tab -->
+      <form id="memberJoinForm">
+        <div class="members-field">
+          <label for="joinDisplayName">Display Name</label>
+          <input id="joinDisplayName" type="text" maxlength="80" placeholder="How should we greet you?" autocomplete="name" />
+        </div>
+        <div class="members-field">
+          <label for="joinEmail">Email Address</label>
+          <input id="joinEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="members-field">
+          <label for="joinPassword">Password (6+ characters)</label>
+          <input id="joinPassword" type="password" required minlength="6" placeholder="Create a password" autocomplete="new-password" />
+        </div>
+        <div class="members-field">
+          <label for="joinAnchorWord">First Anchor Word (Optional)</label>
+          <input id="joinAnchorWord" type="text" maxlength="32" placeholder="STILLNESS, COURAGE, GRACE..." />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">✨ Join the Sanctuary Galaxy</button>
+      </form>
+
+      <!-- Sign In Tab -->
+      <form id="memberSignInForm" hidden>
+        <div class="members-field">
+          <label for="signInEmail">Email Address</label>
+          <input id="signInEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="members-field">
+          <label for="signInPassword">Password</label>
+          <input id="signInPassword" type="password" required placeholder="Your password" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">🔑 Enter Your Sanctuary</button>
+      </form>
+
+      <!-- Recovery Tab -->
+      <form id="memberRecoverForm" hidden>
+        <div class="members-field">
+          <label for="recoverEmail">Account Email</label>
+          <input id="recoverEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">🕊️ Send Recovery Link</button>
+      </form>
+
+      <!-- Set New Password (revealed after email recovery link) -->
+      <form id="memberSetPasswordForm" hidden>
+        <div class="members-field">
+          <label for="newRecoveryPassword">New Password</label>
+          <input id="newRecoveryPassword" type="password" required minlength="6" placeholder="Enter your new password" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">✓ Update Password</button>
+      </form>
+    </section>
+
+    <!-- Signed-In 3-Card Personal Dashboard -->
+    <section id="memberDashboard" hidden aria-label="Member Dashboard">
+      <div id="memberDashNotice" class="members-notice" role="status" aria-live="polite" hidden></div>
+
+      <div class="members-dash-topbar">
+        <div class="members-identity-row">
+          <img src="emblem.png" width="52" height="52" alt="Sacred Medallion" class="members-avatar" onerror="this.src='emblem.jpg'" />
+          <div>
+            <h2 class="members-dash-name">Welcome home, <span id="dashGreetingName">Member</span></h2>
+            <div class="members-dash-meta" id="dashGreetingMeta">Synced Sanctuary Session</div>
+          </div>
+        </div>
+        <button type="button" id="btnMemberSignOut" class="members-pill-btn" style="padding: 8px 16px;">Sign Out</button>
+      </div>
+
+      <div class="members-dash-grid">
+        <!-- Card 1: Sanctuary Profile -->
+        <article class="members-card" id="memberProfileCard">
+          <span class="members-card-badge">Card 01 • Identity</span>
+          <h3 class="members-card-title">Sanctuary Profile</h3>
+          <form id="memberProfileForm">
+            <div class="members-field">
+              <label for="profileDisplayName">Display Name</label>
+              <input id="profileDisplayName" type="text" maxlength="80" required />
+            </div>
+            <div class="members-field">
+              <label for="profileAnchorWord">Anchor Word</label>
+              <input id="profileAnchorWord" type="text" maxlength="32" required />
+            </div>
+            <div class="members-anchor-chips" aria-label="Quick Anchor Words">
+              <button type="button" class="members-pill-btn" data-anchor="STILLNESS">STILLNESS</button>
+              <button type="button" class="members-pill-btn" data-anchor="COURAGE">COURAGE</button>
+              <button type="button" class="members-pill-btn" data-anchor="GRACE">GRACE</button>
+              <button type="button" class="members-pill-btn" data-anchor="ROOTED">ROOTED</button>
+            </div>
+            <div class="members-field">
+              <label>Guiding Element</label>
+              <input type="hidden" id="profileElement" value="fire" />
+              <div class="members-element-pills" role="group" aria-label="Select Guiding Element">
+                <button type="button" class="members-pill-btn is-active" data-el="fire" aria-pressed="true">🔥 Fire</button>
+                <button type="button" class="members-pill-btn" data-el="water" aria-pressed="false">🌊 Water</button>
+                <button type="button" class="members-pill-btn" data-el="earth" aria-pressed="false">🌿 Earth</button>
+                <button type="button" class="members-pill-btn" data-el="air" aria-pressed="false">🌬️ Air</button>
+                <button type="button" class="members-pill-btn" data-el="ether" aria-pressed="false">✨ Ether</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px;">Save Sanctuary Profile</button>
+          </form>
+        </article>
+
+        <!-- Card 2: Gathering RSVPs -->
+        <article class="members-card" id="memberRsvpCard">
+          <span class="members-card-badge">Card 02 • Gatherings</span>
+          <h3 class="members-card-title">Gathering RSVPs</h3>
+          <form id="memberRsvpForm">
+            <div class="members-field">
+              <label for="rsvpEventSelect">Upcoming Gathering</label>
+              <select id="rsvpEventSelect">
+                <option value="dec-10-unplugged-playground" data-title="Jam Session: The Unplugged Playground" data-date="Thu, Dec 10 • 6:00 PM PST">Dec 10 — Unplugged Playground (Santa Ana)</option>
+                <option value="monthly-open-mic-pause" data-title="Monthly Open Mic &amp; Pause Circle" data-date="Upcoming OC / IE Dates">Monthly Series — Open Mic &amp; Pause</option>
+              </select>
+            </div>
+            <div class="members-field">
+              <label for="rsvpSeats">Seats Needed</label>
+              <input id="rsvpSeats" type="number" min="1" max="10" value="1" required />
+            </div>
+            <div class="members-field">
+              <label for="rsvpNotes">Note / Instrument (Optional)</label>
+              <input id="rsvpNotes" type="text" maxlength="240" placeholder="Bringing guitar, spoken word, or coming to listen..." />
+            </div>
+            <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px;">🎟️ Reserve Seat(s)</button>
+          </form>
+          <div id="memberRsvpList" class="members-list" aria-live="polite"></div>
+        </article>
+
+        <!-- Card 3: Giving & $1 Seed Ledger -->
+        <article class="members-card" id="memberGivingCard">
+          <span class="members-card-badge">Card 03 • Generosity</span>
+          <h3 class="members-card-title">Giving &amp; $1 Seeds</h3>
+
+          <div class="members-lifetime-box">
+            <div>
+              <div style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #F8D98C;">Lifetime Giving</div>
+              <div style="font-size: 0.74rem; color: #B6C9BE;">EIN: 39-3757168 • 501(c)(3)</div>
+            </div>
+            <div class="members-lifetime-val" id="memberLifetimeTotal">$0.00</div>
+          </div>
+
+          <a href="https://www.zeffy.com/en-US/donation-form/inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px; margin-bottom: 16px; text-decoration: none;">
+            <span>🌱 Donate via Zeffy (0% Fees) ↗</span>
+          </a>
+
+          <form id="memberDonationForm">
+            <div class="members-field">
+              <label for="donationAmount">Log Gift Amount (USD)</label>
+              <input id="donationAmount" type="number" min="1" step="0.01" required placeholder="e.g. 25.00" />
+            </div>
+            <div class="members-field">
+              <label for="donationFrequency">Frequency</label>
+              <select id="donationFrequency">
+                <option value="once">One-Time Seed</option>
+                <option value="monthly">Monthly Seed</option>
+              </select>
+            </div>
+            <div class="members-field">
+              <label for="donationDate">Date</label>
+              <input id="donationDate" type="date" required />
+            </div>
+            <div class="members-field">
+              <label for="donationNote">Dedication / Note (Optional)</label>
+              <input id="donationNote" type="text" maxlength="240" placeholder="In honor of Dec 10 Jam Session..." />
+            </div>
+            <button type="submit" class="members-pill-btn" style="width: 100%; padding: 11px 16px;">+ Log Gift to History</button>
+          </form>
+
+          <div id="memberDonationList" class="members-list" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/modules/members-portal.js?v=1.0"></script>
+</body>
+</html>

@@ -14970,14 +14970,52 @@ body.cinema-theater-mode .atmosphere-dock {
     order: 4;
     width: 100%;
     justify-content: center;
-    gap: 14px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 4px 2px 2px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 4px 4px 2px;
     border-top: 1px solid rgba(250, 210, 119, 0.22);
   }
-  .home-glass-links::-webkit-scrollbar {
-    display: none;
+}
+
+@media (min-width: 1021px) and (max-width: 1380px) {
+  #sanctuary-nav.sanctuary-emerald-nav .nav-inner {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 8px;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .nav-title {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .nav-subtitle {
+    letter-spacing: 0.14em;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .primary-tab-pill {
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .home-glass-links {
+    gap: 10px;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .home-glass-links a {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .home-glass-links a.home-glass-hub-cta {
+    padding: 5px 10px;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .nav-actions-group {
+    gap: 6px;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .nav-grant-prominent-tab {
+    padding: 6px 10px !important;
+    font-size: 0.71rem !important;
+  }
+  #sanctuary-nav.sanctuary-emerald-nav .nav-donate-cta {
+    padding: 6px 12px !important;
+    font-size: 0.71rem !important;
+    letter-spacing: 0.06em !important;
   }
 }
 
@@ -14996,8 +15034,8 @@ body.cinema-theater-mode .atmosphere-dock {
   #sanctuary-nav .primary-hub-tabs { padding: 3px !important; }
   #sanctuary-nav .primary-tab-pill { padding: 5px 10px !important; font-size: 0.72rem !important; }
   .home-glass-links {
-    gap: 10px !important;
-    padding: 3px 2px 1px !important;
+    gap: 5px 9px !important;
+    padding: 4px 2px 2px !important;
   }
   .home-glass-links a {
     font-size: 0.61rem !important;

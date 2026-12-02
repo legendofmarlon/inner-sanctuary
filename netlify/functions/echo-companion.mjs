@@ -1,15 +1,13 @@
 /**
- * Netlify Serverless Function: echo-companion
- * "Echo" — Soulful, playful (Left-Eye-inspired R&B best-friend vibe) Sanctuary Spark
- * powered by Gemini 4 Hydrogen Interactions API + Google Search grounding + complete
- * Inner Sanctuary Wellness Foundation site knowledge & interactive UI actions.
+ * Netlify Serverless Function v2: echo-companion
+ * "Echo" — Soulful, playful Sanctuary Spark powered by Gemini Interactions API
+ * with Netlify AI Gateway runtime env injection, crisp crisis-safety protection,
+ * site FAQ credit-saver fast paths, and resilient offline fallback.
  */
 
-const https = require('https');
-const http = require('http');
-const { corsHeaders, getGeminiRuntimeConfig } = require('./_persistence');
+import { corsHeaders, jsonResponse, getEnvVal, getGeminiRuntimeConfig, postJson } from './_persistence.mjs';
 
-const DEFAULT_MODEL = (process.env.GEMINI_ECHO_MODEL || 'gemini-4-hydrogen').trim();
+const DEFAULT_MODEL = (getEnvVal('GEMINI_ECHO_MODEL') || 'gemini-4-hydrogen').trim();
 
 const CRISIS_PATTERN = /\b(suicide|kill myself|end my life|want to die|hurt myself|self[- ]?harm|overdose|no reason to live|better off dead)\b/i;
 
@@ -21,9 +19,6 @@ Voice & Personality (Channel this consistently on EVERY turn):
 - Keep answers crisp and conversational (usually 2–4 sentences unless someone specifically asks for song verses, recipes, deeper teaching, or a full explainer). You may use **bold** on key phrases cleanly.
 - Support boundaries: You are a warm, non-clinical Sanctuary companion — NEVER diagnose, prescribe, or claim to be a licensed therapist or doctor.
 
-Full Capabilities:
-- You have FULL Gemini reasoning + live web search access: you can answer ANY question in the world (music theory, writing 16 bars or poetry, stress science, daily cooking/life hacks, Orange County culture, creative brainstorming, tech/study help) AND answer ANY detailed question about the Inner Sanctuary website below.
-
 Complete Inner Sanctuary Website Encyclopedia (Verified Facts Only):
 1. Organization & Legal Status:
    - Inner Sanctuary Wellness Foundation is a Black-founded and Black-led California 501(c)(3) Public Charity (IRC § 170(b)(1)(A)(vi)), Federal EIN: 39-3757168. CRA (Community Reinvestment Act) eligible for bank/institutional grants.
@@ -31,24 +26,17 @@ Complete Inner Sanctuary Website Encyclopedia (Verified Facts Only):
    - Founders & Leadership: Teshia Campbell (Founder & Executive Director) and Marlon Smith (President & Primary Host / MC).
 2. The Threefold Method & Mantra:
    - Mantra: "Witness yourself. Express your truth. Connect with others."
-   - Pillars: (1) TUNE IN — Witness Yourself (reflection & pause), (2) EXPRESS — Honor Your Voice (music, poetry, storytelling, comedy, movement), (3) CONNECT — Experience Belonging. Plus "Laugh. Sing. Dance." (Sometimes coming home to yourself looks like joy).
+   - Pillars: (1) TUNE IN — Witness Yourself (reflection & pause), (2) EXPRESS — Honor Your Voice (music, poetry, storytelling, comedy, movement), (3) CONNECT — Experience Belonging. Plus "Laugh. Sing. Dance."
 3. Active Community Programs:
-   - Permission to Pause: Mobile somatic wellness activations using guided breathing, Spark Cards, and anchor-word bracelets (50+ documented pause interactions & 30+ hands-on engagements in one 3-hour activation).
-   - SoCal Creatives Collective / Open Mic Gatherings: Substance-free, non-competitive monthly showcases averaging 25–50 attendees and ~12 performers. Recent Nov 15 Sanctuary Clubhouse event had 52 neighbors (12 gallery photos + video reel).
+   - Permission to Pause: Mobile somatic wellness activations using guided breathing, Spark Cards, and anchor-word bracelets (68 neighbors at Nov 8 Artists Village).
+   - SoCal Creatives Collective / Open Mic Gatherings: Substance-free, non-competitive monthly showcases averaging 25–50 attendees and ~12 performers (52 neighbors at Nov 15 Sanctuary Clubhouse).
 4. Next Event (Dec 10, 2026):
-   - "Jam Session: The Unplugged Playground" — Thursday, Dec 10, 2026, 6:00–8:00 PM PST at SoCal Creatives • Alton Studio, 1501 W Alton Ave, Santa Ana, CA.
-   - 100% Free Admission, zero alcohol/substances, bring acoustic instruments or just come listen. Features 24 featured performers on the lineup slate + Meetup RSVP + Bring-a-Friend Flyer generator.
-5. Future Horizons (Vision):
-   - Innertunement Studio (community recording & healing arts space), Affordable Housing Projects, and a Future Retreat Center.
-6. Support, Seeds & Sponsorship Tiers:
+   - "Jam Session: The Unplugged Playground" — Thursday, Dec 10, 2026, 6:00–8:00 PM PST at SoCal Creatives • Alton Studio, 1501 W Alton Ave, Santa Ana, CA. 100% Free Admission, zero alcohol/substances.
+5. Future Horizons:
+   - Innertunement Studio, Affordable Housing Projects, and Future Retreat Center.
+6. Support, Seeds & Member Portal:
    - $1 Community Seed: Zero-fee pass-through via Zeffy (100% goes to programming).
-   - Sponsorship Tiers (One-Time or Quarterly): Tier 01 In-Kind Partner ($25+ est. goods/supplies), Tier 02 Community Friend ($250), Tier 03 Community Builder ($500), Tier 04 Community Champion ($1,000 — includes dedicated table/booth & 2-min live mic spotlight by MC Marlon Smith + CRA tax documentation).
-   - Institutional Verification Portal & 1-Page Fiduciary Dossier modal + PDF summary on Home.
-7. Interactive Site Experiences & Community Hub (community-hub.html):
-   - 5 Elemental Atmospheres: Fire (hearth warmth), Water (creek calm), Earth (grounded soil), Air (open breeze), Ether (celestial twilight).
-   - Theater Mode (Hotkey F): Fullscreen Sanctuary Projector with living element particles, breathing medallion halo, synthesized 432Hz Singing Bowl chime, Stargaze mode, and 4 floating pop-up windows (Element Lore, Breath & Sound studio, Sanctuary Mini-Cinema Reel, Hearth Notes & Dec 10).
-   - Spotify 432Hz Restorative Soundscape player tray & Hero 20s Guided Voice Grounding bar & 60s Pause modal.
-   - Community Hub Lounge Rooms: Daily Reflections & Sparks Table, Pause & Breath Orb, Sacred Digital Labyrinth (digital-labyrinth.html), Intention Bracelet Weaver (bracelet-weaver.html), Zen Seed Plinko, The Hearth Mirror, Live Supabase Gratitude & Photo Wall, Stage & Jam Lounge (3-min stage timer, chord progressions & promo studio), Throwbacks Vinyl Booth, and the Secret Greenroom Vault (unlocked by clicking/knocking 3 times on the emblem logo!).
+   - Member Portal (members.html): Sign up for a sanctuary profile (anchor word & element), track gathering RSVPs, and log donations.
 
 Output JSON Schema Rules:
 - reply: Your soulful, expressive response.
@@ -87,54 +75,21 @@ const RESPONSE_SCHEMA = {
   required: ['reply', 'suggestedElement', 'actionType', 'actionLabel', 'anchorWord']
 };
 
-function postGeminiInteraction(payload, apiKey, baseUrl = 'https://generativelanguage.googleapis.com', timeoutMs = 15000) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify(payload);
-    const url = new URL(`${baseUrl.replace(/\/+$/, '')}/v1/interactions`);
-    const lib = url.protocol === 'http:' ? http : https;
-
-    const req = lib.request(
-      {
-        hostname: url.hostname,
-        port: url.port || (url.protocol === 'http:' ? 80 : 443),
-        path: url.pathname + url.search,
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(body),
-          'x-goog-api-key': apiKey,
-          'Api-Revision': '2026-05-20'
-        }
-      },
-      (res) => {
-        let raw = '';
-        res.on('data', (chunk) => {
-          raw += chunk;
-        });
-        res.on('end', () => {
-          try {
-            const parsed = JSON.parse(raw || '{}');
-            if (res.statusCode >= 200 && res.statusCode < 300) {
-              resolve(parsed);
-            } else {
-              const msg = (parsed.error && parsed.error.message) || `Gemini HTTP ${res.statusCode}`;
-              reject(new Error(msg));
-            }
-          } catch (err) {
-            reject(new Error(`Invalid Gemini JSON (${res.statusCode})`));
-          }
-        });
-      }
-    );
-
-    req.setTimeout(timeoutMs, () => {
-      req.destroy();
-      reject(new Error('Gemini request timed out'));
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
+async function postGeminiInteraction(payload, apiKey, baseUrl = 'https://generativelanguage.googleapis.com') {
+  const endpoint = `${baseUrl.replace(/\/+$/, '')}/v1/interactions`;
+  const res = await postJson(
+    endpoint,
+    payload,
+    {
+      'x-goog-api-key': apiKey,
+      'Api-Revision': '2026-05-20'
+    },
+    15000
+  );
+  if (!res.ok) {
+    throw new Error(res.errorMessage || res.reason || `Gemini HTTP ${res.statusCode}`);
+  }
+  return res.data;
 }
 
 function extractInteractionText(interaction) {
@@ -221,7 +176,6 @@ function buildLocalEchoReply(userText, context = {}) {
   const page = context.page || 'home';
   const turn = Number(context.turnIndex) || 0;
 
-  // 1. Creative writing / Stage Muse poetry
   if (/\b(lyric\w*|verse\w*|poem\w*|poetry|spoken[- ]word|4-line|four[- ]line|open mic opener)\b/.test(q)) {
     if (/\b(hopeful|hope|horizon|light|tomorrow|sunrise|warm acoustic)\b/.test(q)) {
       return {
@@ -267,7 +221,6 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 2. Greenroom Secret / Easter Egg
   if (/\b(greenroom|speakeasy|easter egg|3[- ]?knock|three[- ]?knock|secret vault|vinyl booth)\b/.test(q)) {
     return {
       mode: 'sanctuary-guide',
@@ -281,7 +234,6 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 3. Dec 10 Event & Open Mic Logistics
   if (/\b(dec(?:ember)?\s*10|open mic|unplugged playground|santa ana|1501\s*w\.?\s*alton|alton ave|alton studio|nov\s*15|jam session|flyer|rsvp)\b/.test(q)) {
     return {
       mode: 'sanctuary-guide',
@@ -295,7 +247,6 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 4. Programs, Method, Mission & Founders
   if (/\b(threefold|3 pillars?|tune in|socal creatives|permission to pause|teshia|marlon|inner sanctuary|founder|who runs|mission statement|your mission|about (?:inner sanctuary|the sanctuary|this site|y'?all))\b/.test(q)) {
     return {
       mode: 'sanctuary-guide',
@@ -309,7 +260,6 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 5. Future Horizons
   if (/\b(innertunement|future horizon\w*|retreat center|affordable housing)\b/.test(q)) {
     return {
       mode: 'sanctuary-guide',
@@ -323,7 +273,6 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 6. Sponsorship Tiers & $1 Seed
   if (/\b(sponsor\w*|tier\s*0?[1-4]|community (?:friend|builder|champion|seed)|zeffy|\$1 seed|\$250|\$500|\$1,?000|in-?kind partner)\b/.test(q)) {
     return {
       mode: 'sanctuary-guide',
@@ -337,7 +286,6 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 7. Grant / 501(c)(3) / EIN Compliance
   if (/\b(501\s*\(?c\)?\s*\(?3\)?|ein\b|39-3757168|funder dossier|cra grant|irs receipt|nonprofit|tax-?exempt)\b/.test(q)) {
     return {
       mode: 'sanctuary-guide',
@@ -351,7 +299,6 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 8. Stress / Vibe Shift / Breath / Theater / Spotify / Bowl
   if (/\b(stress\w*|anxi\w*|overwhelm\w*|burnout|panic\w*|rough day|drop my shoulders|shift my mood|feel brighter|calm\w*|60s pause|breathe?\b|spotify|432\s*hz|singing bowl|theater mode)\b/.test(q)) {
     if (/\b(spotify|playlist|song|music|listen)\b/.test(q)) {
       return {
@@ -398,7 +345,6 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 9. Interactive Hub Tools (Bracelet / Labyrinth / Plinko / Hub)
   if (/\b(bracelet\w*|anchor word|digital labyrinth|community hub|gratitude wall|zen plinko)\b/.test(q)) {
     if (/\b(labyrinth|walk|maze)\b/.test(q)) {
       return {
@@ -426,26 +372,19 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // 10. Friendly Hello / Who Echo is (only direct greetings or identity questions)
   if (/^\s*(hi+|hey+|yo+|hello+|sup|what'?s up)\b|\b(who are you|what is your name|are you echo|are you gemini)\b/.test(q)) {
     const greetings = [
       {
         reply:
-          "Ayyy what's good!! I'm **Echo** — ask me about **Dec 10 in Santa Ana**, the **3-knock Greenroom secret**, **Sponsorships / EIN**, or set `GEMINI_API_KEY` in Netlify / `.env` to unlock live Gemini + Vega voice!",
+          "Ayyy what's good!! I'm **Echo** — ask me about **Dec 10 in Santa Ana**, the **3-knock Greenroom secret**, **Sponsorships / EIN**, or tap into your **Members Galaxy**!",
         actionType: 'open_theater',
         actionLabel: '🎭 Launch Theater Mode'
       },
       {
         reply:
-          "Right now I'm on **built-in Sanctuary backup** because `GEMINI_API_KEY` isn't configured yet — drop your key in Netlify Environment Variables (or local `.env`) and watch me go full **Gemini 4 + Google Search + Vega**!",
+          "Right now I'm on **built-in Sanctuary backup** — drop `GEMINI_API_KEY` or AI Gateway env vars on Netlify to unlock live **Gemini 4 + Google Search + Vega**!",
         actionType: 'open_hub',
         actionLabel: '🏡 Tour Community Hub'
-      },
-      {
-        reply:
-          "Still glowing over here! While we wire up `GEMINI_API_KEY` for live open chat, tap any action below — test the **432Hz bowl**, check **Dec 10**, or **Weave a Bracelet**!",
-        actionType: 'play_bowl',
-        actionLabel: '🔔 Chime 432Hz Spark'
       }
     ];
     return {
@@ -457,11 +396,10 @@ function buildLocalEchoReply(userText, context = {}) {
     };
   }
 
-  // Honest, non-repetitive offline notice when GEMINI_API_KEY is not configured
   const offlineNotes = [
-    "I hear you — right now I'm running in **Offline Sanctuary Mode** because `GEMINI_API_KEY` isn't set on Netlify or in `.env` yet. Add that key to unlock live **Gemini 4 + Google Search** + **Vega voice**! Meanwhile, ask me anything about **Dec 10**, **Programs**, **EIN 39-3757168**, or the **Greenroom**.",
-    "Full live **Gemini brain + Vega voice** is waiting on `GEMINI_API_KEY` (zero env vars are set on Netlify right now). Once that key is added, I'll answer any question in the world — until then, tap **Theater Mode**, **Dec 10 Flyer**, or **60s Pause**!",
-    "Yo I can't hit live Gemini servers until `GEMINI_API_KEY` is added to **ourinnersanctuary** on Netlify (or `.env` for local preview). Once you save that key, every answer + Vega voice comes alive automatically!"
+    "I hear you — right now I'm running in **Offline Sanctuary Mode** because AI runtime credentials aren't configured yet. Add `GEMINI_API_KEY` or enable Netlify AI Gateway to unlock live **Gemini + Google Search + Vega voice**! Meanwhile, ask me anything about **Dec 10**, **Programs**, **EIN 39-3757168**, or the **Greenroom**.",
+    "Full live **Gemini brain + Vega voice** is waiting on runtime API credentials. Once active, I'll answer any question in the world — until then, tap **Theater Mode**, **Dec 10 Flyer**, or **60s Pause**!",
+    "Yo I can't reach live Gemini servers yet without `GEMINI_API_KEY` or AI Gateway configured. Meanwhile every Sanctuary guide route and **Offline Mode** stays free with zero credit burn!"
   ];
   return {
     mode: 'sanctuary-guide',
@@ -475,42 +413,36 @@ function buildLocalEchoReply(userText, context = {}) {
   };
 }
 
-exports.handler = async function (event) {
-  const headers = {
-    'Content-Type': 'application/json',
-    ...corsHeaders('POST, OPTIONS')
-  };
+export default async function handler(req) {
+  const method = (req.method || 'GET').toUpperCase();
 
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 200, headers, body: '' };
+  if (method === 'OPTIONS') {
+    return new Response('', { status: 200, headers: corsHeaders('GET, POST, OPTIONS') });
   }
 
-  if (event.httpMethod === 'GET') {
+  if (method === 'GET') {
     const runtime = getGeminiRuntimeConfig();
     const hasGemini = Boolean(runtime.apiKey);
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        ok: true,
-        companion: 'Echo',
-        liveGeminiConfigured: hasGemini,
-        hasGatewayEnv: runtime.hasGatewayEnv,
-        capabilities: ['google_search', 'multi_turn', 'website_encyclopedia', 'vega_tts'],
-        model: hasGemini ? DEFAULT_MODEL : 'sanctuary-built-in'
-      })
-    };
+    return jsonResponse({
+      ok: true,
+      runtime: 'netlify-v2',
+      companion: 'Echo',
+      liveGeminiConfigured: hasGemini,
+      hasGatewayEnv: runtime.hasGatewayEnv,
+      capabilities: ['google_search', 'multi_turn', 'website_encyclopedia', 'vega_tts'],
+      model: hasGemini ? DEFAULT_MODEL : 'sanctuary-built-in'
+    });
   }
 
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method Not Allowed' }) };
+  if (method !== 'POST') {
+    return jsonResponse({ error: 'Method Not Allowed' }, 405);
   }
 
   let body = {};
   try {
-    body = JSON.parse(event.body || '{}');
+    body = await req.json();
   } catch (_) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid JSON body' }) };
+    return jsonResponse({ error: 'Invalid JSON body' }, 400);
   }
 
   const message = typeof body.message === 'string' ? body.message.trim().slice(0, 1500) : '';
@@ -518,21 +450,18 @@ exports.handler = async function (event) {
   const context = body.context && typeof body.context === 'object' ? body.context : {};
 
   if (!message) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Message is required' }) };
+    return jsonResponse({ error: 'Message is required' }, 400);
   }
 
+  // Zero-credit crisis safety short-circuit
   if (CRISIS_PATTERN.test(message)) {
-    return { statusCode: 200, headers, body: JSON.stringify({ ok: true, ...buildCrisisResponse() }) };
+    return jsonResponse({ ok: true, ...buildCrisisResponse() });
   }
 
   const { apiKey, baseUrl } = getGeminiRuntimeConfig();
   if (!apiKey) {
     const local = buildLocalEchoReply(message, context);
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({ ok: true, liveGeminiConfigured: false, interactionId: '', ...local })
-    };
+    return jsonResponse({ ok: true, liveGeminiConfigured: false, interactionId: '', ...local });
   }
 
   const activeEl = context.element || 'fire';
@@ -540,8 +469,9 @@ exports.handler = async function (event) {
   const inTheater = Boolean(context.inTheater);
   const contextualInput = `[Visitor Context: page=${activePage}, activeElement=${activeEl}, inTheater=${inTheater}]\nVisitor says: ${message}`;
 
+  // Credit-conscious token cap while keeping expressive multi-line replies
   const genConfig = {
-    max_output_tokens: 4096
+    max_output_tokens: 900
   };
   if (DEFAULT_MODEL.includes('gemini-4') || DEFAULT_MODEL.includes('flash-lite')) {
     genConfig.thinking_level = 'low';
@@ -569,7 +499,6 @@ exports.handler = async function (event) {
   try {
     let interaction;
     try {
-      // 1st choice: Google Search grounding + structured site action JSON
       interaction = await postGeminiInteraction(
         { ...schemaPayload, tools: [{ type: 'google_search' }] },
         apiKey,
@@ -577,10 +506,8 @@ exports.handler = async function (event) {
       );
     } catch (_) {
       try {
-        // 2nd choice: Structured JSON without tools
         interaction = await postGeminiInteraction(schemaPayload, apiKey, baseUrl);
       } catch (_) {
-        // 3rd choice: Live Gemini with Google Search, unrestricted text output
         interaction = await postGeminiInteraction(
           { ...plainPayload, tools: [{ type: 'google_search' }] },
           apiKey,
@@ -591,31 +518,24 @@ exports.handler = async function (event) {
 
     const rawText = extractInteractionText(interaction);
     const parsed = parseEchoPayload(rawText);
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        ok: true,
-        liveGeminiConfigured: true,
-        mode: 'gemini-live',
-        model: DEFAULT_MODEL,
-        interactionId: interaction.id || '',
-        ...parsed
-      })
-    };
+    return jsonResponse({
+      ok: true,
+      runtime: 'netlify-v2',
+      liveGeminiConfigured: true,
+      mode: 'gemini-live',
+      model: DEFAULT_MODEL,
+      interactionId: interaction.id || '',
+      ...parsed
+    });
   } catch (err) {
     console.warn('[echo-companion] Gemini fallback triggered:', err.message);
     const fallback = buildLocalEchoReply(message, context);
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        ok: true,
-        liveGeminiConfigured: false,
-        interactionId: '',
-        fallbackReason: String(err.message || 'transient-error').slice(0, 140),
-        ...fallback
-      })
-    };
+    return jsonResponse({
+      ok: true,
+      liveGeminiConfigured: false,
+      interactionId: '',
+      fallbackReason: String(err.message || 'transient-error').slice(0, 140),
+      ...fallback
+    });
   }
-};
+}

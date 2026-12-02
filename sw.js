@@ -1,11 +1,12 @@
 // Inner Sanctuary Wellness Foundation — Progressive Web App Service Worker
 // Version: 1.0.0 (Sanctuary in Your Pocket)
 
-const CACHE_NAME = 'inner-sanctuary-cache-v70';
+const CACHE_NAME = 'inner-sanctuary-cache-v71';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './community-hub.html',
+  './members.html',
   './styles.css',
   './script.js',
   './manifest.json',
@@ -25,6 +26,7 @@ const PRECACHE_ASSETS = [
   './js/modules/community-popup.js',
   './js/modules/echo-spark.js',
   './js/modules/funder-dossier.js',
+  './js/modules/members-portal.js',
   './js/modules/pause-booth.js',
   './js/modules/promo-card-generator.js',
   './js/modules/pulse-constellation.js',
@@ -38,6 +40,7 @@ const PRECACHE_ASSETS = [
   './styles/modules/community-popup.css',
   './styles/modules/echo-spark.css',
   './styles/modules/funder-dossier.css',
+  './styles/modules/members-portal.css',
   './styles/modules/pause-booth.css',
   './styles/modules/promo-card-generator.css',
   './styles/modules/pulse-constellation.css',
