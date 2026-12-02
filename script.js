@@ -6472,7 +6472,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // PLANT YOUR SEED: DUAL FREQUENCY (MONTHLY VS ONE-TIME) CONTROLLER
 // =========================================================================
 (function initSeedFrequencyController() {
-  // Primary 501(c)(3) Zeffy Form (note: Zeffy form settings currently lock this campaign to Monthly-only until One-Time is enabled in Zeffy dashboard or a dedicated One-Time URL is set below)
+  // Primary 501(c)(3) Zeffy Form (One-Time default enabled in Zeffy dashboard alongside Monthly)
   const ZEFFY_FORM_URLS = {
     onetime: 'https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation',
     monthly: 'https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation'

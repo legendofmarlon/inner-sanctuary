@@ -11624,8 +11624,13 @@ body[data-element="ether"] nav::after {
   justify-content: center;
 }
 .modal-seed-frequency .seed-frequency-segmented-control {
-  max-width: 320px;
+  max-width: 380px;
   width: 100%;
+}
+.modal-seed-frequency .seed-freq-btn {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  padding: 8px 12px;
 }
 
 /* ==================== UNIVERSAL APP DOWNLOAD MODAL & TABS ==================== */
