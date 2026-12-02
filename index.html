@@ -322,7 +322,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=6.5">
+  <link rel="stylesheet" href="styles.css?v=6.9">
   <!-- Modular Living Architecture Stylesheets -->
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0">
@@ -430,30 +430,7 @@
     <path d="M0 160C45 125 110 90 160 70C168 67 173 75 169 82C135 115 90 160 50 190L0 160Z" fill="#5F7B6B"/>
   </svg>
 
-  <!-- Ambient Exploration Status Pill -->
-  <div class="explorer-pill">
-    <span class="explorer-pulse-dot" style="background: #FFA51E; box-shadow: 0 0 10px #FFA51E;"></span>
-    <span>🔥 Sanctuary Hearth • Fire Week</span>
-  </div>
-
-  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
-  <div class="announcement-bar">
-    <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-      <span style="display: inline-flex; align-items: center; gap: 7px;">
-        <span style="font-size: 1rem;">🔥</span>
-        <strong>Fire Week:</strong>
-        <span>Inner Sanctuary • Warm Hearth &amp; Community Gathering</span>
-      </span>
-      <div style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <!-- Prominent Top Download App Button -->
-        <button type="button" onclick="triggerPwaInstall(event)" class="btn-top-download-app" style="background: rgba(255, 255, 255, 0.18); color: #FFFFFF; font-weight: 700; font-size: 0.74rem; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); transition: all 0.2s ease;" title="Download Inner Sanctuary App to Your Phone">
-          <span>📱 Download App</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== NAVIGATION ==================== -->
+  <!-- ==================== NAVIGATION (SINGLE-ROW CLEAN) ==================== -->
   <nav id="sanctuary-nav">
     <div class="container nav-inner">
       <div class="brand-group">
@@ -478,13 +455,11 @@
       </div>
 
       <div class="nav-actions-group">
-        <!-- Institutional Funder & Grantmaker Dossier -->
-        <button type="button" id="btnNavFunderDossier" class="nav-grant-prominent-tab" onclick="openFunderModal(event)" title="Institutional 501(c)(3) &amp; Funder Hub">
+        <!-- Institutional Grants & Funder Dossier -->
+        <button type="button" id="btnNavFunderDossier" class="nav-grant-prominent-tab" onclick="openFunderModal(event)" title="Institutional 501(c)(3) &amp; Grants Hub">
           <span>🏛️</span>
-          <span>Funder Hub</span>
+          <span>Grants Hub</span>
         </button>
-        <!-- Living Atmosphere Switcher -->
-        <div id="atmosphereSwitcherMount"></div>
 
         <button type="button" onclick="openZeffyModal(event)" class="btn btn-gold nav-donate-cta btn-liquid-gold pulse-gold weekly-shimmer-cta" style="padding: 9px 18px; font-size: 0.82rem; font-weight: 700; cursor: pointer; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 4px 16px rgba(197, 154, 63, 0.45); letter-spacing: 0.04em;" title="Donate to Inner Sanctuary (0% Fee Zeffy)">
           <span>🌱 Donate</span>
@@ -495,7 +470,7 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer (Simplified) -->
+    <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden" style="display: none; padding: 20px 20px; background: rgba(246, 243, 236, 0.98); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 2px solid var(--sunburst-gold); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);">
       <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0;">
         <li style="display: flex; gap: 8px; margin-bottom: 4px;">
@@ -508,7 +483,7 @@
         </li>
         <li>
           <button type="button" onclick="openFunderModal(event); document.getElementById('mobile-nav-drawer').style.display='none';" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: rgba(197, 154, 63, 0.16); border: 1.5px solid #F5D77F; color: var(--forest-green); border-radius: 999px; font-weight: 700; font-size: 0.84rem; cursor: pointer;">
-            <span>🏛️ Funder Hub &amp; Grants</span>
+            <span>🏛️ Grants Hub &amp; Funder Dossier</span>
           </button>
         </li>
         <li id="mobilePwaInstallItem" style="display: none;">
@@ -560,78 +535,20 @@
         </li>
       </ul>
     </div>
-
-    <!-- Contextual Sub-Navigation Bar (6 Chapters) -->
-    <div id="sanctuarySubnavBar" class="sanctuary-subnav-bar" aria-label="Home Section Quick Links">
-      <div class="sanctuary-subnav-inner">
-        <a href="#remember" class="subnav-context-badge" style="text-decoration: none;">🏠 Top</a>
-        <a href="#method" class="subnav-pill-link">🌱 Approach</a>
-        <a href="#community-story" class="subnav-pill-link">📸 Community</a>
-        <a href="#experience" class="subnav-pill-link">🎟️ Experience</a>
-        <a href="#horizons" class="subnav-pill-link">🌄 Horizons</a>
-        <a href="#circle-growth" class="subnav-pill-link">💛 Donate</a>
-        <a href="#connect" class="subnav-pill-link">✉️ Connect</a>
-      </div>
-      <div class="cinema-story-progress" id="cinemaStoryProgress" aria-hidden="true"></div>
-    </div>
   </nav>
 
-  <!-- ==================== THIS WEEK'S SANCTUARY ELEMENT BAR ==================== -->
-  <aside class="element-sanctuary-bar" aria-label="This Week's Element Theme and Natural Sanctuary Audio Controller">
-    <div class="container element-sanctuary-inner">
-      
-      <!-- Current Weekly Element Headline -->
-      <div class="element-status-wrap">
+  <!-- ==================== AUTO-UPDATING SLIM WEEKLY FOCUS BANNER ==================== -->
+  <aside id="weeklyFocusBanner" class="element-sanctuary-bar weekly-focus-slim" aria-label="This Week's Element Focus">
+    <div class="container weekly-focus-inner">
+      <div class="weekly-focus-content">
         <span class="element-cycle-tag" id="weekly-cycle-badge">✦ Weekly Focus</span>
-        <div class="element-active-text-group">
-          <span id="active-element-name" class="element-active-title">Tune into this week's element: <strong>🔥 Fire</strong></span>
-          <span class="desktop-only" style="color: rgba(197, 154, 63, 0.6); margin: 0 6px;">•</span>
-          <span id="active-element-date" class="element-date-range desktop-only">Nov 23 – Nov 29</span>
-          <span class="desktop-only" style="color: rgba(197, 154, 63, 0.6); margin: 0 6px;">•</span>
-          <span id="active-element-quote" class="element-quote-short desktop-only">"Sacred hearth warmth. Gathering together around firelight for unhurried connection and creative courage."</span>
-        </div>
+        <span id="active-element-name" class="element-active-title"><strong>🔥 Fire</strong></span>
+        <span class="weekly-dot-sep" aria-hidden="true">•</span>
+        <span id="active-element-date" class="element-date-range"></span>
+        <span class="weekly-dot-sep desktop-only" aria-hidden="true">•</span>
+        <span id="active-element-quote" class="element-quote-short">Sacred hearth warmth &amp; unhurried connection.</span>
       </div>
-
-      <!-- Weekly Immersion Action & Natural Soundscape + Spotify Controls -->
-      <div class="weekly-soundscape-action-wrap">
-        
-        <div class="active-element-pill-badge" id="active-weekly-pill" title="This Week's Active Element: Fire &amp; Hearth Sanctuary">
-          <span class="pill-icon">🔥</span>
-          <span class="pill-title" id="active-pill-title">Fire &amp; Hearth</span>
-          <span class="pill-vibe-tag">Fire</span>
-        </div>
-
-        <div class="soundscape-controls-wrap">
-          <button id="soundscape-toggle-btn" class="soundscape-toggle-btn" type="button" aria-pressed="false" title="Click to toggle ambient nature soundscape">
-            <span id="soundscape-icon">🔈</span>
-            <span id="soundscape-label">Tune In</span>
-            <span class="sound-wave-bars" aria-hidden="true">
-              <span class="sound-wave-bar"></span>
-              <span class="sound-wave-bar"></span>
-              <span class="sound-wave-bar"></span>
-            </span>
-          </button>
-
-          <!-- Spotify Vibe Button -->
-          <button id="spotify-toggle-btn" class="spotify-pill-btn" type="button" onclick="toggleSpotifyPlayer()" aria-expanded="false" aria-controls="sanctuarySpotifyTray" title="Listen to Sanctuary 432Hz Healing Soundscape on Spotify" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(30, 215, 96, 0.16); border: 1px solid rgba(30, 215, 96, 0.45); color: #86EFAC; padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            <span>Spotify Vibe</span>
-          </button>
-
-          <button type="button" id="cinemaTheaterToggleBtn" class="cinema-theater-toggle-btn" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater()" title="Enter Fullscreen Sanctuary Projector Mode (Hotkey: F)">
-            <span>✨</span>
-            <span>Theater Mode</span>
-          </button>
-
-          <div class="volume-control-pill" title="Adjust Nature Audio Volume">
-            <span style="font-size: 0.72rem; color: #CBD7D0;">🎚️</span>
-            <label for="soundscape-volume" class="sr-only">Nature Audio Volume</label>
-            <input type="range" id="soundscape-volume" class="volume-slider" min="0" max="100" value="70" aria-label="Soundscape Volume">
-          </div>
-        </div>
-
-      </div>
-
+      <button type="button" id="weeklyBannerDismissBtn" class="weekly-banner-dismiss" onclick="if(window.dismissWeeklyFocusBanner) window.dismissWeeklyFocusBanner();" aria-label="Dismiss Weekly Focus banner" title="Hide for this session">✕</button>
     </div>
   </aside>
 
@@ -652,101 +569,50 @@
     </div>
   </div>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <header class="hero cinema-hero-stage">
-    <div class="container">
-      
-      <!-- Emblem Medallion with Celestial Ring & 3D Shimmer Aura -->
-      <div class="hero-emblem-container" id="hero-emblem-container" onclick="handleSpeakeasyKnock(event)" title="Inner Sanctuary Sacred Medallion • Tap 3 times for healing bells" style="cursor: pointer;">
+  <!-- ==================== HERO SECTION (BREATHABLE ABOVE-THE-FOLD) ==================== -->
+  <header class="hero cinema-hero-stage hero-clean-stage">
+    <div class="container hero-clean-container">
+
+      <!-- Inner Sanctuary Sacred Medallion -->
+      <div class="hero-emblem-container hero-emblem-clean" id="hero-emblem-container" onclick="handleSpeakeasyKnock(event)" title="Inner Sanctuary Sacred Medallion • Tap 3 times for healing bells" style="cursor: pointer;">
         <div class="hero-emblem-halo"></div>
         <div class="hero-emblem-ring"></div>
         <div class="hero-emblem-shimmer"></div>
         <img class="hero-emblem" id="hero-emblem-img" src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Sacred Medallion Emblem" onerror="this.src='emblem.jpg'" onclick="handleSpeakeasyKnock(event)">
       </div>
 
-      <!-- Instagram Community Badge -->
-      <div style="display: flex; justify-content: center; margin-bottom: 16px;">
-        <a href="https://www.instagram.com/ourinnersanctuary/" target="_blank" rel="noopener noreferrer" class="badge-ig-sky" title="Follow @ourinnersanctuary on Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8C6212" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-          <span>Follow @ourinnersanctuary</span>
-        </a>
+      <div class="hero-eyebrow-motto">INNER SANCTUARY WELLNESS FOUNDATION • PAUSE. BREATHE. REMEMBER.</div>
+      <h1 class="hero-h1 hero-come-home-title">Come Home to Yourself.</h1>
+
+      <p class="hero-mission-subheadline">
+        Substance-free creative gatherings and somatic breathwork across Orange County.<br>
+        Pause, breathe, and walk the journey back home together.
+      </p>
+
+      <!-- Two Primary CTAs Side-by-Side -->
+      <div class="hero-cta-group hero-mission-actions">
+        <a href="#open-mic" class="btn btn-gold hero-primary-mission-cta">🎟️ Attend Free Gathering</a>
+        <button type="button" onclick="openPauseModal(event)" class="btn btn-outline hero-glow-orb-cta">
+          <span class="hero-orb-dot" aria-hidden="true"></span>
+          <span>60-Sec Glow Pause</span>
+        </button>
       </div>
 
-      <!-- Main Headline -->
-      <h1 class="hero-h1">INNER SANCTUARY</h1>
-      <div class="hero-tagline-motto">WELLNESS FOUNDATION</div>
-
-      <div class="flourish-divider">✦</div>
-
-      <!-- Core Unified Intro: Pause. Breathe. Remember. • Our Mission • As Within, So Without -->
-      <div id="remember" class="hero-manifesto-box" style="margin-bottom: 28px;">
-        <div id="mission" style="position: relative; top: -90px; visibility: hidden;"></div>
-        <div class="manifesto-lead-title">PAUSE. BREATHE. <span>REMEMBER.</span></div>
-        <h2 class="hero-inner-headline" style="font-family: var(--font-serif, 'Fraunces', serif); font-size: clamp(2rem, 3.8vw, 2.75rem); color: var(--forest-green); font-weight: 700; margin: 14px 0 6px; letter-spacing: -0.01em;">Come Home to Yourself.</h2>
-        <div class="hero-supporting-tagline" style="font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: clamp(0.88rem, 1.4vw, 1.04rem); color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 22px;">Making Sense of the Human Experience, Together.</div>
-        
-        <div class="manifesto-body-text" style="max-width: 780px; margin: 0 auto;">
-          <p style="font-size: 1.16rem; font-weight: 600; color: var(--forest-green); line-height: 1.65; margin-bottom: 14px;">
-            The sanctuary you are looking for begins within.
-          </p>
-          <p style="font-size: 1.04rem; line-height: 1.82; color: var(--charcoal-muted); margin-bottom: 14px;">
-            Inner Sanctuary Wellness Foundation creates welcoming, substance-free community experiences that support emotional wellness, self-awareness, authentic expression, and meaningful human connection.
-          </p>
-          <p style="font-size: 1.04rem; line-height: 1.82; color: var(--charcoal-muted); margin-bottom: 18px;">
-            When we slow down, listen with compassion, and share space through creative expression and unhurried community circles, we remember who we are beneath life’s noise—and walk the journey back home together.
-          </p>
-          
-          <div class="manifesto-closing" style="margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(197, 154, 63, 0.35);">
-            <div style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.15rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em;">
-              ✦ As within, so without. ✦
-            </div>
-          </div>
-        </div>
-
-        <!-- Streamlined Primary CTAs -->
-        <div class="hero-cta-group hero-mission-actions" style="margin-top: 24px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-          <a href="#open-mic" class="btn btn-gold hero-primary-mission-cta">🎟️ Attend a Gathering</a>
-          <button type="button" onclick="openZeffyModal(event)" class="btn btn-liquid-gold pulse-gold" style="cursor: pointer;">🌱 Donate</button>
-          <button type="button" onclick="openPauseModal(event)" class="btn btn-outline hero-glow-orb-cta" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><span class="hero-orb-dot" aria-hidden="true"></span><span>60-Sec Pause</span></button>
-        </div>
-
-        <!-- 20-Second Guided Voice Grounding Bar -->
-        <div id="heroVoiceGroundingBar" class="hero-voice-grounding-bar" role="region" aria-label="Guided Voice Grounding Clip">
-          <button type="button" id="voiceGroundingToggleBtn" class="voice-grounding-btn" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleVoiceGrounding()">
-            <span>🎙️</span><span>20s Voice Grounding</span>
-          </button>
-          <div id="voiceGroundingStatus" class="voice-grounding-status" aria-live="polite">Guided breath cue • Hear a 20-sec sanctuary reset</div>
-          <div id="voicePhaseDots" class="voice-phase-dots" aria-hidden="true">
-            <span class="voice-phase-dot">Inhale</span>
-            <span class="voice-phase-dot">Hold</span>
-            <span class="voice-phase-dot">Exhale</span>
-            <span class="voice-phase-dot">Remember</span>
-          </div>
-        </div>
+      <!-- Subtle Inline 20-Second Voice Grounding Cue -->
+      <div class="hero-voice-pill-wrap" role="region" aria-label="Guided Voice Grounding Clip">
+        <button type="button" id="voiceGroundingToggleBtn" class="voice-grounding-pill" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleVoiceGrounding()">
+          <span>🎙️</span><span>20s Voice Grounding</span>
+        </button>
+        <span id="voiceGroundingStatus" class="voice-grounding-note" aria-live="polite">Guided breath cue</span>
       </div>
 
     </div>
   </header>
 
   <!-- ==================== MAIN CONTENT LANDMARK ==================== -->
-  <aside id="funderQuickViewBar" class="funder-quickview-bar" hidden aria-label="Executive 30-Second Funder Quick-View Bar">
-    <div class="funder-quickview-inner">
-      <div class="funder-quickview-facts">
-        <span class="funder-qv-pill">🏛️ 501(c)(3) Public Charity</span>
-        <span>EIN: <strong>39-3757168</strong></span>
-        <span>CA DOJ: <strong style="color: #86EFAC;">Active</strong></span>
-      </div>
-      <div class="funder-quickview-actions">
-        <button type="button" class="funder-qv-link" onclick="copyFunderEIN(event)">📋 Copy EIN</button>
-        <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="funder-qv-link" style="background: rgba(245, 215, 127, 0.22); border-color: #F5D77F; color: #FCE6A2;">📄 1-Page PDF ↗</a>
-        <a href="reports/inner-sanctuary-grant-pitch-deck.pdf" target="_blank" rel="noopener noreferrer" class="funder-qv-link" style="background: rgba(134, 239, 172, 0.16); border-color: rgba(134, 239, 172, 0.5); color: #86EFAC;">📊 Pitch Deck PDF ↗</a>
-        <button type="button" class="funder-qv-link" onclick="toggleFunderQuickView(event, false)" style="border-color: rgba(248, 113, 113, 0.5); color: #FCA5A5;">✕ Exit</button>
-      </div>
-    </div>
-  </aside>
   <main id="main-content">
 
-  <!-- ==================== CLEAN TRUST RIBBON ==================== -->
+  <!-- ==================== CLEAN TRUST RIBBON & COMPACT FUNDER TOGGLE ==================== -->
   <section class="trust-ribbon">
     <div class="container trust-grid">
       <div class="trust-item">
@@ -762,8 +628,54 @@
         <span>100% Tax-Deductible Contributions</span>
       </div>
       <div class="trust-item">
-        <span class="trust-icon">✦</span>
-        <span>Orange County &amp; Inland Empire</span>
+        <button type="button" class="trust-funder-toggle" onclick="toggleFunderQuickView(event)" title="Open 30-second institutional verification bar">
+          <span>📋 Funder Quick-View &amp; EIN</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Funder Quick-View Strip (Accessible via toggle or Grants Hub, zero hero clutter) -->
+  <aside id="funderQuickViewBar" class="funder-quickview-bar" hidden aria-label="Executive 30-Second Funder Quick-View Bar">
+    <div class="funder-quickview-inner">
+      <div class="funder-quickview-facts">
+        <span class="funder-qv-pill">🏛️ 501(c)(3) Public Charity</span>
+        <span>EIN: <strong>39-3757168</strong></span>
+        <span>CA DOJ: <strong style="color: #86EFAC;">Active</strong></span>
+      </div>
+      <div class="funder-quickview-actions">
+        <button type="button" class="funder-qv-link" onclick="copyFunderEIN(event)">📋 Copy EIN</button>
+        <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="funder-qv-link" style="background: rgba(245, 215, 127, 0.22); border-color: #F5D77F; color: #FCE6A2;">📄 1-Page PDF ↗</a>
+        <a href="reports/inner-sanctuary-grant-pitch-deck.pdf" target="_blank" rel="noopener noreferrer" class="funder-qv-link" style="background: rgba(134, 239, 172, 0.16); border-color: rgba(134, 239, 172, 0.5); color: #86EFAC;">📊 Pitch Deck PDF ↗</a>
+        <button type="button" class="funder-qv-link" onclick="toggleFunderQuickView(event, false)" style="border-color: rgba(248, 113, 113, 0.5); color: #FCA5A5;">✕ Close</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== CHAPTER 1 PART 2: OUR MISSION & PHILOSOPHY ==================== -->
+  <section class="section-padding" style="background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(197, 154, 63, 0.2);">
+    <div class="container">
+      <div id="remember" class="hero-manifesto-box" style="margin: 0 auto;">
+        <div id="mission" style="position: relative; top: -90px; visibility: hidden;"></div>
+        <div class="manifesto-lead-title">OUR MISSION &amp; <span>PHILOSOPHY</span></div>
+        <h2 class="hero-inner-headline" style="font-family: var(--font-serif, 'Fraunces', serif); font-size: clamp(1.65rem, 3vw, 2.2rem); color: var(--forest-green); font-weight: 700; margin: 10px 0 6px;">Making Sense of the Human Experience, Together.</h2>
+        <div class="manifesto-body-text" style="max-width: 780px; margin: 16px auto 0;">
+          <p style="font-size: 1.12rem; font-weight: 600; color: var(--forest-green); line-height: 1.65; margin-bottom: 12px;">
+            The sanctuary you are looking for begins within.
+          </p>
+          <p style="font-size: 1.02rem; line-height: 1.8; color: var(--charcoal-muted); margin-bottom: 12px;">
+            Inner Sanctuary Wellness Foundation creates welcoming, substance-free community experiences that support emotional wellness, self-awareness, authentic expression, and meaningful human connection.
+          </p>
+          <p style="font-size: 1.02rem; line-height: 1.8; color: var(--charcoal-muted); margin-bottom: 16px;">
+            When we slow down, listen with compassion, and share space through creative expression and unhurried community circles, we remember who we are beneath life’s noise—and walk the journey back home together.
+          </p>
+          <div class="manifesto-closing" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(197, 154, 63, 0.35); display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;">
+            <span style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.1rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.06em;">✦ As within, so without. ✦</span>
+            <a href="https://www.instagram.com/ourinnersanctuary/" target="_blank" rel="noopener noreferrer" class="badge-ig-sky" title="Follow @ourinnersanctuary on Instagram">
+              <span>@ourinnersanctuary ↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2478,9 +2390,9 @@
     </div>
   </footer>
   <!-- Main Script File & 3D Sanctuary Discovery OS -->
-  <script src="script.js?v=6.4"></script>
+  <script src="script.js?v=6.6"></script>
   <!-- Living Atmosphere, Digital Pause Booth & Pulse Wall Modules -->
-  <script src="js/modules/adaptive-atmosphere.js?v=1.0"></script>
+  <script src="js/modules/adaptive-atmosphere.js?v=1.2"></script>
   <script src="js/modules/pause-booth.js?v=1.0"></script>
   <script src="js/modules/pulse-constellation.js?v=1.0"></script>
   <script src="js/modules/raffle-wheel.js?v=1.0"></script>
@@ -2556,6 +2468,66 @@
     <span class="back-to-top-arrow">↑</span>
     <span class="back-to-top-text">Top</span>
   </button>
+
+  <!-- ==================== FLOATING ATMOSPHERE DOCK (LIGHTING, 432HZ AUDIO, VOLUME, THEATER, SANCTUARY OS) ==================== -->
+  <aside id="atmosphereDock" class="atmosphere-dock" aria-label="Sanctuary Atmosphere Controls">
+    <div id="atmosphereDockPopover" class="atmosphere-dock-popover" role="dialog" aria-label="Ambient Sanctuary Controls" hidden>
+      <div class="dock-popover-header">
+        <span>✦ Atmosphere &amp; Sanctuary Controls</span>
+        <button type="button" id="atmosphereDockCloseBtn" class="dock-popover-close" aria-label="Close Atmosphere Dock">✕</button>
+      </div>
+
+      <div class="dock-section">
+        <div class="dock-section-label">Circadian Lighting</div>
+        <div class="dock-lighting-grid" role="group" aria-label="Circadian Lighting">
+          <button type="button" class="atmosphere-option-btn dock-mode-chip" data-mode="auto"><span>✨ Auto</span><span class="atmosphere-check-mark"></span></button>
+          <button type="button" class="atmosphere-option-btn dock-mode-chip" data-mode="dawn"><span>🌅 Dawn</span><span class="atmosphere-check-mark"></span></button>
+          <button type="button" class="atmosphere-option-btn dock-mode-chip" data-mode="day"><span>☀️ Daylight</span><span class="atmosphere-check-mark"></span></button>
+          <button type="button" class="atmosphere-option-btn dock-mode-chip" data-mode="golden"><span>🌇 Golden</span><span class="atmosphere-check-mark"></span></button>
+          <button type="button" class="atmosphere-option-btn dock-mode-chip" data-mode="night"><span>🕯️ Night</span><span class="atmosphere-check-mark"></span></button>
+        </div>
+      </div>
+
+      <div class="dock-section">
+        <div class="dock-section-label">432Hz Soundscape &amp; Nature Volume</div>
+        <div class="dock-audio-row">
+          <button id="soundscape-toggle-btn" class="soundscape-toggle-btn dock-action-btn" type="button" aria-pressed="false" title="Toggle 432Hz Nature Soundscape">
+            <span id="soundscape-icon">🔈</span>
+            <span id="soundscape-label">Tune In</span>
+          </button>
+          <button id="spotify-toggle-btn" class="spotify-pill-btn dock-action-btn" type="button" onclick="toggleSpotifyPlayer()" aria-expanded="false" aria-controls="sanctuarySpotifyTray" title="Open 432Hz Spotify Playlist">
+            <span>🎧 432Hz Spotify</span>
+          </button>
+        </div>
+        <div class="dock-volume-row">
+          <span style="font-size: 0.78rem;" aria-hidden="true">🎚️</span>
+          <label for="soundscape-volume" class="sr-only">Nature Audio Volume</label>
+          <input type="range" id="soundscape-volume" class="volume-slider" min="0" max="100" value="70" aria-label="Soundscape Volume">
+        </div>
+      </div>
+
+      <div class="dock-section dock-footer-actions">
+        <button type="button" id="cinemaTheaterToggleBtn" class="cinema-theater-toggle-btn dock-action-btn" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater()" title="Enter Fullscreen Sanctuary Theater Mode (F)">
+          <span>✨ Theater Mode</span>
+        </button>
+        <button type="button" id="dockSanctuaryOsBtn" class="dock-action-btn dock-os-btn" onclick="if(window.openSanctuaryOsConsole) window.openSanctuaryOsConsole(event);" title="Open Sanctuary OS Mission Control (⌘K / Ctrl+K)">
+          <span>⚡ Sanctuary OS</span>
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+    </div>
+
+    <div id="atmosphereDockPill" class="atmosphere-dock-pill">
+      <button type="button" id="dockAudioQuickBtn" class="dock-pill-audio" aria-pressed="false" title="Play / Pause Sanctuary Soundscape">
+        <span id="dockAudioIcon">🔈</span>
+      </button>
+      <button type="button" id="atmosphereDockExpandBtn" class="dock-pill-expand" aria-expanded="false" aria-controls="atmosphereDockPopover" title="Open Atmosphere &amp; Audio Controls">
+        <span id="dockLightingIcon">✨</span>
+        <span id="dockLightingLabel">Auto</span>
+        <span class="dock-chevron" aria-hidden="true">▴</span>
+      </button>
+    </div>
+  </aside>
 
 
   <!-- ==================== FULLSCREEN PHOTO WHEEL WINDOW MODAL ==================== -->

@@ -1475,6 +1475,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const toggleBtn = document.getElementById('soundscape-toggle-btn');
         const iconElem = document.getElementById('soundscape-icon');
         const labelElem = document.getElementById('soundscape-label');
+        const dockQuickBtn = document.getElementById('dockAudioQuickBtn');
+        const dockQuickIcon = document.getElementById('dockAudioIcon');
 
         if (toggleBtn) {
           toggleBtn.classList.toggle('playing', playing);
@@ -1485,7 +1487,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (labelElem) {
           const activeTheme = elementThemes[this.currentElement] || elementThemes.earth;
-        labelElem.textContent = playing ? `Immersed in ${activeTheme.shortName}` : 'Tune In';
+          labelElem.textContent = playing ? `Immersed in ${activeTheme.shortName}` : 'Tune In';
+        }
+        if (dockQuickBtn) {
+          dockQuickBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+          dockQuickBtn.classList.toggle('is-playing', playing);
+        }
+        if (dockQuickIcon) {
+          dockQuickIcon.textContent = playing ? '🔊' : '🔈';
         }
       }
     }
@@ -1529,26 +1538,93 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================================
-    // 1C. AUTOMATIC WEEKLY ELEMENT ROTATION & COORDINATOR
+    // 1C. AUTOMATIC 4-WEEK ELEMENTAL ROTATION (AMERICA/LOS_ANGELES TIMEZONE)
     // =========================================================================
-    const WEEKLY_ELEMENT_CYCLE = ['earth', 'water', 'air', 'fire', 'ether'];
-
-    function getThisWeeksSchedule() {
-      const now = new Date();
-      const currentDay = now.getDay();
-      const diffToMonday = now.getDate() - currentDay + (currentDay === 0 ? -6 : 1);
-      const monday = new Date(now.getFullYear(), now.getMonth(), diffToMonday);
-      const sunday = new Date(now.getFullYear(), now.getMonth(), diffToMonday + 6);
-      const fmt = (dt) => dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      const dateRangeStr = `${fmt(monday)} – ${fmt(sunday)}`;
-
-      // Fire Week: Active celebration of the Hearth & Community Warmth
-      return {
+    const WEEKLY_ELEMENT_CYCLE = [
+      {
         key: 'fire',
-        weekNo: 46,
-        dateRange: dateRangeStr
+        icon: '🔥',
+        title: 'Fire Week',
+        quote: 'Sacred hearth warmth & unhurried connection.'
+      },
+      {
+        key: 'water',
+        icon: '🌊',
+        title: 'Water Week',
+        quote: 'Gentle stillness & emotional renewal.'
+      },
+      {
+        key: 'earth',
+        icon: '🌿',
+        title: 'Earth Week',
+        quote: 'Grounded presence & deep community roots.'
+      },
+      {
+        key: 'air',
+        icon: '🌬️',
+        title: 'Air Week',
+        quote: 'Unburdened breath & open clarity.'
+      }
+    ];
+
+    function getLosAngelesCalendarDate() {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        weekday: 'short'
+      }).formatToParts(new Date());
+
+      const lookup = {};
+      for (const part of parts) {
+        lookup[part.type] = part.value;
+      }
+      const weekdayOrder = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+      return {
+        year: Number(lookup.year),
+        month: Number(lookup.month),
+        day: Number(lookup.day),
+        daysSinceMonday: weekdayOrder[lookup.weekday] ?? 0
       };
     }
+
+    function getThisWeeksSchedule() {
+      const la = getLosAngelesCalendarDate();
+      const msPerDay = 86400000;
+      const mondayUTC = Date.UTC(la.year, la.month - 1, la.day) - (la.daysSinceMonday * msPerDay);
+      const sundayUTC = mondayUTC + (6 * msPerDay);
+      const fmt = (ms) => new Date(ms).toLocaleDateString('en-US', {
+        timeZone: 'UTC',
+        month: 'short',
+        day: 'numeric'
+      });
+
+      // Anchor week 0 to Monday, Nov 30, 2026 (Fire Week) and rotate cleanly every Monday
+      const anchorMondayUTC = Date.UTC(2026, 10, 30);
+      const weeksElapsed = Math.floor((mondayUTC - anchorMondayUTC) / (7 * msPerDay));
+      const cycleIndex = ((weeksElapsed % WEEKLY_ELEMENT_CYCLE.length) + WEEKLY_ELEMENT_CYCLE.length) % WEEKLY_ELEMENT_CYCLE.length;
+      const entry = WEEKLY_ELEMENT_CYCLE[cycleIndex];
+
+      return {
+        key: entry.key,
+        icon: entry.icon,
+        title: entry.title,
+        quote: entry.quote,
+        dateRange: `${fmt(mondayUTC)} – ${fmt(sundayUTC)}`
+      };
+    }
+
+    window.dismissWeeklyFocusBanner = function() {
+      const banner = document.getElementById('weeklyFocusBanner');
+      if (banner) {
+        banner.setAttribute('hidden', '');
+        banner.style.display = 'none';
+      }
+      try {
+        sessionStorage.setItem('sanctuary_weekly_banner_dismissed', '1');
+      } catch (_) {}
+    };
 
     // =========================================================================
     // 1D. REALISTIC 8K NATURE BACKGROUND PLATE CROSSFADER
@@ -1630,12 +1706,15 @@ document.addEventListener('DOMContentLoaded', () => {
       // Update Top Bar Headline
       const nameElem = document.getElementById('active-element-name');
       const quoteElem = document.getElementById('active-element-quote');
+      const schedule = getThisWeeksSchedule();
+      const displayLabel = (schedule.key === elKey && schedule.title) ? schedule.title : `${theme.shortName} Week`;
+      const displayQuote = (schedule.key === elKey && schedule.quote) ? schedule.quote : theme.quote;
       if (nameElem) {
-        nameElem.innerHTML = `Tune into this week's element: <strong>${theme.icon} ${theme.shortName}</strong>`;
-      const pillTitle = document.getElementById('active-pill-title');
-      if (pillTitle) pillTitle.textContent = `${theme.shortName} & Sanctuary`;
+        nameElem.innerHTML = `<strong>${theme.icon} ${displayLabel}</strong>`;
+        const pillTitle = document.getElementById('active-pill-title');
+        if (pillTitle) pillTitle.textContent = `${theme.shortName} & Sanctuary`;
       }
-      if (quoteElem) quoteElem.textContent = `"${theme.quote}"`;
+      if (quoteElem) quoteElem.textContent = displayQuote;
 
       // Update Cycle Indicator Dots
       document.querySelectorAll('.cycle-dot').forEach(dot => {
@@ -1686,6 +1765,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dateRangeElem) dateRangeElem.textContent = thisWeek.dateRange;
     switchElementTheme(thisWeek.key, false);
 
+    try {
+      if (sessionStorage.getItem('sanctuary_weekly_banner_dismissed') === '1') {
+        const banner = document.getElementById('weeklyFocusBanner');
+        if (banner) {
+          banner.setAttribute('hidden', '');
+          banner.style.display = 'none';
+        }
+      }
+    } catch (_) {}
+
+    // Initialize Floating Atmosphere Dock + Global ⌘K / Ctrl+K Shortcut
+    initAtmosphereDock();
+
     // Bind Cycle Dots for Exploring / Previewing
     document.querySelectorAll('.cycle-dot').forEach(dot => {
       dot.addEventListener('click', () => {
@@ -1695,6 +1787,109 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
+  }
+
+  // =========================================================================
+  // 1E. FLOATING ATMOSPHERE DOCK & LAZY SANCTUARY OS (⌘K) CONTROLLER
+  // =========================================================================
+  window.openSanctuaryOsConsole = function(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    if (window.sanctuaryOS && typeof window.sanctuaryOS.open === 'function') {
+      window.sanctuaryOS.open();
+      return;
+    }
+
+    if (document.getElementById('sanctuaryOsLazyLoader')) return;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'styles/modules/sanctuary-os.css';
+    document.head.appendChild(css);
+
+    const script = document.createElement('script');
+    script.id = 'sanctuaryOsLazyLoader';
+    script.src = 'js/modules/sanctuary-os.js?v=1.1';
+    script.onload = () => {
+      if (window.sanctuaryOS && typeof window.sanctuaryOS.open === 'function') {
+        window.sanctuaryOS.open();
+      }
+    };
+    script.onerror = () => {
+      window.location.href = 'admin.html#open-os';
+    };
+    document.body.appendChild(script);
+  };
+
+  function initAtmosphereDock() {
+    const dock = document.getElementById('atmosphereDock');
+    const expandBtn = document.getElementById('atmosphereDockExpandBtn');
+    const closeBtn = document.getElementById('atmosphereDockCloseBtn');
+    const popover = document.getElementById('atmosphereDockPopover');
+    const audioQuickBtn = document.getElementById('dockAudioQuickBtn');
+
+    if (dock && expandBtn && popover) {
+      const setExpanded = (nextOpen) => {
+        expandBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        dock.classList.toggle('is-expanded', nextOpen);
+        if (nextOpen) {
+          popover.removeAttribute('hidden');
+        } else {
+          popover.setAttribute('hidden', '');
+        }
+      };
+
+      expandBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = expandBtn.getAttribute('aria-expanded') === 'true';
+        setExpanded(!isOpen);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setExpanded(false);
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (expandBtn.getAttribute('aria-expanded') === 'true' && !dock.contains(e.target)) {
+          setExpanded(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && expandBtn.getAttribute('aria-expanded') === 'true') {
+          setExpanded(false);
+        }
+      });
+    }
+
+    if (audioQuickBtn) {
+      audioQuickBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const fullAudioBtn = document.getElementById('soundscape-toggle-btn');
+        if (fullAudioBtn) {
+          fullAudioBtn.click();
+        } else if (window.soundscape) {
+          window.soundscape.toggle();
+        }
+      });
+    }
+
+    // Bind global Cmd+K / Ctrl+K shortcut for Sanctuary OS Mission Control
+    if (document.documentElement.dataset.sanctuaryOsShortcut !== '1') {
+      document.documentElement.dataset.sanctuaryOsShortcut = '1';
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+          e.preventDefault();
+          if (popover && expandBtn) {
+            expandBtn.setAttribute('aria-expanded', 'false');
+            dock && dock.classList.remove('is-expanded');
+            popover.setAttribute('hidden', '');
+          }
+          window.openSanctuaryOsConsole(e);
+        }
+      });
+    }
   }
 
   // =========================================================================
@@ -2051,19 +2246,20 @@ document.addEventListener('DOMContentLoaded', () => {
       toast.id = 'sanctuary-toast';
       toast.style.cssText = `
         position: fixed;
-        bottom: 24px;
-        right: 24px;
+        bottom: 86px;
+        right: 20px;
         z-index: 9999;
-        max-width: 420px;
+        max-width: 360px;
         background: #1E3328;
         color: #F6F3EC;
         border: 1.5px solid #C59A3F;
         border-radius: 12px;
-        padding: 16px 22px;
+        padding: 14px 18px;
         box-shadow: 0 16px 40px rgba(0,0,0,0.3);
         font-family: 'Montserrat', sans-serif;
-        font-size: 0.92rem;
-        line-height: 1.6;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        pointer-events: none;
         transform: translateY(30px);
         opacity: 0;
         transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
