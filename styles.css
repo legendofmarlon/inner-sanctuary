@@ -14430,33 +14430,57 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 }
 
 /* ============================================================
-   COMMUNITY HUB DARK FROSTED-EMERALD NAVBAR (HOMEPAGE)
+   COMMUNITY HUB DARK FROSTED-EMERALD GLASS NAVBAR (HOMEPAGE)
    ============================================================ */
 #sanctuary-nav.sanctuary-emerald-nav {
-  background: linear-gradient(180deg, rgba(6, 17, 12, 0.90) 0%, rgba(10, 26, 19, 0.82) 100%) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(250, 210, 119, 0.28) !important;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(180deg, rgba(6, 17, 12, 0.72) 0%, rgba(7, 22, 16, 0.36) 100%) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(250, 210, 119, 0.24) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.24);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+#sanctuary-nav.sanctuary-emerald-nav.is-scrolled {
+  background: rgba(6, 18, 13, 0.92) !important;
+  border-bottom-color: rgba(250, 210, 119, 0.42) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
+}
+
+#sanctuary-nav.sanctuary-emerald-nav .nav-inner {
+  height: 74px;
 }
 
 #sanctuary-nav.sanctuary-emerald-nav .nav-emblem {
+  width: 38px;
+  height: 38px;
+  background: rgba(7, 22, 16, 0.85);
   border: 1.5px solid #FAD277;
   box-shadow: 0 0 14px rgba(250, 210, 119, 0.35);
 }
 
 #sanctuary-nav.sanctuary-emerald-nav .nav-title {
   color: #FFFDF7 !important;
-  text-shadow: 0 0 16px rgba(250, 210, 119, 0.3);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 18px rgba(250, 210, 119, 0.35);
 }
 
 #sanctuary-nav.sanctuary-emerald-nav .nav-subtitle {
   color: #FAD277 !important;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
 }
 
 #sanctuary-nav.sanctuary-emerald-nav .primary-hub-tabs {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(250, 210, 119, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(250, 210, 119, 0.34);
+  backdrop-filter: blur(8px);
 }
 
 #sanctuary-nav.sanctuary-emerald-nav .primary-tab-pill {
@@ -14464,20 +14488,57 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 }
 
 #sanctuary-nav.sanctuary-emerald-nav .primary-tab-pill:hover {
-  background: rgba(250, 210, 119, 0.16);
+  background: rgba(250, 210, 119, 0.14);
   color: #FFFFFF;
 }
 
 #sanctuary-nav.sanctuary-emerald-nav .primary-tab-pill.active {
-  background: linear-gradient(135deg, #F5D77F 0%, #D49B35 100%);
-  color: #111D16;
-  border-color: #FCE6A2;
+  background: rgba(250, 210, 119, 0.2);
+  color: #FAD277;
+  border-color: rgba(250, 210, 119, 0.65);
+  box-shadow: 0 0 14px rgba(250, 210, 119, 0.22);
+}
+
+#sanctuary-nav.sanctuary-emerald-nav .nav-grant-prominent-tab {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(250, 210, 119, 0.42) !important;
+  color: #FAD277 !important;
+  box-shadow: none !important;
+}
+
+#sanctuary-nav.sanctuary-emerald-nav .nav-grant-prominent-tab:hover {
+  background: rgba(250, 210, 119, 0.18) !important;
+  color: #FFFDF7 !important;
+}
+
+#sanctuary-nav.sanctuary-emerald-nav .nav-donate-cta {
+  background: transparent !important;
+  color: #FFFDF7 !important;
+  border: 1.5px solid #FAD277 !important;
+  box-shadow: 0 0 18px rgba(250, 210, 119, 0.22) !important;
+  font-family: 'Montserrat', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em !important;
+}
+
+#sanctuary-nav.sanctuary-emerald-nav .nav-donate-cta:hover {
+  background: linear-gradient(135deg, #FAD277 0%, #D9A23D 100%) !important;
+  color: #081812 !important;
+  box-shadow: 0 0 24px rgba(250, 210, 119, 0.5) !important;
 }
 
 #sanctuary-nav.sanctuary-emerald-nav #mobile-nav-toggle {
   color: #FAD277 !important;
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(250, 210, 119, 0.4) !important;
+}
+
+.weekly-focus-slim {
+  margin-top: 74px;
+  background: rgba(6, 18, 13, 0.48) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(250, 210, 119, 0.24) !important;
 }
 
 /* Crisp dark contrast on hero "60-Sec Pause" outline CTA inside warm cream manifesto card */
@@ -14790,7 +14851,14 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 }
 
 @media (max-width: 768px) {
+  #sanctuary-nav.sanctuary-emerald-nav {
+    position: sticky;
+  }
+  .weekly-focus-slim {
+    margin-top: 0;
+  }
   #sanctuary-nav .container.nav-inner {
+    height: auto !important;
     padding: 6px 12px !important;
     gap: 6px !important;
     row-gap: 6px !important;

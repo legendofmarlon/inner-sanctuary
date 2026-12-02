@@ -57,6 +57,10 @@ document.addEventListener('DOMContentLoaded', () => {
               btnBackToTop.classList.remove('is-visible');
             }
           }
+          const sanctuaryNav = document.getElementById('sanctuary-nav');
+          if (sanctuaryNav) {
+            sanctuaryNav.classList.toggle('is-scrolled', window.scrollY > 40);
+          }
           const subnavBar = document.getElementById('sanctuarySubnavBar');
           if (subnavBar && subnavBar.classList.contains('scroll-reveal-subnav')) {
             if (window.scrollY > 360) {
