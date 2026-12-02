@@ -1958,11 +1958,12 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const formData = new FormData(intakeForm);
         formData.set('form-name', 'sanctuary-intake');
-        await fetch('/', {
+        const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(formData).toString()
         });
+        if (!res.ok) throw new Error(`Netlify intake submission returned ${res.status}`);
       } catch (err) {
         // Fallback to formsubmit.co if running on local file system
         try {
@@ -2646,11 +2647,12 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const formData = new FormData(stayLoopForm);
         formData.set('form-name', 'community-loop');
-        await fetch('/', {
+        const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(formData).toString()
         });
+        if (!res.ok) throw new Error(`Netlify loop submission returned ${res.status}`);
       } catch (err) {
         // Fallback to formsubmit.co if running locally outside Netlify
         try {
