@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Sanctuary | Inner Sanctuary Wellness Foundation</title>
+  <meta name="description" content="Join the Member Sanctuary: create your Inner Sanctuary account to RSVP to open mics and gatherings, log your Zeffy donations, and keep your anchor word and element in one place." />
+  <link rel="canonical" href="https://innersanctuarywellnessfoundation.org/members.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2B4436" />
+  <link rel="icon" type="image/png" href="emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.member-page { background: #F6F3EC; color: #1C1B18; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; margin: 0; }
+    .member-nav { background: #2B4436; color: #F6F3EC; padding: 14px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .member-nav img { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #C59A3F; object-fit: cover; }
+    .member-nav a { color: #F6F3EC; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    .member-nav a.active { color: #F5D77F; }
+    .member-wrap { max-width: 1060px; margin: 0 auto; padding: 32px 20px 80px; }
+    .member-hero h1 { font-family: 'Fraunces', serif; color: #2B4436; font-size: 2rem; margin: 0 0 6px; }
+    .member-hero p { color: #5F7B6B; margin: 0 0 26px; max-width: 640px; }
+    .member-card { background: #fff; border: 1px solid rgba(197,154,63,.35); border-radius: 14px; padding: 22px; margin-bottom: 20px; box-shadow: 0 6px 22px rgba(43,68,54,.08); }
+    .member-card h2 { font-family: 'Fraunces', serif; color: #2B4436; margin: 0 0 4px; font-size: 1.3rem; }
+    .member-card .sub { color: #5F7B6B; font-size: .9rem; margin: 0 0 16px; }
+    .member-grid { display: grid; grid-template-columns: 1fr; gap: 0 20px; }
+    @media (min-width: 860px) { .member-grid { grid-template-columns: 1fr 1fr; } .member-grid .span2 { grid-column: 1 / -1; } }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: .8rem; font-weight: 700; color: #2B4436; letter-spacing: .04em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { padding: 10px 12px; border-radius: 8px; border: 1.5px solid rgba(43,68,54,.25); font: inherit; background: #FFFEFA; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn-sanctuary { background: #C59A3F; color: #1C1B18; border: none; border-radius: 999px; padding: 11px 22px; font-weight: 800; font-size: .9rem; cursor: pointer; }
+    .btn-sanctuary:hover { background: #d6ab4f; }
+    .btn-ghost { background: transparent; color: #2B4436; border: 1.5px solid #2B4436; border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: .85rem; cursor: pointer; }
+    .btn-danger-ghost { background: transparent; color: #8a3b2e; border: 1.5px solid #8a3b2e; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .78rem; cursor: pointer; }
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .auth-tabs button { flex: 1; padding: 10px; border-radius: 999px; border: 1.5px solid #C59A3F; background: transparent; color: #2B4436; font-weight: 800; cursor: pointer; }
+    .auth-tabs button.on { background: #2B4436; color: #F6F3EC; border-color: #2B4436; }
+    .member-msg { border-radius: 8px; padding: 10px 14px; font-size: .9rem; margin-bottom: 14px; display: none; }
+    .member-msg.show { display: block; }
+    .member-msg.ok { background: rgba(95,123,107,.15); color: #2B4436; }
+    .member-msg.err { background: rgba(138,59,46,.12); color: #8a3b2e; }
+    .event-row, .history-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(43,68,54,.12); flex-wrap: wrap; }
+    .event-row:first-of-type, .history-row:first-of-type { border-top: none; }
+    .event-title { font-weight: 800; color: #2B4436; }
+    .event-detail { font-size: .85rem; color: #5F7B6B; margin-top: 2px; }
+    .donation-total { font-family: 'Fraunces', serif; font-size: 2rem; color: #2B4436; }
+    .pill { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgba(197,154,63,.18); color: #7a5f22; border-radius: 999px; padding: 3px 10px; margin-top: 6px; }
+    .member-foot { text-align: center; color: #5F7B6B; font-size: .82rem; padding: 26px 16px 40px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="member-page">
+  <nav class="member-nav" aria-label="Member pages">
+    <img src="emblem.png" alt="Inner Sanctuary emblem" onerror="this.src='emblem.jpg'" />
+    <a href="index.html">🏛️ Home</a>
+    <a href="community-hub.html">✨ Community Hub</a>
+    <a href="members.html" class="active" aria-current="page">💛 Members</a>
+  </nav>
+
+  <div class="member-wrap">
+    <header class="member-hero">
+      <h1>Member Sanctuary</h1>
+      <p>Your own corner of Inner Sanctuary. Create an account to RSVP to gatherings, keep your anchor word close, and track every seed you plant.</p>
+    </header>
+
+    <div id="member-msg" class="member-msg" role="status"></div>
+
+    <!-- ============ AUTH ============ -->
+    <section id="auth-card" class="member-card" aria-labelledby="auth-heading">
+      <h2 id="auth-heading">Join or sign in</h2>
+      <p class="sub">One account for RSVPs, donations, and your sanctuary profile. Free forever.</p>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tab-signup" class="on">Join</button>
+        <button type="button" id="tab-login">Sign in</button>
+      </div>
+      <form id="signup-form">
+        <div class="field"><label for="su-name">Your name</label><input id="su-name" name="name" type="text" autocomplete="name" placeholder="How should Echo greet you?" /></div>
+        <div class="field-row">
+          <div class="field"><label for="su-email">Email</label><input id="su-email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="su-password">Password</label><input id="su-password" type="password" required minlength="8" autocomplete="new-password" placeholder="8+ characters" /></div>
+        </div>
+        <button class="btn-sanctuary" type="submit">🌱 Create my account</button>
+      </form>
+      <form id="login-form" class="hidden">
+        <div class="field-row">
+          <div class="field"><label for="li-email">Email</label><input id="li-email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="li-password">Password</label><input id="li-password" type="password" required autocomplete="current-password" /></div>
+        </div>
+        <button class="btn-sanctuary" type="submit">Welcome back →</button>
+        <p class="sub" style="margin-top:12px"><button type="button" id="btn-forgot" class="btn-ghost">Forgot password?</button></p>
+      </form>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="dashboard" class="hidden">
+      <div class="member-card">
+        <h2 id="welcome-line">Welcome home 🌿</h2>
+        <p class="sub" id="member-since">Member of the circle</p>
+        <button type="button" id="btn-logout" class="btn-ghost">Sign out</button>
+      </div>
+
+      <div class="member-grid">
+        <div class="member-card">
+          <h2>My Sanctuary Profile</h2>
+          <p class="sub">Echo and the circle will know you by this.</p>
+          <form id="profile-form">
+            <div class="field"><label for="pf-name">Display name</label><input id="pf-name" type="text" maxlength="80" /></div>
+            <div class="field-row">
+              <div class="field"><label for="pf-anchor">Anchor word</label><input id="pf-anchor" type="text" maxlength="24" placeholder="e.g. COURAGE" /></div>
+              <div class="field"><label for="pf-element">Element</label>
+                <select id="pf-element">
+                  <option value="">— choose —</option>
+                  <option value="fire">🔥 Fire</option>
+                  <option value="water">🌊 Water</option>
+                  <option value="earth">🌿 Earth</option>
+                  <option value="air">🍃 Air</option>
+                  <option value="ether">✨ Ether</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-sanctuary" type="submit">Save profile</button>
+          </form>
+        </div>
+
+        <div class="member-card">
+          <h2>My Giving</h2>
+          <p class="sub">Donations go through Zeffy (0% fees). Log them here to track your lifetime seeds.</p>
+          <div class="donation-total" id="donation-total">$0</div>
+          <p class="sub" id="donation-count">No seeds planted yet</p>
+          <p><a class="btn-sanctuary" style="text-decoration:none;display:inline-block" href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation" target="_blank" rel="noopener">🌱 Donate on Zeffy</a></p>
+          <form id="donation-form">
+            <div class="field-row">
+              <div class="field"><label for="dn-amount">Amount ($)</label><input id="dn-amount" type="number" min="1" max="1000000" step="0.01" required placeholder="25.00" /></div>
+              <div class="field"><label for="dn-date">Date</label><input id="dn-date" type="date" required /></div>
+            </div>
+            <div class="field"><label for="dn-fund">Fund</label>
+              <select id="dn-fund">
+                <option value="general">General circle</option>
+                <option value="community-seed">$1 Community Seed</option>
+                <option value="open-mic">Open mic gatherings</option>
+                <option value="retreat-center">Future retreat center</option>
+                <option value="in-kind">In-kind gift</option>
+              </select>
+            </div>
+            <div class="field"><label for="dn-note">Note (optional)</label><input id="dn-note" type="text" maxlength="280" placeholder="e.g. Zeffy receipt #1234" /></div>
+            <button class="btn-sanctuary" type="submit">Log my donation</button>
+          </form>
+          <div id="donation-history" style="margin-top:14px"></div>
+        </div>
+
+        <div class="member-card span2">
+          <h2>Gatherings &amp; RSVPs</h2>
+          <p class="sub">Save your seat. Show this page at the door.</p>
+          <div id="upcoming-events"></div>
+          <h2 style="margin-top:18px">My seats</h2>
+          <div id="my-rsvps"><p class="sub">No RSVPs yet — pick a gathering above.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="member-foot">
+    Inner Sanctuary Wellness Foundation • 501(c)(3) • EIN 39-3757168<br />
+    <a href="index.html" style="color:#2B4436">Back home</a>
+  </footer>
+
+  <script type="module" src="js/modules/member-hub.js"></script>
+</body>
+</html>
