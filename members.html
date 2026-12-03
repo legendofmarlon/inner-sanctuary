@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Members Sanctuary Galaxy | Inner Sanctuary Wellness Foundation</title>
-  <meta name="description" content="Sign in or join the Inner Sanctuary Members Galaxy to set your sanctuary profile, anchor word, gathering RSVPs, and giving ledger." />
+  <meta name="description" content="Connect in the Inner Sanctuary Members Galaxy — share photo moments, stories, reactions, gathering RSVPs, and community seeds." />
   <link rel="icon" type="image/png" href="emblem.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=7.6" />
-  <link rel="stylesheet" href="styles/modules/members-portal.css?v=1.0" />
+  <link rel="stylesheet" href="styles/modules/members-portal.css?v=2.0" />
 </head>
 <body class="members-galaxy-page" data-element="fire">
   <canvas id="membersGalaxyCanvas" class="members-galaxy-canvas" aria-hidden="true"></canvas>
@@ -44,6 +44,10 @@
       </div>
 
       <div class="nav-actions-group">
+        <button type="button" id="navQuickAuthBtn" class="members-nav-auth-pill">
+          <span>🔑</span>
+          <span id="navQuickAuthLabel">Sign In / Join</span>
+        </button>
         <a href="https://www.zeffy.com/en-US/donation-form/inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn nav-donate-cta" style="padding: 7px 16px; font-size: 0.74rem; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
           <span>🌱 Donate</span>
         </a>
@@ -54,198 +58,369 @@
   <main class="container members-main">
     <header class="members-hero-header">
       <div class="members-eyebrow">
-        <span>🌌 INNER SANCTUARY GALAXY • MEMBER PORTAL</span>
+        <span>🌌 INNER SANCTUARY GALAXY • LIVING CIRCLE</span>
       </div>
-      <h1 class="members-title">Your Personal Sanctuary</h1>
+      <h1 class="members-title">Your Sanctuary Community</h1>
       <p class="members-subtitle">
-        Hold your anchor word, reserve seats for Santa Ana &amp; OC gatherings, and track your community seed giving in one quiet constellation.
+        Share photo moments, cheer on performers, connect with neighbors across Santa Ana &amp; OC, and keep your anchor word, RSVPs, and seeds in one ad-free space.
       </p>
     </header>
 
-    <!-- Signed-Out Auth Card -->
-    <section id="memberAuthCard" class="members-auth-card" aria-label="Member Sign Up and Sign In">
-      <div class="members-auth-tabs" role="tablist" aria-label="Member Account Actions">
-        <button type="button" class="members-auth-tab is-active" data-auth-tab="join" role="tab" aria-selected="true">Join</button>
-        <button type="button" class="members-auth-tab" data-auth-tab="signin" role="tab" aria-selected="false">Sign In</button>
-        <button type="button" class="members-auth-tab" data-auth-tab="recover" role="tab" aria-selected="false">Recovery</button>
+    <!-- Primary Galaxy Mode Tabs -->
+    <div class="galaxy-mode-bar" role="tablist" aria-label="Sanctuary Galaxy Views">
+      <button type="button" class="galaxy-mode-tab is-active" data-galaxy-view="feed" role="tab" aria-selected="true">
+        <span>📸 Community Feed</span>
+      </button>
+      <button type="button" class="galaxy-mode-tab" data-galaxy-view="circle" role="tab" aria-selected="false">
+        <span>🫧 Meet the Circle</span>
+      </button>
+      <button type="button" class="galaxy-mode-tab" data-galaxy-view="sanctuary" role="tab" aria-selected="false">
+        <span>✨ <span id="sanctuaryTabLabel">My Sanctuary</span></span>
+      </button>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: INSTAGRAM / FACEBOOK SOCIAL COMMUNITY FEED
+         ========================================================= -->
+    <section id="galaxyViewFeed" class="galaxy-view-section" aria-label="Sanctuary Social Feed">
+      <!-- IG-Style Stories Ring Bar -->
+      <div class="galaxy-stories-shell">
+        <div class="galaxy-stories-header">
+          <span class="galaxy-section-kicker">✨ SANCTUARY STORIES &amp; MOMENTS</span>
+          <span class="galaxy-sync-badge" id="galaxyFeedSyncStatus">Connecting to Circle...</span>
+        </div>
+        <div id="galaxyStoriesBar" class="galaxy-stories-rail" role="list" aria-label="Community Stories"></div>
       </div>
 
-      <div id="memberAuthNotice" class="members-notice" role="status" aria-live="polite" hidden></div>
+      <!-- Post Composer (Auto-switches cleanly between Guest CTA and Signed-In Rich Composer) -->
+      <section class="galaxy-composer-card" aria-label="Share a Community Moment">
+        <div id="galaxyComposerGuest" class="galaxy-composer-guest">
+          <div class="galaxy-composer-guest-copy">
+            <strong>Pull up to the Circle Feed</strong>
+            <span>Browse photos and send warmth freely as a guest, or sign in to post photos, reply in comments, save bookmarks, and customize your constellation card.</span>
+          </div>
+          <div class="galaxy-composer-guest-actions">
+            <button type="button" id="btnComposerGoJoin" class="btn btn-gold" style="border-radius: 999px; padding: 9px 18px;">✨ Join Free</button>
+            <button type="button" id="btnComposerGoSignIn" class="members-pill-btn" style="padding: 9px 16px;">🔑 Sign In</button>
+          </div>
+        </div>
 
-      <!-- Join Tab -->
-      <form id="memberJoinForm">
-        <div class="members-field">
-          <label for="joinDisplayName">Display Name</label>
-          <input id="joinDisplayName" type="text" maxlength="80" placeholder="How should we greet you?" autocomplete="name" />
-        </div>
-        <div class="members-field">
-          <label for="joinEmail">Email Address</label>
-          <input id="joinEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
-        </div>
-        <div class="members-field">
-          <label for="joinPassword">Password (6+ characters)</label>
-          <input id="joinPassword" type="password" required minlength="6" placeholder="Create a password" autocomplete="new-password" />
-        </div>
-        <div class="members-field">
-          <label for="joinAnchorWord">First Anchor Word (Optional)</label>
-          <input id="joinAnchorWord" type="text" maxlength="32" placeholder="STILLNESS, COURAGE, GRACE..." />
-        </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">✨ Join the Sanctuary Galaxy</button>
-      </form>
+        <form id="galaxyPostForm" hidden>
+          <div class="galaxy-composer-top">
+            <div class="galaxy-composer-avatar" id="composerAvatarBadge">🔥</div>
+            <div class="galaxy-composer-who">
+              <strong id="composerAuthorLabel">Sanctuary Member</strong>
+              <span id="composerAnchorBadge" class="galaxy-anchor-tag">ANCHOR: PRESENCE</span>
+            </div>
+            <span class="galaxy-char-counter" id="composerCharCount">0 / 320</span>
+          </div>
 
-      <!-- Sign In Tab -->
-      <form id="memberSignInForm" hidden>
-        <div class="members-field">
-          <label for="signInEmail">Email Address</label>
-          <input id="signInEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
-        </div>
-        <div class="members-field">
-          <label for="signInPassword">Password</label>
-          <input id="signInPassword" type="password" required placeholder="Your password" autocomplete="current-password" />
-        </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">🔑 Enter Your Sanctuary</button>
-      </form>
+          <div class="members-field" style="margin-bottom: 10px;">
+            <label for="composerMessage" class="visually-hidden">Share what is alive in you today</label>
+            <textarea id="composerMessage" rows="3" maxlength="320" required placeholder="Share a daily win, gratitude note, open-mic clip recap, or who you're bringing to Dec 10..."></textarea>
+          </div>
 
-      <!-- Recovery Tab -->
-      <form id="memberRecoverForm" hidden>
-        <div class="members-field">
-          <label for="recoverEmail">Account Email</label>
-          <input id="recoverEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
-        </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">🕊️ Send Recovery Link</button>
-      </form>
+          <div id="composerPhotoPreviewWrap" class="galaxy-photo-preview-wrap" hidden>
+            <img id="composerPhotoPreviewImg" src="" alt="Selected upload preview" />
+            <button type="button" id="btnRemoveComposerPhoto" class="galaxy-remove-photo-btn" aria-label="Remove attached photo">✕ Remove</button>
+          </div>
 
-      <!-- Set New Password (revealed after email recovery link) -->
-      <form id="memberSetPasswordForm" hidden>
-        <div class="members-field">
-          <label for="newRecoveryPassword">New Password</label>
-          <input id="newRecoveryPassword" type="password" required minlength="6" placeholder="Enter your new password" autocomplete="new-password" />
+          <div class="galaxy-composer-meta-row">
+            <select id="composerCategory" aria-label="Post Category" class="galaxy-compact-select">
+              <option value="gratitude">🌿 Gratitude</option>
+              <option value="shoutout">🎤 Stage Shoutout</option>
+              <option value="win">🏆 Daily Win</option>
+              <option value="jam-vibe">🎶 Jam Vibe</option>
+            </select>
+            <input id="composerNeighborhood" type="text" maxlength="40" value="Orange County" placeholder="City / Neighborhood" aria-label="City or Neighborhood" class="galaxy-compact-input" />
+            <input id="composerPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+            <button type="button" id="btnAttachComposerPhoto" class="members-pill-btn">📸 Add Photo</button>
+            <button type="submit" id="btnSubmitPost" class="btn btn-gold" style="margin-left: auto; border-radius: 999px; padding: 9px 20px;">✨ Share Moment</button>
+          </div>
+          <div id="composerStatusMsg" class="members-notice" style="margin-top: 10px; margin-bottom: 0;" hidden></div>
+        </form>
+      </section>
+
+      <!-- Feed Filter & Timeline / IG Photo Grid Switcher -->
+      <div class="galaxy-feed-toolbar">
+        <div class="galaxy-filter-pills" role="group" aria-label="Filter Community Posts">
+          <button type="button" class="members-pill-btn is-active" data-feed-filter="all">All</button>
+          <button type="button" class="members-pill-btn" data-feed-filter="photos">📸 Photos</button>
+          <button type="button" class="members-pill-btn" data-feed-filter="gratitude">🌿 Gratitude</button>
+          <button type="button" class="members-pill-btn" data-feed-filter="shoutout">🎤 Stage</button>
+          <button type="button" class="members-pill-btn" data-feed-filter="win">🏆 Wins</button>
+          <button type="button" class="members-pill-btn" data-feed-filter="jam-vibe">🎶 Jam Vibe</button>
+          <button type="button" class="members-pill-btn" data-feed-filter="saved">🔖 Saved</button>
         </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">✓ Update Password</button>
-      </form>
+
+        <div class="galaxy-layout-toggle" role="group" aria-label="Feed Layout Mode">
+          <button type="button" class="members-pill-btn is-active" data-feed-layout="timeline" title="Timeline Feed">☰ Timeline</button>
+          <button type="button" class="members-pill-btn" data-feed-layout="grid" title="Instagram Photo Grid">▦ Photo Grid</button>
+        </div>
+      </div>
+
+      <div id="galaxyActiveAuthorBanner" class="galaxy-author-filter-banner" hidden>
+        <span id="galaxyActiveAuthorText">Showing moments from Member</span>
+        <button type="button" id="btnClearAuthorFilter" class="members-mini-btn">Show All</button>
+      </div>
+
+      <div id="galaxyFeedList" class="galaxy-feed-list" aria-live="polite"></div>
     </section>
 
-    <!-- Signed-In 3-Card Personal Dashboard -->
-    <section id="memberDashboard" hidden aria-label="Member Dashboard">
-      <div id="memberDashNotice" class="members-notice" role="status" aria-live="polite" hidden></div>
+    <!-- =========================================================
+         VIEW 2: MEET THE CIRCLE (OPT-IN MEMBER DIRECTORY)
+         ========================================================= -->
+    <section id="galaxyViewCircle" class="galaxy-view-section" hidden aria-label="Meet the Circle Directory">
+      <div class="galaxy-circle-header">
+        <div>
+          <span class="galaxy-section-kicker">🫧 SANCTUARY NEIGHBORS &amp; HOSTS</span>
+          <h2 class="members-card-title" style="margin: 4px 0 6px;">Meet the Circle</h2>
+          <p class="members-subtitle" style="font-size: 0.92rem;">
+            Opt in from your <strong>My Sanctuary</strong> profile card whenever you want neighbors to spot your anchor word, element, and creative bio.
+          </p>
+        </div>
+        <div class="galaxy-circle-controls">
+          <input id="circleSearchInput" type="search" maxlength="60" placeholder="Search name, city, instrument, anchor..." aria-label="Search Circle Members" class="galaxy-compact-input" />
+        </div>
+      </div>
 
-      <div class="members-dash-topbar">
-        <div class="members-identity-row">
-          <img src="emblem.png" width="52" height="52" alt="Sacred Medallion" class="members-avatar" onerror="this.src='emblem.jpg'" />
-          <div>
-            <h2 class="members-dash-name">Welcome home, <span id="dashGreetingName">Member</span></h2>
-            <div class="members-dash-meta" id="dashGreetingMeta">Synced Sanctuary Session</div>
+      <div class="galaxy-filter-pills" style="margin-bottom: 18px;" role="group" aria-label="Filter Circle by Guiding Element">
+        <button type="button" class="members-pill-btn is-active" data-circle-element="all">All Elements</button>
+        <button type="button" class="members-pill-btn" data-circle-element="fire">🔥 Fire</button>
+        <button type="button" class="members-pill-btn" data-circle-element="water">🌊 Water</button>
+        <button type="button" class="members-pill-btn" data-circle-element="earth">🌿 Earth</button>
+        <button type="button" class="members-pill-btn" data-circle-element="air">🌬️ Air</button>
+        <button type="button" class="members-pill-btn" data-circle-element="ether">✨ Ether</button>
+      </div>
+
+      <div id="galaxyCircleGrid" class="galaxy-circle-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: MY SANCTUARY (AUTH + 3-CARD PERSONAL DASHBOARD)
+         ========================================================= -->
+    <section id="galaxyViewSanctuary" class="galaxy-view-section" hidden aria-label="My Sanctuary Account & Dashboard">
+      <!-- Signed-Out Auth Card -->
+      <section id="memberAuthCard" class="members-auth-card" aria-label="Member Sign Up and Sign In">
+        <div class="members-auth-tabs" role="tablist" aria-label="Member Account Actions">
+          <button type="button" class="members-auth-tab is-active" data-auth-tab="join" role="tab" aria-selected="true">Join</button>
+          <button type="button" class="members-auth-tab" data-auth-tab="signin" role="tab" aria-selected="false">Sign In</button>
+          <button type="button" class="members-auth-tab" data-auth-tab="recover" role="tab" aria-selected="false">Recovery</button>
+        </div>
+
+        <div id="memberAuthNotice" class="members-notice" role="status" aria-live="polite" hidden></div>
+
+        <!-- Join Tab -->
+        <form id="memberJoinForm">
+          <div class="members-field">
+            <label for="joinDisplayName">Display Name</label>
+            <input id="joinDisplayName" type="text" maxlength="80" placeholder="How should we greet you?" autocomplete="name" />
+          </div>
+          <div class="members-field">
+            <label for="joinEmail">Email Address</label>
+            <input id="joinEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="members-field">
+            <label for="joinPassword">Password (6+ characters)</label>
+            <input id="joinPassword" type="password" required minlength="6" placeholder="Create a password" autocomplete="new-password" />
+          </div>
+          <div class="members-field">
+            <label for="joinAnchorWord">First Anchor Word (Optional)</label>
+            <input id="joinAnchorWord" type="text" maxlength="32" placeholder="STILLNESS, COURAGE, GRACE..." />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">✨ Join the Sanctuary Galaxy</button>
+        </form>
+
+        <!-- Sign In Tab -->
+        <form id="memberSignInForm" hidden>
+          <div class="members-field">
+            <label for="signInEmail">Email Address</label>
+            <input id="signInEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="members-field">
+            <label for="signInPassword">Password</label>
+            <input id="signInPassword" type="password" required placeholder="Your password" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">🔑 Enter Your Sanctuary</button>
+        </form>
+
+        <!-- Recovery Tab -->
+        <form id="memberRecoverForm" hidden>
+          <div class="members-field">
+            <label for="recoverEmail">Account Email</label>
+            <input id="recoverEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">🕊️ Send Recovery Link</button>
+        </form>
+
+        <!-- Set New Password (revealed after email recovery link) -->
+        <form id="memberSetPasswordForm" hidden>
+          <div class="members-field">
+            <label for="newRecoveryPassword">New Password</label>
+            <input id="newRecoveryPassword" type="password" required minlength="6" placeholder="Enter your new password" autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; padding: 12px 18px; border-radius: 999px;">✓ Update Password</button>
+        </form>
+      </section>
+
+      <!-- Signed-In 3-Card Personal Dashboard -->
+      <section id="memberDashboard" hidden aria-label="Member Dashboard">
+        <div id="memberDashNotice" class="members-notice" role="status" aria-live="polite" hidden></div>
+
+        <div class="members-dash-topbar">
+          <div class="members-identity-row">
+            <img src="emblem.png" width="52" height="52" alt="Sacred Medallion" class="members-avatar" onerror="this.src='emblem.jpg'" />
+            <div>
+              <h2 class="members-dash-name">Welcome home, <span id="dashGreetingName">Member</span></h2>
+              <div class="members-dash-meta" id="dashGreetingMeta">Synced Sanctuary Session</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="btnDashJumpFeed" class="members-pill-btn" style="padding: 8px 14px;">📸 Go to Feed</button>
+            <button type="button" id="btnMemberSignOut" class="members-pill-btn" style="padding: 8px 16px;">Sign Out</button>
           </div>
         </div>
-        <button type="button" id="btnMemberSignOut" class="members-pill-btn" style="padding: 8px 16px;">Sign Out</button>
-      </div>
 
-      <div class="members-dash-grid">
-        <!-- Card 1: Sanctuary Profile -->
-        <article class="members-card" id="memberProfileCard">
-          <span class="members-card-badge">Card 01 • Identity</span>
-          <h3 class="members-card-title">Sanctuary Profile</h3>
-          <form id="memberProfileForm">
-            <div class="members-field">
-              <label for="profileDisplayName">Display Name</label>
-              <input id="profileDisplayName" type="text" maxlength="80" required />
-            </div>
-            <div class="members-field">
-              <label for="profileAnchorWord">Anchor Word</label>
-              <input id="profileAnchorWord" type="text" maxlength="32" required />
-            </div>
-            <div class="members-anchor-chips" aria-label="Quick Anchor Words">
-              <button type="button" class="members-pill-btn" data-anchor="STILLNESS">STILLNESS</button>
-              <button type="button" class="members-pill-btn" data-anchor="COURAGE">COURAGE</button>
-              <button type="button" class="members-pill-btn" data-anchor="GRACE">GRACE</button>
-              <button type="button" class="members-pill-btn" data-anchor="ROOTED">ROOTED</button>
-            </div>
-            <div class="members-field">
-              <label>Guiding Element</label>
-              <input type="hidden" id="profileElement" value="fire" />
-              <div class="members-element-pills" role="group" aria-label="Select Guiding Element">
-                <button type="button" class="members-pill-btn is-active" data-el="fire" aria-pressed="true">🔥 Fire</button>
-                <button type="button" class="members-pill-btn" data-el="water" aria-pressed="false">🌊 Water</button>
-                <button type="button" class="members-pill-btn" data-el="earth" aria-pressed="false">🌿 Earth</button>
-                <button type="button" class="members-pill-btn" data-el="air" aria-pressed="false">🌬️ Air</button>
-                <button type="button" class="members-pill-btn" data-el="ether" aria-pressed="false">✨ Ether</button>
+        <div class="members-dash-grid">
+          <!-- Card 1: Sanctuary Profile -->
+          <article class="members-card" id="memberProfileCard">
+            <span class="members-card-badge">Card 01 • Identity</span>
+            <h3 class="members-card-title">Sanctuary Profile</h3>
+            <form id="memberProfileForm">
+              <div class="members-field">
+                <label for="profileDisplayName">Display Name</label>
+                <input id="profileDisplayName" type="text" maxlength="80" required />
               </div>
-            </div>
-            <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px;">Save Sanctuary Profile</button>
-          </form>
-        </article>
+              <div class="members-field">
+                <label for="profileAnchorWord">Anchor Word</label>
+                <input id="profileAnchorWord" type="text" maxlength="32" required />
+              </div>
+              <div class="members-anchor-chips" aria-label="Quick Anchor Words">
+                <button type="button" class="members-pill-btn" data-anchor="STILLNESS">STILLNESS</button>
+                <button type="button" class="members-pill-btn" data-anchor="COURAGE">COURAGE</button>
+                <button type="button" class="members-pill-btn" data-anchor="GRACE">GRACE</button>
+                <button type="button" class="members-pill-btn" data-anchor="ROOTED">ROOTED</button>
+              </div>
+              <div class="members-field">
+                <label>Guiding Element</label>
+                <input type="hidden" id="profileElement" value="fire" />
+                <div class="members-element-pills" role="group" aria-label="Select Guiding Element">
+                  <button type="button" class="members-pill-btn is-active" data-el="fire" aria-pressed="true">🔥 Fire</button>
+                  <button type="button" class="members-pill-btn" data-el="water" aria-pressed="false">🌊 Water</button>
+                  <button type="button" class="members-pill-btn" data-el="earth" aria-pressed="false">🌿 Earth</button>
+                  <button type="button" class="members-pill-btn" data-el="air" aria-pressed="false">🌬️ Air</button>
+                  <button type="button" class="members-pill-btn" data-el="ether" aria-pressed="false">✨ Ether</button>
+                </div>
+              </div>
+              <div class="members-field">
+                <label for="profileBio">Circle Bio (Optional)</label>
+                <textarea id="profileBio" rows="2" maxlength="220" placeholder="Singer-songwriter in Santa Ana • pulling up Dec 10..."></textarea>
+              </div>
+              <label class="galaxy-checkbox-row" for="profileIsPublic">
+                <input id="profileIsPublic" type="checkbox" />
+                <span>Show my name, anchor word, element &amp; bio in <strong>Meet the Circle</strong></span>
+              </label>
+              <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px;">Save Sanctuary Profile</button>
+            </form>
+          </article>
 
-        <!-- Card 2: Gathering RSVPs -->
-        <article class="members-card" id="memberRsvpCard">
-          <span class="members-card-badge">Card 02 • Gatherings</span>
-          <h3 class="members-card-title">Gathering RSVPs</h3>
-          <form id="memberRsvpForm">
-            <div class="members-field">
-              <label for="rsvpEventSelect">Upcoming Gathering</label>
-              <select id="rsvpEventSelect">
-                <option value="dec-10-unplugged-playground" data-title="Jam Session: The Unplugged Playground" data-date="Thu, Dec 10 • 6:00 PM PST">Dec 10 — Unplugged Playground (Santa Ana)</option>
-                <option value="monthly-open-mic-pause" data-title="Monthly Open Mic &amp; Pause Circle" data-date="Upcoming OC / IE Dates">Monthly Series — Open Mic &amp; Pause</option>
-              </select>
-            </div>
-            <div class="members-field">
-              <label for="rsvpSeats">Seats Needed</label>
-              <input id="rsvpSeats" type="number" min="1" max="10" value="1" required />
-            </div>
-            <div class="members-field">
-              <label for="rsvpNotes">Note / Instrument (Optional)</label>
-              <input id="rsvpNotes" type="text" maxlength="240" placeholder="Bringing guitar, spoken word, or coming to listen..." />
-            </div>
-            <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px;">🎟️ Reserve Seat(s)</button>
-          </form>
-          <div id="memberRsvpList" class="members-list" aria-live="polite"></div>
-        </article>
+          <!-- Card 2: Gathering RSVPs -->
+          <article class="members-card" id="memberRsvpCard">
+            <span class="members-card-badge">Card 02 • Gatherings</span>
+            <h3 class="members-card-title">Gathering RSVPs</h3>
+            <form id="memberRsvpForm">
+              <div class="members-field">
+                <label for="rsvpEventSelect">Upcoming Gathering</label>
+                <select id="rsvpEventSelect">
+                  <option value="dec-10-unplugged-playground" data-title="Jam Session: The Unplugged Playground" data-date="Thu, Dec 10 • 6:00 PM PST">Dec 10 — Unplugged Playground (Santa Ana)</option>
+                  <option value="monthly-open-mic-pause" data-title="Monthly Open Mic &amp; Pause Circle" data-date="Upcoming OC / IE Dates">Monthly Series — Open Mic &amp; Pause</option>
+                </select>
+              </div>
+              <div class="members-field">
+                <label for="rsvpSeats">Seats Needed</label>
+                <input id="rsvpSeats" type="number" min="1" max="10" value="1" required />
+              </div>
+              <div class="members-field">
+                <label for="rsvpNotes">Note / Instrument (Optional)</label>
+                <input id="rsvpNotes" type="text" maxlength="240" placeholder="Bringing guitar, spoken word, or coming to listen..." />
+              </div>
+              <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px;">🎟️ Reserve Seat(s)</button>
+            </form>
+            <div id="memberRsvpList" class="members-list" aria-live="polite"></div>
+          </article>
 
-        <!-- Card 3: Giving & $1 Seed Ledger -->
-        <article class="members-card" id="memberGivingCard">
-          <span class="members-card-badge">Card 03 • Generosity</span>
-          <h3 class="members-card-title">Giving &amp; $1 Seeds</h3>
+          <!-- Card 3: Giving & $1 Seed Ledger -->
+          <article class="members-card" id="memberGivingCard">
+            <span class="members-card-badge">Card 03 • Generosity</span>
+            <h3 class="members-card-title">Giving &amp; $1 Seeds</h3>
 
-          <div class="members-lifetime-box">
-            <div>
-              <div style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #F8D98C;">Lifetime Giving</div>
-              <div style="font-size: 0.74rem; color: #B6C9BE;">EIN: 39-3757168 • 501(c)(3)</div>
+            <div class="members-lifetime-box">
+              <div>
+                <div style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #F8D98C;">Lifetime Giving</div>
+                <div style="font-size: 0.74rem; color: #B6C9BE;">EIN: 39-3757168 • 501(c)(3)</div>
+              </div>
+              <div class="members-lifetime-val" id="memberLifetimeTotal">$0.00</div>
             </div>
-            <div class="members-lifetime-val" id="memberLifetimeTotal">$0.00</div>
-          </div>
 
-          <a href="https://www.zeffy.com/en-US/donation-form/inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px; margin-bottom: 16px; text-decoration: none;">
-            <span>🌱 Donate via Zeffy (0% Fees) ↗</span>
-          </a>
+            <a href="https://www.zeffy.com/en-US/donation-form/inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%; justify-content: center; border-radius: 999px; margin-bottom: 16px; text-decoration: none;">
+              <span>🌱 Donate via Zeffy (0% Fees) ↗</span>
+            </a>
 
-          <form id="memberDonationForm">
-            <div class="members-field">
-              <label for="donationAmount">Log Gift Amount (USD)</label>
-              <input id="donationAmount" type="number" min="1" step="0.01" required placeholder="e.g. 25.00" />
-            </div>
-            <div class="members-field">
-              <label for="donationFrequency">Frequency</label>
-              <select id="donationFrequency">
-                <option value="once">One-Time Seed</option>
-                <option value="monthly">Monthly Seed</option>
-              </select>
-            </div>
-            <div class="members-field">
-              <label for="donationDate">Date</label>
-              <input id="donationDate" type="date" required />
-            </div>
-            <div class="members-field">
-              <label for="donationNote">Dedication / Note (Optional)</label>
-              <input id="donationNote" type="text" maxlength="240" placeholder="In honor of Dec 10 Jam Session..." />
-            </div>
-            <button type="submit" class="members-pill-btn" style="width: 100%; padding: 11px 16px;">+ Log Gift to History</button>
-          </form>
+            <form id="memberDonationForm">
+              <div class="members-field">
+                <label for="donationAmount">Log Gift Amount (USD)</label>
+                <input id="donationAmount" type="number" min="1" step="0.01" required placeholder="e.g. 25.00" />
+              </div>
+              <div class="members-field">
+                <label for="donationFrequency">Frequency</label>
+                <select id="donationFrequency">
+                  <option value="once">One-Time Seed</option>
+                  <option value="monthly">Monthly Seed</option>
+                </select>
+              </div>
+              <div class="members-field">
+                <label for="donationDate">Date</label>
+                <input id="donationDate" type="date" required />
+              </div>
+              <div class="members-field">
+                <label for="donationNote">Dedication / Note (Optional)</label>
+                <input id="donationNote" type="text" maxlength="240" placeholder="In honor of Dec 10 Jam Session..." />
+              </div>
+              <button type="submit" class="members-pill-btn" style="width: 100%; padding: 11px 16px;">+ Log Gift to History</button>
+            </form>
 
-          <div id="memberDonationList" class="members-list" aria-live="polite"></div>
-        </article>
-      </div>
+            <div id="memberDonationList" class="members-list" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
     </section>
   </main>
 
-  <script src="js/modules/members-portal.js?v=1.0"></script>
+  <!-- IG-Style Story / Moment Lightbox Modal -->
+  <div id="galaxyStoryModal" class="galaxy-story-modal" hidden role="dialog" aria-modal="true" aria-labelledby="storyModalAuthor">
+    <div class="galaxy-story-backdrop" data-close-story="1"></div>
+    <div class="galaxy-story-dialog">
+      <div class="galaxy-story-progress" id="storyProgressTrack"></div>
+      <div class="galaxy-story-top">
+        <div class="galaxy-story-author-wrap">
+          <span class="galaxy-story-dot" id="storyModalBadge">🔥</span>
+          <div>
+            <strong id="storyModalAuthor">Inner Sanctuary</strong>
+            <div id="storyModalMeta" class="galaxy-story-sub">Living Circle</div>
+          </div>
+        </div>
+        <button type="button" id="btnCloseStoryModal" class="galaxy-story-close" aria-label="Close Story">✕</button>
+      </div>
+      <div id="storyModalMedia" class="galaxy-story-media"></div>
+      <p id="storyModalCaption" class="galaxy-story-caption"></p>
+      <div class="galaxy-story-footer">
+        <button type="button" id="btnStoryPrev" class="members-pill-btn">‹ Prev</button>
+        <button type="button" id="btnStoryWarmth" class="btn btn-gold" style="border-radius: 999px; padding: 8px 18px;">🕯️ Send Warmth</button>
+        <button type="button" id="btnStoryNext" class="members-pill-btn">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/modules/members-portal.js?v=2.0"></script>
 </body>
 </html>
