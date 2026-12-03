@@ -66,19 +66,48 @@ export function getEnvVal(name) {
 }
 
 export function getGeminiRuntimeConfig() {
-  const apiKey =
-    getEnvVal('GEMINI_API_KEY') ||
-    getEnvVal('GOOGLE_API_KEY') ||
-    getEnvVal('NETLIFY_AI_GATEWAY_KEY');
-  const rawBaseUrl =
-    getEnvVal('GOOGLE_GEMINI_BASE_URL') ||
-    getEnvVal('NETLIFY_AI_GATEWAY_URL') ||
-    'https://generativelanguage.googleapis.com';
+  const googleApiKey = getEnvVal('GOOGLE_API_KEY');
+  const geminiApiKey = getEnvVal('GEMINI_API_KEY');
+  const geminiBaseUrl = getEnvVal('GOOGLE_GEMINI_BASE_URL');
+  const gatewayKey = getEnvVal('NETLIFY_AI_GATEWAY_KEY');
+  const gatewayUrl = getEnvVal('NETLIFY_AI_GATEWAY_URL');
+
+  let apiKey = '';
+  let rawBaseUrl = 'https://generativelanguage.googleapis.com';
+  let customBaseUrl = false;
+  let isGateway = false;
+
+  if (googleApiKey) {
+    // Explicit Google key always routes directly to Google unless GOOGLE_GEMINI_BASE_URL is explicitly set
+    apiKey = googleApiKey;
+    if (geminiBaseUrl) {
+      rawBaseUrl = geminiBaseUrl;
+      customBaseUrl = true;
+    }
+  } else if (geminiApiKey) {
+    // Netlify AI Gateway injects BOTH GEMINI_API_KEY and GOOGLE_GEMINI_BASE_URL together;
+    // if user provides their own GEMINI_API_KEY without GOOGLE_GEMINI_BASE_URL, route direct to Google.
+    apiKey = geminiApiKey;
+    if (geminiBaseUrl) {
+      rawBaseUrl = geminiBaseUrl;
+      customBaseUrl = true;
+      isGateway = !geminiBaseUrl.includes('generativelanguage.googleapis.com');
+    }
+  } else if (gatewayKey) {
+    apiKey = gatewayKey;
+    if (gatewayUrl) {
+      rawBaseUrl = `${gatewayUrl.replace(/\/+$/, '')}/gemini`;
+      customBaseUrl = true;
+      isGateway = true;
+    }
+  }
+
   return {
     apiKey,
     baseUrl: rawBaseUrl.replace(/\/+$/, ''),
-    customBaseUrl: Boolean(getEnvVal('GOOGLE_GEMINI_BASE_URL') || getEnvVal('NETLIFY_AI_GATEWAY_URL')),
-    hasGatewayEnv: Boolean(getEnvVal('NETLIFY_AI_GATEWAY_KEY') && getEnvVal('NETLIFY_AI_GATEWAY_URL'))
+    customBaseUrl,
+    isGateway,
+    hasGatewayEnv: Boolean(gatewayKey && gatewayUrl)
   };
 }
 

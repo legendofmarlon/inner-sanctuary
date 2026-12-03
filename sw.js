@@ -1,7 +1,7 @@
 // Inner Sanctuary Wellness Foundation — Progressive Web App Service Worker
 // Version: 1.0.0 (Sanctuary in Your Pocket)
 
-const CACHE_NAME = 'inner-sanctuary-cache-v72';
+const CACHE_NAME = 'inner-sanctuary-cache-v82';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,8 @@ const PRECACHE_ASSETS = [
   './manifest.json',
   './emblem.png',
   './emblem.jpg',
+  './images/icon-192.png',
+  './images/icon-512.png',
   './images/openmic/community-sanctuary-family.jpg',
   './images/openmic/openmic-nov15-acoustic-duo-harmony.jpg',
   './images/openmic/openmic-nov15-stone-hearth-celebration.gif',

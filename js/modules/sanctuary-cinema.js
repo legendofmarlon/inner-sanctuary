@@ -606,10 +606,20 @@
     let particleRaf = null;
     let particles = [];
     let breathPlumes = [];
+    let ripples = [];
+    let pulseStars = [];
+    let pulseCount24h = 0;
+    let pulsesLastFetchedAt = 0;
+    let audioEnergySmooth = 0;
+    let lastFocusedBeforeTheater = null;
     let ambientCycleStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
     let guidedCycleStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
     let bowlCtx = null;
     let hasShownWelcomePop = false;
+    let touchChimesEnabled = true;
+    let whispersEnabled = true;
+    let whisperTimer = null;
+    let whisperIdx = 0;
 
     // Breathing Box & Guided Cadence state inside Breath & Sound pop-up and Theater HUD
     let breathTimer = null;
@@ -618,8 +628,18 @@
     let breathTick = 4;
     let breathCadence = 'box';
     let breathChimesEnabled = true;
+    let breathHapticsEnabled = true;
+    let breathSessionMins = 0; // 0 = Open, 1 / 3 / 5 = Timed Session
+    let breathTargetCycles = 0;
+    let breathCompletedCycles = 0;
     let lastCuePhaseIdx = -1;
     let lastPipSignature = '';
+
+    // 432Hz Layered Harmonic Drone state
+    let droneActive = false;
+    let droneVolume = 0.18;
+    let droneNodes = null;
+    let activeSoundbedKey = null;
 
     // Mini-Cinema Reel state
     let miniReelIdx = 0;
@@ -628,6 +648,290 @@
     let notesTab = 'note';
     let showTheaterSpotify = false;
     let cachedNotes = [];
+
+    const ELEMENT_ORDER = ['fire', 'water', 'earth', 'air', 'ether'];
+    const SOUNDBED_OPTIONS = [
+      { key: 'fire', label: '🔥 Fireplace', src: 'audio/fireplace.mp3' },
+      { key: 'water', label: '🌊 Creek', src: 'audio/creek.ogg' },
+      { key: 'rain', label: '🌧️ Rain', src: 'audio/rain.mp3' },
+      { key: 'ocean', label: '🏖️ Ocean', src: 'audio/ocean.mp3' },
+      { key: 'earth', label: '🌿 Birds', src: 'audio/birds.mp3' },
+      { key: 'air', label: '🌬️ Wind', src: 'audio/wind.mp3' },
+      { key: 'ether', label: '✨ Chimes', src: 'audio/ether.ogg' }
+    ];
+    const PENTATONIC_432 = [216, 288, 324, 432, 528, 648];
+
+    function ensureTheaterStageStructure() {
+      const stage = document.getElementById('cinemaTheaterStage');
+      if (!stage) return;
+      if (!stage.hasAttribute('tabindex')) stage.setAttribute('tabindex', '-1');
+
+      if (!stage.querySelector('.theater-entrance-veil')) {
+        const veil = document.createElement('div');
+        veil.id = 'theaterEntranceVeil';
+        veil.className = 'theater-entrance-veil';
+        veil.setAttribute('aria-hidden', 'true');
+        stage.appendChild(veil);
+      }
+
+      if (!stage.querySelector('.theater-letterbox-bar--top')) {
+        const topBar = document.createElement('div');
+        topBar.className = 'theater-letterbox-bar theater-letterbox-bar--top';
+        topBar.setAttribute('aria-hidden', 'true');
+        const botBar = document.createElement('div');
+        botBar.className = 'theater-letterbox-bar theater-letterbox-bar--bottom';
+        botBar.setAttribute('aria-hidden', 'true');
+        const vig = document.createElement('div');
+        vig.className = 'theater-hearth-vignette';
+        vig.setAttribute('aria-hidden', 'true');
+        const grain = document.createElement('div');
+        grain.className = 'theater-film-grain';
+        grain.setAttribute('aria-hidden', 'true');
+        stage.insertBefore(grain, stage.firstChild);
+        stage.insertBefore(vig, stage.firstChild);
+        stage.insertBefore(botBar, stage.firstChild);
+        stage.insertBefore(topBar, stage.firstChild);
+      }
+
+      const topHud = stage.querySelector('.cinema-theater-top-hud');
+      if (topHud) {
+        topHud.classList.add('theater-auto-hide-chrome');
+        const pill = document.getElementById('theaterElementHudPill');
+        if (pill && !pill.parentElement.classList.contains('theater-hud-pill-group')) {
+          const group = document.createElement('div');
+          group.className = 'theater-hud-pill-group';
+          pill.parentNode.insertBefore(group, pill);
+          group.appendChild(pill);
+          const pulseBadge = document.createElement('div');
+          pulseBadge.id = 'theaterPulseBadge';
+          pulseBadge.className = 'theater-pulse-badge is-hidden';
+          pulseBadge.setAttribute('aria-live', 'polite');
+          group.appendChild(pulseBadge);
+        }
+        if (pill && !pill.dataset.cycleBound) {
+          pill.dataset.cycleBound = 'true';
+          pill.setAttribute('role', 'button');
+          pill.setAttribute('tabindex', '0');
+          pill.setAttribute('title', 'Click to cycle sanctuary element (Hotkey: E)');
+          pill.setAttribute('aria-label', 'Cycle sanctuary element');
+          const handleCycle = () => {
+            if (backdropMode === 'screening') return;
+            window.sanctuaryCinema.cycleTheaterElement();
+          };
+          pill.addEventListener('click', handleCycle);
+          pill.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              handleCycle();
+            }
+          });
+        }
+        const actions = topHud.querySelector('.theater-hud-actions');
+        if (actions && !document.getElementById('theaterHotkeysBtn')) {
+          const hkBtn = document.createElement('button');
+          hkBtn.type = 'button';
+          hkBtn.id = 'theaterHotkeysBtn';
+          hkBtn.className = 'theater-hud-btn';
+          hkBtn.title = 'Keyboard shortcuts (?)';
+          hkBtn.setAttribute('aria-label', 'Show keyboard shortcuts');
+          hkBtn.textContent = '?';
+          hkBtn.addEventListener('click', () => window.sanctuaryCinema.toggleHotkeyOverlay());
+          actions.appendChild(hkBtn);
+        }
+        if (actions && !document.getElementById('theaterTopExitBtn')) {
+          const exitBtn = document.createElement('button');
+          exitBtn.type = 'button';
+          exitBtn.id = 'theaterTopExitBtn';
+          exitBtn.className = 'theater-hud-btn theater-exit-pill';
+          exitBtn.title = 'Exit Theater Mode (Esc)';
+          exitBtn.textContent = '✕ Exit';
+          exitBtn.addEventListener('click', () => window.sanctuaryCinema.toggleTheater(false));
+          actions.appendChild(exitBtn);
+        }
+      }
+
+      if (!document.getElementById('theaterLowerThird')) {
+        const lt = document.createElement('div');
+        lt.id = 'theaterLowerThird';
+        lt.className = 'theater-lower-third';
+        lt.setAttribute('aria-live', 'polite');
+        lt.innerHTML = `
+          <div class="theater-lower-chapter" id="theaterLowerChapter">01 • COMMUNITY — THE LIVING CIRCLE</div>
+          <blockquote class="theater-lower-quote" id="theaterLowerQuote"></blockquote>
+          <div class="theater-lower-attribution" id="theaterLowerAttribution"></div>
+        `;
+        stage.appendChild(lt);
+      }
+
+      if (!document.getElementById('theaterCurtainCall')) {
+        const cc = document.createElement('div');
+        cc.id = 'theaterCurtainCall';
+        cc.className = 'theater-curtain-call';
+        cc.setAttribute('aria-hidden', 'true');
+        cc.innerHTML = `
+          <div class="theater-curtain-inner">
+            <div class="theater-medallion-wrap theater-curtain-medallion-wrap">
+              <div class="theater-breath-halo" aria-hidden="true"></div>
+              <img src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Sacred Medallion" class="cinema-theater-emblem" onerror="this.src='emblem.jpg'" />
+            </div>
+            <div class="cinema-theater-kicker">Pause. Breathe. Remember.</div>
+            <h2 class="cinema-theater-quote">Come Home to Yourself.</h2>
+            <p class="theater-curtain-sub">Four rooms of stillness and voice — now open in person across Santa Ana &amp; Orange County.</p>
+            <div class="theater-curtain-ctas">
+              <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-gold theater-curtain-cta-primary">
+                <span>🎟️ Step Into the Room</span>
+                <span class="theater-curtain-cta-note">Dec 10 Unplugged Playground RSVP ↗</span>
+              </a>
+              <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openCurtainSeed(event)" class="btn btn-outline theater-curtain-cta-secondary">
+                <span>🌱 Plant a $1 Seed</span>
+              </button>
+            </div>
+            <div class="theater-curtain-secondary-links">
+              <button type="button" class="theater-text-link" onclick="window.sanctuaryCinema && window.sanctuaryCinema.startCuratedBreathSession(1)">🌬️ Breathe for 60s</button>
+              <span aria-hidden="true">·</span>
+              <button type="button" class="theater-text-link" onclick="window.sanctuaryCinema && window.sanctuaryCinema.replayScreening()">↺ Replay Screening</button>
+              <span aria-hidden="true">·</span>
+              <button type="button" class="theater-text-link" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(false)">Exit Theater</button>
+            </div>
+          </div>
+        `;
+        stage.appendChild(cc);
+      } else {
+        const links = document.querySelector('#theaterCurtainCall .theater-curtain-secondary-links');
+        if (links && !links.querySelector('[data-curtain-breathe]')) {
+          const bBtn = document.createElement('button');
+          bBtn.type = 'button';
+          bBtn.className = 'theater-text-link';
+          bBtn.setAttribute('data-curtain-breathe', '1');
+          bBtn.textContent = '🌬️ Breathe for 60s';
+          bBtn.addEventListener('click', () => window.sanctuaryCinema && window.sanctuaryCinema.startCuratedBreathSession(1));
+          const sep = document.createElement('span');
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '·';
+          links.insertBefore(sep, links.firstChild);
+          links.insertBefore(bBtn, sep);
+        }
+      }
+
+      if (!document.getElementById('theaterScreeningBar')) {
+        const sb = document.createElement('div');
+        sb.id = 'theaterScreeningBar';
+        sb.className = 'theater-screening-bar theater-auto-hide-chrome';
+        sb.setAttribute('role', 'region');
+        sb.setAttribute('aria-label', 'Documentary Screening Controls');
+        sb.innerHTML = `
+          <div class="theater-scrubber-segments" role="tablist" aria-label="Screening Chapters">
+            <button type="button" class="theater-seg-btn is-active" data-chapter-idx="0" role="tab" aria-selected="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.jumpToChapter(0)">
+              <span class="theater-seg-track"><span class="theater-seg-fill" id="theaterSegFill0"></span></span>
+              <span class="theater-seg-label">01 Community</span>
+            </button>
+            <button type="button" class="theater-seg-btn" data-chapter-idx="1" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.jumpToChapter(1)">
+              <span class="theater-seg-track"><span class="theater-seg-fill" id="theaterSegFill1"></span></span>
+              <span class="theater-seg-label">02 Expression</span>
+            </button>
+            <button type="button" class="theater-seg-btn" data-chapter-idx="2" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.jumpToChapter(2)">
+              <span class="theater-seg-track"><span class="theater-seg-fill" id="theaterSegFill2"></span></span>
+              <span class="theater-seg-label">03 Keepsake</span>
+            </button>
+            <button type="button" class="theater-seg-btn" data-chapter-idx="3" role="tab" aria-selected="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.jumpToChapter(3)">
+              <span class="theater-seg-track"><span class="theater-seg-fill" id="theaterSegFill3"></span></span>
+              <span class="theater-seg-label">04 Belonging</span>
+            </button>
+          </div>
+          <div class="theater-transport-row">
+            <div class="theater-transport-left">
+              <button type="button" id="theaterDocPlayBtn" class="theater-whisper-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleDocPlay()" aria-pressed="true" title="Play / Pause Screening (Space)">⏸ Pause</button>
+              <button type="button" id="theaterDocMuteBtn" class="theater-whisper-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleDocMute()" aria-pressed="false" title="Mute / Unmute 432Hz Soundscape (M)">🔊 432Hz On</button>
+              <button type="button" id="theaterDocVoiceBtn" class="theater-whisper-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleVoiceGrounding()" aria-pressed="false" title="Play 20s Guided Voice Reset">🎙️ Voice Reset</button>
+            </div>
+            <div class="theater-transport-right">
+              <span class="theater-chapter-counter" id="theaterChapterCounter">01 / 04</span>
+              <button type="button" class="theater-whisper-btn" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleStageDrawer()" title="More Sanctuary Backdrops &amp; Tools">✦ Tools</button>
+            </div>
+          </div>
+        `;
+        stage.appendChild(sb);
+      }
+
+      const breathHud = document.getElementById('theaterBreathGuideHud');
+      if (breathHud && !document.getElementById('theaterBreathSessionRow')) {
+        const row = document.createElement('div');
+        row.id = 'theaterBreathSessionRow';
+        row.className = 'breath-session-row';
+        row.innerHTML = `
+          <span id="theaterBreathCycleBadge" class="breath-cycle-badge" hidden>Cycle 1 / 4</span>
+          <button type="button" class="breath-cadence-btn active" data-session-mins="0" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setBreathSessionMins(0)">∞ Open</button>
+          <button type="button" class="breath-cadence-btn" data-session-mins="1" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setBreathSessionMins(1)">1m</button>
+          <button type="button" class="breath-cadence-btn" data-session-mins="3" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setBreathSessionMins(3)">3m</button>
+          <button type="button" class="breath-cadence-btn" data-session-mins="5" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setBreathSessionMins(5)">5m</button>
+          <button type="button" id="theaterBreathHapticToggle" class="breath-cadence-btn active" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleBreathHaptics()" title="Gentle mobile vibration cue on phase change">📳 Haptics</button>
+        `;
+        breathHud.appendChild(row);
+      }
+
+      if (!document.getElementById('theaterAmbientWhisper')) {
+        const w = document.createElement('div');
+        w.id = 'theaterAmbientWhisper';
+        w.className = 'theater-ambient-whisper';
+        w.setAttribute('aria-live', 'polite');
+        stage.appendChild(w);
+      }
+
+      if (!document.getElementById('theaterSessionCompleteBar')) {
+        const sc = document.createElement('div');
+        sc.id = 'theaterSessionCompleteBar';
+        sc.className = 'theater-session-complete-card';
+        sc.hidden = true;
+        sc.innerHTML = `
+          <div class="theater-card-label">✦ Pause Session Complete ✦</div>
+          <div style="font-family:var(--font-serif,'Fraunces',serif);font-size:1.1rem;color:#FFFDF7;margin-bottom:6px;">How does your nervous system feel right now?</div>
+          <div class="theater-action-row" style="justify-content:center;margin:10px 0 8px;">
+            <button type="button" class="theater-mini-btn theater-mini-btn--green" onclick="window.sanctuaryCinema.recordPostBreathPulse('peace')">🕊️ Peaceful</button>
+            <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.recordPostBreathPulse('battery')">⚡ Lighter</button>
+            <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.recordPostBreathPulse('processing')">🌊 Processing</button>
+            <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.recordPostBreathPulse('tension')">🌿 Releasing</button>
+          </div>
+          <div id="theaterSessionPulseStatus" style="font-size:0.74rem;color:#86EFAC;min-height:18px;"></div>
+          <div style="margin-top:6px;">
+            <button type="button" class="theater-text-link" onclick="window.sanctuaryCinema.dismissSessionComplete()">Continue Resting</button>
+          </div>
+        `;
+        stage.appendChild(sc);
+      }
+
+      if (!document.getElementById('theaterHotkeyOverlay')) {
+        const hk = document.createElement('div');
+        hk.id = 'theaterHotkeyOverlay';
+        hk.className = 'theater-hotkey-overlay';
+        hk.hidden = true;
+        hk.setAttribute('role', 'dialog');
+        hk.setAttribute('aria-label', 'Theater Keyboard Shortcuts');
+        hk.innerHTML = `
+          <div class="theater-hotkey-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="theater-card-label" style="margin:0;">✦ Sanctuary Theater Controls</span>
+              <button type="button" class="theater-win-btn theater-win-btn--close" onclick="window.sanctuaryCinema.toggleHotkeyOverlay(false)" aria-label="Close shortcuts">✕</button>
+            </div>
+            <div class="theater-hotkey-grid">
+              <kbd class="theater-hotkey-kbd">B</kbd><span>Start / Pause Guided Breath</span>
+              <kbd class="theater-hotkey-kbd">S</kbd><span>Toggle Stargaze Dimming</span>
+              <kbd class="theater-hotkey-kbd">E</kbd><span>Cycle Element &amp; Soundscape</span>
+              <kbd class="theater-hotkey-kbd">Space</kbd><span>Play / Pause Media or Screening</span>
+              <kbd class="theater-hotkey-kbd">← / →</kbd><span>Step Slides or Documentary Chapters</span>
+              <kbd class="theater-hotkey-kbd">1 – 4</kbd><span>Jump Screening Chapters 1–4</span>
+              <kbd class="theater-hotkey-kbd">M</kbd><span>Mute / Unmute Audio</span>
+              <kbd class="theater-hotkey-kbd">Esc / F</kbd><span>Close Drawer, Popups, or Exit Theater</span>
+            </div>
+          </div>
+        `;
+        hk.addEventListener('click', (ev) => {
+          if (ev.target === hk) window.sanctuaryCinema.toggleHotkeyOverlay(false);
+        });
+        stage.appendChild(hk);
+      }
+    }
+
+    ensureTheaterStageStructure();
 
     // 4-Mode Backdrop & Unified Screening Engine ('screening' DEFAULT | 'living' | 'video' | 'nature')
     const SLIDE_INTERVAL_MS = 8500;
@@ -708,6 +1012,7 @@
       { key: 'screening', label: '🎬 4-Chapter Doc' },
       { key: 'living', label: '✨ Living Sky' },
       { key: 'video', label: '🎥 Hearth Reel' },
+      { key: 'slideshow', label: '📷 Circle Gallery' },
       { key: 'nature', label: '🏔️ 8K Horizons' }
     ];
 
@@ -1565,7 +1870,7 @@
           hudText.textContent = 'FOUR ROOMS OF STILLNESS & VOICE';
         } else {
           const elLabel = (ELEMENT_LORE[activeKey] || ELEMENT_LORE.fire).badge.split('•')[0].trim();
-          hudText.textContent = `${elLabel} • ${(modeMeta ? modeMeta.label.replace(/^[^A-Za-z]+/, '') : 'Living Sky').toUpperCase()}`;
+          hudText.textContent = `${elLabel} • ${(modeMeta ? modeMeta.label.replace(/^[^A-Za-z]+/, '') : 'Living Sky').toUpperCase()} ↻`;
         }
       }
 
@@ -1721,14 +2026,16 @@
         });
       };
 
-      const updateMedallionBreath = (now) => {
+      const updateMedallionBreath = (now, audioEnergy = 0) => {
         const stageEl = document.getElementById('cinemaTheaterStage');
         const emblem = document.getElementById('theaterCenterEmblem');
         const bCanvas = document.getElementById('theaterMedallionBreathCanvas');
         if (!stageEl || !emblem) return;
 
-        // Stay calm and zero-overhead when guided breathing is inactive
-        if (!breathRunning && breathPlumes.length === 0) {
+        const hasAudioHalo = audioEnergy > 0.015 && backdropMode !== 'screening';
+
+        // Stay calm and zero-overhead when guided breathing and audio halo are inactive
+        if (!breathRunning && breathPlumes.length === 0 && !hasAudioHalo) {
           if (medallionWasActive) {
             medallionWasActive = false;
             stageEl.style.setProperty('--theater-breath-scale', '1');
@@ -1746,9 +2053,11 @@
         medallionWasActive = true;
 
         const kin = getBreathKinematics(now);
-        stageEl.style.setProperty('--theater-breath-scale', kin.scale.toFixed(4));
-        stageEl.style.setProperty('--theater-breath-glow', Math.max(0, (kin.scale - 0.91) * 5).toFixed(3));
-        stageEl.style.setProperty('--theater-halo-opacity', (0.45 + Math.max(0, kin.scale - 0.91) * 2.4).toFixed(3));
+        const audioScaleBoost = breathRunning ? 0 : audioEnergy * 0.032;
+        const effectiveScale = kin.scale + audioScaleBoost;
+        stageEl.style.setProperty('--theater-breath-scale', effectiveScale.toFixed(4));
+        stageEl.style.setProperty('--theater-breath-glow', (Math.max(0, (kin.scale - 0.91) * 5) + audioEnergy * 0.65).toFixed(3));
+        stageEl.style.setProperty('--theater-halo-opacity', Math.min(0.95, 0.45 + Math.max(0, kin.scale - 0.91) * 2.4 + audioEnergy * 0.35).toFixed(3));
 
         // 60fps synchronized Air SVG progress ring hugging the sacred medallion
         const ringArc = document.getElementById('theaterBreathRingArc');
@@ -1778,9 +2087,23 @@
         bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
 
         const baseD = Math.max(96, (emblem.offsetWidth || 180) - 16);
-        const liveD = baseD * kin.scale;
+        const liveD = baseD * effectiveScale;
         const cx = bCanvas.width * 0.5;
         const cy = bCanvas.height * 0.5;
+
+        // Subtle Audio-Reactive Horizon Ring around the sacred medallion
+        if (hasAudioHalo) {
+          const ringR = liveD * 0.56 + audioEnergy * 22;
+          const lore = ELEMENT_LORE[getActiveElementKey()] || ELEMENT_LORE.fire;
+          bCtx.save();
+          bCtx.strokeStyle = lore.colors[0] || '#F5D77F';
+          bCtx.globalAlpha = Math.min(0.42, 0.08 + audioEnergy * 0.36);
+          bCtx.lineWidth = 1.6 + audioEnergy * 1.8;
+          bCtx.beginPath();
+          bCtx.arc(cx, cy, ringR, 0, Math.PI * 2);
+          bCtx.stroke();
+          bCtx.restore();
+        }
 
         // Exact coordinates verified from emblem.png artwork (996x1024):
         // Left profile lips at (~19.5%, ~32.5%); Right lifted chin lips at (~74.0%, ~35.5%)
@@ -1868,6 +2191,13 @@
         }
       };
 
+      const PULSE_COLORS = {
+        peace: '#86EFAC',
+        processing: '#7DD3FC',
+        tension: '#FDE047',
+        battery: '#FBBF24'
+      };
+
       const frame = () => {
         if (!isTheater) {
           particleRaf = null;
@@ -1880,27 +2210,49 @@
         const key = getActiveElementKey();
         const lore = ELEMENT_LORE[key] || ELEMENT_LORE.fire;
 
-        updateMedallionBreath(ts);
+        const rawEnergy = typeof window.getSanctuaryAudioEnergy === 'function' ? window.getSanctuaryAudioEnergy() : 0;
+        audioEnergySmooth += (rawEnergy - audioEnergySmooth) * 0.14;
+        if (stageEl) {
+          stageEl.style.setProperty('--theater-audio-react', audioEnergySmooth.toFixed(3));
+        }
+
+        updateMedallionBreath(ts, audioEnergySmooth);
 
         const w = canvas.width;
         const h = canvas.height;
         ctx.clearRect(0, 0, w, h);
 
+        // Co-Presence Living Pulse Constellation Stars (upper/outer sky perimeter)
+        if (pulseStars.length && backdropMode !== 'screening') {
+          for (let i = 0; i < pulseStars.length; i++) {
+            const st = pulseStars[i];
+            const sx = st.nx * w;
+            const sy = st.ny * h;
+            const twinkle = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.0014 + st.phase));
+            ctx.globalAlpha = twinkle * (0.55 + audioEnergySmooth * 0.45);
+            ctx.fillStyle = PULSE_COLORS[st.state] || '#F8D98C';
+            ctx.beginPath();
+            ctx.arc(sx, sy, st.r + audioEnergySmooth * 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const speedBoost = 1 + audioEnergySmooth * 0.75;
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.phase += 0.02;
 
           if (key === 'fire') {
-            p.y -= 0.48 + (i % 3) * 0.14;
+            p.y -= (0.48 + (i % 3) * 0.14) * speedBoost;
             p.x += Math.sin(p.phase) * 0.35;
           } else if (key === 'water') {
-            p.y -= 0.28;
+            p.y -= 0.28 * speedBoost;
             p.x += Math.sin(p.phase * 0.8) * 0.45;
           } else if (key === 'earth') {
-            p.x += Math.cos(p.phase * 0.6) * 0.32;
+            p.x += Math.cos(p.phase * 0.6) * 0.32 * speedBoost;
             p.y += Math.sin(p.phase * 0.5) * 0.28;
           } else if (key === 'air') {
-            p.x += 0.58 + (i % 2) * 0.25;
+            p.x += (0.58 + (i % 2) * 0.25) * speedBoost;
             p.y += Math.sin(p.phase) * 0.22;
           } else {
             p.x += Math.cos(p.phase * 0.3) * 0.12;
@@ -1912,13 +2264,31 @@
           if (p.x < -12) p.x = w + 12;
           if (p.x > w + 12) p.x = -12;
 
-          const alpha = 0.25 + (Math.sin(p.phase) + 1) * 0.28;
+          const alpha = Math.min(0.95, (0.25 + (Math.sin(p.phase) + 1) * 0.28) * (1 + audioEnergySmooth * 0.45));
           ctx.globalAlpha = alpha;
           ctx.fillStyle = lore.colors[p.colorIdx] || '#F5D77F';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r * (1 + audioEnergySmooth * 0.35), 0, Math.PI * 2);
           ctx.fill();
         }
+
+        // Interactive Touch / Click Ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += rp.vr;
+          rp.alpha *= 0.962;
+          if (rp.alpha <= 0.02 || rp.r >= rp.maxR) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = rp.alpha;
+          ctx.strokeStyle = rp.color;
+          ctx.lineWidth = rp.lineW;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
         ctx.globalAlpha = 1;
         particleRaf = window.requestAnimationFrame(frame);
       };
@@ -1932,6 +2302,8 @@
         particleRaf = null;
       }
       breathPlumes = [];
+      ripples = [];
+      audioEnergySmooth = 0;
       const bCanvas = document.getElementById('theaterMedallionBreathCanvas');
       if (bCanvas) {
         const bCtx = bCanvas.getContext('2d');
@@ -1942,11 +2314,15 @@
         stageEl.style.removeProperty('--theater-breath-scale');
         stageEl.style.removeProperty('--theater-breath-glow');
         stageEl.style.removeProperty('--theater-halo-opacity');
+        stageEl.style.removeProperty('--theater-audio-react');
+        stageEl.style.removeProperty('--theater-px');
+        stageEl.style.removeProperty('--theater-py');
       }
     }
 
     // 432Hz Warm Singing Bowl Synthesizer (zero external audio required)
     window.sanctuaryCinema.playBowl = function () {
+      if (isDocMuted) return;
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
@@ -1988,9 +2364,115 @@
       } catch (_) {}
     };
 
+    // Soft 432Hz-tuned pentatonic touch chime on empty-sky ripples
+    function playTouchChime() {
+      if (!touchChimesEnabled || isDocMuted) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!bowlCtx) bowlCtx = new Ctx();
+        if (bowlCtx.state === 'suspended') bowlCtx.resume().catch(() => {});
+
+        const now = bowlCtx.currentTime;
+        const freq = PENTATONIC_432[Math.floor(Math.random() * PENTATONIC_432.length)];
+        const osc = bowlCtx.createOscillator();
+        const gain = bowlCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.05, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+        osc.connect(gain);
+        gain.connect(bowlCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.65);
+      } catch (_) {}
+    }
+
+    function spawnSkyRipple(clientX, clientY) {
+      const canvas = document.getElementById('theaterAmbienceCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const key = getActiveElementKey();
+      const lore = ELEMENT_LORE[key] || ELEMENT_LORE.fire;
+      const color = (lore.colors && lore.colors[0]) || '#F8D98C';
+      ripples.push(
+        { x, y, r: 6, vr: 1.55, maxR: 130, alpha: 0.62, lineW: 1.8, color },
+        { x, y, r: 2, vr: 1.05, maxR: 92, alpha: 0.42, lineW: 1.1, color: (lore.colors && lore.colors[1]) || '#FFFDF7' }
+      );
+      if (ripples.length > 18) ripples.splice(0, ripples.length - 18);
+      playTouchChime();
+    }
+
+    // Layered 432Hz Sacred Harmonic Drone (216Hz + 432Hz low-passed pad)
+    function stopDrone() {
+      droneActive = false;
+      if (!droneNodes) return;
+      try {
+        const ctx = droneNodes.ctx;
+        const now = ctx.currentTime;
+        droneNodes.master.gain.cancelScheduledValues(now);
+        droneNodes.master.gain.setValueAtTime(droneNodes.master.gain.value, now);
+        droneNodes.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+        const old = droneNodes;
+        droneNodes = null;
+        setTimeout(() => {
+          try {
+            old.osc1.stop();
+            old.osc2.stop();
+          } catch (_) {}
+        }, 650);
+      } catch (_) {
+        droneNodes = null;
+      }
+    }
+
+    function startDrone() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!bowlCtx) bowlCtx = new Ctx();
+        if (bowlCtx.state === 'suspended') bowlCtx.resume().catch(() => {});
+        if (droneNodes) stopDrone();
+
+        const now = bowlCtx.currentTime;
+        const filter = bowlCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(540, now);
+
+        const master = bowlCtx.createGain();
+        const targetGain = isDocMuted ? 0.0001 : Math.max(0.02, droneVolume * 0.18);
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.linearRampToValueAtTime(targetGain, now + 1.2);
+
+        const osc1 = bowlCtx.createOscillator();
+        const osc2 = bowlCtx.createOscillator();
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(216, now);
+        osc2.frequency.setValueAtTime(432, now);
+
+        const g2 = bowlCtx.createGain();
+        g2.gain.setValueAtTime(0.28, now);
+
+        osc1.connect(filter);
+        osc2.connect(g2);
+        g2.connect(filter);
+        filter.connect(master);
+        master.connect(bowlCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        droneNodes = { ctx: bowlCtx, osc1, osc2, master };
+        droneActive = true;
+      } catch (_) {}
+    }
+
     // Whisper-soft WebAudio harmonic chimes so visitors can follow transitions with eyes closed
     function playPhaseTransitionChime(phaseKey) {
-      if (!breathChimesEnabled) return;
+      if (!breathChimesEnabled || isDocMuted) return;
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
@@ -2023,6 +2505,13 @@
       } catch (_) {}
     }
 
+    function computeTargetCycles(mins) {
+      if (!mins || mins <= 0) return 0;
+      const cadence = getActiveCadence();
+      const cycleSecs = cadence.phases.reduce((sum, ph) => sum + ph.secs, 0) || 16;
+      return Math.max(2, Math.round((mins * 60) / cycleSecs));
+    }
+
     // Box Breath & Cadence Controller inside Mixer Pop-Up & Sacred Medallion HUD
     function updateBreathWidgetUI(guidedState) {
       const orb = document.getElementById('theaterBreathOrb');
@@ -2036,6 +2525,8 @@
       const timerBigEl = document.getElementById('theaterBreathTimerBig');
       const pipsEl = document.getElementById('theaterBreathBeatPips');
       const chimeBtn = document.getElementById('theaterBreathChimeToggle');
+      const hapticBtn = document.getElementById('theaterBreathHapticToggle');
+      const cycleBadge = document.getElementById('theaterBreathCycleBadge');
 
       const st = guidedState || getGuidedBreathState(typeof performance !== 'undefined' ? performance.now() : Date.now());
       const cadence = st.cadence;
@@ -2074,9 +2565,24 @@
       document.querySelectorAll('.breath-cadence-btn[data-cadence]').forEach((cadBtn) => {
         cadBtn.classList.toggle('active', cadBtn.getAttribute('data-cadence') === breathCadence);
       });
+      document.querySelectorAll('.breath-cadence-btn[data-session-mins]').forEach((sBtn) => {
+        sBtn.classList.toggle('active', Number(sBtn.getAttribute('data-session-mins')) === breathSessionMins);
+      });
+      if (cycleBadge) {
+        if (breathRunning && breathTargetCycles > 0) {
+          cycleBadge.hidden = false;
+          cycleBadge.textContent = `Cycle ${Math.min(breathTargetCycles, breathCompletedCycles + 1)} / ${breathTargetCycles}`;
+        } else {
+          cycleBadge.hidden = true;
+        }
+      }
       if (chimeBtn) {
         chimeBtn.classList.toggle('active', breathChimesEnabled);
         chimeBtn.textContent = breathChimesEnabled ? '🔔 Chimes' : '🔕 Muted';
+      }
+      if (hapticBtn) {
+        hapticBtn.classList.toggle('active', breathHapticsEnabled);
+        hapticBtn.textContent = breathHapticsEnabled ? '📳 Haptics' : '📴 Quiet';
       }
 
       if (orb) {
@@ -2111,6 +2617,7 @@
       breathRunning = false;
       lastCuePhaseIdx = -1;
       lastPipSignature = '';
+      breathCompletedCycles = 0;
       ambientCycleStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
       if (breathTimer) {
         clearInterval(breathTimer);
@@ -2119,6 +2626,20 @@
       const ringArc = document.getElementById('theaterBreathRingArc');
       if (ringArc) ringArc.style.strokeDashoffset = '691.15';
       updateBreathWidgetUI();
+    }
+
+    function finishTimedBreathSession() {
+      stopBreathTimer();
+      window.sanctuaryCinema.playBowl();
+      if (breathHapticsEnabled && navigator.vibrate) {
+        try { navigator.vibrate([30, 60, 40]); } catch (_) {}
+      }
+      isStargaze = true;
+      syncTheaterUI();
+      const completeCard = document.getElementById('theaterSessionCompleteBar');
+      const status = document.getElementById('theaterSessionPulseStatus');
+      if (status) status.textContent = '';
+      if (completeCard) completeCard.hidden = false;
     }
 
     function syncGuidedBreathStep(nowOverride, forceImmediate) {
@@ -2130,10 +2651,20 @@
       const changedTick = st.secsLeft !== breathTick;
 
       if (changedPhase || forceImmediate) {
+        if (!forceImmediate && lastCuePhaseIdx > 0 && st.phaseIdx === 0) {
+          breathCompletedCycles += 1;
+          if (breathTargetCycles > 0 && breathCompletedCycles >= breathTargetCycles) {
+            finishTimedBreathSession();
+            return;
+          }
+        }
         lastCuePhaseIdx = st.phaseIdx;
         breathStepIdx = st.phaseIdx;
         breathTick = st.secsLeft;
         playPhaseTransitionChime(st.phase.key);
+        if (breathHapticsEnabled && navigator.vibrate && !forceImmediate) {
+          try { navigator.vibrate(st.phase.key === 'inhale' ? 22 : 12); } catch (_) {}
+        }
         try {
           if (window.soundscape && window.soundscape.isPlaying && typeof window.soundscape.syncBreath === 'function') {
             const syncKey = st.phase.key === 'settle' ? 'hold' : st.phase.key;
@@ -2152,6 +2683,8 @@
       breathCadence = cadenceKey;
       lastPipSignature = '';
       lastCuePhaseIdx = -1;
+      breathCompletedCycles = 0;
+      breathTargetCycles = computeTargetCycles(breathSessionMins);
       breathPlumes = [];
       const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
       guidedCycleStart = now;
@@ -2160,6 +2693,20 @@
       } else {
         updateBreathWidgetUI();
       }
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.setBreathSessionMins = function (mins) {
+      breathSessionMins = Number(mins) || 0;
+      breathCompletedCycles = 0;
+      breathTargetCycles = computeTargetCycles(breathSessionMins);
+      updateBreathWidgetUI();
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.toggleBreathHaptics = function () {
+      breathHapticsEnabled = !breathHapticsEnabled;
+      updateBreathWidgetUI();
       wakeDockIdleTimer();
     };
 
@@ -2178,7 +2725,11 @@
         stopBreathTimer();
         return;
       }
+      const completeCard = document.getElementById('theaterSessionCompleteBar');
+      if (completeCard) completeCard.hidden = true;
       breathRunning = true;
+      breathCompletedCycles = 0;
+      breathTargetCycles = computeTargetCycles(breathSessionMins);
       const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
       guidedCycleStart = now;
       lastCuePhaseIdx = -1;
@@ -2190,6 +2741,170 @@
         if (!particleRaf && breathRunning) syncGuidedBreathStep(null, false);
       }, 200);
       wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.startCuratedBreathSession = function (mins = 1) {
+      if (!isTheater) {
+        window.sanctuaryCinema.toggleTheater(true, { mode: 'living' });
+      } else if (backdropMode !== 'living') {
+        window.sanctuaryCinema.setBackdropMode('living');
+      }
+      isStargaze = false;
+      syncTheaterUI();
+      window.sanctuaryCinema.setBreathSessionMins(mins);
+      if (!breathRunning) window.sanctuaryCinema.toggleTheaterBreath();
+    };
+
+    window.sanctuaryCinema.dismissSessionComplete = function () {
+      const completeCard = document.getElementById('theaterSessionCompleteBar');
+      if (completeCard) completeCard.hidden = true;
+      isStargaze = false;
+      syncTheaterUI();
+    };
+
+    window.sanctuaryCinema.recordPostBreathPulse = async function (state) {
+      const statusEl = document.getElementById('theaterSessionPulseStatus');
+      if (statusEl) statusEl.textContent = 'Adding your light to the circle...';
+      try {
+        const res = await fetch('/.netlify/functions/pulse-checkin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ state, origin: 'web' })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (statusEl) {
+          statusEl.textContent = data && data.totalActive24h
+            ? `✓ Held in the circle (${data.totalActive24h} active pulses today)`
+            : '✓ Held in the circle';
+        }
+        pulsesLastFetchedAt = 0;
+        fetchTheaterPulses();
+      } catch (_) {
+        if (statusEl) statusEl.textContent = '✓ Held softly in your sanctuary.';
+      }
+      setTimeout(() => {
+        const completeCard = document.getElementById('theaterSessionCompleteBar');
+        if (completeCard) completeCard.hidden = true;
+        isStargaze = false;
+        syncTheaterUI();
+      }, 1800);
+    };
+
+    // Co-Presence: Fetch 24h Pulse Constellation Stars
+    async function fetchTheaterPulses() {
+      const now = Date.now();
+      if (pulseStars.length && now - pulsesLastFetchedAt < 60000) return;
+      pulsesLastFetchedAt = now;
+      try {
+        const res = await fetch('/.netlify/functions/pulse-stream');
+        if (!res.ok) throw new Error('pulse fetch failed');
+        const data = await res.json();
+        const nodes = Array.isArray(data.nodes) ? data.nodes.slice(0, 24) : [];
+        pulseCount24h = Number(data.totalCheckins24h) || nodes.length;
+        pulseStars = nodes.map((n, idx) => {
+          const angle = (idx / Math.max(1, nodes.length)) * Math.PI * 2 + (idx % 3) * 0.25;
+          const dist = 0.34 + ((idx * 17) % 14) * 0.01;
+          return {
+            state: n.state || 'peace',
+            nx: Math.min(0.95, Math.max(0.05, 0.5 + Math.cos(angle) * dist)),
+            ny: Math.min(0.88, Math.max(0.10, 0.46 + Math.sin(angle) * (dist * 0.78))),
+            r: n.isLive ? 2.4 : 1.7,
+            phase: idx * 0.9
+          };
+        });
+        const badge = document.getElementById('theaterPulseBadge');
+        if (badge && pulseCount24h > 0) {
+          badge.textContent = `✦ ${pulseCount24h} paused today`;
+          badge.classList.remove('is-hidden');
+        }
+      } catch (_) {}
+    }
+
+    // Co-Presence: Gentle Ambient Gratitude Whispers
+    function stopWhispers() {
+      if (whisperTimer) {
+        clearInterval(whisperTimer);
+        whisperTimer = null;
+      }
+      const el = document.getElementById('theaterAmbientWhisper');
+      if (el) el.classList.remove('is-visible');
+    }
+
+    function showNextWhisper() {
+      const el = document.getElementById('theaterAmbientWhisper');
+      if (!el || !isTheater || !whispersEnabled || backdropMode !== 'living') return;
+      const pool = Array.isArray(cachedNotes) && cachedNotes.length
+        ? cachedNotes
+        : [
+            { author_name: 'Elena S.', message: 'In a room full of strangers, I felt safer than I have in months.' },
+            { author_name: 'Marcus T.', message: 'The 60-second breathing orb stopped me in my tracks.' },
+            { author_name: 'Sanctuary Circle', message: 'Go easy on yourself. It is okay to pause.' }
+          ];
+      const item = pool[whisperIdx % pool.length];
+      whisperIdx += 1;
+      el.innerHTML = `“${escapeHtml(String(item.message || '').slice(0, 120))}”<span class="whisper-author">— ${escapeHtml(item.author_name || 'Neighbor')}</span>`;
+      el.classList.add('is-visible');
+      setTimeout(() => {
+        if (el) el.classList.remove('is-visible');
+      }, 9000);
+    }
+
+    function startWhispers() {
+      stopWhispers();
+      if (!isTheater || !whispersEnabled || backdropMode !== 'living') return;
+      if (!cachedNotes.length) loadRecentTheaterNotes();
+      setTimeout(() => {
+        if (isTheater && whispersEnabled && backdropMode === 'living') showNextWhisper();
+      }, 6500);
+      whisperTimer = setInterval(showNextWhisper, 21000);
+    }
+
+    window.sanctuaryCinema.toggleWhispers = function () {
+      whispersEnabled = !whispersEnabled;
+      if (whispersEnabled) startWhispers();
+      else stopWhispers();
+      const win = document.getElementById('theaterWin-notes');
+      if (win) renderPopupBody('notes', win.querySelector('.theater-pop-body'));
+    };
+
+    window.sanctuaryCinema.cycleTheaterElement = function () {
+      const cur = getActiveElementKey();
+      const next = ELEMENT_ORDER[(ELEMENT_ORDER.indexOf(cur) + 1) % ELEMENT_ORDER.length];
+      window.sanctuaryCinema.selectTheaterElement(next);
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.selectTheaterSoundbed = function (bedKey) {
+      const opt = SOUNDBED_OPTIONS.find((s) => s.key === bedKey);
+      if (!opt) return;
+      activeSoundbedKey = bedKey;
+      if (window.soundscape && window.soundscape.tracks) {
+        if (!window.soundscape.tracks[bedKey]) {
+          window.soundscape.tracks[bedKey] = opt.src;
+        }
+        window.soundscape.setElement(bedKey);
+        if (!window.soundscape.isPlaying) {
+          window.soundscape.start();
+        }
+      }
+      syncTheaterUI();
+      const win = document.getElementById('theaterWin-mixer');
+      if (win) renderPopupBody('mixer', win.querySelector('.theater-pop-body'));
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.toggleDrone = function () {
+      if (droneActive) stopDrone();
+      else startDrone();
+      const win = document.getElementById('theaterWin-mixer');
+      if (win) renderPopupBody('mixer', win.querySelector('.theater-pop-body'));
+      wakeDockIdleTimer();
+    };
+
+    window.sanctuaryCinema.toggleHotkeyOverlay = function (force) {
+      const el = document.getElementById('theaterHotkeyOverlay');
+      if (!el) return;
+      el.hidden = typeof force === 'boolean' ? !force : !el.hidden;
     };
 
     // Fetch latest 3 Gratitude notes from Supabase for Hearth & Notes pop-up
@@ -2321,25 +3036,44 @@
       } else if (key === 'mixer') {
         const currentVol = window.soundscape ? Math.round((window.soundscape.volume || 0.5) * 100) : 50;
         const soundPlaying = !!(window.soundscape && window.soundscape.isPlaying);
+        const currentBed = (window.soundscape && window.soundscape.currentElement) || activeSoundbedKey || getActiveElementKey();
         const curCadence = getActiveCadence();
+        const dronePct = Math.round(droneVolume * 100);
         bodyEl.innerHTML = `
           <div class="theater-breath-orb-stage">
             <div class="theater-breath-orb" id="theaterBreathOrb" data-phase="idle">${curCadence.shortLabel}</div>
             <div style="flex:1;min-width:0;">
               <div id="theaterBreathPhaseName" style="font-weight:800;font-size:0.84rem;color:#FCE6A2;">${curCadence.title}</div>
               <div id="theaterBreathPhaseHint" style="font-size:0.74rem;color:#CBD7D0;margin:2px 0 8px;">Pace your inhale, hold, release &amp; settle.</div>
-              <button type="button" id="theaterBreathToggleBtn" class="theater-mini-btn" onclick="window.sanctuaryCinema.toggleTheaterBreath()">▶ Start Breath</button>
+              <div class="theater-action-row">
+                <button type="button" id="theaterBreathToggleBtn" class="theater-mini-btn" onclick="window.sanctuaryCinema.toggleTheaterBreath()">▶ Start Breath</button>
+                <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.startCuratedBreathSession(3)" title="Start a guided 3-minute session">🕯️ 3-Min Pause</button>
+              </div>
             </div>
           </div>
           <div class="theater-card-box">
-            <div class="theater-card-label">Ambient Soundscape Mixer</div>
+            <div class="theater-card-label">Nature Soundbed Layer</div>
+            <div class="theater-soundbed-grid" style="margin-bottom:8px;">
+              ${SOUNDBED_OPTIONS.map(
+                (opt) => `<button type="button" class="theater-soundbed-chip ${currentBed === opt.key && soundPlaying ? 'active' : ''}" onclick="window.sanctuaryCinema.selectTheaterSoundbed('${opt.key}')">${opt.label}</button>`
+              ).join('')}
+            </div>
             <div class="theater-action-row" style="margin-bottom:8px;">
               <button type="button" id="theaterMixerSoundBtn" class="theater-mini-btn ${soundPlaying ? 'active' : ''}" onclick="window.sanctuaryCinema.theaterToggleSound()">${soundPlaying ? '🔊 Sound Playing (Pause)' : '🔈 Start Nature Soundscape'}</button>
+              <button type="button" id="theaterDroneToggleBtn" class="theater-mini-btn ${droneActive ? 'active' : ''}" onclick="window.sanctuaryCinema.toggleDrone()">✨ 432Hz Drone ${droneActive ? 'On' : 'Off'}</button>
             </div>
             <label for="theaterVolumeRange" style="display:flex;justify-content:space-between;font-size:0.72rem;color:#CBD7D0;margin-bottom:4px;">
               <span>Nature Volume</span><span id="theaterVolReadout">${currentVol}%</span>
             </label>
             <input id="theaterVolumeRange" class="theater-slider" type="range" min="0" max="100" value="${currentVol}" />
+            ${
+              droneActive
+                ? `<label for="theaterDroneRange" style="display:flex;justify-content:space-between;font-size:0.72rem;color:#BAE6FD;margin:8px 0 4px;">
+                     <span>432Hz Harmonic Pad</span><span id="theaterDroneReadout">${dronePct}%</span>
+                   </label>
+                   <input id="theaterDroneRange" class="theater-slider" type="range" min="5" max="100" value="${dronePct}" />`
+                : ''
+            }
           </div>
           <div class="theater-action-row">
             <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.toggleVoiceGrounding()">🎙️ 20s Voice Grounding</button>
@@ -2365,6 +3099,18 @@
             if (mainSlider) mainSlider.value = String(pct);
           });
         }
+        const droneSlider = bodyEl.querySelector('#theaterDroneRange');
+        const droneReadout = bodyEl.querySelector('#theaterDroneReadout');
+        if (droneSlider) {
+          droneSlider.addEventListener('input', (ev) => {
+            const pct = Number(ev.target.value);
+            droneVolume = pct / 100;
+            if (droneReadout) droneReadout.textContent = `${pct}%`;
+            if (droneNodes && droneNodes.master && droneNodes.ctx) {
+              droneNodes.master.gain.setTargetAtTime(isDocMuted ? 0.0001 : Math.max(0.02, droneVolume * 0.18), droneNodes.ctx.currentTime, 0.08);
+            }
+          });
+        }
         updateBreathWidgetUI();
       } else if (key === 'reel') {
         const clip = MINI_REEL_CLIPS[miniReelIdx % MINI_REEL_CLIPS.length];
@@ -2378,7 +3124,7 @@
             <span class="theater-reel-chip">${clip.chip} (${(miniReelIdx % MINI_REEL_CLIPS.length) + 1}/${MINI_REEL_CLIPS.length})</span>
           </div>
           <div>
-            <div style="font-family:'Cinzel',serif;font-size:0.96rem;color:#FFFDF7;font-weight:700;">${clip.title}</div>
+            <div style="font-family:var(--font-serif,'Fraunces',serif);font-size:0.96rem;color:#FFFDF7;font-weight:700;">${clip.title}</div>
             <p style="margin:3px 0 0;font-size:0.78rem;color:#CBD7D0;">${clip.desc}</p>
           </div>
           <div class="theater-action-row" style="justify-content:space-between;">
@@ -2414,7 +3160,7 @@
               : `
                 <div class="theater-card-box">
                   <div class="theater-card-label">Next Gathering • Orange County</div>
-                  <div style="font-family:'Cinzel',serif;font-size:0.96rem;color:#FFFDF7;font-weight:700;margin-bottom:4px;">Jam Session: The Unplugged Playground</div>
+                  <div style="font-family:var(--font-serif,'Fraunces',serif);font-size:0.96rem;color:#FFFDF7;font-weight:700;margin-bottom:4px;">Jam Session: The Unplugged Playground</div>
                   <div style="font-size:0.78rem;color:#CBD7D0;">📅 Thu, Dec 10, 2026 • 6:00 – 8:00 PM PST</div>
                   <div style="font-size:0.78rem;color:#86EFAC;margin-top:3px;">📍 1501 W Alton Ave, Santa Ana, CA</div>
                   <div style="font-size:0.74rem;color:#F8D98C;margin-top:4px;">100% Free Admission • Substance-Free • All Welcome</div>
@@ -2427,8 +3173,9 @@
               `
           }
           <div class="theater-action-row" style="padding-top:6px;border-top:1px solid rgba(245,215,127,0.18);">
-            <button type="button" class="theater-mini-btn" onclick="window.sanctuaryEcho && window.sanctuaryEcho.open('chat')">✨ Chat with Echo</button>
+            <button type="button" class="theater-mini-btn" onclick="window.sanctuaryEcho && window.sanctuaryEcho.dealSpark && window.sanctuaryEcho.dealSpark()">✨ Echo Spark Card</button>
             <button type="button" class="theater-mini-btn" onclick="if(window.sanctuaryPauseBooth){window.sanctuaryPauseBooth.open();}else if(typeof openPauseModal==='function'){openPauseModal(event);}">🍃 60s Pause Booth</button>
+            <button type="button" class="theater-mini-btn ${whispersEnabled ? 'active' : ''}" onclick="window.sanctuaryCinema.toggleWhispers()">✨ Whispers ${whispersEnabled ? 'On' : 'Off'}</button>
           </div>
         `;
         if (notesTab === 'note') {
@@ -2616,6 +3363,8 @@
       if (!isTheater) {
         isStargaze = false;
         stopBreathTimer();
+        stopDrone();
+        stopWhispers();
         stopParticleLoop();
         stopSlideTimer();
         clearScreeningTimers();
@@ -2623,6 +3372,9 @@
         isCurtainStillness = false;
         isCurtainVisible = false;
         activeSpeechSources.clear();
+        const completeCard = document.getElementById('theaterSessionCompleteBar');
+        if (completeCard) completeCard.hidden = true;
+        window.sanctuaryCinema.toggleHotkeyOverlay(false);
         if (idleTimer) {
           clearTimeout(idleTimer);
           idleTimer = null;
@@ -2647,7 +3399,12 @@
             window.soundscape.setVolume(preTheaterAudio.volume);
           }
         }
+        if (lastFocusedBeforeTheater && typeof lastFocusedBeforeTheater.focus === 'function') {
+          try { lastFocusedBeforeTheater.focus({ preventScroll: true }); } catch (_) {}
+          lastFocusedBeforeTheater = null;
+        }
       } else {
+        lastFocusedBeforeTheater = document.activeElement;
         stopReelTimer();
         document.documentElement.classList.add('cinema-theater-scroll-lock');
         backdropMode = (opts && opts.mode) || 'living';
@@ -2658,6 +3415,14 @@
         isCurtainStillness = false;
         isCurtainVisible = false;
         activeSpeechSources.clear();
+
+        const stageNode = document.getElementById('cinemaTheaterStage');
+        if (stageNode && !prefersReducedMotion) {
+          stageNode.classList.add('is-entering');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => stageNode.classList.remove('is-entering'));
+          });
+        }
 
         if (window.soundscape) {
           preTheaterAudio.wasPlaying = Boolean(window.soundscape.isPlaying);
@@ -2675,13 +3440,21 @@
         ambientCycleStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
         mountTheaterSlides(true);
         startParticleLoop();
+        fetchTheaterPulses();
         if (backdropMode === 'screening') {
           activateScreeningBeat(0, true);
           startScreeningPlayback();
         } else {
           startSlideTimer();
+          startWhispers();
         }
         wakeDockIdleTimer();
+        setTimeout(() => {
+          const exitTarget = document.getElementById('theaterTopExitBtn') || stageNode;
+          if (exitTarget && typeof exitTarget.focus === 'function') {
+            try { exitTarget.focus({ preventScroll: true }); } catch (_) {}
+          }
+        }, 80);
       }
 
       syncTheaterUI();
@@ -2694,16 +3467,18 @@
     };
 
     window.sanctuaryCinema.setBackdropMode = function (mode) {
-      if (!['screening', 'living', 'video', 'nature'].includes(mode)) return;
+      if (!['screening', 'living', 'video', 'slideshow', 'nature'].includes(mode)) return;
       backdropMode = mode;
       clearScreeningTimers();
       pauseAllScreeningVideos();
+      stopWhispers();
       isCurtainStillness = false;
       isCurtainVisible = false;
       currentSlideIdx = 0;
       mountTheaterSlides(true);
       if (mode === 'living') {
         stopSlideTimer();
+        startWhispers();
       } else if (mode === 'screening') {
         stopSlideTimer();
         isDocPlaying = true;
@@ -2756,6 +3531,9 @@
       if (vid) {
         vid.muted = isDocMuted;
         vid.volume = isDocMuted ? 0 : 0.85;
+      }
+      if (droneNodes && droneNodes.master && droneNodes.ctx) {
+        droneNodes.master.gain.setTargetAtTime(isDocMuted ? 0.0001 : Math.max(0.02, droneVolume * 0.18), droneNodes.ctx.currentTime, 0.08);
       }
       applyTheaterAudioLevel(350);
       syncScreeningTransportUI();
@@ -2849,8 +3627,22 @@
         e.preventDefault();
       }, { passive: false });
       stageEl.addEventListener('mousemove', wakeDockIdleTimer, { passive: true });
-      stageEl.addEventListener('pointermove', wakeDockIdleTimer, { passive: true });
-      stageEl.addEventListener('pointerdown', wakeDockIdleTimer, { passive: true });
+      stageEl.addEventListener('pointermove', (e) => {
+        wakeDockIdleTimer();
+        if (!isTheater || prefersReducedMotion || window.innerWidth <= 768) return;
+        const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        stageEl.style.setProperty('--theater-px', `${(-nx * 10).toFixed(1)}px`);
+        stageEl.style.setProperty('--theater-py', `${(-ny * 8).toFixed(1)}px`);
+      }, { passive: true });
+      stageEl.addEventListener('pointerdown', (e) => {
+        wakeDockIdleTimer();
+        if (!isTheater || backdropMode === 'screening') return;
+        if (e.target && e.target.closest && e.target.closest('button, a, input, textarea, select, .theater-pop-window, .theater-stage-drawer, .cinema-theater-dock, .cinema-theater-top-hud, .theater-session-complete-card, .theater-hotkey-overlay')) {
+          return;
+        }
+        spawnSkyRipple(e.clientX, e.clientY);
+      }, { passive: true });
       stageEl.addEventListener('touchstart', wakeDockIdleTimer, { passive: true });
       stageEl.addEventListener('focusin', (e) => {
         if (/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) {
@@ -2864,7 +3656,7 @@
         }
       });
 
-      // Mobile touch swipe to transition photos
+      // Mobile touch swipe to transition photos or Documentary chapters
       let touchStartX = 0;
       let touchStartY = 0;
       stageEl.addEventListener('touchstart', (e) => {
@@ -2879,10 +3671,16 @@
           const deltaX = e.changedTouches[0].clientX - touchStartX;
           const deltaY = e.changedTouches[0].clientY - touchStartY;
           if (Math.abs(deltaX) > 44 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
-            if (e.target && e.target.closest && e.target.closest('#cinemaTheaterDock, .theater-pop-window, #theaterStageDrawer')) {
+            if (e.target && e.target.closest && e.target.closest('#cinemaTheaterDock, .theater-pop-window, #theaterStageDrawer, .theater-screening-bar')) {
               return;
             }
-            if (deltaX < 0) {
+            if (backdropMode === 'screening') {
+              const curCh = (SCREENING_BEATS[docBeatIdx] && SCREENING_BEATS[docBeatIdx].chapter) || 0;
+              const nextCh = deltaX < 0
+                ? Math.min(SCREENING_CHAPTERS.length - 1, curCh + 1)
+                : Math.max(0, curCh - 1);
+              window.sanctuaryCinema.jumpToChapter(nextCh);
+            } else if (deltaX < 0) {
               window.sanctuaryCinema.stepSlide(1);
             } else {
               window.sanctuaryCinema.stepSlide(-1);
@@ -2902,9 +3700,53 @@
       const tag = (e.target && e.target.tagName) || '';
       if (/INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable)) return;
 
+      // Focus trap inside Theater modal dialog
+      if (isTheater && e.key === 'Tab' && stageEl) {
+        const focusables = [...stageEl.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+          .filter((el) => el.offsetParent !== null);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !stageEl.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+            return;
+          }
+          if (!e.shiftKey && (document.activeElement === last || !stageEl.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+            return;
+          }
+        }
+      }
+
       if (e.key === 'Escape' && isTheater) {
+        const flyerModal = document.getElementById('inviteFlyerModal');
+        if (flyerModal && flyerModal.style.display === 'flex') {
+          window.sanctuaryCinema.closeInviteFlyer();
+          return;
+        }
+        const hkOverlay = document.getElementById('theaterHotkeyOverlay');
+        if (hkOverlay && !hkOverlay.hidden) {
+          window.sanctuaryCinema.toggleHotkeyOverlay(false);
+          return;
+        }
         if (stageDrawerOpen) {
           window.sanctuaryCinema.toggleStageDrawer(false);
+          return;
+        }
+        const openWins = [...document.querySelectorAll('.theater-pop-window')];
+        if (openWins.length) {
+          openWins.sort((a, b) => Number(b.style.zIndex || 0) - Number(a.style.zIndex || 0));
+          const topWin = openWins[0];
+          const winKey = topWin.id.replace('theaterWin-', '');
+          topWin.remove();
+          if (winKey === 'mixer') stopBreathTimer();
+          syncDockPopupButtons();
+          return;
+        }
+        if (isStargaze) {
+          window.sanctuaryCinema.toggleStargaze(false);
           return;
         }
         window.sanctuaryCinema.toggleTheater(false);
@@ -2912,8 +3754,27 @@
         if (document.getElementById('cinemaTheaterStage')) {
           window.sanctuaryCinema.toggleTheater();
         }
+      } else if (isTheater && (e.key === '?' || (e.key === '/' && e.shiftKey))) {
+        e.preventDefault();
+        window.sanctuaryCinema.toggleHotkeyOverlay();
+      } else if (isTheater && (e.key === 'b' || e.key === 'B') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        if (backdropMode === 'screening') {
+          window.sanctuaryCinema.startCuratedBreathSession(breathSessionMins || 1);
+        } else {
+          window.sanctuaryCinema.toggleTheaterBreath();
+        }
+      } else if (isTheater && (e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        window.sanctuaryCinema.toggleStargaze();
+      } else if (isTheater && (e.key === 'e' || e.key === 'E') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        window.sanctuaryCinema.cycleTheaterElement();
       } else if (isTheater && backdropMode === 'screening') {
-        if (e.key === 'ArrowRight') {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          e.preventDefault();
+          window.sanctuaryCinema.jumpToChapter(Number(e.key) - 1);
+        } else if (e.key === 'ArrowRight') {
           e.preventDefault();
           const curCh = (SCREENING_BEATS[docBeatIdx] && SCREENING_BEATS[docBeatIdx].chapter) || 0;
           window.sanctuaryCinema.jumpToChapter(Math.min(SCREENING_CHAPTERS.length - 1, curCh + 1));
@@ -3170,6 +4031,7 @@
       if (e.key === 'Escape') {
         const modal = document.getElementById('inviteFlyerModal');
         if (modal && modal.style.display === 'flex') {
+          e.stopImmediatePropagation();
           window.sanctuaryCinema.closeInviteFlyer();
         }
       }
@@ -3349,6 +4211,26 @@
     setInterval(syncEventState, 30000);
   }
 
+  function checkUrlTheaterLaunch() {
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      const mode = (params.get('theater') || '').toLowerCase();
+      if (!mode || !window.sanctuaryCinema) return;
+      const cadence = (params.get('cadence') || '').toLowerCase();
+      const mins = Number(params.get('mins') || 0);
+      if (mode === 'breathe') {
+        if (cadence && typeof window.sanctuaryCinema.setBreathCadence === 'function') {
+          window.sanctuaryCinema.setBreathCadence(cadence);
+        }
+        if (typeof window.sanctuaryCinema.startCuratedBreathSession === 'function') {
+          window.sanctuaryCinema.startCuratedBreathSession(mins > 0 ? mins : 1);
+        }
+      } else if (['screening', 'living', 'video', 'slideshow', 'nature'].includes(mode)) {
+        window.sanctuaryCinema.toggleTheater(true, { mode });
+      }
+    } catch (_) {}
+  }
+
   function boot() {
     initReel();
     initScrollParallax();
@@ -3361,6 +4243,7 @@
     initInviteFlyer();
     initVoiceGrounding();
     initLiveEventDayMode();
+    checkUrlTheaterLaunch();
   }
 
   if (document.readyState === 'loading') {

@@ -14430,6 +14430,504 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 }
 
 /* ============================================================
+   THE CYPHER: 8-PAD BEATMAKER & SPOKEN-WORD ROULETTE
+   ============================================================ */
+.cypher-studio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cypher-studio-header {
+  text-align: center;
+}
+
+.cypher-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #FCE6A2;
+  background: rgba(197, 154, 63, 0.2);
+  border: 1px solid rgba(248, 217, 140, 0.45);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.cypher-prompt-roulette {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(197, 154, 63, 0.18) 0%, rgba(18, 30, 23, 0.9) 100%);
+  border: 1.5px solid rgba(248, 217, 140, 0.45);
+  flex-wrap: wrap;
+}
+
+.cypher-prompt-text-wrap {
+  flex: 1 1 260px;
+  text-align: left;
+}
+
+.cypher-prompt-label {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #86EFAC;
+  margin-bottom: 4px;
+}
+
+.cypher-prompt-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #FFFDF7;
+  line-height: 1.35;
+}
+
+.cypher-pads-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.cypher-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 92px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(35, 56, 44, 0.95) 0%, rgba(16, 28, 21, 0.98) 100%);
+  border: 1.5px solid rgba(248, 217, 140, 0.35);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease, background 0.08s ease;
+}
+
+.cypher-pad.pad-melodic {
+  border-color: rgba(134, 239, 172, 0.38);
+}
+
+.cypher-pad:hover {
+  border-color: #FCE6A2;
+  transform: translateY(-2px);
+}
+
+.cypher-pad.is-hitting,
+.cypher-pad:active {
+  transform: scale(0.95);
+  background: linear-gradient(135deg, rgba(216, 170, 73, 0.48) 0%, rgba(43, 68, 54, 0.95) 100%);
+  border-color: #FFF4D2;
+  box-shadow: 0 0 22px rgba(248, 217, 140, 0.65), inset 0 0 12px rgba(255, 244, 210, 0.35);
+}
+
+.pad-key-hint {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: rgba(248, 217, 140, 0.72);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1px 6px;
+  border-radius: 5px;
+  text-transform: uppercase;
+}
+
+.pad-emoji {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.pad-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #FCE6A2;
+  letter-spacing: 0.03em;
+}
+
+.cypher-transport-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(248, 217, 140, 0.2);
+}
+
+.cypher-loop-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cypher-style-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(248, 217, 140, 0.32);
+  color: #DCE8E0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cypher-style-pill.active,
+.cypher-style-pill:hover {
+  background: rgba(197, 154, 63, 0.28);
+  border-color: #FCE6A2;
+  color: #FFFFFF;
+}
+
+.cypher-play-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cypher-step-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.c-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(248, 217, 140, 0.25);
+  transition: all 0.08s ease;
+}
+
+.c-dot.active {
+  background: #86EFAC;
+  box-shadow: 0 0 10px #86EFAC;
+  transform: scale(1.25);
+}
+
+@media (max-width: 640px) {
+  .cypher-pads-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .cypher-pad {
+    min-height: 78px;
+  }
+  .pad-key-hint {
+    display: none;
+  }
+}
+
+/* ============================================================
+   THE CONSTELLATION: INTERACTIVE LANTERN & STAR SKY
+   ============================================================ */
+.constellation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.constellation-header {
+  text-align: center;
+}
+
+.constellation-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #FCE6A2;
+  background: rgba(197, 154, 63, 0.2);
+  border: 1px solid rgba(248, 217, 140, 0.45);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.constellation-stage-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(248, 217, 140, 0.4);
+  background: radial-gradient(circle at 50% 35%, #132833 0%, #09151B 58%, #050C10 100%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65), 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+#constellationSkyCanvas {
+  display: block;
+  width: 100%;
+  height: 340px;
+  cursor: crosshair;
+}
+
+.constellation-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(12, 24, 19, 0.94);
+  border: 1px solid #F8D98C;
+  border-radius: 10px;
+  padding: 7px 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -115%);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.c-tip-word {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #FCE6A2;
+}
+
+.c-tip-meta {
+  display: block;
+  font-size: 0.68rem;
+  color: #CBD7D0;
+}
+
+.constellation-launch-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.constellation-word-input {
+  flex: 1 1 220px;
+  background: rgba(10, 22, 17, 0.9);
+  border: 1.5px solid rgba(248, 217, 140, 0.4);
+  border-radius: 999px;
+  padding: 10px 16px;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.constellation-word-input:focus {
+  border-color: #FCE6A2;
+}
+
+.constellation-word-input::placeholder {
+  color: rgba(211, 223, 216, 0.6);
+}
+
+.constellation-color-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.c-color-pill {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.c-color-pill.active,
+.c-color-pill:hover {
+  transform: scale(1.18);
+  border-color: #FFFFFF;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 640px) {
+  #constellationSkyCanvas {
+    height: 260px;
+  }
+}
+
+/* ============================================================
+   5-ELEMENT LIVE SKY MOTION CANVAS LAYER
+   ============================================================ */
+#elemental-sky-motion-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   PASS THE VERSE: BLIND COLLABORATIVE COMMUNITY POEM
+   ============================================================ */
+.verse-studio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.verse-header {
+  text-align: center;
+}
+
+.verse-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #FCE6A2;
+  background: rgba(197, 154, 63, 0.2);
+  border: 1px solid rgba(248, 217, 140, 0.45);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.verse-last-line-box {
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(197, 154, 63, 0.16) 0%, rgba(16, 28, 21, 0.92) 100%);
+  border: 1.5px solid rgba(248, 217, 140, 0.45);
+  text-align: center;
+}
+
+.verse-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.verse-prompt-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #86EFAC;
+}
+
+.verse-count-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #FCE6A2;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(248, 217, 140, 0.32);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.verse-last-quote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-style: italic;
+  font-weight: 600;
+  color: #FFFDF7;
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+
+.verse-last-author {
+  font-size: 0.78rem;
+  color: #CBD7D0;
+}
+
+.verse-form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.verse-line-input {
+  flex: 2 1 260px;
+  background: rgba(10, 22, 17, 0.9);
+  border: 1.5px solid rgba(248, 217, 140, 0.4);
+  border-radius: 999px;
+  padding: 10px 16px;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.verse-author-input {
+  flex: 1 1 140px;
+  background: rgba(10, 22, 17, 0.9);
+  border: 1.5px solid rgba(248, 217, 140, 0.35);
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.verse-line-input:focus,
+.verse-author-input:focus {
+  border-color: #FCE6A2;
+}
+
+.verse-line-input::placeholder,
+.verse-author-input::placeholder {
+  color: rgba(211, 223, 216, 0.6);
+}
+
+.verse-actions-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.verse-scroll-box {
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(12, 22, 17, 0.94);
+  border: 1.5px solid rgba(248, 217, 140, 0.5);
+  animation: fadeInPwa 0.3s ease;
+}
+
+.verse-scroll-title {
+  text-align: center;
+  color: #FCE6A2;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.08em;
+}
+
+.verse-scroll-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.verse-scroll-line {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  color: #FFFDF7;
+  line-height: 1.45;
+}
+
+.verse-scroll-by {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  color: #86EFAC;
+  margin-left: 6px;
+}
+
+/* ============================================================
    COMMUNITY HUB DARK FROSTED-EMERALD GLASS NAVBAR (HOMEPAGE)
    ============================================================ */
 #sanctuary-nav.sanctuary-emerald-nav {

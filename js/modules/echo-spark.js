@@ -1,21 +1,245 @@
 /**
- * Inner Sanctuary Wellness Foundation — "Echo" the Living Sanctuary Spark
- * Dancing SVG ember-star sprite + clean, simple Ether chat window with
- * 1-click theme switching (Prism, Mist, Orchid) and Gemini / Vega TTS support.
+ * Inner Sanctuary Wellness Foundation — "Echo" the Living Side Guide & Spark
+ * Silent, smoked-glass Sanctuary host along the side margin (Zero chat box, zero voice TTS):
+ *  1. Side-docked orbiting Ember-Star Sprite + Stardust Trails (element-reactive)
+ *  2. Full Site Scroll Guide — walks visitors section-by-section in Left Eye's soulful cadence
+ *  3. "Draw a Spark" pill right in Echo's card (works on every page + links/triggers Hub Sparks)
+ *  4. Silent Visual Breath Pacer (3 × 4-4-6) + Double-Tap Element Shifter
  */
 (function () {
   'use strict';
 
-  const ENDPOINT = '/.netlify/functions/echo-companion';
-  const TTS_ENDPOINT = '/.netlify/functions/echo-tts';
-  const STORAGE_PREF_KEY = 'sanctuary_echo_prefs_v1';
-  const STORAGE_SESSION_KEY = 'sanctuary_echo_session_v1';
-  const MAX_SESSION_MESSAGES = 18;
-  const THEME_ORDER = ['prism', 'mist', 'portal'];
-  const THEME_META = {
-    prism: { label: '🔮 Prism', title: 'Theme: Celestial Prism (tap to switch)' },
-    mist: { label: '🌸 Mist', title: 'Theme: Bright Ether Mist (tap to switch)' },
-    portal: { label: '✨ Orchid', title: 'Theme: Twilight Orchid (tap to switch)' }
+  const ELEMENTS = ['fire', 'water', 'earth', 'air', 'ether'];
+  const ELEMENT_META = {
+    fire: { emoji: '🔥', label: 'Fire', vibe: 'warm hearth & bold creative spark' },
+    water: { emoji: '💧', label: 'Water', vibe: 'smooth tide & emotional release' },
+    earth: { emoji: '🌿', label: 'Earth', vibe: 'cedar roots & steady ground' },
+    air: { emoji: '🌬️', label: 'Air', vibe: 'fresh breath & clear perspective' },
+    ether: { emoji: '🔮', label: 'Ether', vibe: 'twilight stillness & cosmic wonder' }
+  };
+
+  // Curated Sanctuary Spark Cards in Echo's soulful 90s R&B / Left Eye cadence
+  const SPARK_DECK = [
+    {
+      kicker: '✦ SPARK • UNHURRIED',
+      text: '"Drop your shoulders right now, love. Nothing real blooms when you’re running on fumes — let this breath belong only to tonight."',
+      actionType: 'breathe',
+      actionLabel: '🌬️ Breathe 3×'
+    },
+    {
+      kicker: '✦ SPARK • WITNESS YOURSELF',
+      text: '"You don’t need a spotlight to be heard here. Four honest lines, an acoustic chord, or pure silence in the room — all of it counts."',
+      actionType: 'open_theater',
+      actionLabel: '🎭 Theater Mode'
+    },
+    {
+      kicker: '✦ SPARK • SANTA ANA',
+      text: '"Pull up Dec 10 (6–8 PM) at Alton Studio in Santa Ana. Zero cover, zero alcohol, all heart — the kind of Thursday your soul remembers."',
+      actionType: 'open_flyer',
+      actionLabel: '🎨 Dec 10 Flyer'
+    },
+    {
+      kicker: '✦ SPARK • EXPRESS',
+      text: '"Hold nothing bottled up tonight. Speak what felt heavy this week and watch somebody across the circle nod like they lived it too."',
+      actionType: 'open_hub',
+      actionLabel: '🏡 Community Hub'
+    },
+    {
+      kicker: '✦ SPARK • ELEMENT SHIFT',
+      text: '"Feeling stuck in one headspace? Double-tap my spark and flip the whole room across Fire, Water, Earth, Air, or Ether."',
+      actionType: 'cycle_element',
+      actionLabel: '⚡ Shift Element'
+    },
+    {
+      kicker: '✦ SPARK • ROOTED',
+      text: '"One tiny $1 Seed on Zeffy carries 0% platform fees. Small roots still hold up entire gatherings when neighbors lock arms."',
+      actionType: 'open_zeffy',
+      actionLabel: '🌱 $1 Community Seed'
+    },
+    {
+      kicker: '✦ SPARK • PERMISSION TO PAUSE',
+      text: '"Before you answer another text or chase another deadline, take 60 quiet seconds in the Pause Booth. The world can wait one minute."',
+      actionType: 'open_pause',
+      actionLabel: '🍃 60s Pause'
+    },
+    {
+      kicker: '✦ SPARK • SECRET ROOM',
+      text: '"Psst… over in the Community Hub, knock 3 times on the main Sanctuary emblem. Curious souls always find the Greenroom 👀🗝️"',
+      actionType: 'open_hub_sparks',
+      actionLabel: '✨ Hub Sparks'
+    }
+  ];
+
+  // Full website walkthrough chapters with real perch anchors where Echo lands beside helpful elements
+  const GUIDE_SECTIONS = {
+    home: [
+      {
+        selector: '#main-content',
+        perchSelector: '.hero-cta-group, .hero-mission-actions',
+        id: 'home_hero',
+        topic: 'WELCOME HOME',
+        text: "Yo, welcome inside Inner Sanctuary! I'm Echo — walk down the page with me. We're a California 501(c)(3) built by Teshia & Marlon so folks can actually breathe without putting on a front.",
+        actionType: 'breathe',
+        actionLabel: '🌬️ 3 Slow Breaths'
+      },
+      {
+        selector: '#method',
+        perchSelector: '#method .method-card-media, #method',
+        id: 'home_method',
+        topic: 'THE THREEFOLD METHOD',
+        text: "Here's the blueprint: Tune In (actually pause), Express (music, poetry, comedy, truth), and Connect (real community, zero alcohol). Simple three-step rhythm — Laugh. Sing. Dance.",
+        actionType: 'open_pause',
+        actionLabel: '🍃 60s Pause Booth'
+      },
+      {
+        selector: '#sanctuary-cinema-reel',
+        perchSelector: '#sanctuary-cinema-reel button, #sanctuary-cinema-reel',
+        id: 'home_cinema',
+        topic: 'LIVING COLOR & THEATER',
+        text: "Ooh don't miss this room! Pop into Theater Mode for our 4-chapter doc screening, interactive living sky, layered 432Hz soundbeds, and timed guided breath sessions.",
+        actionType: 'open_theater',
+        actionLabel: '🎭 Enter Theater'
+      },
+      {
+        selector: '#openmic-photo-wheel',
+        perchSelector: '#openmic-photo-wheel',
+        id: 'home_wheel',
+        topic: 'REAL RECEIPTS',
+        text: "Every face in this wheel showed up in real life — 68 neighbors came through Artists Village on Nov 8, and 52 packed the Nov 15 Clubhouse open mic. Pure joy, zero velvet-rope ego.",
+        actionType: 'cycle_element',
+        actionLabel: '⚡ Shift Vibe'
+      },
+      {
+        selector: '#open-mic',
+        perchSelector: '#open-mic button[onclick*="openInviteFlyer"], #open-mic',
+        id: 'home_openmic',
+        topic: 'DEC 10 • SANTA ANA',
+        text: "Circle this date twice! Jam Session: The Unplugged Playground goes down Thursday, Dec 10 (6–8 PM PST) at Alton Studio, 1501 W Alton Ave. 100% Free, zero substances, wide open mic.",
+        actionType: 'open_flyer',
+        actionLabel: '🎨 Dec 10 Flyer'
+      },
+      {
+        selector: '#horizons',
+        perchSelector: '#horizons',
+        id: 'home_horizons',
+        topic: 'FUTURE HORIZONS',
+        text: "Open mics are just the front porch. We're building Innertunement Studio, Affordable Housing projects, and a permanent Sanctuary Retreat Center for the long haul.",
+        actionType: 'scroll_next',
+        actionLabel: '👇 Next Stop'
+      },
+      {
+        selector: '#circle-growth',
+        perchSelector: '#zeffy-inline-box, #circle-growth',
+        id: 'home_seed',
+        topic: '$1 COMMUNITY SEED',
+        text: "Real transparency: Zeffy charges 0% platform fees, so every $1 Seed or gift goes straight into programming, chairs, warm tea, and free creative space.",
+        actionType: 'open_zeffy',
+        actionLabel: '🌱 Plant $1 Seed'
+      },
+      {
+        selector: '#sponsorship',
+        perchSelector: '#sponsorship button, #sponsorship',
+        id: 'home_sponsor',
+        topic: 'GRANTS & CRA LANE',
+        text: "Foundation leads & CRA bank partners, here are our receipts — Federal EIN 39-3757168, IRC § 170(b)(1)(A)(vi) public charity. Open the full Dossier right from here.",
+        actionType: 'open_dossier',
+        actionLabel: '📑 Open Dossier'
+      },
+      {
+        selector: '#stay-in-loop, #connect',
+        perchSelector: '#connect, #stay-in-loop',
+        id: 'home_connect',
+        topic: 'PULL UP OR WRITE',
+        text: "Drop your email once for Santa Ana gathering dates, or reach Teshia & Marlon at hello@innersanctuarywellnessfoundation.org — real humans answer every note.",
+        actionType: 'open_hub',
+        actionLabel: '🏡 Visit Club Hub'
+      }
+    ],
+    'community-hub': [
+      {
+        selector: '#clubhouse-map',
+        perchSelector: '#clubhouse-blueprint-card, #clubhouse-map',
+        id: 'hub_map',
+        topic: 'CLUBHOUSE DOCK',
+        text: "Welcome to the Clubhouse! Tap hotspots on the map or flip between Chill & Release Wing and the Vibe & Stage Room. Keep an eye out for hidden treats too 👀",
+        actionType: 'breathe',
+        actionLabel: '🌬️ Slow Breath'
+      },
+      {
+        selector: '#sanctuary-reflection',
+        perchSelector: '#btnDrawNewReflection, #reflectionCard3D, #sanctuary-reflection',
+        id: 'hub_sparks',
+        topic: 'DAILY SPARKS TABLE',
+        text: "This table is medicine when your mind's racing. Tap the 3D card to flip a Spark, or hit Draw a Spark right here with me anytime you need a fresh line ✨",
+        actionType: 'trigger_hub_spark',
+        actionLabel: '🪄 Flip 3D Card'
+      },
+      {
+        selector: '#breath',
+        perchSelector: '#breathing-orb-stage, #breath',
+        id: 'hub_breath',
+        topic: 'BREATH & LABYRINTH',
+        text: "No rush in this corner. Follow the Breath Orb below, walk the Sacred Labyrinth at your own tempo, or tap Breathe here for my silent 3-round pacer.",
+        actionType: 'breathe',
+        actionLabel: '🌬️ 3 Slow Breaths'
+      },
+      {
+        selector: '#zen-plinko',
+        perchSelector: '#zenPlinkoCanvas, #zen-plinko',
+        id: 'hub_plinko',
+        topic: 'ZEN PLINKO',
+        text: "Sometimes grounding means letting your brain just watch light bounce slowly down pegs. Drop a pebble and let whatever outcome lands be enough.",
+        actionType: 'cycle_element',
+        actionLabel: '⚡ Shift Vibe'
+      },
+      {
+        selector: '#gratitude-wall-station',
+        perchSelector: '#clubhouseGratitudeForm, #gratitude-wall-station',
+        id: 'hub_gratitude',
+        topic: 'GRATITUDE WALL',
+        text: "Drop a real note or favorite moment from the circle — neighbors across Orange County and remote read these when they need a reminder they belong.",
+        actionType: 'scroll_next',
+        actionLabel: '👇 Keep Exploring'
+      },
+      {
+        selector: '#stage-lounge, #clubhouse-cypher, #greenroom-vault',
+        perchSelector: '#stageTimerBox, .nav-emblem[onclick*="handleSpeakeasyKnock"], #stage-lounge',
+        id: 'hub_stage',
+        topic: 'STAGE & GREENROOM',
+        text: "Got 3 minutes of heat for Dec 10 in Santa Ana? Practice with the Stage Timer, jump in Pass-the-Verse, and psst… knock 3 times on the main emblem for the Greenroom 🗝️",
+        actionType: 'breathe',
+        actionLabel: '🌬️ Ground Before Mic'
+      }
+    ],
+    members: [
+      {
+        selector: '#galaxyViewFeed',
+        perchSelector: '#galaxyViewFeed',
+        id: 'mem_feed',
+        topic: 'LIVING CIRCLE FEED',
+        text: "You're inside the Members Galaxy! Catch real member stories, drop warm reactions, RSVP for Dec 10 in Santa Ana, and watch our $1 Seed ledger grow.",
+        actionType: 'breathe',
+        actionLabel: '🌬️ 3 Slow Breaths'
+      },
+      {
+        selector: '#galaxyViewCircle',
+        perchSelector: '#galaxyViewCircle',
+        id: 'mem_circle',
+        topic: 'MEET THE CIRCLE',
+        text: "Real artists, neighbors, and kindred spirits showing up substance-free — browse the directory or add your own profile when you're ready.",
+        actionType: 'cycle_element',
+        actionLabel: '⚡ Shift Vibe'
+      },
+      {
+        selector: '#galaxyViewSanctuary, #memberAuthCard, #memberDashboard',
+        perchSelector: '#memberDonationForm, #memberAuthCard, #galaxyViewSanctuary',
+        id: 'mem_portal',
+        topic: 'MY SANCTUARY',
+        text: "Claim your spot in the circle — save your anchor vibe, check your RSVPs, and track every $1 Seed cleanly.",
+        actionType: 'open_hub_sparks',
+        actionLabel: '🏡 Community Hub'
+      }
+    ]
   };
 
   const prefersReducedMotion =
@@ -23,123 +247,10 @@
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function loadPrefs() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_PREF_KEY) || '{}');
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function savePrefs(next) {
-    try {
-      localStorage.setItem(STORAGE_PREF_KEY, JSON.stringify(next));
-    } catch (_) {}
-  }
-
-  function loadSessionMemory() {
-    try {
-      const parsed = JSON.parse(sessionStorage.getItem(STORAGE_SESSION_KEY) || '{}');
-      return {
-        previousInteractionId: typeof parsed.previousInteractionId === 'string' ? parsed.previousInteractionId : '',
-        messages: Array.isArray(parsed.messages) ? parsed.messages.slice(-MAX_SESSION_MESSAGES) : []
-      };
-    } catch (_) {
-      return { previousInteractionId: '', messages: [] };
-    }
-  }
-
-  function saveSessionMemory(state) {
-    try {
-      sessionStorage.setItem(
-        STORAGE_SESSION_KEY,
-        JSON.stringify({
-          previousInteractionId: state.previousInteractionId || '',
-          messages: (state.messages || []).slice(-MAX_SESSION_MESSAGES)
-        })
-      );
-    } catch (_) {}
-  }
-
-  let standaloneBowlCtx = null;
-  function playStandaloneBowl() {
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return false;
-      if (!standaloneBowlCtx) standaloneBowlCtx = new Ctx();
-      if (standaloneBowlCtx.state === 'suspended') standaloneBowlCtx.resume();
-      const now = standaloneBowlCtx.currentTime;
-      const master = standaloneBowlCtx.createGain();
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.linearRampToValueAtTime(0.2, now + 0.04);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
-      master.connect(standaloneBowlCtx.destination);
-      [
-        { freq: 216, gain: 0.42, decay: 4.1 },
-        { freq: 432, gain: 0.58, decay: 3.9 },
-        { freq: 648, gain: 0.2, decay: 2.9 },
-        { freq: 1084, gain: 0.08, decay: 2.0 }
-      ].forEach((p) => {
-        const osc = standaloneBowlCtx.createOscillator();
-        const g = standaloneBowlCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(p.freq, now);
-        g.gain.setValueAtTime(p.gain, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + p.decay);
-        osc.connect(g);
-        g.connect(master);
-        osc.start(now);
-        osc.stop(now + p.decay + 0.05);
-      });
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  const ELEMENT_CHIP_LABELS = {
-    fire: '🔥 Shift to Fire',
-    water: '💧 Shift to Water',
-    earth: '🌿 Shift to Earth',
-    air: '🌬️ Shift to Air',
-    ether: '🔮 Shift to Ether'
-  };
-
-  const ACTION_FALLBACK_LABELS = {
-    open_theater: '🎭 Enter Theater Mode',
-    open_pause: '🍃 Take 60s Pause',
-    open_flyer: '🎨 Dec 10 Invite Flyer',
-    open_dossier: '📑 View 501(c)(3) Dossier',
-    open_zeffy: '🌱 Plant $1 Seed',
-    open_bracelet: '📿 Weave Bracelet',
-    open_labyrinth: '🌀 Walk Labyrinth',
-    open_hub: '🏡 Enter Community Hub',
-    open_greenroom: '🗝️ Find the Greenroom',
-    play_bowl: '🔔 Chime 432Hz Bowl',
-    toggle_sound: '🔊 Nature Soundscape',
-    toggle_spotify: '🎧 Spotify 432Hz Tray',
-    scroll_programs: '🎶 See Programs & Events',
-    scroll_sponsor: '🤝 View Sponsorship Tiers'
-  };
-
-  const WHISPER_LINES = [
-    "Psst… knock 3 times on the emblem 👀🗝️",
-    "Drop your shoulders real quick — want me to shift the vibe? ✨",
-    "Ask me literally anything — Dec 10 in Santa Ana or 16 fresh bars 🎶",
-    "Need fire, water breeze, or twilight ether tonight? Tap me 🔮"
-  ];
-
-  function formatEchoHtml(rawText) {
-    const escaped = String(rawText || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-    return escaped.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  }
-
   function detectCurrentPage() {
     const p = (window.location.pathname || '').toLowerCase();
     if (p.includes('community-hub')) return 'community-hub';
+    if (p.includes('members')) return 'members';
     if (p.includes('bracelet')) return 'bracelet-weaver';
     if (p.includes('labyrinth')) return 'digital-labyrinth';
     return 'home';
@@ -155,10 +266,30 @@
     layer.innerHTML = `
       <div id="echoSparkActor" class="echo-spark-actor">
         <div id="echoWhisperBubble" class="echo-whisper-bubble" role="status" aria-live="polite">
-          <span id="echoWhisperText"></span>
-          <button type="button" id="echoWhisperClose" class="echo-whisper-close" aria-label="Dismiss Echo whisper">&times;</button>
+          <div class="echo-whisper-top">
+            <span class="echo-whisper-kicker-wrap">
+              <span class="echo-whisper-dot" aria-hidden="true"></span>
+              <span id="echoWhisperKicker" class="echo-whisper-kicker">ECHO GUIDE</span>
+            </span>
+            <div class="echo-whisper-top-btns">
+              <button type="button" id="echoGuideNextBtn" class="echo-whisper-mini-nav" title="Next guide stop" aria-label="Next guide section">Next →</button>
+              <button type="button" id="echoWhisperClose" class="echo-whisper-close" aria-label="Dismiss Echo guide">&times;</button>
+            </div>
+          </div>
+          <p id="echoWhisperText" class="echo-whisper-text"></p>
+          <div id="echoWhisperActions" class="echo-whisper-actions"></div>
+          <div id="echoWhisperProgress" class="echo-whisper-progress" aria-hidden="true"></div>
         </div>
-        <button type="button" id="echoSpriteBtn" class="echo-sprite-btn" aria-label="Chat with Echo" title="Hey! I'm Echo — tap to chat or drag me anywhere">
+
+        <button
+          type="button"
+          id="echoSpriteBtn"
+          class="echo-sprite-btn"
+          aria-label="Echo Sanctuary Guide — tap to talk through this section, double-tap to shift element, or drag anywhere"
+          title="Tap Echo to guide or Draw a Spark • Double-tap to shift element • Drag anywhere"
+        >
+          <span class="echo-breath-ring echo-breath-ring--outer" aria-hidden="true"></span>
+          <span class="echo-breath-ring echo-breath-ring--inner" aria-hidden="true"></span>
           <span class="echo-halo-aura" aria-hidden="true"></span>
           <svg class="echo-ember-svg" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
             <defs>
@@ -182,39 +313,13 @@
           </svg>
           <span class="echo-name-pill">Echo</span>
         </button>
+
+        <div id="echoBreathBadge" class="echo-breath-badge" role="status" aria-live="polite" hidden>
+          <span id="echoBreathPhase" class="echo-breath-phase">Inhale slowly</span>
+          <span id="echoBreathCount" class="echo-breath-count">4s • 1/3</span>
+          <button type="button" id="echoBreathStop" class="echo-breath-stop" aria-label="Stop breath pacer">&times;</button>
+        </div>
       </div>
-
-      <section id="echoCompanionWindow" class="echo-companion-window" data-echo-theme="prism" role="dialog" aria-label="Chat with Echo" aria-hidden="true">
-        <header id="echoWinHeader" class="echo-win-header">
-          <div class="echo-win-identity">
-            <div id="echoMiniAvatar" class="echo-avatar-mini" aria-hidden="true"></div>
-            <span class="echo-win-title">Echo</span>
-            <span id="echoModeBadge" class="echo-mode-badge" title="Checking Echo connection...">Sanctuary</span>
-          </div>
-          <div class="echo-win-controls">
-            <button type="button" id="echoThemeCycleBtn" class="echo-icon-btn" title="Switch Echo window theme">🔮 Prism</button>
-            <button type="button" id="echoResetChatBtn" class="echo-icon-btn echo-icon-btn--round" aria-label="Start fresh conversation" title="Fresh chat">↻</button>
-            <button type="button" id="echoCloseBtn" class="echo-icon-btn echo-icon-btn--round" aria-label="Close Echo chat" title="Close">&times;</button>
-          </div>
-        </header>
-        <div id="echoStatusHint" class="echo-status-hint" role="status" hidden></div>
-
-        <div id="echoTabChat" class="echo-win-body">
-          <div id="echoChatStream" class="echo-chat-stream"></div>
-        </div>
-
-        <div id="echoStarterRow" class="echo-starter-row">
-          <button type="button" class="echo-starter-chip" data-echo-prompt="I want to drop my shoulders and feel brighter right now — surprise me with a mood shift!">☀️ Shift my mood</button>
-          <button type="button" class="echo-starter-chip" data-echo-prompt="Break down everything happening at Dec 10 The Unplugged Playground in Santa Ana!">🎶 Dec 10 Santa Ana</button>
-          <button type="button" class="echo-starter-chip" data-echo-prompt="What is the secret Greenroom Easter egg and everything inside the Community Hub?">🗝️ 3-knock secret</button>
-          <button type="button" class="echo-starter-chip" data-echo-prompt="Give me a bold creative life hack or fun 4-line spark verse right now!">✨ Ask Gemini</button>
-        </div>
-
-        <form id="echoComposerForm" class="echo-composer">
-          <input id="echoComposerInput" class="echo-composer-input" type="text" maxlength="500" placeholder="Say anything..." autocomplete="off" />
-          <button type="submit" id="echoSendBtn" class="echo-send-btn">Send</button>
-        </form>
-      </section>
     `;
 
     document.body.appendChild(layer);
@@ -224,232 +329,232 @@
     if (typeof window !== 'undefined' && window.self !== window.top) return;
     buildUI();
 
-    const prefs = loadPrefs();
-    const sessionMemory = loadSessionMemory();
-    let isOpen = false;
-    let windowTheme = THEME_ORDER.includes(prefs.theme) ? prefs.theme : 'prism';
-    let previousInteractionId = sessionMemory.previousInteractionId || '';
-    let sessionMessages = Array.isArray(sessionMemory.messages) ? sessionMemory.messages : [];
-    let activeVoiceAudio = null;
+    const layer = document.getElementById('echoSparkLayer');
+    const actor = document.getElementById('echoSparkActor');
+    const spriteBtn = document.getElementById('echoSpriteBtn');
+    const whisperBubble = document.getElementById('echoWhisperBubble');
+    const whisperKicker = document.getElementById('echoWhisperKicker');
+    const whisperTextEl = document.getElementById('echoWhisperText');
+    const whisperActionsEl = document.getElementById('echoWhisperActions');
+    const whisperProgressEl = document.getElementById('echoWhisperProgress');
+    const guideNextBtn = document.getElementById('echoGuideNextBtn');
+    const whisperClose = document.getElementById('echoWhisperClose');
+    const breathBadge = document.getElementById('echoBreathBadge');
+    const breathPhaseEl = document.getElementById('echoBreathPhase');
+    const breathCountEl = document.getElementById('echoBreathCount');
+    const breathStopBtn = document.getElementById('echoBreathStop');
 
-    // Flight state
-    let posX = Math.max(40, window.innerWidth - 94);
-    let posY = Math.max(120, Math.round(window.innerHeight * 0.56));
+    // Free natural drift + smart helpful landing perches
+    let perchEl = null;
+    let perchUntil = 0;
+    let perchSide = 'right';
+    let posX = Math.max(24, window.innerWidth - 110);
+    let posY = Math.max(110, Math.round(window.innerHeight * 0.48));
     let targetX = posX;
     let targetY = posY;
     let isHovered = false;
+    let isBubbleHovered = false;
     let isDraggingSprite = false;
     let pointerMovedDuringDrag = false;
     let lastTrailAt = 0;
     let whisperTimer = null;
     let rafId = null;
+    let tapTimer = null;
 
-    const actor = document.getElementById('echoSparkActor');
-    const spriteBtn = document.getElementById('echoSpriteBtn');
-    const whisperBubble = document.getElementById('echoWhisperBubble');
-    const whisperTextEl = document.getElementById('echoWhisperText');
-    const winEl = document.getElementById('echoCompanionWindow');
-    const winHeader = document.getElementById('echoWinHeader');
-    const chatStream = document.getElementById('echoChatStream');
-    const composerForm = document.getElementById('echoComposerForm');
-    const composerInput = document.getElementById('echoComposerInput');
-    const sendBtn = document.getElementById('echoSendBtn');
-    const themeBtn = document.getElementById('echoThemeCycleBtn');
-    const miniAvatar = document.getElementById('echoMiniAvatar');
-    const resetChatBtn = document.getElementById('echoResetChatBtn');
-    const modeBadge = document.getElementById('echoModeBadge');
-    const statusHintEl = document.getElementById('echoStatusHint');
-    let whisperIndex = 0;
-    let statusChecked = false;
+    // Deck & scroll guide state
+    let sparkCursor = Math.floor(Math.random() * SPARK_DECK.length);
+    let guideMuted = false;
+    let activeChapterIndex = 0;
+    let lastShownChapterId = '';
+    let lastAutoGuideAt = 0;
+    let scrollSettleTimer = null;
 
-    function updateConnectionStatus(isLive, hintText = '') {
-      if (modeBadge) {
-        modeBadge.textContent = isLive ? '✦ Gemini' : 'Offline';
-        modeBadge.classList.toggle('is-live', Boolean(isLive));
-        modeBadge.title = isLive
-          ? 'Live Gemini + Google Search + Vega Voice connected'
-          : 'Offline Sanctuary backup — set GEMINI_API_KEY in Netlify or local .env for live Gemini & Vega Voice';
+    // Breath pacer state
+    let isBreathing = false;
+    let breathRaf = null;
+    let breathCancelFn = null;
+
+    const currentPage = detectCurrentPage();
+    const pageChapters = GUIDE_SECTIONS[currentPage] || [
+      {
+        selector: 'main, body',
+        id: 'room_welcome',
+        topic: 'SANCTUARY ROOM',
+        text: "Yo, I'm Echo floating alongside you here! Tap Draw a Spark anytime you want a fresh line, or tap Breathe to take three slow grounding breaths ✨",
+        actionType: 'breathe',
+        actionLabel: '🌬️ 3 Slow Breaths'
       }
-      if (statusHintEl) {
-        if (hintText && !isLive) {
-          statusHintEl.textContent = hintText;
-          statusHintEl.hidden = false;
-        } else if (isLive && !hintText) {
-          statusHintEl.textContent = '';
-          statusHintEl.hidden = true;
-        } else if (hintText) {
-          statusHintEl.textContent = hintText;
-          statusHintEl.hidden = false;
-        }
-      }
-    }
+    ];
 
-    async function refreshEndpointStatus() {
-      try {
-        const res = await fetch(ENDPOINT, { method: 'GET' });
-        const data = await res.json();
-        const isLive = Boolean(data && data.liveGeminiConfigured);
-        updateConnectionStatus(
-          isLive,
-          isLive ? '' : 'Offline mode: add GEMINI_API_KEY in Netlify (or .env) for live Gemini chat & Vega voice.'
-        );
-      } catch (_) {}
-    }
-
-    function applyWindowTheme(nextTheme) {
-      windowTheme = THEME_ORDER.includes(nextTheme) ? nextTheme : 'prism';
-      if (winEl) winEl.setAttribute('data-echo-theme', windowTheme);
-      if (themeBtn && THEME_META[windowTheme]) {
-        themeBtn.textContent = THEME_META[windowTheme].label;
-        themeBtn.title = THEME_META[windowTheme].title;
-      }
-      savePrefs({ ...loadPrefs(), theme: windowTheme });
-    }
-
-    function stopEchoAudio() {
-      if (miniAvatar) miniAvatar.classList.remove('is-speaking');
-      if (activeVoiceAudio) {
-        try {
-          activeVoiceAudio.pause();
-          activeVoiceAudio.currentTime = 0;
-        } catch (_) {}
-        activeVoiceAudio = null;
-      }
-    }
-
-    async function playMessageAudio(text, triggerBtn) {
-      if (!text) return;
-      stopEchoAudio();
-      const orig = triggerBtn ? triggerBtn.textContent : '🔊';
-      if (triggerBtn) {
-        triggerBtn.disabled = true;
-        triggerBtn.textContent = '⏳';
-      }
-      if (miniAvatar) miniAvatar.classList.add('is-speaking');
-
-      let ttsFallbackReason = '';
-      try {
-        const res = await fetch(TTS_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text })
-        });
-        const data = await res.json();
-        if (data && data.ok && data.audioBase64) {
-          if (statusHintEl && modeBadge && modeBadge.classList.contains('is-live')) {
-            statusHintEl.hidden = true;
-          }
-          const audio = new Audio(`data:${data.mimeType || 'audio/wav'};base64,${data.audioBase64}`);
-          activeVoiceAudio = audio;
-          audio.onended = () => {
-            if (activeVoiceAudio === audio) activeVoiceAudio = null;
-            if (miniAvatar) miniAvatar.classList.remove('is-speaking');
-            if (triggerBtn) triggerBtn.textContent = orig;
-          };
-          if (triggerBtn) {
-            triggerBtn.disabled = false;
-            triggerBtn.textContent = '🔊';
-          }
-          await audio.play();
-          return;
-        }
-        ttsFallbackReason = (data && (data.detail || data.reason)) || '';
-      } catch (_) {}
-
-      if (statusHintEl && ttsFallbackReason) {
-        statusHintEl.textContent =
-          ttsFallbackReason === 'GEMINI_API_KEY not configured'
-            ? '🔔 432Hz bell played — add GEMINI_API_KEY on Netlify or .env to enable Vega voice.'
-            : `🔔 432Hz bell fallback (${ttsFallbackReason.slice(0, 72)})`;
-        statusHintEl.hidden = false;
-      }
-
-      if (miniAvatar) miniAvatar.classList.remove('is-speaking');
-      if (triggerBtn) {
-        triggerBtn.disabled = false;
-        triggerBtn.textContent = '🔔';
-        setTimeout(() => {
-          if (triggerBtn) triggerBtn.textContent = orig;
-        }, 2000);
-      }
-      playStandaloneBowl();
-    }
-
-    function pickSafeTarget() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const inTheater = document.body.classList.contains('cinema-theater-mode');
-      const padX = w < 640 ? 28 : 42;
-      const minY = inTheater ? 74 : 96;
-      const maxY = Math.max(minY + 80, h - (inTheater ? 110 : 96));
-
-      if (w >= 820 && !inTheater) {
-        const useLeft = Math.random() < 0.36;
-        targetX = useLeft ? padX + Math.random() * 110 : w - 160 + Math.random() * 95;
-      } else {
-        targetX = padX + Math.random() * Math.max(40, w - padX * 2 - 48);
-      }
-      targetY = minY + Math.random() * Math.max(40, maxY - minY);
-    }
-
-    function spawnTrailMote(x, y, vx = 0, vy = 0) {
-      if (prefersReducedMotion || isOpen) return;
-      const layer = document.getElementById('echoSparkLayer');
-      if (!layer) return;
-
-      const isStarSpark = Math.random() < 0.34;
+    function spawnTrailMote(x, y, vx, vy, isBurst = false) {
+      if (prefersReducedMotion || !layer || layer.childElementCount > 40) return;
       const mote = document.createElement('span');
-      mote.className = isStarSpark ? 'echo-trail-mote echo-trail-mote--spark' : 'echo-trail-mote';
-      const size = isStarSpark ? 7 + Math.random() * 4 : 3.5 + Math.random() * 4.5;
-      mote.style.width = `${size.toFixed(1)}px`;
-      mote.style.height = `${size.toFixed(1)}px`;
-
-      mote.style.left = `${x + 26 + (Math.random() - 0.5) * 10}px`;
-      mote.style.top = `${y + 26 + (Math.random() - 0.5) * 10}px`;
+      const isStar = isBurst || Math.random() > 0.62;
+      mote.className = isStar ? 'echo-trail-mote echo-trail-mote--spark' : 'echo-trail-mote';
+      const jitterX = (Math.random() - 0.5) * (isBurst ? 18 : 10);
+      const jitterY = (Math.random() - 0.5) * (isBurst ? 18 : 10);
+      mote.style.left = `${x + 26 + jitterX}px`;
+      mote.style.top = `${y + 26 + jitterY}px`;
       layer.appendChild(mote);
 
-      const driftX = Math.max(-28, Math.min(28, -vx * 3.2 + (Math.random() - 0.5) * 14));
-      const driftY = Math.max(-34, Math.min(18, -vy * 3.2 - 12 - Math.random() * 14));
-      const rotDeg = isStarSpark ? Math.round((Math.random() - 0.5) * 90) : 0;
-
       requestAnimationFrame(() => {
+        const driftX = isBurst ? vx : -vx * 3.5 + (Math.random() - 0.5) * 14;
+        const driftY = isBurst ? vy : -vy * 3.5 - 12 - Math.random() * 14;
         mote.style.opacity = '0';
-        mote.style.transform = `translate(calc(-50% + ${driftX.toFixed(1)}px), calc(-50% + ${driftY.toFixed(1)}px)) scale(0.15) rotate(${rotDeg}deg)`;
+        mote.style.transform = `translate(calc(-50% + ${driftX}px), calc(-50% + ${driftY}px)) scale(${isBurst ? 0.45 : 0.15})`;
       });
       setTimeout(() => mote.remove(), 880);
     }
 
-    let stepCount = 0;
-    function tickFlight() {
-      stepCount += 1;
+    function spawnStardustBurst(count = 12) {
+      for (let i = 0; i < count; i += 1) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 38 + Math.random() * 44;
+        spawnTrailMote(posX, posY, Math.cos(angle) * speed, Math.sin(angle) * speed, true);
+      }
+    }
 
-      if (!prefersReducedMotion && !isHovered && !isDraggingSprite && !isOpen) {
-        const dx = targetX - posX;
-        const dy = targetY - posY;
-        const dist = Math.hypot(dx, dy);
-        const elKey = document.body.getAttribute('data-element') || 'fire';
+    function pickDriftTarget() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      // Wide expressive drift across the open sanctuary sky while respecting edges
+      const edgeChoice = Math.random();
+      let tx;
+      if (edgeChoice < 0.38) {
+        tx = Math.max(24, Math.min(w - 86, w - 76 - Math.random() * Math.min(180, w * 0.24)));
+      } else if (edgeChoice < 0.72) {
+        tx = 22 + Math.random() * Math.min(180, w * 0.24);
+      } else {
+        tx = 48 + Math.random() * Math.max(80, w - 128);
+      }
+      const ty = 92 + Math.random() * Math.max(120, h - 200);
+      targetX = tx;
+      targetY = ty;
+    }
 
-        const flightStyles = {
-          fire: { ease: 0.017, bobFreq: 0.085, bobAmp: 0.62, waveX: 0.14, trailGap: 78 },
-          water: { ease: 0.011, bobFreq: 0.032, bobAmp: 0.45, waveX: 0.35, trailGap: 98 },
-          earth: { ease: 0.009, bobFreq: 0.03, bobAmp: 0.22, waveX: 0.08, trailGap: 112 },
-          air: { ease: 0.02, bobFreq: 0.045, bobAmp: 0.32, waveX: 0.42, trailGap: 74 },
-          ether: { ease: 0.011, bobFreq: 0.025, bobAmp: 0.28, waveX: 0.24, trailGap: 88 }
-        };
-        const style = flightStyles[elKey] || flightStyles.fire;
+    function clearPerch() {
+      perchEl = null;
+      perchUntil = 0;
+      if (actor) actor.classList.remove('is-perched');
+    }
 
-        if (dist < 18 || stepCount % 320 === 0) {
-          pickSafeTarget();
+    function findHelpfulElement(selectorCsv) {
+      if (!selectorCsv) return null;
+      const parts = selectorCsv.split(',').map((s) => s.trim()).filter(Boolean);
+      for (const sel of parts) {
+        try {
+          const el = document.querySelector(sel);
+          if (!el) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width > 12 && r.height > 12 && r.bottom > 70 && r.top < window.innerHeight - 60) {
+            return el;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function computePerchCoords(el, sidePref = 'right') {
+      const r = el.getBoundingClientRect();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const rawY = Math.max(86, Math.min(h - 90, r.top - 16));
+      let rawX;
+      if (sidePref === 'right' && r.right + 70 < w - 20) {
+        rawX = r.right + 12;
+      } else if (r.left - 76 > 16) {
+        rawX = r.left - 64;
+      } else {
+        // Element spans full width — rest cleanly on its top-right shoulder
+        rawX = Math.max(20, Math.min(w - 72, r.right - 68));
+      }
+      return {
+        x: Math.max(16, Math.min(w - 68, rawX)),
+        y: rawY
+      };
+    }
+
+    function landNearHelpfulTarget(chapter) {
+      if (!chapter || prefersReducedMotion) return;
+      const el = findHelpfulElement(chapter.perchSelector || chapter.selector);
+      if (!el) {
+        clearPerch();
+        pickDriftTarget();
+        return;
+      }
+      const r = el.getBoundingClientRect();
+      perchSide = r.right + 76 < window.innerWidth - 16 ? 'right' : 'left';
+      perchEl = el;
+      perchUntil = Date.now() + 9500;
+      const pt = computePerchCoords(el, perchSide);
+      targetX = pt.x;
+      targetY = pt.y;
+      if (actor) actor.classList.add('is-perched');
+    }
+
+    function positionWhisperBubble() {
+      if (!whisperBubble) return;
+      whisperBubble.classList.toggle('is-left-side', posX < window.innerWidth * 0.48);
+      whisperBubble.classList.toggle('is-below', posY < 260);
+    }
+
+    function tickFlight(ts) {
+      const t = ts || performance.now();
+
+      if (isBreathing) {
+        clearPerch();
+        const centerTargetX = Math.round(window.innerWidth * 0.5 - 26);
+        const centerTargetY = Math.max(88, Math.min(148, Math.round(window.innerHeight * 0.17)));
+        posX += (centerTargetX - posX) * 0.08;
+        posY += (centerTargetY - posY) * 0.08;
+      } else if (!prefersReducedMotion && !isHovered && !isBubbleHovered && !isDraggingSprite) {
+        const activePerch = perchEl && Date.now() < perchUntil && document.body.contains(perchEl);
+        if (activePerch) {
+          const rect = perchEl.getBoundingClientRect();
+          if (rect.bottom < 60 || rect.top > window.innerHeight - 40) {
+            clearPerch();
+            pickDriftTarget();
+          } else {
+            const pt = computePerchCoords(perchEl, perchSide);
+            // Gentle breathing rest right beside the helpful landmark
+            const hoverFloatY = Math.sin(t * 0.0028) * 4.2;
+            const hoverFloatX = Math.cos(t * 0.0019) * 2.5;
+            posX += (pt.x + hoverFloatX - posX) * 0.065;
+            posY += (pt.y + hoverFloatY - posY) * 0.065;
+            if (Math.hypot(pt.x - posX, pt.y - posY) > 12 && Date.now() - lastTrailAt > 95) {
+              lastTrailAt = Date.now();
+              spawnTrailMote(posX, posY, (pt.x - posX) * 0.04, (pt.y - posY) * 0.04);
+            }
+          }
         } else {
-          const stepVx = dx * style.ease + Math.cos(stepCount * (style.bobFreq * 0.7)) * style.waveX;
-          const stepVy = dy * style.ease + Math.sin(stepCount * style.bobFreq) * style.bobAmp;
-          posX += stepVx;
-          posY += stepVy;
+          if (perchEl) clearPerch();
+          const stepCount = Math.floor(t / 16);
+          const dx = targetX - posX;
+          const dy = targetY - posY;
+          const dist = Math.hypot(dx, dy);
+          const elKey = document.body.getAttribute('data-element') || 'fire';
+          const flightStyles = {
+            fire: { ease: 0.014, bobFreq: 0.082, bobAmp: 1.05, waveX: 0.52, trailGap: 72 },
+            water: { ease: 0.009, bobFreq: 0.036, bobAmp: 0.55, waveX: 0.34, trailGap: 108 },
+            earth: { ease: 0.007, bobFreq: 0.028, bobAmp: 0.38, waveX: 0.2, trailGap: 132 },
+            air: { ease: 0.016, bobFreq: 0.072, bobAmp: 1.15, waveX: 0.68, trailGap: 78 },
+            ether: { ease: 0.011, bobFreq: 0.048, bobAmp: 0.72, waveX: 0.45, trailGap: 94 }
+          };
+          const style = flightStyles[elKey] || flightStyles.fire;
 
-          const now = Date.now();
-          if (dist > 16 && now - lastTrailAt > style.trailGap) {
-            lastTrailAt = now;
-            spawnTrailMote(posX, posY, stepVx, stepVy);
+          if (dist < 18 || stepCount % 310 === 0) {
+            pickDriftTarget();
+          } else {
+            const stepVx = dx * style.ease + Math.cos(stepCount * (style.bobFreq * 0.7)) * style.waveX;
+            const stepVy = dy * style.ease + Math.sin(stepCount * style.bobFreq) * style.bobAmp;
+            posX += stepVx;
+            posY += stepVy;
+
+            const now = Date.now();
+            if (dist > 14 && now - lastTrailAt > style.trailGap) {
+              lastTrailAt = now;
+              spawnTrailMote(posX, posY, stepVx, stepVy);
+            }
           }
         }
       }
@@ -462,496 +567,527 @@
       if (actor) {
         actor.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0)`;
       }
-      if (whisperBubble) {
-        whisperBubble.classList.toggle('is-left-side', posX < window.innerWidth * 0.45);
-      }
+      positionWhisperBubble();
 
       rafId = requestAnimationFrame(tickFlight);
     }
 
-    function hideWhisper() {
+    function hideWhisper(userDismissed = false) {
       if (whisperBubble) whisperBubble.classList.remove('is-visible');
       if (whisperTimer) {
         clearTimeout(whisperTimer);
         whisperTimer = null;
       }
+      clearPerch();
+      if (userDismissed) {
+        guideMuted = true;
+        pickDriftTarget();
+      }
     }
 
-    function showWhisper(text, durationMs = 6000) {
-      if (isOpen || !whisperBubble || !whisperTextEl) return;
-      whisperTextEl.textContent = text;
-      whisperBubble.classList.toggle('is-left-side', posX < window.innerWidth * 0.45);
-      whisperBubble.classList.add('is-visible');
+    function resetWhisperAutoClose(durationMs = 11500) {
       if (whisperTimer) clearTimeout(whisperTimer);
-      whisperTimer = setTimeout(hideWhisper, durationMs);
+      if (whisperProgressEl) {
+        whisperProgressEl.style.animation = 'none';
+        void whisperProgressEl.offsetWidth;
+        if (durationMs && !prefersReducedMotion) {
+          whisperProgressEl.style.animation = `echoWhisperDrain ${durationMs}ms linear forwards`;
+        }
+      }
+      if (!durationMs) return;
+      whisperTimer = setTimeout(() => {
+        if (!isBubbleHovered) hideWhisper(false);
+      }, durationMs);
     }
 
-    function syncVisibilityState() {
-      if (actor) actor.hidden = isOpen;
-      if (winEl) {
-        winEl.classList.toggle('is-open', isOpen);
-        winEl.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    function scrollToGuideStop(idx) {
+      if (!pageChapters.length) return;
+      const safeIdx = ((idx % pageChapters.length) + pageChapters.length) % pageChapters.length;
+      activeChapterIndex = safeIdx;
+      const chapter = pageChapters[safeIdx];
+      const targetEl = document.querySelector(chapter.selector);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      if (!rafId) rafId = requestAnimationFrame(tickFlight);
+      showGuideChapter(chapter, safeIdx, true);
     }
 
-    function shiftElementVibe(elKey) {
-      if (!elKey || !ELEMENT_CHIP_LABELS[elKey]) return;
-      if (typeof window.switchElementTheme === 'function') {
-        window.switchElementTheme(elKey, true);
-      } else {
-        document.body.setAttribute('data-element', elKey);
-      }
-      if (window.sanctuaryCinema && typeof window.sanctuaryCinema.selectTheaterElement === 'function' && document.body.classList.contains('cinema-theater-mode')) {
-        window.sanctuaryCinema.selectTheaterElement(elKey);
-      }
-    }
-
-    function executeEchoAction(actionType, meta = {}) {
-      const page = detectCurrentPage();
-      const closeOnMobileOverlay = () => {
-        if (window.innerWidth <= 640) closeWindow();
-      };
-
+    function runCardAction(actionType) {
       switch (actionType) {
+        case 'draw_spark':
+          dealSpark();
+          return;
+        case 'breathe':
+          hideWhisper(false);
+          startBreathPacer();
+          return;
+        case 'cycle_element':
+          cycleElementWithBurst();
+          return;
+        case 'scroll_next':
+          scrollToGuideStop(activeChapterIndex + 1);
+          return;
+        case 'trigger_hub_spark': {
+          const btnDraw = document.getElementById('btnDrawNewReflection');
+          const section = document.getElementById('sanctuary-reflection');
+          if (section) section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (btnDraw) btnDraw.click();
+          dealSpark();
+          return;
+        }
         case 'open_theater':
-          closeOnMobileOverlay();
+          hideWhisper(false);
           if (window.sanctuaryCinema && typeof window.sanctuaryCinema.toggleTheater === 'function') {
             window.sanctuaryCinema.toggleTheater(true);
           } else {
-            window.location.href = 'index.html#sanctuaryPortalSection';
+            window.location.href = 'index.html?theater=living';
           }
-          break;
-        case 'open_pause':
-          closeOnMobileOverlay();
-          if (typeof window.openPauseModal === 'function') {
-            window.openPauseModal();
-          } else {
-            window.location.href = 'index.html#programs';
-          }
-          break;
+          return;
         case 'open_flyer':
-          closeOnMobileOverlay();
+          hideWhisper(false);
           if (window.sanctuaryCinema && typeof window.sanctuaryCinema.openInviteFlyer === 'function') {
             window.sanctuaryCinema.openInviteFlyer();
           } else {
-            window.location.href = 'index.html#programs';
+            window.location.href = 'index.html#open-mic';
           }
-          break;
+          return;
         case 'open_dossier':
-          closeOnMobileOverlay();
-          if (typeof window.openFunderModal === 'function') {
-            window.openFunderModal(null, 'summary');
+          hideWhisper(false);
+          if (typeof window.openFunderDossierModal === 'function') {
+            window.openFunderDossierModal();
           } else {
             window.location.href = 'index.html#sponsorship';
           }
-          break;
+          return;
         case 'open_zeffy':
-          closeOnMobileOverlay();
+          hideWhisper(false);
           if (typeof window.openZeffyModal === 'function') {
             window.openZeffyModal();
           } else {
-            window.open('https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation', '_blank', 'noopener,noreferrer');
+            window.location.href = 'members.html';
           }
-          break;
-        case 'open_bracelet': {
-          const anchorParam = meta && meta.anchorWord ? `?anchor=${encodeURIComponent(meta.anchorWord)}` : '';
-          window.location.href = `bracelet-weaver.html${anchorParam}`;
-          break;
-        }
-        case 'open_labyrinth':
-          window.location.href = 'digital-labyrinth.html';
-          break;
+          return;
+        case 'open_pause':
+          hideWhisper(false);
+          if (window.sanctuaryPauseBooth && typeof window.sanctuaryPauseBooth.open === 'function') {
+            window.sanctuaryPauseBooth.open();
+          } else if (typeof window.openPauseModal === 'function') {
+            window.openPauseModal();
+          } else {
+            startBreathPacer();
+          }
+          return;
         case 'open_hub':
-          if (page === 'community-hub') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.location.href = 'community-hub.html';
+          return;
+        case 'open_hub_sparks':
+          if (currentPage === 'community-hub') {
+            const sparksEl = document.getElementById('sanctuary-reflection');
+            if (sparksEl) sparksEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           } else {
-            window.location.href = 'community-hub.html';
+            window.location.href = 'community-hub.html#sanctuary-reflection';
           }
-          break;
-        case 'open_greenroom':
-          if (page === 'community-hub' && window.sanctuaryHubWings && typeof window.sanctuaryHubWings.focusClubhouseZone === 'function') {
-            window.sanctuaryHubWings.focusClubhouseZone('vinyl', { scroll: true });
-          } else {
-            window.location.href = 'community-hub.html#greenroom-vault';
-          }
-          break;
-        case 'play_bowl':
-          if (window.sanctuaryCinema && typeof window.sanctuaryCinema.playBowl === 'function') {
-            window.sanctuaryCinema.playBowl();
-          } else {
-            playStandaloneBowl();
-          }
-          break;
-        case 'toggle_sound':
-          if (window.sanctuaryCinema && typeof window.sanctuaryCinema.theaterToggleSound === 'function') {
-            window.sanctuaryCinema.theaterToggleSound();
-          } else {
-            playStandaloneBowl();
-          }
-          break;
-        case 'toggle_spotify':
-          if (typeof window.toggleSpotifyPlayer === 'function') {
-            window.toggleSpotifyPlayer();
-          } else {
-            window.location.href = 'index.html';
-          }
-          break;
-        case 'scroll_programs': {
-          const el = document.getElementById('programs');
-          if (el) {
-            closeOnMobileOverlay();
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            window.location.href = 'index.html#programs';
-          }
-          break;
-        }
-        case 'scroll_sponsor': {
-          const el = document.getElementById('sponsorship');
-          if (el) {
-            closeOnMobileOverlay();
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else {
-            window.location.href = 'index.html#sponsorship';
-          }
-          break;
-        }
+          return;
         default:
-          break;
+          return;
       }
     }
 
-    function appendMessage(role, text, meta = {}, persist = true) {
-      if (!chatStream) return;
-      if (persist) {
-        sessionMessages.push({ role, text, meta });
-        if (sessionMessages.length > MAX_SESSION_MESSAGES) {
-          sessionMessages = sessionMessages.slice(-MAX_SESSION_MESSAGES);
+    function showCard({
+      kicker = 'ECHO GUIDE',
+      text = '',
+      actionType = 'breathe',
+      actionLabel = '🌬️ Breathe',
+      includeDrawSpark = true,
+      showNext = true,
+      isSpark = false,
+      durationMs = 11500
+    } = {}) {
+      if (!whisperBubble || !whisperTextEl) return;
+      if (isBreathing) stopBreathPacer(false);
+
+      whisperBubble.classList.toggle('is-spark-card', Boolean(isSpark));
+      if (whisperKicker) whisperKicker.textContent = kicker.replace(/^✦\s*/, '');
+      whisperTextEl.textContent = String(text || '').trim();
+      if (guideNextBtn) {
+        guideNextBtn.hidden = !showNext || pageChapters.length <= 1;
+      }
+
+      if (whisperActionsEl) {
+        whisperActionsEl.innerHTML = '';
+
+        if (includeDrawSpark) {
+          const sparkBtn = document.createElement('button');
+          sparkBtn.type = 'button';
+          sparkBtn.className = 'echo-whisper-pill echo-whisper-pill--primary';
+          sparkBtn.textContent = '✨ Draw a Spark';
+          sparkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            guideMuted = false;
+            dealSpark();
+          });
+          whisperActionsEl.appendChild(sparkBtn);
         }
-        saveSessionMemory({ previousInteractionId, messages: sessionMessages });
-      }
 
-      const row = document.createElement('div');
-      row.className = `echo-msg-row echo-msg-row--${role}`;
-
-      const bubble = document.createElement('div');
-      bubble.className = 'echo-msg-bubble';
-      bubble.innerHTML = formatEchoHtml(text);
-
-      if (role === 'echo' && !meta.isWelcome) {
-        const audioBtn = document.createElement('button');
-        audioBtn.type = 'button';
-        audioBtn.className = 'echo-inline-voice';
-        audioBtn.textContent = '🔊';
-        audioBtn.title = 'Listen (Gemini Vega TTS / Chime)';
-        audioBtn.addEventListener('click', () => playMessageAudio(text, audioBtn));
-        bubble.appendChild(audioBtn);
-      }
-
-      row.appendChild(bubble);
-
-      if (role === 'echo' && !meta.isWelcome) {
-        const hasAction = Boolean(meta.actionType && ACTION_FALLBACK_LABELS[meta.actionType]);
-        const hasElement = Boolean(meta.suggestedElement && ELEMENT_CHIP_LABELS[meta.suggestedElement]);
-        if (hasAction || hasElement) {
-          const pillRow = document.createElement('div');
-          pillRow.className = 'echo-action-pills';
-          if (hasAction) {
-            const actionBtn = document.createElement('button');
-            actionBtn.type = 'button';
-            actionBtn.className = 'echo-action-chip';
-            actionBtn.textContent = meta.actionLabel || ACTION_FALLBACK_LABELS[meta.actionType];
-            actionBtn.addEventListener('click', () => executeEchoAction(meta.actionType, meta));
-            pillRow.appendChild(actionBtn);
-          }
-          if (hasElement) {
-            const elBtn = document.createElement('button');
-            elBtn.type = 'button';
-            elBtn.className = 'echo-action-chip echo-action-chip--element';
-            elBtn.textContent = ELEMENT_CHIP_LABELS[meta.suggestedElement];
-            elBtn.addEventListener('click', () => shiftElementVibe(meta.suggestedElement));
-            pillRow.appendChild(elBtn);
-          }
-          row.appendChild(pillRow);
+        if (actionType && actionLabel) {
+          const primaryPill = document.createElement('button');
+          primaryPill.type = 'button';
+          primaryPill.className = includeDrawSpark
+            ? 'echo-whisper-pill'
+            : 'echo-whisper-pill echo-whisper-pill--primary';
+          primaryPill.textContent = actionLabel;
+          primaryPill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            runCardAction(actionType);
+          });
+          whisperActionsEl.appendChild(primaryPill);
         }
       }
 
-      chatStream.appendChild(row);
-
-      const body = document.getElementById('echoTabChat');
-      if (body) body.scrollTop = body.scrollHeight;
+      positionWhisperBubble();
+      whisperBubble.classList.add('is-visible');
+      resetWhisperAutoClose(durationMs);
     }
 
-    async function sendChatMessage(rawText) {
-      const msg = String(rawText || '').trim();
-      if (!msg) return;
-      appendMessage('user', msg);
-      if (composerInput) composerInput.value = '';
-      if (sendBtn) sendBtn.disabled = true;
-      if (miniAvatar) miniAvatar.classList.add('is-thinking');
-
-      const typingRow = document.createElement('div');
-      typingRow.className = 'echo-msg-row echo-msg-row--echo';
-      typingRow.innerHTML = '<div class="echo-msg-bubble" style="opacity:0.78;">✨ Echo is tuning in...</div>';
-      if (chatStream) chatStream.appendChild(typingRow);
-      const bodyEl = document.getElementById('echoTabChat');
-      if (bodyEl) bodyEl.scrollTop = bodyEl.scrollHeight;
-
-      try {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: msg,
-            previousInteractionId,
-            context: {
-              page: detectCurrentPage(),
-              element: document.body.getAttribute('data-element') || 'fire',
-              inTheater: document.body.classList.contains('cinema-theater-mode'),
-              turnIndex: sessionMessages.length
-            }
-          })
-        });
-        const data = await res.json();
-        typingRow.remove();
-
-        const isLive = Boolean(data && (data.liveGeminiConfigured || data.mode === 'gemini-live'));
-        updateConnectionStatus(
-          isLive,
-          isLive
-            ? ''
-            : data && data.fallbackReason
-            ? `Gemini fallback active (${String(data.fallbackReason).slice(0, 68)})`
-            : 'Offline mode: add GEMINI_API_KEY in Netlify (or .env) for live Gemini chat & Vega voice.'
-        );
-
-        if (data && data.interactionId) previousInteractionId = data.interactionId;
-        const reply = (data && data.reply) || "Yo I'm right here beside the fire with you ✨";
-        appendMessage('echo', reply, {
-          suggestedElement: data && data.suggestedElement,
-          actionType: data && data.actionType,
-          actionLabel: data && data.actionLabel,
-          anchorWord: data && data.anchorWord
-        });
-      } catch (_) {
-        typingRow.remove();
-        updateConnectionStatus(false);
-        appendMessage('echo', "Yo I'm right here glowing beside you! Ask about Dec 10 in Santa Ana, anything in the universe, or take a quick breath with me ✨", {
-          actionType: 'open_pause',
-          actionLabel: '🍃 Take 60s Pause'
-        });
-      } finally {
-        if (miniAvatar) miniAvatar.classList.remove('is-thinking');
-        if (sendBtn) sendBtn.disabled = false;
-        if (composerInput) composerInput.focus();
-      }
-    }
-
-    function openWindow() {
-      isOpen = true;
-      hideWhisper();
-      applyWindowTheme(windowTheme);
-      syncVisibilityState();
-      if (!statusChecked) {
-        statusChecked = true;
-        refreshEndpointStatus();
-      }
-      if (composerInput) setTimeout(() => composerInput.focus(), 120);
-    }
-
-    function closeWindow() {
-      isOpen = false;
-      stopEchoAudio();
-      syncVisibilityState();
-    }
-
-    // Drag or click sprite
-    if (spriteBtn) {
-      spriteBtn.addEventListener('mouseenter', () => { isHovered = true; });
-      spriteBtn.addEventListener('mouseleave', () => { isHovered = false; });
-
-      let dragStartX = 0;
-      let dragStartY = 0;
-      let spriteOrigX = 0;
-      let spriteOrigY = 0;
-
-      spriteBtn.addEventListener('pointerdown', (e) => {
-        isDraggingSprite = true;
-        pointerMovedDuringDrag = false;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-        spriteOrigX = posX;
-        spriteOrigY = posY;
-        if (actor) actor.classList.add('is-dragging');
-        spriteBtn.setPointerCapture(e.pointerId);
+    function showGuideChapter(chapter, idx, manual = false) {
+      if (!chapter) return;
+      activeChapterIndex = idx;
+      lastShownChapterId = chapter.id;
+      landNearHelpfulTarget(chapter);
+      const stepTag = pageChapters.length > 1 ? ` (${idx + 1}/${pageChapters.length})` : '';
+      showCard({
+        kicker: `✦ ECHO • ${chapter.topic}${stepTag}`,
+        text: chapter.text,
+        actionType: chapter.actionType,
+        actionLabel: chapter.actionLabel,
+        includeDrawSpark: true,
+        showNext: pageChapters.length > 1,
+        durationMs: manual ? 14000 : 11500
       });
+    }
 
-      spriteBtn.addEventListener('pointermove', (e) => {
-        if (!isDraggingSprite) return;
-        const dx = e.clientX - dragStartX;
-        const dy = e.clientY - dragStartY;
-        if (Math.hypot(dx, dy) > 6) pointerMovedDuringDrag = true;
-        const prevX = posX;
-        const prevY = posY;
-        posX = spriteOrigX + dx;
-        posY = spriteOrigY + dy;
-        targetX = posX;
-        targetY = posY;
+    function dealSpark() {
+      guideMuted = false;
+      const spark = SPARK_DECK[sparkCursor % SPARK_DECK.length];
+      sparkCursor += 1;
+      spawnStardustBurst(7);
+      showCard({
+        kicker: spark.kicker,
+        text: spark.text,
+        actionType: spark.actionType,
+        actionLabel: spark.actionLabel,
+        includeDrawSpark: true,
+        showNext: pageChapters.length > 1,
+        isSpark: true,
+        durationMs: 12000
+      });
+    }
+
+    function detectVisibleChapterIndex() {
+      const viewportAnchor = window.innerHeight * 0.4;
+      let bestIdx = 0;
+      let bestScore = Infinity;
+
+      for (let i = 0; i < pageChapters.length; i += 1) {
+        const el = document.querySelector(pageChapters[i].selector);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.height === 0) continue;
+        // Prefer sections actively spanning the middle-upper viewport
+        if (rect.top <= viewportAnchor && rect.bottom >= viewportAnchor) {
+          return i;
+        }
+        const dist = Math.abs(rect.top - viewportAnchor);
+        if (dist < bestScore) {
+          bestScore = dist;
+          bestIdx = i;
+        }
+      }
+      return bestIdx;
+    }
+
+    function setupScrollGuide() {
+      const evaluateScrollChapter = () => {
+        if (guideMuted || isBreathing || isDraggingSprite || isBubbleHovered) return;
+        const idx = detectVisibleChapterIndex();
+        const chapter = pageChapters[idx];
+        if (!chapter || chapter.id === lastShownChapterId) return;
         const now = Date.now();
-        if (now - lastTrailAt > 48) {
-          lastTrailAt = now;
-          spawnTrailMote(posX, posY, posX - prevX, posY - prevY);
-        }
-      });
+        if (now - lastAutoGuideAt < 2400) return;
 
-      const endDrag = (e) => {
-        if (!isDraggingSprite) return;
-        isDraggingSprite = false;
-        if (actor) actor.classList.remove('is-dragging');
-        try { spriteBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+        lastAutoGuideAt = now;
+        spawnStardustBurst(4);
+        showGuideChapter(chapter, idx, false);
       };
-      spriteBtn.addEventListener('pointerup', endDrag);
-      spriteBtn.addEventListener('pointercancel', endDrag);
-      spriteBtn.addEventListener('click', () => {
-        if (!pointerMovedDuringDrag) openWindow();
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (guideMuted || isBreathing) return;
+          clearTimeout(scrollSettleTimer);
+          scrollSettleTimer = setTimeout(evaluateScrollChapter, 420);
+        },
+        { passive: true }
+      );
+    }
+
+    function stopBreathPacer(showSettledNote = false) {
+      if (breathCancelFn) {
+        breathCancelFn();
+        breathCancelFn = null;
+      }
+      if (breathRaf) {
+        cancelAnimationFrame(breathRaf);
+        breathRaf = null;
+      }
+      isBreathing = false;
+      if (actor) {
+        actor.classList.remove('is-breathing');
+        actor.style.removeProperty('--breath-scale');
+      }
+      if (breathBadge) breathBadge.hidden = true;
+      if (showSettledNote) {
+        showCard({
+          kicker: '✦ ECHO • SETTLED',
+          text: 'Three slow rounds done — notice how much softer your shoulders sit right now. Ready whenever you want to keep scrolling ✨',
+          actionType: 'scroll_next',
+          actionLabel: '👇 Keep Walking',
+          includeDrawSpark: true,
+          showNext: pageChapters.length > 1,
+          durationMs: 7500
+        });
+      }
+    }
+
+    function startBreathPacer() {
+      if (isBreathing) {
+        stopBreathPacer(false);
+        return;
+      }
+      hideWhisper(false);
+      isBreathing = true;
+      if (actor) actor.classList.add('is-breathing');
+      if (breathBadge) breathBadge.hidden = false;
+
+      const phases = [
+        { label: 'Inhale slowly', durationMs: 4000, fromScale: 1.0, toScale: 1.72 },
+        { label: 'Hold soft', durationMs: 4000, fromScale: 1.72, toScale: 1.75 },
+        { label: 'Exhale warm', durationMs: 6000, fromScale: 1.75, toScale: 1.0 }
+      ];
+      const totalRounds = 3;
+      const roundDuration = phases.reduce((sum, p) => sum + p.durationMs, 0);
+      const startTime = performance.now();
+      let cancelled = false;
+      breathCancelFn = () => { cancelled = true; };
+
+      function stepBreath(now) {
+        if (cancelled || !isBreathing) return;
+        const elapsed = now - startTime;
+        const roundIdx = Math.floor(elapsed / roundDuration);
+        if (roundIdx >= totalRounds) {
+          stopBreathPacer(true);
+          return;
+        }
+
+        let withinRound = elapsed % roundDuration;
+        let phase = phases[0];
+        for (const candidate of phases) {
+          if (withinRound < candidate.durationMs) {
+            phase = candidate;
+            break;
+          }
+          withinRound -= candidate.durationMs;
+        }
+
+        const progress = Math.min(1, withinRound / phase.durationMs);
+        const eased = 0.5 - Math.cos(progress * Math.PI) / 2;
+        const scale = phase.fromScale + (phase.toScale - phase.fromScale) * eased;
+        const secsLeft = Math.max(1, Math.ceil((phase.durationMs - withinRound) / 1000));
+
+        if (actor && !prefersReducedMotion) {
+          actor.style.setProperty('--breath-scale', scale.toFixed(3));
+        }
+        if (breathPhaseEl) breathPhaseEl.textContent = phase.label;
+        if (breathCountEl) breathCountEl.textContent = `${secsLeft}s • ${roundIdx + 1}/${totalRounds}`;
+
+        breathRaf = requestAnimationFrame(stepBreath);
+      }
+
+      breathRaf = requestAnimationFrame(stepBreath);
+    }
+
+    function cycleElementWithBurst() {
+      guideMuted = false;
+      const current = document.body.getAttribute('data-element') || 'fire';
+      const idx = ELEMENTS.indexOf(current);
+      const next = ELEMENTS[(idx + 1) % ELEMENTS.length];
+      if (typeof window.switchElementTheme === 'function') {
+        window.switchElementTheme(next, true);
+      } else {
+        document.body.setAttribute('data-element', next);
+      }
+      if (window.sanctuaryCinema && typeof window.sanctuaryCinema.selectTheaterElement === 'function' && document.body.classList.contains('cinema-theater-mode')) {
+        window.sanctuaryCinema.selectTheaterElement(next);
+      }
+      spawnStardustBurst(14);
+      const meta = ELEMENT_META[next] || ELEMENT_META.fire;
+      showCard({
+        kicker: `✦ ECHO • ${meta.label.toUpperCase()}`,
+        text: `${meta.emoji} Swapped the room energy to ${meta.label} — ${meta.vibe}. Scroll down whenever you're ready ✨`,
+        actionType: 'breathe',
+        actionLabel: '🌬️ Breathe Here',
+        includeDrawSpark: true,
+        showNext: pageChapters.length > 1,
+        durationMs: 7000
+      });
+    }
+
+    if (guideNextBtn) {
+      guideNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        guideMuted = false;
+        scrollToGuideStop(activeChapterIndex + 1);
+      });
+    }
+
+    if (whisperClose) {
+      whisperClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hideWhisper(true);
       });
     }
 
     if (whisperBubble) {
-      whisperBubble.addEventListener('click', (e) => {
-        if (e.target.closest('#echoWhisperClose')) {
-          e.stopPropagation();
-          hideWhisper();
+      whisperBubble.addEventListener('mouseenter', () => { isBubbleHovered = true; });
+      whisperBubble.addEventListener('mouseleave', () => {
+        isBubbleHovered = false;
+        if (whisperBubble.classList.contains('is-visible')) resetWhisperAutoClose(6500);
+      });
+    }
+
+    if (breathStopBtn) {
+      breathStopBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stopBreathPacer(false);
+      });
+    }
+
+    // Draggable + single-tap (guide current section / cycle sparks) + double-tap (Element Burst)
+    if (spriteBtn && actor) {
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragOrigX = 0;
+      let dragOrigY = 0;
+
+      spriteBtn.addEventListener('mouseenter', () => { isHovered = true; });
+      spriteBtn.addEventListener('mouseleave', () => { isHovered = false; });
+
+      spriteBtn.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        clearPerch();
+        isDraggingSprite = true;
+        pointerMovedDuringDrag = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragOrigX = posX;
+        dragOrigY = posY;
+        actor.classList.add('is-dragging');
+        spriteBtn.setPointerCapture(e.pointerId);
+      });
+
+      spriteBtn.addEventListener('pointermove', (e) => {
+        if (!isDraggingSprite || isBreathing) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.hypot(dx, dy) > 6) pointerMovedDuringDrag = true;
+        if (pointerMovedDuringDrag) {
+          posX = Math.min(window.innerWidth - 62, Math.max(12, dragOrigX + dx));
+          posY = Math.min(window.innerHeight - 68, Math.max(70, dragOrigY + dy));
+          targetX = posX;
+          targetY = posY;
+          spawnTrailMote(posX, posY, dx * 0.05, dy * 0.05);
+        }
+      });
+
+      const finishSpritePointer = (e) => {
+        if (!isDraggingSprite) return;
+        isDraggingSprite = false;
+        actor.classList.remove('is-dragging');
+        try { spriteBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+
+      spriteBtn.addEventListener('pointerup', (e) => {
+        const wasDrag = pointerMovedDuringDrag;
+        finishSpritePointer(e);
+        if (wasDrag) return;
+        if (isBreathing) {
+          stopBreathPacer(false);
           return;
         }
-        openWindow();
-      });
-    }
-
-    document.getElementById('echoCloseBtn').addEventListener('click', closeWindow);
-    if (resetChatBtn) {
-      resetChatBtn.addEventListener('click', () => {
-        stopEchoAudio();
-        previousInteractionId = '';
-        sessionMessages = [];
-        saveSessionMemory({ previousInteractionId: '', messages: [] });
-        if (chatStream) chatStream.innerHTML = '';
-        appendMessage(
-          'echo',
-          "Fresh slate! I'm **Echo** ✨ Ask me anything in the universe, weave a bracelet, or shift the whole Sanctuary vibe.",
-          { isWelcome: true },
-          true
-        );
-        if (composerInput) composerInput.focus();
-      });
-    }
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const nextIdx = (THEME_ORDER.indexOf(windowTheme) + 1) % THEME_ORDER.length;
-        applyWindowTheme(THEME_ORDER[nextIdx]);
-      });
-    }
-
-    document.querySelectorAll('.echo-starter-chip[data-echo-prompt]').forEach((btn) => {
-      btn.addEventListener('click', () => sendChatMessage(btn.getAttribute('data-echo-prompt')));
-    });
-
-    if (composerForm) {
-      composerForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        sendChatMessage(composerInput ? composerInput.value : '');
-      });
-    }
-
-    // Draggable desktop window header
-    if (winHeader && winEl) {
-      let winDrag = false;
-      let wStartX = 0;
-      let wStartY = 0;
-      let wLeft = 0;
-      let wTop = 0;
-
-      winHeader.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button') || window.innerWidth <= 640) return;
-        winDrag = true;
-        const rect = winEl.getBoundingClientRect();
-        wLeft = rect.left;
-        wTop = rect.top;
-        winEl.style.left = `${wLeft}px`;
-        winEl.style.top = `${wTop}px`;
-        winEl.style.right = 'auto';
-        winEl.style.bottom = 'auto';
-        wStartX = e.clientX;
-        wStartY = e.clientY;
-        winHeader.setPointerCapture(e.pointerId);
-      });
-
-      winHeader.addEventListener('pointermove', (e) => {
-        if (!winDrag) return;
-        const maxL = Math.max(8, window.innerWidth - winEl.offsetWidth - 8);
-        const maxT = Math.max(8, window.innerHeight - winEl.offsetHeight - 8);
-        winEl.style.left = `${Math.min(maxL, Math.max(8, wLeft + (e.clientX - wStartX)))}px`;
-        winEl.style.top = `${Math.min(maxT, Math.max(8, wTop + (e.clientY - wStartY)))}px`;
-      });
-
-      const endWinDrag = (e) => {
-        if (!winDrag) return;
-        winDrag = false;
-        try { winHeader.releasePointerCapture(e.pointerId); } catch (_) {}
-      };
-      winHeader.addEventListener('pointerup', endWinDrag);
-      winHeader.addEventListener('pointercancel', endWinDrag);
-    }
-
-    // Restore session messages or show clean greeting
-    if (sessionMessages.length > 0) {
-      sessionMessages.forEach((entry) => {
-        if (entry && entry.text) {
-          appendMessage(entry.role === 'user' ? 'user' : 'echo', entry.text, entry.meta || {}, false);
+        if (tapTimer) {
+          clearTimeout(tapTimer);
+          tapTimer = null;
+          cycleElementWithBurst();
+        } else {
+          tapTimer = setTimeout(() => {
+            tapTimer = null;
+            guideMuted = false;
+            const visibleIdx = detectVisibleChapterIndex();
+            const chapter = pageChapters[visibleIdx];
+            const alreadyShowingCurrent =
+              whisperBubble &&
+              whisperBubble.classList.contains('is-visible') &&
+              chapter &&
+              lastShownChapterId === chapter.id;
+            if (alreadyShowingCurrent || !chapter) {
+              dealSpark();
+            } else {
+              spawnStardustBurst(6);
+              showGuideChapter(chapter, visibleIdx, true);
+            }
+          }, 235);
         }
       });
-    } else {
-      appendMessage(
-        'echo',
-        "Yo — welcome in! I'm **Echo** ✨ Drop your shoulders real quick. Ask me anything in the universe, weave a bracelet, or tell me what kind of night we're having.",
-        { isWelcome: true },
-        true
-      );
+      spriteBtn.addEventListener('pointercancel', finishSpritePointer);
     }
-
-    applyWindowTheme(windowTheme);
-    syncVisibilityState();
 
     document.addEventListener(
       'keydown',
       (e) => {
-        if (e.key === 'Escape' && isOpen) {
-          e.stopPropagation();
-          closeWindow();
+        if (e.key === 'Escape') {
+          if (isBreathing) {
+            e.stopPropagation();
+            stopBreathPacer(false);
+          } else if (whisperBubble && whisperBubble.classList.contains('is-visible')) {
+            e.stopPropagation();
+            hideWhisper(true);
+          }
         }
       },
       true
     );
 
-    const cycleWhisper = () => {
-      const line = WHISPER_LINES[whisperIndex % WHISPER_LINES.length];
-      whisperIndex += 1;
-      showWhisper(line, 5600);
-    };
-    setTimeout(cycleWhisper, 2600);
-    setInterval(() => {
-      if (!isOpen && document.visibilityState === 'visible') cycleWhisper();
-    }, 34000);
+    if (!rafId) rafId = requestAnimationFrame(tickFlight);
+    setupScrollGuide();
+
+    // Open gently on the side once the visitor settles onto the first visible section
+    setTimeout(() => {
+      if (document.visibilityState !== 'visible' || guideMuted || isBreathing) return;
+      if (whisperBubble && whisperBubble.classList.contains('is-visible')) return;
+      const idx = detectVisibleChapterIndex();
+      lastAutoGuideAt = Date.now();
+      showGuideChapter(pageChapters[idx], idx, false);
+    }, 2400);
 
     window.sanctuaryEcho = {
-      open: openWindow,
-      close: closeWindow,
-      whisper: showWhisper,
-      ask: (prompt) => {
-        openWindow();
-        sendChatMessage(prompt);
-      }
+      dealSpark,
+      open: dealSpark,
+      close: () => hideWhisper(true),
+      whisper: (text, durationMs) => showCard({ text, durationMs }),
+      guideTo: scrollToGuideStop,
+      breathe: startBreathPacer,
+      stopBreath: () => stopBreathPacer(false),
+      cycleElement: cycleElementWithBurst
     };
   }
 

@@ -5888,6 +5888,24 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAndShowStoryModal();
   };
 
+  window.openStorySnapshotFromVerse = function(e) {
+    if (e) e.preventDefault();
+    const lines = (window.getClubhouseVerseLines ? window.getClubhouseVerseLines() : []);
+    const recent = lines.slice(-4).map(l => l.text).join(' / ');
+    const quote = recent || "We set our heavy armor down beside the cedar door, and remembered how to breathe without keeping score.";
+
+    window.currentStoryData = {
+      isBracelet: false,
+      quote: quote,
+      badge: "✦ PASS THE VERSE • COMMUNITY POEM ✦",
+      freq: 528,
+      source: `— Collective Poem (${lines.length || 4} Lines) • @ourinnersanctuary`,
+      filename: "inner-sanctuary-community-poem.png"
+    };
+
+    renderAndShowStoryModal();
+  };
+
   window.openSparkWallpaperStudio = function(e) {
     if (e) e.preventDefault();
     window.currentStoryTheme = 'hearth';
@@ -7567,7 +7585,7 @@ window.openPulsePresenceModal = function(e) {
   // 6. Tab Switching
   window.switchSpeakeasyTab = function(tabName) {
     activeTab = tabName;
-    const tabs = ['wheel', 'elixir', 'vinyl', 'mic', 'pass'];
+    const tabs = ['wheel', 'elixir', 'vinyl', 'mic'];
     tabs.forEach(t => {
       const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
       const pane = document.getElementById('tabPane' + t.charAt(0).toUpperCase() + t.slice(1));
@@ -7620,18 +7638,16 @@ window.openPulsePresenceModal = function(e) {
     const titleEl = document.getElementById('elixirServingTitle');
     const noteEl = document.getElementById('elixirServingNote');
     const promptEl = document.getElementById('elixirServingPrompt');
-    const passStamp = document.getElementById('passElixirDisplay');
 
     if (iconEl) iconEl.textContent = item.icon;
     if (titleEl) titleEl.textContent = item.title;
     if (noteEl) noteEl.textContent = item.note;
     if (promptEl) promptEl.textContent = item.prompt;
     if (card) card.style.display = 'block';
-    if (passStamp) passStamp.textContent = `${item.icon} POUR: ${item.title.toUpperCase()}`;
 
     try { localStorage.setItem('sanctuary_clubhouse_elixir', key); } catch (_) {}
     if (typeof playHarmonicTone === 'function') playHarmonicTone(528, 0.5, 0.02);
-    if (typeof showToast === 'function') showToast(`${item.icon} Poured ${item.title} — stamped on your Clubhouse Card!`);
+    if (typeof showToast === 'function') showToast(`${item.icon} Poured ${item.title} — take a slow sip.`);
   };
 
   window.selectClubhousePrompt = function(promptPrefix) {
@@ -8771,4 +8787,678 @@ Provide a deeply compassionate, grounded 2-3 sentence reflection. Never use clin
         }
       }, 300);
     }
-  });
+    // =========================================================================
+  // THE CYPHER: 8-PAD WEB AUDIO BEAT MACHINE & SPOKEN-WORD ROULETTE
+  // =========================================================================
+  (function initClubhouseCypher() {
+    if (!document.getElementById('cypherPadsGrid')) return;
+
+    let cypherCtx = null;
+    let cypherLoopTimer = null;
+    let cypherStep = 0;
+    let cypherPlaying = false;
+    let cypherStyle = 'neosoul';
+    let cypherPromptIdx = 0;
+
+    const CYPHER_THEMES = [
+      '"2 AM in Santa Ana — what keeps you up, and what brings you peace?"',
+      '"Things we never said out loud at the dinner table"',
+      '"What peace actually costs when you stop people-pleasing"',
+      '"A letter to the version of you that survived last year"',
+      '"The exact moment you finally exhaled and felt safe"',
+      '"Unapologetic Black & brown joy in a rushed world"',
+      '"If your heartbeat had a tempo right now, what would it say?"'
+    ];
+
+    const CYPHER_PATTERNS = {
+      neosoul: {
+        bpm: 82,
+        steps: [
+          ['kick', 'rhodes', 'bass'], [], ['hat'], ['rim'],
+          ['snare', 'hat'], [], ['kick'], ['hat'],
+          ['kick', 'bass'], ['hat'], ['hat'], ['rim'],
+          ['snare', 'hat'], ['bell'], ['kick'], ['hat']
+        ]
+      },
+      boombap: {
+        bpm: 88,
+        steps: [
+          ['kick', 'bass'], [], ['hat'], [],
+          ['snare', 'hat'], [], ['hat'], ['kick'],
+          ['kick'], ['kick', 'hat'], ['rhodes'], [],
+          ['snare', 'hat'], [], ['hat'], ['rim']
+        ]
+      },
+      cypher: {
+        bpm: 94,
+        steps: [
+          ['kick', 'rhodes', 'bass'], ['hat'], ['rim'], ['hat'],
+          ['snare', 'snap'], ['hat'], ['kick'], ['hat'],
+          ['kick', 'bass'], ['hat'], ['kick'], ['bell'],
+          ['snare', 'snap'], ['hat'], ['rim'], ['hat']
+        ]
+      }
+    };
+
+    function getCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!cypherCtx) cypherCtx = new Ctx();
+      if (cypherCtx.state === 'suspended') cypherCtx.resume();
+      return cypherCtx;
+    }
+
+    function playNoiseBurst(ctx, duration, filterFreq, gainVal, type = 'highpass') {
+      const bufferSize = Math.floor(ctx.sampleRate * duration);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = type;
+      filter.frequency.value = filterFreq;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(gainVal, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      noise.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      noise.start();
+    }
+
+    function synthCypherSound(padId) {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (padId === 'kick') {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(135, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+        g.gain.setValueAtTime(0.65, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.3);
+      } else if (padId === 'rim') {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(820, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.04);
+        g.gain.setValueAtTime(0.32, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.07);
+      } else if (padId === 'snare') {
+        playNoiseBurst(ctx, 0.16, 1200, 0.28, 'bandpass');
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(185, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
+        g.gain.setValueAtTime(0.24, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.12);
+      } else if (padId === 'hat') {
+        playNoiseBurst(ctx, 0.05, 6500, 0.16, 'highpass');
+      } else if (padId === 'snap') {
+        playNoiseBurst(ctx, 0.04, 2400, 0.26, 'bandpass');
+      } else if (padId === 'rhodes') {
+        [261.63, 329.63, 392.0, 493.88, 587.33].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.075, now + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.9);
+        });
+      } else if (padId === 'bass') {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(65.41, now);
+        g.gain.setValueAtTime(0.45, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.48);
+      } else if (padId === 'bell') {
+        [523.25, 659.25, 783.99].forEach(freq => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.06, now + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.72);
+        });
+      }
+    }
+
+    window.triggerCypherPad = function(padId, btnEl) {
+      synthCypherSound(padId);
+      const target = btnEl || document.querySelector(`.cypher-pad[data-pad="${padId}"]`);
+      if (target) {
+        target.classList.add('is-hitting');
+        setTimeout(() => target.classList.remove('is-hitting'), 120);
+      }
+    };
+
+    window.spinCypherPrompt = function() {
+      cypherPromptIdx = (cypherPromptIdx + 1) % CYPHER_THEMES.length;
+      const el = document.getElementById('cypherPromptDisplay');
+      if (el) el.textContent = CYPHER_THEMES[cypherPromptIdx];
+      synthCypherSound('bell');
+    };
+
+    window.setCypherStyle = function(styleKey, btnEl) {
+      if (!CYPHER_PATTERNS[styleKey]) return;
+      cypherStyle = styleKey;
+      document.querySelectorAll('.cypher-style-pill').forEach(p => p.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      if (cypherPlaying) {
+        clearInterval(cypherLoopTimer);
+        startLoopInterval();
+      }
+    };
+
+    function startLoopInterval() {
+      const cfg = CYPHER_PATTERNS[cypherStyle] || CYPHER_PATTERNS.neosoul;
+      const stepMs = Math.round((60 / cfg.bpm / 4) * 1000);
+      const dots = document.querySelectorAll('#cypherStepDots .c-dot');
+
+      cypherLoopTimer = setInterval(() => {
+        const hits = cfg.steps[cypherStep % 16] || [];
+        hits.forEach(p => window.triggerCypherPad(p));
+        const beatIdx = Math.floor((cypherStep % 16) / 4);
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === beatIdx));
+        cypherStep = (cypherStep + 1) % 16;
+      }, stepMs);
+    }
+
+    window.toggleCypherLoop = function() {
+      const iconEl = document.getElementById('cypherLoopIcon');
+      const labelEl = document.getElementById('cypherLoopLabel');
+      if (cypherPlaying) {
+        cypherPlaying = false;
+        clearInterval(cypherLoopTimer);
+        document.querySelectorAll('#cypherStepDots .c-dot').forEach(d => d.classList.remove('active'));
+        if (iconEl) iconEl.textContent = '▶';
+        if (labelEl) labelEl.textContent = 'Drop Pocket Loop';
+      } else {
+        cypherPlaying = true;
+        cypherStep = 0;
+        startLoopInterval();
+        if (iconEl) iconEl.textContent = '⏸';
+        if (labelEl) labelEl.textContent = 'Pause Loop';
+      }
+    };
+
+    // Keyboard playability (A S D F J K L ;)
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = (e.key || '').toLowerCase();
+      const padBtn = document.querySelector(`.cypher-pad[data-key="${k}"]`);
+      if (padBtn) {
+        const padId = padBtn.getAttribute('data-pad');
+        window.triggerCypherPad(padId, padBtn);
+      }
+    });
+  })();
+
+  // =========================================================================
+  // THE CONSTELLATION: INTERACTIVE LANTERN & STAR SKY
+  // =========================================================================
+  (function initConstellationSky() {
+    const canvas = document.getElementById('constellationSkyCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const tooltip = document.getElementById('constellationTooltip');
+    const tipWord = document.getElementById('constellationTooltipWord');
+    const tipMeta = document.getElementById('constellationTooltipMeta');
+    const STORAGE_KEY = 'sanctuary_constellation_stars_v1';
+
+    let selectedColor = '#F8D98C';
+    let hoveredStar = null;
+
+    const SEED_STARS = [
+      { word: 'Unhurried', color: '#F8D98C', x: 0.16, y: 0.34, vx: 0.00012, vy: 0.00008, meta: '✦ Sanctuary Neighbor' },
+      { word: 'Hopeful', color: '#86EFAC', x: 0.31, y: 0.56, vx: -0.00010, vy: 0.00011, meta: '✦ Sanctuary Neighbor' },
+      { word: 'Rooted', color: '#F8D98C', x: 0.44, y: 0.28, vx: 0.00009, vy: -0.00009, meta: '✦ Sanctuary Neighbor' },
+      { word: 'Softness', color: '#F9A8D4', x: 0.57, y: 0.62, vx: -0.00011, vy: -0.00007, meta: '✦ Sanctuary Neighbor' },
+      { word: 'Breathe', color: '#93C5FD', x: 0.68, y: 0.32, vx: 0.00010, vy: 0.00010, meta: '✦ Sanctuary Neighbor' },
+      { word: 'Home', color: '#F8D98C', x: 0.82, y: 0.48, vx: -0.00008, vy: 0.00009, meta: '✦ Sanctuary Neighbor' },
+      { word: 'Steady', color: '#86EFAC', x: 0.23, y: 0.72, vx: 0.00011, vy: -0.00008, meta: '✦ Sanctuary Neighbor' },
+      { word: 'Light', color: '#93C5FD', x: 0.76, y: 0.74, vx: -0.00009, vy: -0.00010, meta: '✦ Sanctuary Neighbor' }
+    ];
+
+    let stars = [...SEED_STARS];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved) && saved.length) {
+        stars = [...SEED_STARS, ...saved.slice(-16)];
+      }
+    } catch (_) {}
+
+    const bgStars = Array.from({ length: 55 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.6 + Math.random() * 1.2,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = Math.round(rect.width * (window.devicePixelRatio || 1));
+        canvas.height = Math.round(rect.height * (window.devicePixelRatio || 1));
+      }
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    window.selectStarColor = function(color, btnEl) {
+      selectedColor = color;
+      document.querySelectorAll('.c-color-pill').forEach(p => p.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    };
+
+    window.launchConstellationStar = function() {
+      const input = document.getElementById('constellationWordInput');
+      if (!input) return;
+      const word = input.value.trim();
+      if (!word) return;
+
+      const newStar = {
+        word,
+        color: selectedColor,
+        x: 0.25 + Math.random() * 0.5,
+        y: 0.25 + Math.random() * 0.5,
+        vx: (Math.random() - 0.5) * 0.00024,
+        vy: (Math.random() - 0.5) * 0.00024,
+        meta: '✦ Launched by You Tonight',
+        born: Date.now()
+      };
+      stars.push(newStar);
+      if (stars.length > 26) stars.splice(SEED_STARS.length, 1);
+
+      try {
+        const userStars = stars.slice(SEED_STARS.length);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userStars));
+      } catch (_) {}
+
+      input.value = '';
+      if (typeof playHarmonicTone === 'function') playHarmonicTone(528, 0.7, 0.025);
+      if (typeof showToast === 'function') showToast(`✨ "${word}" is now shining in the Sanctuary Sky!`);
+    };
+
+    function findStarAt(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const nx = (clientX - rect.left) / rect.width;
+      const ny = (clientY - rect.top) / rect.height;
+      let closest = null;
+      let minDist = 0.06;
+      stars.forEach(s => {
+        const d = Math.hypot(s.x - nx, s.y - ny);
+        if (d < minDist) {
+          minDist = d;
+          closest = s;
+        }
+      });
+      return { star: closest, rect };
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const { star, rect } = findStarAt(e.clientX, e.clientY);
+      hoveredStar = star;
+      if (star && tooltip && tipWord && tipMeta) {
+        tipWord.textContent = `✦ "${star.word}"`;
+        tipMeta.textContent = star.meta || '✦ Sanctuary Neighbor';
+        tooltip.style.left = (star.x * rect.width) + 'px';
+        tooltip.style.top = (star.y * rect.height) + 'px';
+        tooltip.style.display = 'block';
+      } else if (tooltip) {
+        tooltip.style.display = 'none';
+      }
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      hoveredStar = null;
+      if (tooltip) tooltip.style.display = 'none';
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const { star, rect } = findStarAt(e.clientX, e.clientY);
+      hoveredStar = star;
+      if (star && tooltip && tipWord && tipMeta) {
+        tipWord.textContent = `✦ "${star.word}"`;
+        tipMeta.textContent = star.meta || '✦ Sanctuary Neighbor';
+        tooltip.style.left = (star.x * rect.width) + 'px';
+        tooltip.style.top = (star.y * rect.height) + 'px';
+        tooltip.style.display = 'block';
+        if (typeof playHarmonicTone === 'function') playHarmonicTone(659, 0.25, 0.015);
+      }
+    });
+
+    function animateSky(t) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Background twinkle
+      bgStars.forEach(bs => {
+        const alpha = 0.25 + 0.45 * Math.sin(t * 0.0018 + bs.phase);
+        ctx.fillStyle = `rgba(255, 253, 247, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(bs.x * w, bs.y * h, bs.r * (window.devicePixelRatio || 1), 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Drift stars gently
+      stars.forEach(s => {
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.x < 0.07 || s.x > 0.93) s.vx *= -1;
+        if (s.y < 0.12 || s.y > 0.88) s.vy *= -1;
+      });
+
+      // Draw constellation threads between nearby stars
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+          const d = Math.hypot(stars[i].x - stars[j].x, stars[i].y - stars[j].y);
+          if (d < 0.26) {
+            const isLit = hoveredStar && (hoveredStar === stars[i] || hoveredStar === stars[j]);
+            const alpha = isLit ? 0.55 : Math.max(0.05, 0.22 * (1 - d / 0.26));
+            ctx.strokeStyle = `rgba(248, 217, 140, ${alpha})`;
+            ctx.lineWidth = (isLit ? 1.8 : 1) * (window.devicePixelRatio || 1);
+            ctx.beginPath();
+            ctx.moveTo(stars[i].x * w, stars[i].y * h);
+            ctx.lineTo(stars[j].x * w, stars[j].y * h);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw glowing community stars + word labels
+      const dpr = window.devicePixelRatio || 1;
+      stars.forEach((s, idx) => {
+        const sx = s.x * w;
+        const sy = s.y * h;
+        const pulse = 1 + 0.18 * Math.sin(t * 0.003 + idx);
+        const radius = (hoveredStar === s ? 6.5 : 4.5) * dpr * pulse;
+
+        const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, radius * 4.5);
+        grad.addColorStop(0, s.color);
+        grad.addColorStop(0.35, s.color + '66');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius * 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = `600 ${Math.round(11 * dpr)}px Montserrat, sans-serif`;
+        ctx.fillStyle = hoveredStar === s ? '#FFFFFF' : 'rgba(248, 243, 232, 0.82)';
+        ctx.textAlign = 'center';
+        ctx.fillText(s.word, sx, sy + radius * 2.5 + 8 * dpr);
+      });
+
+      requestAnimationFrame(animateSky);
+    }
+    requestAnimationFrame(animateSky);
+  })();
+
+  // =========================================================================
+  // 5-ELEMENT REAL-TIME SKY MOTION LOOPS (FIRE / WATER / AIR / EARTH / ETHER)
+  // =========================================================================
+  (function initElementalSkyMotion() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const skyHost = document.getElementById('realistic-element-sky');
+    if (!skyHost) return;
+
+    let canvas = document.getElementById('elemental-sky-motion-canvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'elemental-sky-motion-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      skyHost.appendChild(canvas);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let currentEl = document.body.getAttribute('data-element') || 'fire';
+    let particles = [];
+    let shootingStar = null;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function seedParticles(el) {
+      const count = el === 'air' ? 18 : 42;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: el === 'air' ? (40 + Math.random() * 90) : (1.2 + Math.random() * 2.8),
+        vx: el === 'air' ? (0.35 + Math.random() * 0.55) : (Math.random() - 0.5) * 0.45,
+        vy: el === 'fire' ? -(0.45 + Math.random() * 0.9) : (el === 'water' ? (0.15 + Math.random() * 0.35) : (Math.random() - 0.5) * 0.3),
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.25 + Math.random() * 0.65
+      }));
+    }
+    seedParticles(currentEl);
+
+    const observer = new MutationObserver(() => {
+      const nextEl = document.body.getAttribute('data-element') || 'fire';
+      if (nextEl !== currentEl) {
+        currentEl = nextEl;
+        seedParticles(currentEl);
+      }
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ['data-element'] });
+
+    function frame(t) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      if (currentEl === 'fire') {
+        // Warm rising hearth embers
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += Math.sin(t * 0.002 + p.phase) * 0.45;
+          if (p.y < -12) { p.y = h + 10; p.x = Math.random() * w; }
+          const flicker = 0.5 + 0.5 * Math.sin(t * 0.008 + p.phase);
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+          g.addColorStop(0, `rgba(255, 224, 150, ${p.alpha * flicker})`);
+          g.addColorStop(0.45, `rgba(245, 130, 50, ${p.alpha * 0.5 * flicker})`);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (currentEl === 'water') {
+        // Shimmering water caustic bands & mist droplets
+        for (let i = 0; i < 4; i++) {
+          const yBase = h * (0.25 + i * 0.18);
+          ctx.strokeStyle = `rgba(165, 230, 255, ${0.07 + 0.03 * Math.sin(t * 0.0015 + i)})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 36) {
+            const y = yBase + Math.sin(x * 0.006 + t * 0.0016 + i) * 14;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += Math.sin(t * 0.001 + p.phase) * 0.25;
+          if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+          ctx.fillStyle = `rgba(186, 235, 255, ${p.alpha * 0.55})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (currentEl === 'air') {
+        // Drifting luminous cloud/breeze wisps
+        particles.forEach(p => {
+          p.x += p.vx;
+          if (p.x - p.r > w) { p.x = -p.r; p.y = Math.random() * h * 0.75; }
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          g.addColorStop(0, 'rgba(235, 248, 255, 0.09)');
+          g.addColorStop(1, 'rgba(235, 248, 255, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.r * 1.6, p.r * 0.65, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (currentEl === 'earth') {
+        // Golden forest fireflies & soft sunbeam shimmer
+        particles.forEach(p => {
+          p.x += Math.cos(t * 0.0012 + p.phase) * 0.35;
+          p.y += Math.sin(t * 0.0015 + p.phase) * 0.3;
+          const glow = 0.4 + 0.6 * Math.sin(t * 0.0035 + p.phase);
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.5);
+          g.addColorStop(0, `rgba(248, 230, 140, ${p.alpha * glow})`);
+          g.addColorStop(0.5, `rgba(134, 239, 172, ${p.alpha * 0.35 * glow})`);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else {
+        // Ether: Twinkling cosmos + periodic shooting stars
+        particles.forEach(p => {
+          const twinkle = 0.3 + 0.7 * Math.sin(t * 0.003 + p.phase);
+          ctx.fillStyle = `rgba(230, 220, 255, ${p.alpha * twinkle})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        if (!shootingStar && Math.random() < 0.006) {
+          shootingStar = { x: Math.random() * w * 0.7, y: Math.random() * h * 0.35, vx: 9, vy: 4.5, life: 1 };
+        }
+        if (shootingStar) {
+          ctx.strokeStyle = `rgba(255, 244, 210, ${shootingStar.life})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(shootingStar.x, shootingStar.y);
+          ctx.lineTo(shootingStar.x - 45, shootingStar.y - 22);
+          ctx.stroke();
+          shootingStar.x += shootingStar.vx;
+          shootingStar.y += shootingStar.vy;
+          shootingStar.life -= 0.025;
+          if (shootingStar.life <= 0) shootingStar = null;
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  // =========================================================================
+  // PASS THE VERSE: BLIND COLLABORATIVE COMMUNITY POEM
+  // =========================================================================
+  (function initPassTheVerse() {
+    const quoteEl = document.getElementById('verseLastLineQuote');
+    if (!quoteEl) return;
+
+    const STORAGE_KEY = 'sanctuary_pass_the_verse_v1';
+    const SEED_LINES = [
+      { text: 'In Santa Ana twilight, the acoustic strings begin to glow,', author: 'Teshia' },
+      { text: 'Someone in the back row exhales everything they held all week,', author: 'Sanctuary Neighbor' },
+      { text: 'No armor needed here, no mask to keep the peace,', author: 'SoCal Creative' },
+      { text: 'We set our heavy armor down beside the cedar door,', author: 'Marlon' }
+    ];
+
+    let lines = [...SEED_LINES];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved) && saved.length) {
+        lines = [...SEED_LINES, ...saved.slice(-20)];
+      }
+    } catch (_) {}
+
+    let isScrollOpen = false;
+
+    function renderVerseUI() {
+      const last = lines[lines.length - 1] || SEED_LINES[SEED_LINES.length - 1];
+      const authorEl = document.getElementById('verseLastLineAuthor');
+      const countEl = document.getElementById('verseLineCountBadge');
+      const listEl = document.getElementById('verseFullScrollList');
+
+      quoteEl.textContent = `"${last.text}"`;
+      if (authorEl) authorEl.textContent = `— Passed by ${last.author || 'A Sanctuary Neighbor'}`;
+      if (countEl) countEl.textContent = `${lines.length} Lines in Scroll`;
+
+      if (listEl) {
+        listEl.innerHTML = '';
+        lines.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'verse-scroll-line';
+          li.textContent = item.text;
+          const by = document.createElement('span');
+          by.className = 'verse-scroll-by';
+          by.textContent = `(${item.author || 'Neighbor'})`;
+          li.appendChild(by);
+          listEl.appendChild(li);
+        });
+      }
+    }
+
+    window.getClubhouseVerseLines = () => lines;
+
+    window.submitPassTheVerse = function() {
+      const lineInput = document.getElementById('verseLineInput');
+      const authorInput = document.getElementById('verseAuthorInput');
+      if (!lineInput) return;
+
+      const text = lineInput.value.trim();
+      if (!text) return;
+      const author = (authorInput && authorInput.value.trim()) ? authorInput.value.trim() : 'Sanctuary Neighbor';
+
+      lines.push({ text, author });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lines.slice(SEED_LINES.length)));
+      } catch (_) {}
+
+      lineInput.value = '';
+      renderVerseUI();
+      if (typeof playHarmonicTone === 'function') playHarmonicTone(528, 0.6, 0.02);
+      if (typeof showToast === 'function') showToast('✍️ Your line was passed to the scroll!');
+    };
+
+    window.toggleVerseScroll = function() {
+      const box = document.getElementById('verseFullScrollBox');
+      const btn = document.getElementById('btnToggleVerseScroll');
+      if (!box) return;
+      isScrollOpen = !isScrollOpen;
+      box.style.display = isScrollOpen ? 'block' : 'none';
+      if (btn) {
+        btn.innerHTML = isScrollOpen ? '<span>🙈 Hide Full Poem</span>' : '<span>📜 Unroll Full Poem</span>';
+      }
+    };
+
+    renderVerseUI();
+  })();
+});

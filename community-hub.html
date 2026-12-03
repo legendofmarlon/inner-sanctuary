@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#2B4436" />
 
   <!-- Core & Modular Stylesheets -->
-  <link rel="stylesheet" href="styles.css?v=6.5" />
+  <link rel="stylesheet" href="styles.css?v=7.6" />
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/raffle-wheel.css?v=1.0" />
@@ -26,8 +26,8 @@
   <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/promo-card-generator.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/community-hub-wings.css?v=2.5" />
-  <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=2.9" />
-  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=2.0" />
+  <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5" />
+  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.4" />
 
   <style>
     .hub-hero-banner {
@@ -455,7 +455,7 @@
                 <ellipse cx="284" cy="355" rx="34" ry="9" fill="#1B6148" stroke="#FAD277" stroke-width="1.5" />
                 <circle class="zone-halo clubhouse-orb-beacon" cx="284" cy="272" r="46" fill="url(#orbGlowGrad)" opacity="0.65" />
                 <circle class="clubhouse-orb-beacon" cx="284" cy="272" r="22" fill="#FAD277" stroke="#FFFDF7" stroke-width="2" />
-                <text x="284" y="275" text-anchor="middle" fill="#0B3325" font-family="Cinzel, serif" font-size="8" font-weight="800">BREATHE</text>
+                <text x="284" y="275" text-anchor="middle" fill="#0B3325" font-family="Fraunces, serif" font-size="8" font-weight="800">BREATHE</text>
                 <g class="zone-tag-pill">
                   <rect x="220" y="388" width="128" height="22" rx="11" fill="#0B3325" stroke="#FAD277" stroke-width="1.2" />
                   <text x="284" y="403" text-anchor="middle" fill="#FFFDF7" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700">🕊️ Breath Nook</text>
@@ -552,7 +552,7 @@
                 </g>
                 <path d="M1090,356 L1090,214 A28,28 0 0,1 1146,214 L1146,356 Z" fill="#0A2E21" stroke="#FAD277" stroke-width="2.5" />
                 <circle cx="1118" cy="264" r="11" fill="#164A38" stroke="#FAD277" stroke-width="2" />
-                <text x="1118" y="268" text-anchor="middle" fill="#FAD277" font-family="Cinzel, serif" font-size="9" font-weight="800">✦</text>
+                <text x="1118" y="268" text-anchor="middle" fill="#FAD277" font-family="Fraunces, serif" font-size="9" font-weight="800">✦</text>
                 <g class="zone-tag-pill">
                   <rect x="1008" y="388" width="142" height="22" rx="11" fill="#0B3325" stroke="#FAD277" stroke-width="1.2" />
                   <text x="1079" y="403" text-anchor="middle" fill="#FFFDF7" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700">💽 Vinyl &amp; Greenroom</text>
@@ -874,7 +874,7 @@
               </div>
 
               <div style="text-align: center; font-size: 0.86rem; color: #FAD277; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;">
-                <span>🌱 Community Seeds Sown Today: <strong id="plinkoSeedCounter" style="color: #FFFFFF; font-size: 1.06rem; font-family: 'Cinzel', serif;">142</strong></span>
+                <span>🌱 Community Seeds Sown Today: <strong id="plinkoSeedCounter" style="color: #FFFFFF; font-size: 1.06rem; font-family: var(--font-serif, 'Fraunces', serif);">142</strong></span>
                 <span style="opacity: 0.65;">•</span>
                 <span style="color: #E2EFE7; font-weight: 500; font-size: 0.84rem;">100% Tax-Deductible 501(c)(3)</span>
               </div>
@@ -1070,6 +1070,40 @@
               </div>
             </div>
           </div>
+
+          <!-- 🌌 ROOM 07: THE CONSTELLATION (Interactive Lantern & Star Sky) -->
+          <div id="clubhouse-constellation" class="clubhouse-station-card clubhouse-station-card--dark clubhouse-station-card--wide" data-clubhouse-zone="constellation">
+            <span class="clubhouse-station-plaque">🌌 Room 07 • The Sanctuary Constellation Sky</span>
+            <div class="constellation-card">
+              <div class="constellation-header">
+                <span class="constellation-badge">✦ LIVING COMMUNITY SKY • LAUNCH ONE WORD ✦</span>
+                <h2 class="serif-brand" style="color: #FFFFFF; font-size: clamp(1.45rem, 2.8vw, 2rem); margin: 6px 0 6px;">Put a Star in the Sanctuary Sky</h2>
+                <p style="color: #D3DFD8; font-size: 0.9rem; margin: 0 auto; max-width: 620px;">Type one word you're carrying tonight and launch it into the sky. Hover or tap any glowing star to read what neighbors are holding.</p>
+              </div>
+
+              <div class="constellation-stage-wrap">
+                <canvas id="constellationSkyCanvas" width="900" height="360" aria-label="Interactive community constellation sky"></canvas>
+                <div id="constellationTooltip" class="constellation-tooltip" style="display: none;">
+                  <span id="constellationTooltipWord" class="c-tip-word">Hopeful</span>
+                  <span id="constellationTooltipMeta" class="c-tip-meta">✦ Shared in the Sanctuary Sky</span>
+                </div>
+              </div>
+
+              <form id="constellationLaunchForm" class="constellation-launch-bar" onsubmit="event.preventDefault(); window.launchConstellationStar();">
+                <label for="constellationWordInput" class="sr-only">One word you are carrying</label>
+                <input type="text" id="constellationWordInput" class="constellation-word-input" maxlength="24" placeholder="One word you're carrying (e.g. Hopeful, Heavy, Electric)..." required />
+                <div class="constellation-color-pills" role="group" aria-label="Star Color">
+                  <button type="button" class="c-color-pill active" data-color="#F8D98C" onclick="window.selectStarColor('#F8D98C', this)" title="Sunburst Gold" style="background: #F8D98C;"></button>
+                  <button type="button" class="c-color-pill" data-color="#86EFAC" onclick="window.selectStarColor('#86EFAC', this)" title="Sage Emerald" style="background: #86EFAC;"></button>
+                  <button type="button" class="c-color-pill" data-color="#93C5FD" onclick="window.selectStarColor('#93C5FD', this)" title="Mirror Lake Blue" style="background: #93C5FD;"></button>
+                  <button type="button" class="c-color-pill" data-color="#F9A8D4" onclick="window.selectStarColor('#F9A8D4', this)" title="Rose Quartz" style="background: #F9A8D4;"></button>
+                </div>
+                <button type="submit" class="btn btn-gold btn-liquid-gold" style="white-space: nowrap; padding: 10px 18px; font-size: 0.84rem;">
+                  <span>✨ Launch Star</span>
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1180,6 +1214,137 @@
             </div>
           </div>
 
+          <!-- 🔥 THE CYPHER: Playable 8-Pad Neo-Soul / Lo-Fi Beatmaker & Spoken-Word Roulette -->
+          <div id="clubhouse-cypher" class="clubhouse-station-card clubhouse-station-card--dark clubhouse-station-card--wide" data-clubhouse-zone="cypher">
+            <span class="clubhouse-station-plaque">🔥 The Cypher • Live Beat Pads &amp; Spoken-Word Roulette</span>
+            <div class="cypher-studio-card">
+              <div class="cypher-studio-header">
+                <div class="cypher-badge">🎛️ PLAYABLE NEO-SOUL MPC • KEYS A S D F / J K L ;</div>
+                <h3 class="serif-brand" style="color: #FFFFFF; font-size: clamp(1.45rem, 2.8vw, 1.95rem); margin: 6px 0 6px;">Drop a Beat. Catch a Flow.</h3>
+                <p style="color: #D3DFD8; font-size: 0.9rem; margin: 0 auto; max-width: 640px;">Tap any pad (or use your keyboard) to trigger drums, Rhodes chords, and upright bass—or lock in a live pocket loop and spin a spoken-word theme.</p>
+              </div>
+
+              <!-- Spoken-Word Prompt Roulette Banner -->
+              <div class="cypher-prompt-roulette">
+                <div class="cypher-prompt-text-wrap">
+                  <span class="cypher-prompt-label">🎙️ CYPHER THEME</span>
+                  <div class="cypher-prompt-display" id="cypherPromptDisplay">"2 AM in Santa Ana — what keeps you up, and what brings you peace?"</div>
+                </div>
+                <button type="button" class="btn btn-gold" id="btnCypherSpinPrompt" onclick="window.spinCypherPrompt()" style="white-space: nowrap; padding: 9px 16px; font-size: 0.8rem;">
+                  <span>🎲 New Theme</span>
+                </button>
+              </div>
+
+              <!-- 8-Pad MPC Grid -->
+              <div class="cypher-pads-grid" id="cypherPadsGrid" role="group" aria-label="Playable Beat & Chord Pads">
+                <button type="button" class="cypher-pad" data-pad="kick" data-key="a" onclick="window.triggerCypherPad('kick', this)">
+                  <span class="pad-key-hint">A</span>
+                  <span class="pad-emoji">🥁</span>
+                  <span class="pad-title">Vinyl Kick</span>
+                </button>
+                <button type="button" class="cypher-pad" data-pad="rim" data-key="s" onclick="window.triggerCypherPad('rim', this)">
+                  <span class="pad-key-hint">S</span>
+                  <span class="pad-emoji">🪵</span>
+                  <span class="pad-title">Rimshot</span>
+                </button>
+                <button type="button" class="cypher-pad" data-pad="snare" data-key="d" onclick="window.triggerCypherPad('snare', this)">
+                  <span class="pad-key-hint">D</span>
+                  <span class="pad-emoji">✨</span>
+                  <span class="pad-title">Brush Snare</span>
+                </button>
+                <button type="button" class="cypher-pad" data-pad="hat" data-key="f" onclick="window.triggerCypherPad('hat', this)">
+                  <span class="pad-key-hint">F</span>
+                  <span class="pad-emoji">🥢</span>
+                  <span class="pad-title">Lo-Fi Hat</span>
+                </button>
+                <button type="button" class="cypher-pad pad-melodic" data-pad="rhodes" data-key="j" onclick="window.triggerCypherPad('rhodes', this)">
+                  <span class="pad-key-hint">J</span>
+                  <span class="pad-emoji">🎹</span>
+                  <span class="pad-title">Rhodes Maj9</span>
+                </button>
+                <button type="button" class="cypher-pad pad-melodic" data-pad="bass" data-key="k" onclick="window.triggerCypherPad('bass', this)">
+                  <span class="pad-key-hint">K</span>
+                  <span class="pad-emoji">🎸</span>
+                  <span class="pad-title">Upright Bass</span>
+                </button>
+                <button type="button" class="cypher-pad pad-melodic" data-pad="bell" data-key="l" onclick="window.triggerCypherPad('bell', this)">
+                  <span class="pad-key-hint">L</span>
+                  <span class="pad-emoji">🎷</span>
+                  <span class="pad-title">Soul Swell</span>
+                </button>
+                <button type="button" class="cypher-pad pad-melodic" data-pad="snap" data-key=";" onclick="window.triggerCypherPad('snap', this)">
+                  <span class="pad-key-hint">;</span>
+                  <span class="pad-emoji">🫰</span>
+                  <span class="pad-title">Finger Snap</span>
+                </button>
+              </div>
+
+              <!-- Pocket Loop Sequencer Controls -->
+              <div class="cypher-transport-bar">
+                <div class="cypher-loop-presets" role="group" aria-label="Cypher Beat Styles">
+                  <button type="button" class="cypher-style-pill active" data-style="neosoul" onclick="window.setCypherStyle('neosoul', this)">☕ Sunday Neo-Soul</button>
+                  <button type="button" class="cypher-style-pill" data-style="boombap" onclick="window.setCypherStyle('boombap', this)">🌙 Midnight Boom-Bap</button>
+                  <button type="button" class="cypher-style-pill" data-style="cypher" onclick="window.setCypherStyle('cypher', this)">🔥 Santa Ana Cypher</button>
+                </div>
+                <div class="cypher-play-row">
+                  <button type="button" class="btn btn-gold btn-liquid-gold" id="btnCypherLoopToggle" onclick="window.toggleCypherLoop()">
+                    <span id="cypherLoopIcon">▶</span> <span id="cypherLoopLabel">Drop Pocket Loop</span>
+                  </button>
+                  <div class="cypher-step-dots" id="cypherStepDots" aria-hidden="true">
+                    <span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 🎭 PASS THE VERSE: Blind Collaborative Community Poem -->
+          <div id="clubhouse-pass-the-verse" class="clubhouse-station-card clubhouse-station-card--dark clubhouse-station-card--wide" data-clubhouse-zone="verse">
+            <span class="clubhouse-station-plaque">🎭 Pass the Verse • Blind Collaborative Community Poem</span>
+            <div class="verse-studio-card">
+              <div class="verse-header">
+                <span class="verse-badge">✍️ EXQUISITE CORPSE CIPHER • ONLY SEE THE LAST LINE</span>
+                <h3 class="serif-brand" style="color: #FFFFFF; font-size: clamp(1.45rem, 2.8vw, 1.95rem); margin: 6px 0 6px;">Continue the Community Poem</h3>
+                <p style="color: #D3DFD8; font-size: 0.9rem; margin: 0 auto; max-width: 620px;">You can only see the final line the previous person left behind. Drop one line to keep it moving, then unroll the scroll to read what we built together.</p>
+              </div>
+
+              <div class="verse-last-line-box">
+                <div class="verse-meta-row">
+                  <span class="verse-prompt-tag">✦ LAST LINE PASSED TO YOU</span>
+                  <span class="verse-count-pill" id="verseLineCountBadge">4 Lines in Scroll</span>
+                </div>
+                <blockquote class="verse-last-quote" id="verseLastLineQuote">"We set our heavy armor down beside the cedar door,"</blockquote>
+                <div class="verse-last-author" id="verseLastLineAuthor">— Passed by Marlon</div>
+              </div>
+
+              <form id="versePassForm" class="verse-form" onsubmit="event.preventDefault(); window.submitPassTheVerse();">
+                <div class="verse-form-row">
+                  <label for="verseLineInput" class="sr-only">Write your one line</label>
+                  <input type="text" id="verseLineInput" class="verse-line-input" maxlength="140" placeholder="Write the next line of the poem (max 140 chars)..." required />
+                  <label for="verseAuthorInput" class="sr-only">Your name or alias</label>
+                  <input type="text" id="verseAuthorInput" class="verse-author-input" maxlength="32" placeholder="Your name (optional)" />
+                  <button type="submit" class="btn btn-gold btn-liquid-gold" style="white-space: nowrap; padding: 10px 18px; font-size: 0.84rem;">
+                    <span>✍️ Pass My Line</span>
+                  </button>
+                </div>
+              </form>
+
+              <div class="verse-actions-row">
+                <button type="button" class="btn btn-outline" id="btnToggleVerseScroll" onclick="window.toggleVerseScroll()" style="border-color: rgba(248, 217, 140, 0.55); color: #FCE6A2; background: rgba(18, 30, 23, 0.72); font-size: 0.82rem; padding: 9px 16px;">
+                  <span>📜 Unroll Full Poem</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="btnShareVerseStory" onclick="window.openStorySnapshotFromVerse(event)" style="border-color: rgba(134, 239, 172, 0.55); color: #86EFAC; background: rgba(18, 30, 23, 0.72); font-size: 0.82rem; padding: 9px 16px;">
+                  <span>📸 Export Stanza to IG Story</span>
+                </button>
+              </div>
+
+              <div class="verse-scroll-box" id="verseFullScrollBox" style="display: none;" aria-live="polite">
+                <div class="verse-scroll-title serif-brand">✦ Tonight's Collective Sanctuary Poem ✦</div>
+                <ol class="verse-scroll-list" id="verseFullScrollList"></ol>
+              </div>
+            </div>
+          </div>
+
           <!-- Backstage Door: Secret Speakeasy & Raffle Vault -->
           <div id="greenroom-vault" class="clubhouse-station-card clubhouse-station-card--dark clubhouse-station-card--wide" data-clubhouse-zone="vinyl">
             <span class="clubhouse-station-plaque">🗝️ Backstage Door • Secret Greenroom &amp; Raffle Vault</span>
@@ -1260,7 +1425,7 @@
 
   <footer>
     <div class="container" style="text-align: center; padding: 36px 20px;">
-      <p style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: #F5D77F; font-weight: 700; margin-bottom: 8px;">Inner Sanctuary Wellness Foundation</p>
+      <p style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.1rem; color: #F5D77F; font-weight: 700; margin-bottom: 8px;">Inner Sanctuary Wellness Foundation</p>
       <p style="color: #CBD7D0; font-size: 0.85rem; margin-bottom: 14px;">
         California 501(c)(3) Public Charity • IRC § 170(b)(1)(A)(vi) • Federal EIN: <strong>39-3757168</strong>
       </p>
@@ -1286,7 +1451,7 @@
       </div>
 
       <div class="speakeasy-welcome-banner" style="background: linear-gradient(135deg, rgba(212, 163, 75, 0.24) 0%, rgba(43, 68, 54, 0.55) 100%); border: 1.5px solid rgba(248, 217, 140, 0.55); border-radius: 14px; padding: 12px 18px; margin-bottom: 14px; text-align: center;">
-        <div style="color: #FCE6A2; font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px;">
+        <div style="color: #FCE6A2; font-family: var(--font-serif, 'Fraunces', serif); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px;">
           🔥 "The sanctuary you searched for is right here with us."
         </div>
         <p style="color: #EEF5F0; font-size: 0.86rem; margin: 0; line-height: 1.5;">
@@ -1299,7 +1464,6 @@
         <button type="button" class="speakeasy-tab-btn" id="tabBtnMic" onclick="switchSpeakeasyTab('mic')"><span>🛋️</span> <span>Living Room</span></button>
         <button type="button" class="speakeasy-tab-btn" id="tabBtnElixir" onclick="switchSpeakeasyTab('elixir')"><span>☕</span> <span>Elixir Bar</span></button>
         <button type="button" class="speakeasy-tab-btn" id="tabBtnVinyl" onclick="switchSpeakeasyTab('vinyl')"><span>💽</span> <span>Acoustic Lounge</span></button>
-        <button type="button" class="speakeasy-tab-btn" id="tabBtnPass" onclick="switchSpeakeasyTab('pass')"><span>🎫</span> <span>Member Card</span></button>
       </div>
 
       <div class="speakeasy-tab-pane" id="tabPaneElixir" style="display: none;">
@@ -1307,7 +1471,7 @@
           <div class="elixir-menu-header">
             <span class="elixir-menu-badge">✦ ZERO-PROOF SANCTUARY POUR BAR ✦</span>
             <h4 class="serif-brand" style="color: #FFFFFF; margin: 6px 0 4px;">Pour Yourself Something Warm</h4>
-            <p style="color: #DCE8E0; font-size: 0.86rem; margin: 0;">Pick a botanical elixir to set your mood—it stamps right onto your Clubhouse Member Card.</p>
+            <p style="color: #DCE8E0; font-size: 0.86rem; margin: 0;">Pick a botanical elixir to set your mood and reflect with tonight's prompt.</p>
           </div>
           <div class="elixir-menu-grid">
             <button type="button" class="elixir-card-btn" data-elixir="hibiscus" onclick="pourClubhouseElixir('hibiscus', this)">
@@ -1489,26 +1653,6 @@
             <div class="whisper-feedback-toast" id="whisperToast" style="display: none;">✓ Posted to the Greenroom Hearth!</div>
           </div>
           <div class="guestbook-cards-list" id="guestbookCardsList"></div>
-        </div>
-      </div>
-
-      <div class="speakeasy-tab-pane" id="tabPanePass" style="display: none;">
-        <div class="speakeasy-pass-stage">
-          <div class="pass-preview-laminate">
-            <div class="pass-inner-border">
-              <div class="pass-header-top"><h4 class="pass-main-title serif-brand">SECRET CLUBHOUSE</h4></div>
-              <div class="pass-center-emblem">
-                <div class="pass-number" id="passNumberDisplay">MEMBER NO. 0842</div>
-                <div class="pass-elixir-stamp" id="passElixirDisplay" style="margin-top: 6px; font-size: 0.72rem; color: #FCE6A2; letter-spacing: 0.06em;">☕ POUR: PICK AN ELIXIR</div>
-              </div>
-              <div class="pass-footer-date" id="passFooterDate">ADMITTED: NOVEMBER 2026 • 501(c)(3) SANCTUARY</div>
-            </div>
-          </div>
-          <div class="pass-actions-row">
-            <button type="button" class="btn btn-gold" onclick="openBackstagePassSnapshot(event)">📸 Share Pass to IG Story</button>
-            <button type="button" class="btn-outline-gold" onclick="copySpeakeasyInviteLink()"><span id="copyInviteIcon">📋</span> <span id="copyInviteText">Copy Secret Knock Link</span></button>
-          </div>
-          <div class="invite-copy-toast" id="inviteToast" style="display: none;">✓ Copied!</div>
         </div>
       </div>
     </div>
@@ -1775,7 +1919,7 @@
   <script src="js/modules/community-hub-wings.js?v=2.1"></script>
   <script src="js/modules/clubhouse-community-sync.js?v=1.0"></script>
   <script src="js/modules/telemetry-lens.js?v=1.0"></script>
-  <script src="js/modules/sanctuary-cinema.js?v=3.1"></script>
-  <script src="js/modules/echo-spark.js?v=2.1"></script>
+  <script src="js/modules/sanctuary-cinema.js?v=3.6"></script>
+  <script src="js/modules/echo-spark.js?v=3.4"></script>
 </body>
 </html>

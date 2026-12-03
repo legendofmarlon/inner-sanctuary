@@ -12,25 +12,25 @@
   "lang": "en",
   "icons": [
     {
-      "src": "emblem.png",
+      "src": "images/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "emblem.png",
+      "src": "images/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "emblem.png",
+      "src": "images/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "emblem.png",
+      "src": "images/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -60,13 +60,13 @@
   ],
   "shortcuts": [
     {
-      "name": "Spoken Word Roster",
+      "name": "Spoken Word & Jam Lounge",
       "short_name": "Open Mic",
-      "description": "Claim your slot on stage at Our Sanctuary Clubhouse",
-      "url": "./index.html#open-mic-roster",
+      "description": "Stage timer, chords & open mic experience at Community Hub",
+      "url": "./community-hub.html#stage-lounge",
       "icons": [
         {
-          "src": "emblem.png",
+          "src": "images/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -75,10 +75,10 @@
       "name": "Weave Intention Bracelet",
       "short_name": "Bracelet",
       "description": "Weave your 3-bead keepsake bracelet",
-      "url": "./index.html#digital-bracelet-creator",
+      "url": "./community-hub.html#bracelet-creator",
       "icons": [
         {
-          "src": "emblem.png",
+          "src": "images/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -87,10 +87,10 @@
       "name": "Interactive Soundscapes",
       "short_name": "Soundscapes",
       "description": "Listen to 432Hz ambient audio sanctuary",
-      "url": "./index.html#interactive-soundscapes",
+      "url": "./community-hub.html#clubhouse-map",
       "icons": [
         {
-          "src": "emblem.png",
+          "src": "images/icon-192.png",
           "sizes": "192x192"
         }
       ]
