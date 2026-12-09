@@ -56,21 +56,26 @@
 
 .circle-modal-close {
   position: absolute;
-  top: 16px;
-  right: 18px;
-  background: rgba(43, 68, 54, 0.08);
-  border: 1px solid rgba(197, 154, 63, 0.3);
-  color: var(--forest-green, #2B4436);
-  width: 34px;
-  height: 34px;
+  top: 14px;
+  right: 16px;
+  background: rgba(22, 74, 56, 0.14);
+  border: 1.5px solid rgba(197, 154, 63, 0.48);
+  color: var(--forest-green, #164A38);
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
   border-radius: 50%;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  z-index: 10;
+  z-index: 20;
 }
 
 [data-atmosphere="night"] .circle-modal-close {

@@ -322,17 +322,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=7.6">
+  <link rel="stylesheet" href="styles.css?v=8.1">
   <!-- Modular Living Architecture Stylesheets -->
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pulse-constellation.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/raffle-wheel.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/donor-spinwheel.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/community-popup.css?v=1.0">
+  <link rel="stylesheet" href="styles/modules/community-popup.css?v=1.1">
   <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5">
-  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.4">
+  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.8">
 </head>
 <body data-element="fire">
 
@@ -455,6 +455,7 @@
       </div>
 
       <ul class="home-glass-links" role="navigation" aria-label="Sanctuary Sections">
+        <li><a href="about.html">About</a></li>
         <li><a href="#method">Approach</a></li>
         <li><a href="#sanctuary-cinema-reel">Community</a></li>
         <li><a href="#open-mic">Experience</a></li>
@@ -501,6 +502,12 @@
           <button type="button" id="btnPwaMobileInstall" class="mobile-nav-pwa-btn" onclick="triggerPwaInstall(event)" style="width: 100%; text-align: left; background: rgba(197, 154, 63, 0.12); border: 1px dashed var(--sunburst-gold); border-radius: 8px; padding: 10px 14px; color: #F8D98C; font-size: 0.95rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;">
             <span>📱 Add to Home Screen</span>
           </button>
+        </li>
+        <li>
+          <a href="about.html" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+            <span class="mobile-nav-main">About Inner Sanctuary</span>
+            <span class="mobile-nav-sub">Our Story, Leadership &amp; 501(c)(3) Mission</span>
+          </a>
         </li>
         <li>
           <a href="#remember" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
@@ -581,65 +588,52 @@
   </div>
 
   <!-- ==================== HERO SECTION ==================== -->
-  <header class="hero cinema-hero-stage">
+  <header class="hero cinema-hero-stage hero-sanctuary-v2">
     <div class="container">
       
       <!-- Emblem Medallion with Celestial Ring & 3D Shimmer Aura -->
-      <div class="hero-emblem-container" id="hero-emblem-container" onclick="handleSpeakeasyKnock(event)" title="Inner Sanctuary Sacred Medallion • Tap 3 times for healing bells" style="cursor: pointer;">
+      <div class="hero-emblem-container" id="hero-emblem-container" onclick="handleSpeakeasyKnock(event)" title="Inner Sanctuary Sacred Medallion • Tap 3 times for healing bells">
         <div class="hero-emblem-halo"></div>
         <div class="hero-emblem-ring"></div>
         <div class="hero-emblem-shimmer"></div>
         <img class="hero-emblem" id="hero-emblem-img" src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Sacred Medallion Emblem" onerror="this.src='emblem.jpg'" onclick="handleSpeakeasyKnock(event)">
       </div>
 
-      <!-- Instagram Community Badge -->
-      <div style="display: flex; justify-content: center; margin-bottom: 16px;">
-        <a href="https://www.instagram.com/ourinnersanctuary/" target="_blank" rel="noopener noreferrer" class="badge-ig-sky" title="Follow @ourinnersanctuary on Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8C6212" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-          <span>Follow @ourinnersanctuary</span>
-        </a>
-      </div>
-
       <!-- Main Headline -->
       <h1 class="hero-h1">INNER SANCTUARY</h1>
-      <div class="hero-tagline-motto">WELLNESS FOUNDATION</div>
+      <div class="hero-tagline-motto">WELLNESS FOUNDATION &bull; 501(c)(3)</div>
 
       <div class="flourish-divider">✦</div>
 
       <!-- Core Unified Intro: Pause. Breathe. Remember. • Our Mission • As Within, So Without -->
-      <div id="remember" class="hero-manifesto-box" style="margin-bottom: 28px;">
+      <div id="remember" class="hero-manifesto-box hero-manifesto-v2">
         <div id="mission" style="position: relative; top: -90px; visibility: hidden;"></div>
         <div class="manifesto-lead-title">PAUSE. BREATHE. <span>REMEMBER.</span></div>
-        <h2 class="hero-inner-headline" style="font-family: var(--font-serif, 'Fraunces', serif); font-size: clamp(2rem, 3.8vw, 2.75rem); color: var(--forest-green); font-weight: 700; margin: 14px 0 6px; letter-spacing: -0.01em;">Come Home to Yourself.</h2>
-        <div class="hero-supporting-tagline" style="font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif); font-size: clamp(0.88rem, 1.4vw, 1.04rem); color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 22px;">Making Sense of the Human Experience, Together.</div>
+        <h2 class="hero-inner-headline">Come Home to Yourself.</h2>
+        <div class="hero-supporting-tagline">Making Sense of the Human Experience, Together.</div>
         
-        <div class="manifesto-body-text" style="max-width: 780px; margin: 0 auto;">
-          <p style="font-size: 1.16rem; font-weight: 600; color: var(--forest-green); line-height: 1.65; margin-bottom: 14px;">
+        <div class="manifesto-body-text hero-manifesto-copy">
+          <p class="hero-manifesto-lead-line">
             The sanctuary you are looking for begins within.
           </p>
-          <p style="font-size: 1.04rem; line-height: 1.82; color: var(--charcoal-muted); margin-bottom: 14px;">
-            Inner Sanctuary Wellness Foundation creates welcoming, substance-free community experiences that support emotional wellness, self-awareness, authentic expression, and meaningful human connection.
-          </p>
-          <p style="font-size: 1.04rem; line-height: 1.82; color: var(--charcoal-muted); margin-bottom: 18px;">
-            When we slow down, listen with compassion, and share space through creative expression and unhurried community circles, we remember who we are beneath life’s noise—and walk the journey back home together.
+          <p class="hero-manifesto-para">
+            Inner Sanctuary Wellness Foundation creates welcoming, substance-free community spaces for emotional wellness, self-awareness, and authentic creative expression. When we slow down and share unhurried circle together, we remember who we are beneath life’s noise.
           </p>
           
-          <div class="manifesto-closing" style="margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(197, 154, 63, 0.35);">
-            <div style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.15rem; color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.08em;">
-              ✦ As within, so without. ✦
-            </div>
+          <div class="manifesto-closing hero-manifesto-closing">
+            <span>✦ As within, so without. ✦</span>
           </div>
         </div>
 
         <!-- Streamlined Primary CTAs -->
-        <div class="hero-cta-group hero-mission-actions" style="margin-top: 24px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+        <div class="hero-cta-group hero-mission-actions">
           <a href="#open-mic" class="btn btn-gold hero-primary-mission-cta">🎟️ Attend a Gathering</a>
-          <button type="button" onclick="openZeffyModal(event)" class="btn btn-liquid-gold pulse-gold" style="cursor: pointer;">🌱 Donate</button>
-          <button type="button" onclick="openPauseModal(event)" class="btn btn-outline hero-glow-orb-cta" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><span class="hero-orb-dot" aria-hidden="true"></span><span>60-Sec Pause</span></button>
+          <button type="button" onclick="openPauseModal(event)" class="btn btn-outline hero-glow-orb-cta"><span class="hero-orb-dot" aria-hidden="true"></span><span>60-Sec Pause</span></button>
+          <button type="button" onclick="openZeffyModal(event)" class="btn btn-liquid-gold pulse-gold hero-seed-cta">🌱 Plant a Seed</button>
         </div>
 
         <!-- 20-Second Guided Voice Grounding Bar -->
-        <div id="heroVoiceGroundingBar" class="hero-voice-grounding-bar" role="region" aria-label="Guided Voice Grounding Clip">
+        <div id="heroVoiceGroundingBar" class="hero-voice-grounding-bar hero-voice-v2" role="region" aria-label="Guided Voice Grounding Clip">
           <button type="button" id="voiceGroundingToggleBtn" class="voice-grounding-btn" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleVoiceGrounding()">
             <span>🎙️</span><span>20s Voice Grounding</span>
           </button>
@@ -650,6 +644,14 @@
             <span class="voice-phase-dot">Exhale</span>
             <span class="voice-phase-dot">Remember</span>
           </div>
+        </div>
+
+        <!-- Subtle Community Social Link -->
+        <div class="hero-social-footnote">
+          <a href="https://www.instagram.com/ourinnersanctuary/" target="_blank" rel="noopener noreferrer" class="badge-ig-sky hero-ig-subtle" title="Follow @ourinnersanctuary on Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            <span>@ourinnersanctuary</span>
+          </a>
         </div>
       </div>
 
@@ -1020,7 +1022,7 @@
         </div>
         <div class="impact-story-grid">
           <article class="impact-story-card">
-            <div class="impact-story-meta">🍂 Nov 22 • Friendsgiving Gathering • 📸 Photos Coming</div>
+            <div class="impact-story-meta">🍂 Nov 22 • Friendsgiving Gathering • Santa Ana</div>
             <p style="font-size: 0.9rem; color: #DCEEE2; line-height: 1.6; margin: 0 0 10px;">
               Co-hosted with RECONNECT &amp; Inner Sanctuary — shared table nourishment, unhurried conversation, and alcohol-free neighborhood fellowship.
             </p>
@@ -1434,10 +1436,10 @@
               </h4>
               <div class="openmic-slot-availability-pill" id="dec10SlotCounter" title="Reserve your spot before the room reaches capacity">
                 <span class="slot-live-dot"></span>
-                <span>🎶 4 of 12 Acoustic &amp; Spoken-Word Slots Open • Free Entry</span>
+                <span>🎶 Live Spots &amp; RSVP on Meetup • Free Entry</span>
               </div>
               <p style="color: #CBD7D0; font-size: 0.88rem; line-height: 1.6; margin-bottom: 18px; flex-grow: 1;">
-                10 Humans. A Few Instruments. Endless Possibilities. An intimate unplugged circle co-hosted with SoCal Creatives Collective. Bring an acoustic instrument or simply come pause and listen.
+                An intimate unplugged circle co-hosted with SoCal Creatives Collective. Bring an acoustic instrument or simply come pause and listen. Check live spots and RSVP on Meetup.
               </p>
               <div class="calendar-card-actions-wrap" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto;">
                 <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="flex: 1; text-align: center; font-size: 0.82rem; padding: 10px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
@@ -1475,7 +1477,7 @@
               </h4>
               <div class="openmic-slot-availability-pill" id="winterOpenMicSlotCounter" title="Next Clubhouse Open Mic Performer Slots">
                 <span class="slot-live-dot"></span>
-                <span>🎙️ 5 of 12 Performer Slots Open • Next Clubhouse Cycle</span>
+                <span>🎙️ Winter Dates Coming Soon • Performer &amp; Host Waitlist</span>
               </div>
               <p style="color: #CBD7D0; font-size: 0.88rem; line-height: 1.6; margin-bottom: 18px; flex-grow: 1;">
                 Reserve a spoken-word/acoustic slot for our next Clubhouse Open Mic or invite a Permission to Pause mobile booth to your campus, workplace, or neighborhood space.
@@ -1495,7 +1497,7 @@
             <button type="button" id="openmicRosterToggleBtn" class="openmic-roster-toggle-btn" aria-expanded="false" aria-controls="openmic-roster-stage" onclick="toggleOpenMicRoster()">
               <span>🎤 View &amp; Claim Dec 10 Stage Spots</span>
               <span class="openmic-roster-toggle-meta">
-                <span class="openmic-roster-spots-pill">2 Open</span>
+                <span class="openmic-roster-spots-pill">RSVP on Meetup</span>
                 <span class="openmic-roster-chevron" aria-hidden="true">▾</span>
               </span>
             </button>
@@ -1509,7 +1511,7 @@
             </div>
             <div class="roster-status-indicator">
               <span class="roster-dot-live"></span>
-              <span><strong>2</strong> Open Spots Available</span>
+              <span>Live RSVP via <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" style="color: #F5D77F; text-decoration: underline;">Meetup ↗</a></span>
             </div>
           </div>
 
@@ -1741,7 +1743,7 @@
               <div class="horizon-concept-caption">🎨 Conceptual rendering • Anticipated January 2027</div>
             </div>
             <div style="margin-top: 22px;">
-              <a href="#connect" class="btn btn-gold" style="width: 100%; font-size: 0.84rem; padding: 11px 16px; text-decoration: none; text-align: center;">Support Innertunement Studio →</a>
+              <a href="#connect" onclick="var s=document.getElementById('role-select'); if(s){s.value='Innertunement Studio Partnership';}" class="btn btn-gold" style="width: 100%; font-size: 0.84rem; padding: 11px 16px; text-decoration: none; text-align: center;">Support Innertunement Studio →</a>
             </div>
           </div>
         </div>
@@ -1977,7 +1979,7 @@
               <span>→</span>
             </button>
             <a href="reports/receipts/2026-11-15-sanctuary-clubhouse-openmic-impact-receipt.html" target="_blank" class="btn btn-outline" style="font-size: 0.80rem; padding: 8px 16px; border-radius: 999px; border-color: rgba(245, 215, 127, 0.6); color: #F5D77F; display: inline-flex; align-items: center; gap: 6px;">
-              <span>📄 View Verified Open Ledger Receipt</span>
+              <span>📄 View Nov 15 Gathering Impact Receipt</span>
               <span>↗</span>
             </a>
           </div>
@@ -2206,6 +2208,13 @@
   <!-- ==================== GET INVOLVED: COMMUNITY CONNECTION & INTAKE ==================== -->
   <section id="connect" class="section-padding contact-section" style="background: rgba(239, 236, 227, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid rgba(197, 154, 63, 0.2);">
     <div class="container">
+      <div style="max-width: 900px; margin: 0 auto 32px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(197, 154, 63, 0.34); box-shadow: 0 16px 42px rgba(11, 51, 37, 0.12); background: #0B3325;">
+        <img src="images/founders-teshia-marlon.jpg" alt="Founders Teshia Campbell and Marlon Smith at Inner Sanctuary" style="width: 100%; height: auto; display: block;" width="1024" height="576" loading="lazy">
+        <div style="padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: #F5F2EA;">
+          <span style="font-size: 0.9rem;"><strong>Teshia Campbell &amp; Marlon Smith</strong> • Founders of Inner Sanctuary Wellness Foundation</span>
+          <a href="about.html" style="color: #FAD277; font-size: 0.84rem; font-weight: 700; text-decoration: none;">Read Our Story →</a>
+        </div>
+      </div>
       
       <div class="section-header" style="max-width: 860px; margin: 0 auto 36px; text-align: center;">
         <div class="section-subtitle" style="color: var(--sunburst-gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">Partnership &amp; Collaborative Opportunities</div>
@@ -2422,6 +2431,7 @@
         <div class="footer-col">
           <h5>Quick Navigation</h5>
           <ul class="footer-links">
+            <li><a href="about.html">About Inner Sanctuary</a></li>
             <li><a href="#remember">Pause. Breathe. Remember.</a></li>
             <li><a href="community-hub.html">✨ Interactive Community Hub ↗</a></li>
             <li><a href="community-hub.html#breath">Breath Orb &amp; Labyrinth ↗</a></li>
@@ -2434,7 +2444,6 @@
             <li><button type="button" onclick="openFunderModal(event)" style="background:none;border:none;padding:0;font:inherit;color:#F8D98C;font-weight:600;cursor:pointer;text-align:left;">🏛️ Institutional Grants &amp; Funder Hub</button></li>
             <li><a href="#stay-in-loop">Stay in the Loop</a></li>
             <li><a href="#connect">Get Involved With Us</a></li>
-            <li><a href="admin.html" style="color: var(--sunburst-gold); font-weight: 600;">🔒 Leadership Studio</a></li>
             <li><button type="button" id="btnPwaFooterInstall" onclick="triggerPwaInstall(event)" style="background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;">📱 Add Sanctuary to Home Screen</button></li>
           </ul>
         </div>
@@ -2480,7 +2489,7 @@
   <script src="js/modules/donor-spinwheel.js?v=1.0"></script>
   <script src="js/modules/community-popup.js?v=1.0"></script>
   <script src="js/modules/sanctuary-cinema.js?v=3.6"></script>
-  <script src="js/modules/echo-spark.js?v=3.4"></script>
+  <script src="js/modules/echo-spark.js?v=3.8"></script>
 
   <!-- Hidden Netlify Form Definition for Community Circle Newsletter Alerts -->
   <form name="sanctuary-newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>

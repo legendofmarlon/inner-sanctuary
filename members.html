@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7.6" />
-  <link rel="stylesheet" href="styles/modules/members-portal.css?v=2.0" />
-  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.4" />
+  <link rel="stylesheet" href="styles.css?v=8.1" />
+  <link rel="stylesheet" href="styles/modules/members-portal.css?v=2.3" />
+  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.8" />
 </head>
 <body class="members-galaxy-page" data-element="fire">
   <canvas id="membersGalaxyCanvas" class="members-galaxy-canvas" aria-hidden="true"></canvas>
@@ -33,6 +33,10 @@
         <a href="index.html" class="primary-tab-pill">
           <span>🏛️</span>
           <span>Home</span>
+        </a>
+        <a href="about.html" class="primary-tab-pill">
+          <span>🌿</span>
+          <span>About</span>
         </a>
         <a href="community-hub.html" class="primary-tab-pill">
           <span>✨</span>
@@ -98,10 +102,17 @@
         <div id="galaxyComposerGuest" class="galaxy-composer-guest">
           <div class="galaxy-composer-guest-copy">
             <strong>Pull up to the Circle Feed</strong>
-            <span>Browse photos and send warmth freely as a guest, or sign in to post photos, reply in comments, save bookmarks, and customize your constellation card.</span>
+            <span>Post right away as a guest, or continue with Google, Facebook, or email to save moments, reply in comments, and customize your Sanctuary card.</span>
           </div>
           <div class="galaxy-composer-guest-actions">
-            <button type="button" id="btnComposerGoJoin" class="btn btn-gold" style="border-radius: 999px; padding: 9px 18px;">✨ Join Free</button>
+            <button type="button" id="btnComposerGuestPost" class="btn btn-gold" style="border-radius: 999px; padding: 9px 18px;">✍️ Post as Guest</button>
+            <button type="button" class="members-oauth-btn members-oauth-google" data-oauth-provider="google">
+              <span>G</span><span>Google</span>
+            </button>
+            <button type="button" class="members-oauth-btn members-oauth-facebook" data-oauth-provider="facebook">
+              <span>f</span><span>Facebook</span>
+            </button>
+            <button type="button" id="btnComposerGoJoin" class="members-pill-btn" style="padding: 9px 16px;">✨ Join</button>
             <button type="button" id="btnComposerGoSignIn" class="members-pill-btn" style="padding: 9px 16px;">🔑 Sign In</button>
           </div>
         </div>
@@ -114,6 +125,11 @@
               <span id="composerAnchorBadge" class="galaxy-anchor-tag">ANCHOR: PRESENCE</span>
             </div>
             <span class="galaxy-char-counter" id="composerCharCount">0 / 320</span>
+          </div>
+
+          <div id="composerGuestNameWrap" class="galaxy-guest-name-wrap" hidden>
+            <input id="composerGuestName" type="text" maxlength="50" placeholder="Your name (or leave blank for Sanctuary Neighbor)" aria-label="Guest display name" class="galaxy-compact-input" />
+            <button type="button" id="btnCloseGuestComposer" class="members-mini-btn">✕ Cancel</button>
           </div>
 
           <div class="members-field" style="margin-bottom: 10px;">
@@ -181,7 +197,7 @@
           </p>
         </div>
         <div class="galaxy-circle-controls">
-          <input id="circleSearchInput" type="search" maxlength="60" placeholder="Search name, city, instrument, anchor..." aria-label="Search Circle Members" class="galaxy-compact-input" />
+          <input id="circleSearchInput" type="search" maxlength="60" placeholder="Search name, city, instrument..." aria-label="Search Circle Members" class="galaxy-compact-input" />
         </div>
       </div>
 
@@ -210,6 +226,16 @@
         </div>
 
         <div id="memberAuthNotice" class="members-notice" role="status" aria-live="polite" hidden></div>
+
+        <div class="members-oauth-group" aria-label="Quick Social Sign In">
+          <button type="button" class="members-oauth-btn members-oauth-google" data-oauth-provider="google">
+            <span>G</span><span>Continue with Google / Gmail</span>
+          </button>
+          <button type="button" class="members-oauth-btn members-oauth-facebook" data-oauth-provider="facebook">
+            <span>f</span><span>Continue with Facebook</span>
+          </button>
+        </div>
+        <div class="members-oauth-divider"><span>or use email</span></div>
 
         <!-- Join Tab -->
         <form id="memberJoinForm">
@@ -422,7 +448,7 @@
     </div>
   </div>
 
-  <script src="js/modules/members-portal.js?v=2.0"></script>
-  <script src="js/modules/echo-spark.js?v=3.4"></script>
+  <script src="js/modules/members-portal.js?v=2.1"></script>
+  <script src="js/modules/echo-spark.js?v=3.8"></script>
 </body>
 </html>

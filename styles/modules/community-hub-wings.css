@@ -1935,7 +1935,7 @@ body.community-hub-page #sanctuary-nav .nav-title {
 .hub-top-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1945,14 +1945,24 @@ body.community-hub-page #sanctuary-nav .nav-title {
   color: rgba(255, 253, 247, 0.86);
   text-decoration: none;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.69rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 6px 2px;
   border-bottom: 1.5px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
+}
+
+@media (max-width: 1460px) {
+  body.community-hub-page #sanctuary-nav .hub-pill-label {
+    display: none;
+  }
+  body.community-hub-page #sanctuary-nav #spotify-toggle-btn,
+  body.community-hub-page #sanctuary-nav .cinema-theater-toggle-btn {
+    padding: 6px 9px !important;
+  }
 }
 
 .hub-top-links a:hover,
@@ -1975,6 +1985,12 @@ body.community-hub-page #sanctuary-nav #spotify-toggle-btn {
   padding: 6px 10px !important;
   font-size: 0.72rem !important;
   white-space: nowrap;
+}
+
+body.community-hub-page #sanctuary-nav .cinema-theater-toggle-btn {
+  color: #FAD277 !important;
+  background: rgba(10, 25, 18, 0.78) !important;
+  border: 1px solid rgba(250, 210, 119, 0.45) !important;
 }
 
 body.community-hub-page .atmosphere-switcher-btn {
@@ -2681,14 +2697,7 @@ body.community-hub-page footer {
     row-gap: 8px;
   }
   .hub-top-links {
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
-    gap: 14px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 4px 2px 2px;
-    border-top: 1px solid rgba(250, 210, 119, 0.22);
+    display: none !important;
   }
   .hub-top-links::-webkit-scrollbar {
     display: none;
@@ -2701,16 +2710,27 @@ body.community-hub-page footer {
 @media (max-width: 768px) {
   body.community-hub-page #sanctuary-nav .nav-inner {
     height: auto;
-    min-height: 64px;
-    padding: 8px 14px;
+    min-height: 62px;
+    padding: 8px 12px;
+    flex-wrap: nowrap;
+  }
+  body.community-hub-page #sanctuary-nav #atmosphereSwitcherMount,
+  body.community-hub-page #sanctuary-nav #btnSpeakeasyNav,
+  body.community-hub-page #sanctuary-nav #spotify-toggle-btn {
+    display: none !important;
+  }
+  body.community-hub-page #sanctuary-nav .cinema-theater-toggle-btn {
+    color: #FAD277 !important;
+    background: rgba(10, 25, 18, 0.72) !important;
+    border: 1px solid rgba(250, 210, 119, 0.5) !important;
   }
   .hub-nav-join-btn {
-    padding: 6px 12px;
+    padding: 6px 10px;
     font-size: 0.68rem;
   }
   .hub-lodge-hero {
-    min-height: 700px;
-    padding: 192px 16px 34px;
+    min-height: 680px;
+    padding: 168px 16px 34px;
     justify-content: flex-end;
   }
   .hub-lodge-hero-scrim {
@@ -2724,14 +2744,14 @@ body.community-hub-page footer {
   .hub-breath-pod--left {
     width: 56px;
     height: 56px;
-    top: 118px;
-    left: 16px;
+    top: 86px;
+    left: 14px;
   }
   .hub-breath-pod--right {
     width: 54px;
     height: 54px;
-    top: 118px;
-    right: 16px;
+    top: 86px;
+    right: 14px;
   }
   .hub-breath-pod-icon {
     font-size: 1.05rem;

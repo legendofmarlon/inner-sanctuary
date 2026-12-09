@@ -158,7 +158,7 @@
     'community-hub': [
       {
         selector: '#clubhouse-map',
-        perchSelector: '#clubhouse-blueprint-card, #clubhouse-map',
+        perchSelector: '.hub-hero-search-wrap, #clubhouse-blueprint-card, #clubhouse-map',
         id: 'hub_map',
         topic: 'CLUBHOUSE DOCK',
         text: "Welcome to the Clubhouse! Tap hotspots on the map or flip between Chill & Release Wing and the Vibe & Stage Room. Keep an eye out for hidden treats too 👀",
@@ -492,8 +492,25 @@
       if (actor) actor.classList.add('is-perched');
     }
 
+    function isMobileViewport() {
+      return window.innerWidth <= 768;
+    }
+
     function positionWhisperBubble() {
       if (!whisperBubble) return;
+      if (isMobileViewport()) {
+        const bubbleW = Math.min(400, window.innerWidth - 24);
+        const centeredLeft = Math.round((window.innerWidth - bubbleW) * 0.5 - posX);
+        whisperBubble.classList.remove('is-left-side');
+        whisperBubble.classList.toggle('is-below', posY < 260);
+        whisperBubble.style.width = `${bubbleW}px`;
+        whisperBubble.style.left = `${centeredLeft}px`;
+        whisperBubble.style.right = 'auto';
+        return;
+      }
+      whisperBubble.style.width = '';
+      whisperBubble.style.left = '';
+      whisperBubble.style.right = '';
       whisperBubble.classList.toggle('is-left-side', posX < window.innerWidth * 0.48);
       whisperBubble.classList.toggle('is-below', posY < 260);
     }
@@ -701,46 +718,50 @@
       includeDrawSpark = true,
       showNext = true,
       isSpark = false,
+      compact = false,
       durationMs = 11500
     } = {}) {
       if (!whisperBubble || !whisperTextEl) return;
       if (isBreathing) stopBreathPacer(false);
 
       whisperBubble.classList.toggle('is-spark-card', Boolean(isSpark));
+      whisperBubble.classList.toggle('is-compact-whisper', Boolean(compact));
       if (whisperKicker) whisperKicker.textContent = kicker.replace(/^✦\s*/, '');
       whisperTextEl.textContent = String(text || '').trim();
       if (guideNextBtn) {
-        guideNextBtn.hidden = !showNext || pageChapters.length <= 1;
+        guideNextBtn.hidden = Boolean(compact) || !showNext || pageChapters.length <= 1;
       }
 
       if (whisperActionsEl) {
         whisperActionsEl.innerHTML = '';
 
-        if (includeDrawSpark) {
-          const sparkBtn = document.createElement('button');
-          sparkBtn.type = 'button';
-          sparkBtn.className = 'echo-whisper-pill echo-whisper-pill--primary';
-          sparkBtn.textContent = '✨ Draw a Spark';
-          sparkBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            guideMuted = false;
-            dealSpark();
-          });
-          whisperActionsEl.appendChild(sparkBtn);
-        }
+        if (!compact) {
+          if (includeDrawSpark) {
+            const sparkBtn = document.createElement('button');
+            sparkBtn.type = 'button';
+            sparkBtn.className = 'echo-whisper-pill echo-whisper-pill--primary';
+            sparkBtn.textContent = '✨ Draw a Spark';
+            sparkBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              guideMuted = false;
+              dealSpark();
+            });
+            whisperActionsEl.appendChild(sparkBtn);
+          }
 
-        if (actionType && actionLabel) {
-          const primaryPill = document.createElement('button');
-          primaryPill.type = 'button';
-          primaryPill.className = includeDrawSpark
-            ? 'echo-whisper-pill'
-            : 'echo-whisper-pill echo-whisper-pill--primary';
-          primaryPill.textContent = actionLabel;
-          primaryPill.addEventListener('click', (e) => {
-            e.stopPropagation();
-            runCardAction(actionType);
-          });
-          whisperActionsEl.appendChild(primaryPill);
+          if (actionType && actionLabel) {
+            const primaryPill = document.createElement('button');
+            primaryPill.type = 'button';
+            primaryPill.className = includeDrawSpark
+              ? 'echo-whisper-pill'
+              : 'echo-whisper-pill echo-whisper-pill--primary';
+            primaryPill.textContent = actionLabel;
+            primaryPill.addEventListener('click', (e) => {
+              e.stopPropagation();
+              runCardAction(actionType);
+            });
+            whisperActionsEl.appendChild(primaryPill);
+          }
         }
       }
 
@@ -755,6 +776,7 @@
       lastShownChapterId = chapter.id;
       landNearHelpfulTarget(chapter);
       const stepTag = pageChapters.length > 1 ? ` (${idx + 1}/${pageChapters.length})` : '';
+      const useCompact = !manual;
       showCard({
         kicker: `✦ ECHO • ${chapter.topic}${stepTag}`,
         text: chapter.text,
@@ -762,7 +784,8 @@
         actionLabel: chapter.actionLabel,
         includeDrawSpark: true,
         showNext: pageChapters.length > 1,
-        durationMs: manual ? 14000 : 11500
+        compact: useCompact,
+        durationMs: manual ? 14000 : 8000
       });
     }
 
@@ -808,14 +831,21 @@
 
     function setupScrollGuide() {
       const evaluateScrollChapter = () => {
-        if (guideMuted || isBreathing || isDraggingSprite || isBubbleHovered) return;
+        if (isBreathing || isDraggingSprite || isBubbleHovered) return;
         const idx = detectVisibleChapterIndex();
         const chapter = pageChapters[idx];
         if (!chapter || chapter.id === lastShownChapterId) return;
         const now = Date.now();
-        if (now - lastAutoGuideAt < 2400) return;
+        if (now - lastAutoGuideAt < 1800) return;
 
         lastAutoGuideAt = now;
+        // Always glide & perch on the active section's key landmark as you scroll
+        if (guideMuted) {
+          activeChapterIndex = idx;
+          lastShownChapterId = chapter.id;
+          landNearHelpfulTarget(chapter);
+          return;
+        }
         spawnStardustBurst(4);
         showGuideChapter(chapter, idx, false);
       };
@@ -823,9 +853,9 @@
       window.addEventListener(
         'scroll',
         () => {
-          if (guideMuted || isBreathing) return;
+          if (isBreathing) return;
           clearTimeout(scrollSettleTimer);
-          scrollSettleTimer = setTimeout(evaluateScrollChapter, 420);
+          scrollSettleTimer = setTimeout(evaluateScrollChapter, 320);
         },
         { passive: true }
       );
@@ -962,6 +992,12 @@
       whisperBubble.addEventListener('mouseleave', () => {
         isBubbleHovered = false;
         if (whisperBubble.classList.contains('is-visible')) resetWhisperAutoClose(6500);
+      });
+      whisperBubble.addEventListener('click', (e) => {
+        if (!whisperBubble.classList.contains('is-compact-whisper')) return;
+        if (e.target.closest('button')) return;
+        const chapter = pageChapters[activeChapterIndex];
+        if (chapter) showGuideChapter(chapter, activeChapterIndex, true);
       });
     }
 

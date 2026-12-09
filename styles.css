@@ -14954,16 +14954,16 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
   height: 74px;
   max-width: 1380px;
   width: 100%;
-  padding-left: 18px;
-  padding-right: 18px;
+  padding-left: 16px;
+  padding-right: 16px;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .home-glass-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -15196,10 +15196,11 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 .floating-seed-pill {
   right: auto;
   left: 24px;
+  bottom: 20px !important;
 }
 
 .floating-pause-booth-pill {
-  bottom: 78px;
+  bottom: 78px !important;
   left: 24px;
 }
 
@@ -15563,5 +15564,230 @@ body.cinema-theater-mode .atmosphere-dock {
   .back-to-top-btn {
     bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     right: 12px;
+  }
+}
+
+/* ============================================================
+   PHASE 1 GLOW-UP: SPACIOUS STILLNESS HERO & CALM MOBILE NAV
+   ============================================================ */
+.hero.cinema-hero-stage.hero-sanctuary-v2 {
+  padding: clamp(12px, 1.8vw, 20px) 0 clamp(32px, 4vw, 48px) !important;
+}
+
+.hero-sanctuary-v2 .hero-emblem-container {
+  cursor: pointer;
+  width: 146px;
+  height: 146px;
+  margin-bottom: 8px;
+}
+
+.hero-sanctuary-v2 .flourish-divider {
+  margin: 8px auto;
+}
+
+.hero-sanctuary-v2 .hero-h1 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+.hero-sanctuary-v2 .hero-tagline-motto {
+  font-family: var(--font-sans);
+  letter-spacing: 0.22em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.hero-manifesto-box.hero-manifesto-v2 {
+  max-width: 820px;
+  margin: 8px auto 0;
+  padding: clamp(18px, 2.2vw, 26px) clamp(20px, 3.8vw, 42px);
+  border-radius: 26px;
+  background: rgba(252, 250, 245, 0.95);
+  border: 1px solid rgba(197, 154, 63, 0.34);
+  box-shadow: 0 24px 60px rgba(8, 24, 18, 0.16), 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.hero-manifesto-v2 .manifesto-lead-title {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  color: var(--forest-light);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.hero-manifesto-v2 .manifesto-lead-title span {
+  color: var(--gold-text);
+}
+
+.hero-manifesto-v2 .hero-inner-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+  color: var(--forest-green);
+  font-weight: 700;
+  line-height: 1.14;
+  margin: 0 0 6px;
+  letter-spacing: -0.015em;
+}
+
+.hero-manifesto-v2 .hero-supporting-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(0.76rem, 1.25vw, 0.9rem);
+  color: var(--gold-text);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero-manifesto-copy {
+  max-width: 660px;
+  margin: 0 auto 20px;
+}
+
+.hero-manifesto-lead-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 1.7vw, 1.28rem);
+  font-weight: 600;
+  color: var(--forest-green);
+  line-height: 1.48;
+  margin-bottom: 10px;
+}
+
+.hero-manifesto-para {
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--charcoal-muted);
+  margin-bottom: 0;
+}
+
+.hero-manifesto-closing {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(197, 154, 63, 0.28);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--gold-text);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hero-manifesto-v2 .hero-cta-group.hero-mission-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* High-specificity override so sanctuary-cinema.css never washes out 60-Sec Pause text */
+.hero.cinema-hero-stage.hero-sanctuary-v2 #remember .hero-glow-orb-cta {
+  color: #164A38 !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(22, 74, 56, 0.36) !important;
+  box-shadow: 0 4px 14px rgba(11, 51, 37, 0.08) !important;
+  text-shadow: none !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero.cinema-hero-stage.hero-sanctuary-v2 #remember .hero-glow-orb-cta:hover {
+  background: #FAF6EC !important;
+  border-color: var(--sunburst-gold) !important;
+  color: #0B3325 !important;
+}
+
+.hero-manifesto-v2 .hero-seed-cta {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Prevent global min-height button rules from stretching circular close buttons */
+.weekly-banner-dismiss,
+.echo-whisper-close {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  border-radius: 50% !important;
+}
+
+.hero-voice-grounding-bar.hero-voice-v2 {
+  margin-top: 24px;
+  background: rgba(22, 74, 56, 0.05);
+  border: 1px solid rgba(197, 154, 63, 0.28);
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+
+.hero-social-footnote {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.badge-ig-sky.hero-ig-subtle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--forest-green);
+  background: rgba(22, 74, 56, 0.05);
+  border: 1px solid rgba(197, 154, 63, 0.3);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.badge-ig-sky.hero-ig-subtle:hover {
+  background: rgba(197, 154, 63, 0.14);
+  border-color: var(--sunburst-gold);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1120px) {
+  #sanctuary-nav.sanctuary-emerald-nav .home-glass-links {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero.cinema-hero-stage.hero-sanctuary-v2 {
+    padding: 24px 0 88px !important;
+  }
+  .hero-sanctuary-v2 .hero-emblem-container {
+    width: 156px;
+    height: 156px;
+  }
+  .hero-manifesto-box.hero-manifesto-v2 {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+  .hero-manifesto-v2 .hero-cta-group.hero-mission-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-manifesto-v2 .hero-cta-group.hero-mission-actions .btn {
+    justify-content: center;
+    width: 100%;
+  }
+  .echo-whisper-bubble {
+    border-radius: 18px !important;
+  }
+  .echo-whisper-text {
+    color: #1D2220 !important;
+    opacity: 1 !important;
   }
 }

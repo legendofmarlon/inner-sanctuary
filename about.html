@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Inner Sanctuary Wellness Foundation (501(c)(3))</title>
+  <meta name="description" content="Learn about Inner Sanctuary Wellness Foundation — a Black-founded and Black-led California 501(c)(3) public charity (EIN: 39-3757168) creating substance-free somatic wellness, creative healing circles, and unhurried community spaces in Orange County." />
+  <link rel="canonical" href="https://innersanctuarywellnessfoundation.org/about" />
+  <link rel="icon" type="image/png" href="emblem.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8.1">
+
+  <style>
+    .about-page-main {
+      padding-top: 96px;
+      padding-bottom: 64px;
+      background: linear-gradient(180deg, #F6F4EC 0%, #FAF9F4 55%, #EAEFE8 100%);
+      min-height: 100vh;
+    }
+    .about-hero-card {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      padding: clamp(28px, 4.5vw, 52px) clamp(22px, 4vw, 48px);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(197, 154, 63, 0.34);
+      border-radius: 26px;
+      box-shadow: 0 22px 54px rgba(11, 51, 37, 0.1);
+      text-align: center;
+    }
+    .about-kicker {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      background: rgba(197, 154, 63, 0.12);
+      border: 1px solid rgba(197, 154, 63, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .about-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      color: var(--forest-green);
+      line-height: 1.12;
+      margin: 0 0 14px;
+    }
+    .about-lead {
+      font-size: clamp(1.04rem, 1.5vw, 1.18rem);
+      line-height: 1.75;
+      color: var(--charcoal-muted);
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+    .about-grid {
+      max-width: 960px;
+      margin: 0 auto 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .about-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(197, 154, 63, 0.28);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 32px rgba(11, 51, 37, 0.06);
+    }
+    .about-card h2,
+    .about-card h3 {
+      font-family: var(--font-serif);
+      color: var(--forest-green);
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+    }
+    .about-card p {
+      color: var(--charcoal-muted);
+      line-height: 1.72;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+    .about-leadership-section {
+      max-width: 960px;
+      margin: 0 auto 36px;
+      padding: clamp(24px, 4vw, 40px);
+      background: #0B3325;
+      color: #F5F2EA;
+      border-radius: 24px;
+      border: 1px solid rgba(245, 215, 127, 0.35);
+      box-shadow: 0 20px 50px rgba(8, 24, 18, 0.22);
+    }
+    .about-leadership-section h2 {
+      font-family: var(--font-serif);
+      color: #FCE6A2;
+      font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+      margin: 0 0 8px;
+    }
+    .about-leaders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .about-leader-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 215, 127, 0.28);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .about-leader-role {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F5D77F;
+      margin-bottom: 6px;
+    }
+    .about-leader-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: #FFFFFF;
+      margin: 0 0 8px;
+    }
+    .about-leader-bio {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #D3DFD8;
+      margin: 0;
+    }
+    .about-facts-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(197, 154, 63, 0.32);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .about-fact-meta {
+      font-size: 0.9rem;
+      color: var(--charcoal-muted);
+      line-height: 1.6;
+    }
+    .about-fact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 768px) {
+      .about-page-main {
+        padding-top: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav id="sanctuary-nav" class="sanctuary-emerald-nav">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-group" style="text-decoration: none;">
+          <img class="nav-emblem" src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Emblem Logo" onerror="this.src='emblem.jpg'">
+          <div class="brand-text-block">
+            <span class="nav-title serif-brand">INNER SANCTUARY</span>
+            <span class="nav-subtitle">WELLNESS FOUNDATION</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="primary-hub-tabs" role="navigation" aria-label="Main Sanctuary Tabs">
+        <a href="index.html" class="primary-tab-pill">
+          <span>🏛️</span>
+          <span>Home</span>
+        </a>
+        <a href="about.html" class="primary-tab-pill active" aria-current="page">
+          <span>🌿</span>
+          <span>About</span>
+        </a>
+        <a href="community-hub.html" class="primary-tab-pill">
+          <span>✨</span>
+          <span>Community Hub</span>
+        </a>
+      </div>
+
+      <div class="nav-actions-group">
+        <a href="index.html#open-mic" class="btn nav-donate-cta" style="padding: 7px 16px; font-size: 0.74rem; font-weight: 700; border-radius: 999px; text-decoration: none;">
+          <span>🎟️ Gatherings</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="about-page-main">
+    <div class="container">
+      <section class="about-hero-card">
+        <img src="images/sanctuary-rest-is-revolutionary-banner.jpg" alt="Inner Sanctuary Wellness Foundation — Rest is Revolutionary, Santa Ana, CA" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 18px; margin-bottom: 24px; border: 1px solid rgba(197, 154, 63, 0.35); box-shadow: 0 12px 30px rgba(11, 51, 37, 0.14);" width="1024" height="398">
+        <span class="about-kicker">✦ Black-Founded &amp; Black-Led 501(c)(3) Public Charity</span>
+        <h1 class="about-title">Making Sense of the Human Experience, Together.</h1>
+        <p class="about-lead">
+          Inner Sanctuary Wellness Foundation was born in Orange County, California out of a simple truth: people don’t just need another productivity app or a loud bar—they need a warm, substance-free room where it is safe to slow down, breathe, and be fully human.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <a href="index.html#open-mic" class="btn btn-gold" style="text-decoration: none;">🎟️ Attend a Gathering</a>
+          <a href="community-hub.html" class="btn btn-outline" style="text-decoration: none;">✨ Explore Community Hub</a>
+        </div>
+      </section>
+
+      <section class="about-grid" aria-label="Who We Are and What We Do">
+        <article class="about-card">
+          <h2>Why We Started</h2>
+          <p>
+            Too many creative and community spaces revolve around alcohol, competition, or hustle. Founded in August 2025, Inner Sanctuary builds accessible, trauma-informed spaces across Santa Ana, Orange County, and the Inland Empire where neighbors can rest without pressure or price tags.
+          </p>
+        </article>
+        <article class="about-card">
+          <h2>How We Practice</h2>
+          <p>
+            Every gathering follows our Threefold Method: <strong>Tune In</strong> through somatic breathwork and our 60-second Pause Booth, <strong>Express</strong> through unhurried acoustic &amp; spoken-word open mics, and <strong>Connect</strong> through intergenerational neighborhood circles.
+          </p>
+        </article>
+        <article class="about-card">
+          <h2>Who Is Welcome</h2>
+          <p>
+            First-time poets, seasoned musicians, elders, youth, and neighbors who simply want to sit quietly and listen. Every in-person gathering is 100% free, alcohol-free, and built on shared dignity.
+          </p>
+        </article>
+      </section>
+
+      <section class="about-leadership-section" aria-label="Foundation Leadership">
+        <h2>Leadership &amp; Stewardship</h2>
+        <p style="color: #CBD7D0; max-width: 680px; line-height: 1.7; margin: 0;">
+          Guided by grounded community leadership and transparent 501(c)(3) stewardship (Federal EIN: <strong>39-3757168</strong>).
+        </p>
+        <div style="margin-top: 20px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(245, 215, 127, 0.35); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);">
+          <img src="images/founders-teshia-marlon.jpg" alt="Founders Teshia Campbell and Marlon Smith reading and creating together at Inner Sanctuary" style="width: 100%; height: auto; display: block;" width="1024" height="576">
+        </div>
+        <div class="about-leaders-grid">
+          <div class="about-leader-card">
+            <div class="about-leader-role">Founder &amp; Executive Director</div>
+            <h3 class="about-leader-name">Teshia Campbell</h3>
+            <p class="about-leader-bio">
+              Holistic health advocate and community builder leading Inner Sanctuary’s somatic wellness vision, trauma-informed programming, and neighborhood partnerships.
+            </p>
+          </div>
+          <div class="about-leader-card">
+            <div class="about-leader-role">President &amp; Primary MC</div>
+            <h3 class="about-leader-name">Marlon Smith</h3>
+            <p class="about-leader-bio">
+              Spoken-word artist and community leader hosting the Unplugged Playground &amp; Sanctuary Clubhouse circles—holding space where raw voices feel at home.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-facts-bar" aria-label="Organization Verification & Contact">
+        <div class="about-fact-meta">
+          <strong>Inner Sanctuary Wellness Foundation</strong> &bull; IRS 501(c)(3) Public Charity &bull; EIN: <strong>39-3757168</strong><br>
+          1601 W MacArthur Blvd Apt 4J, Santa Ana, CA 92704 &bull; <a href="mailto:hello@innersanctuarywellnessfoundation.org" style="color: var(--forest-green); font-weight: 600;">hello@innersanctuarywellnessfoundation.org</a>
+        </div>
+        <div class="about-fact-actions">
+          <a href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="text-decoration: none; padding: 9px 18px; font-size: 0.82rem;">🌱 Donate (0% Fees)</a>
+          <a href="index.html#connect" class="btn btn-outline" style="text-decoration: none; padding: 9px 18px; font-size: 0.82rem;">🤝 Partner With Us</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -113,6 +113,7 @@
   let activeFeedFilter = 'all';
   let activeFeedLayout = 'timeline';
   let activeAuthorFilter = '';
+  let guestComposerOpen = false;
   let activeCircleElement = 'all';
   let circleSearchQuery = '';
 
@@ -297,10 +298,20 @@
   function getActiveMemberIdentity() {
     const meta = (session && session.user && session.user.user_metadata) || {};
     const emailName = session && session.user && session.user.email ? session.user.email.split('@')[0] : 'Sanctuary Member';
-    const name = (currentProfile && currentProfile.display_name) || meta.display_name || emailName;
-    const anchor = ((currentProfile && currentProfile.anchor_word) || meta.anchor_word || 'PRESENCE').toUpperCase();
+    const guestInputName = (qs('composerGuestName')?.value || '').trim();
+    const isSignedIn = Boolean(session && session.access_token && session.user);
+    const name = isSignedIn
+      ? ((currentProfile && currentProfile.display_name) || meta.display_name || meta.full_name || meta.name || emailName)
+      : (guestInputName || 'Sanctuary Neighbor');
+    const anchor = ((currentProfile && currentProfile.anchor_word) || meta.anchor_word || (isSignedIn ? 'PRESENCE' : 'GUEST CIRCLE')).toUpperCase();
     const element = (currentProfile && currentProfile.element) || meta.element || 'fire';
     return { name, anchor, element };
+  }
+
+  function startOAuthSignIn(provider) {
+    const safeProvider = provider === 'facebook' ? 'facebook' : 'google';
+    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    window.location.href = `${SUPABASE_URL}/auth/v1/authorize?provider=${encodeURIComponent(safeProvider)}&redirect_to=${encodeURIComponent(redirectTo)}`;
   }
 
   async function refreshSessionIfNeeded() {
@@ -1359,7 +1370,11 @@
 
   async function handlePostSubmit(e) {
     e.preventDefault();
-    if (!requireSignedIn('Sign in to share moments or photos with the Sanctuary Circle.')) return;
+    const isSignedIn = Boolean(session && session.access_token && session.user);
+    if (!isSignedIn && !guestComposerOpen) {
+      guestComposerOpen = true;
+      renderView();
+    }
 
     const msgEl = qs('composerMessage');
     const message = (msgEl ? msgEl.value : '').trim().slice(0, 320);
@@ -1423,8 +1438,9 @@
     if (dash) dash.hidden = !isSignedIn;
     setAuthTab(activeAuthTab);
 
-    if (qs('galaxyComposerGuest')) qs('galaxyComposerGuest').hidden = isSignedIn;
-    if (qs('galaxyPostForm')) qs('galaxyPostForm').hidden = !isSignedIn;
+    if (qs('galaxyComposerGuest')) qs('galaxyComposerGuest').hidden = isSignedIn || guestComposerOpen;
+    if (qs('galaxyPostForm')) qs('galaxyPostForm').hidden = !isSignedIn && !guestComposerOpen;
+    if (qs('composerGuestNameWrap')) qs('composerGuestNameWrap').hidden = isSignedIn || !guestComposerOpen;
 
     const identity = getActiveMemberIdentity();
     if (isSignedIn) {
@@ -1435,6 +1451,9 @@
       if (qs('navQuickAuthLabel')) qs('navQuickAuthLabel').textContent = identity.name.split(' ')[0];
       if (qs('sanctuaryTabLabel')) qs('sanctuaryTabLabel').textContent = 'My Sanctuary';
     } else {
+      if (qs('composerAvatarBadge')) qs('composerAvatarBadge').textContent = '🌿';
+      if (qs('composerAuthorLabel')) qs('composerAuthorLabel').textContent = identity.name;
+      if (qs('composerAnchorBadge')) qs('composerAnchorBadge').textContent = 'GUEST CIRCLE';
       if (qs('navQuickAuthLabel')) qs('navQuickAuthLabel').textContent = 'Sign In / Join';
       if (qs('sanctuaryTabLabel')) qs('sanctuaryTabLabel').textContent = 'Join / Sign In';
     }
@@ -1499,6 +1518,24 @@
     qs('navQuickAuthBtn')?.addEventListener('click', () => {
       setGalaxyView('sanctuary');
       if (!session) setAuthTab('signin');
+    });
+    qs('btnComposerGuestPost')?.addEventListener('click', () => {
+      guestComposerOpen = true;
+      renderView();
+      qs('composerMessage')?.focus();
+    });
+    qs('btnCloseGuestComposer')?.addEventListener('click', () => {
+      guestComposerOpen = false;
+      renderView();
+    });
+    qs('composerGuestName')?.addEventListener('input', () => {
+      if (qs('composerAuthorLabel')) qs('composerAuthorLabel').textContent = getActiveMemberIdentity().name;
+    });
+    document.querySelectorAll('[data-oauth-provider]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const provider = btn.getAttribute('data-oauth-provider');
+        if (provider) startOAuthSignIn(provider);
+      });
     });
     qs('btnComposerGoJoin')?.addEventListener('click', () => {
       setGalaxyView('sanctuary');
