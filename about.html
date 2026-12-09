@@ -10,191 +10,265 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=8.1">
 
   <style>
     :root {
-      --about-ivory: #FAF8F2;
-      --about-sand: #F3EFE3;
-      --about-sage-mist: #E7EEE8;
-      --about-glass: rgba(255, 254, 250, 0.88);
+      --about-ivory: #FAF7EF;
+      --about-sand: #F2ECE0;
+      --about-sage-mist: #E5ECE5;
+      --about-glass: rgba(255, 253, 248, 0.86);
+      --about-hairline: rgba(197, 154, 63, 0.34);
     }
 
     body.about-cinema-page {
-      background: linear-gradient(180deg, var(--about-ivory) 0%, var(--about-sand) 42%, var(--about-sage-mist) 100%);
+      background: linear-gradient(180deg, var(--about-ivory) 0%, var(--about-sand) 45%, var(--about-sage-mist) 100%);
       color: var(--earth-charcoal);
       overflow-x: hidden;
     }
 
-    /* Soft sunlit ambient aura behind the entire page */
+    /* Subtle tactile film-grain + warm sunlit shafts */
     .about-sunlight-aura {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 18% 14%, rgba(197, 154, 63, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 82% 28%, rgba(46, 139, 110, 0.10) 0%, transparent 48%),
-        radial-gradient(circle at 50% 82%, rgba(197, 154, 63, 0.11) 0%, transparent 52%);
+        radial-gradient(ellipse 65% 45% at 15% 12%, rgba(212, 175, 55, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 86% 26%, rgba(46, 139, 110, 0.11) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 50% at 50% 88%, rgba(197, 154, 63, 0.13) 0%, transparent 65%);
+    }
+
+    .about-film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Top Golden Scroll Thread */
+    .about-scroll-thread {
+      position: fixed;
+      top: 74px;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 999;
+      background: linear-gradient(90deg, #C59A3F, #F5D77F, #2E8B6E);
+      transition: width 0.1s linear;
     }
 
     .about-page-main {
       position: relative;
-      z-index: 1;
-      padding-top: 96px;
-      padding-bottom: 72px;
+      z-index: 2;
+      padding-top: 88px;
+      padding-bottom: 84px;
     }
 
     /* Cinematic reveal choreography */
     .cinema-reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .cinema-reveal.is-revealed {
       opacity: 1;
       transform: translateY(0);
     }
     @media (prefers-reduced-motion: reduce) {
-      .cinema-reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
+      .cinema-reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    /* 1. Cinematic Banner + Opening Manifesto */
+    /* ============================================================
+       ACT I: FULL-WIDTH CINEMATIC BANNER & FLOATING TITLE STAGE
+       ============================================================ */
     .about-cinema-hero {
-      max-width: 1020px;
-      margin: 0 auto 56px;
+      max-width: 1120px;
+      margin: 0 auto 72px;
     }
 
     .about-banner-frame {
       position: relative;
-      border-radius: 26px;
+      border-radius: 30px;
       overflow: hidden;
-      border: 1px solid rgba(197, 154, 63, 0.38);
-      box-shadow: 0 26px 64px rgba(11, 51, 37, 0.14);
-      background: #123628;
+      border: 1px solid rgba(197, 154, 63, 0.42);
+      box-shadow:
+        0 32px 72px rgba(11, 51, 37, 0.16),
+        inset 0 0 0 1px rgba(255, 250, 235, 0.18);
+      background: #103224;
+    }
+
+    .about-banner-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(10, 28, 20, 0.05) 0%, rgba(10, 28, 20, 0.28) 100%);
     }
 
     .about-banner-img {
       width: 100%;
       height: auto;
       display: block;
-      transform: scale(1.01);
-      animation: aboutSlowBreath 16s ease-in-out infinite alternate;
+      will-change: transform;
+      animation: aboutSlowBreath 18s ease-in-out infinite alternate;
     }
 
     @keyframes aboutSlowBreath {
       from { transform: scale(1.0); }
-      to { transform: scale(1.035); }
+      to { transform: scale(1.04); }
     }
-
     @media (prefers-reduced-motion: reduce) {
       .about-banner-img { animation: none; transform: none; }
     }
 
     .about-opening-card {
-      max-width: 860px;
-      margin: -34px auto 0;
+      max-width: 880px;
+      margin: -46px auto 0;
       position: relative;
-      z-index: 2;
-      padding: clamp(28px, 4.2vw, 46px) clamp(22px, 4vw, 46px);
-      background: rgba(255, 254, 250, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(197, 154, 63, 0.34);
-      border-radius: 24px;
-      box-shadow: 0 24px 56px rgba(11, 51, 37, 0.1);
+      z-index: 3;
+      padding: clamp(30px, 4.5vw, 52px) clamp(24px, 4.5vw, 54px);
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--about-hairline);
+      border-radius: 26px;
+      box-shadow: 0 28px 64px rgba(11, 51, 37, 0.12);
       text-align: center;
     }
 
     .about-kicker {
       display: inline-block;
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold-text);
-      background: rgba(197, 154, 63, 0.12);
-      border: 1px solid rgba(197, 154, 63, 0.32);
-      padding: 5px 14px;
+      background: rgba(197, 154, 63, 0.11);
+      border: 1px solid rgba(197, 154, 63, 0.34);
+      padding: 5px 15px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .about-title {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 4.1vw, 3.05rem);
+      font-size: clamp(2.15rem, 4.3vw, 3.25rem);
       color: var(--forest-green);
-      line-height: 1.12;
-      margin: 0 0 14px;
-      letter-spacing: -0.015em;
+      line-height: 1.1;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .about-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-text);
     }
 
     .about-lead {
-      font-size: clamp(1.03rem, 1.45vw, 1.16rem);
-      line-height: 1.78;
+      font-size: clamp(1.04rem, 1.45vw, 1.16rem);
+      line-height: 1.82;
       color: var(--charcoal-muted);
-      max-width: 700px;
-      margin: 0 auto 24px;
+      max-width: 680px;
+      margin: 0 auto 26px;
     }
 
-    /* 2. Chapter: Founders & Origin Story (Light Split) */
+    /* Delicate botanical divider */
+    .about-ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 54px;
+      max-width: 320px;
+      color: var(--sunburst-gold);
+      font-size: 0.88rem;
+      letter-spacing: 0.2em;
+    }
+    .about-ornament-divider::before,
+    .about-ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197, 154, 63, 0.55), transparent);
+    }
+
+    /* ============================================================
+       ACT II: EDITORIAL MAGAZINE SPREAD (FOUNDERS & STORY)
+       ============================================================ */
     .about-chapter {
-      max-width: 1020px;
-      margin: 0 auto 56px;
+      max-width: 1080px;
+      margin: 0 auto 72px;
     }
 
     .about-chapter-header {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 28px;
+      margin: 0 auto 34px;
     }
 
     .about-chapter-eyebrow {
       font-family: var(--font-sans);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold-text);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: block;
     }
 
     .about-chapter-heading {
       font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
       color: var(--forest-green);
       margin: 0 0 10px;
-      line-height: 1.18;
+      line-height: 1.15;
+      font-weight: 600;
     }
 
     .about-chapter-sub {
-      font-size: 1rem;
-      line-height: 1.7;
+      font-size: 1.02rem;
+      line-height: 1.72;
       color: var(--charcoal-muted);
       margin: 0;
     }
 
-    .about-story-panel {
+    .about-editorial-spread {
       background: var(--about-glass);
-      border: 1px solid rgba(197, 154, 63, 0.3);
-      border-radius: 26px;
-      padding: clamp(22px, 3.5vw, 36px);
-      box-shadow: 0 20px 50px rgba(11, 51, 37, 0.08);
+      border: 1px solid var(--about-hairline);
+      border-radius: 28px;
+      padding: clamp(24px, 3.8vw, 44px);
+      box-shadow: 0 24px 60px rgba(11, 51, 37, 0.08);
+    }
+
+    .about-pullquote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      line-height: 1.38;
+      color: var(--forest-green);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(197, 154, 63, 0.25);
     }
 
     .about-founders-photo-wrap {
-      border-radius: 18px;
+      position: relative;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(197, 154, 63, 0.34);
-      box-shadow: 0 14px 36px rgba(11, 51, 37, 0.12);
-      margin-bottom: 26px;
+      border: 1px solid rgba(197, 154, 63, 0.38);
+      box-shadow: 0 18px 44px rgba(11, 51, 37, 0.14);
+      margin-bottom: 30px;
     }
 
     .about-founders-photo-wrap img {
@@ -206,22 +280,33 @@
     .about-story-columns {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 24px;
+      gap: 28px;
       align-items: start;
     }
 
     .about-story-prose h3 {
       font-family: var(--font-serif);
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       color: var(--forest-green);
-      margin: 0 0 12px;
+      margin: 0 0 14px;
     }
 
     .about-story-prose p {
-      font-size: 1rem;
-      line-height: 1.78;
+      font-size: 1.02rem;
+      line-height: 1.84;
       color: var(--charcoal-muted);
-      margin: 0 0 14px;
+      margin: 0 0 16px;
+    }
+
+    .about-story-prose p:first-of-type::first-letter {
+      font-family: var(--font-serif);
+      font-size: 2.9rem;
+      float: left;
+      line-height: 0.85;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--gold-text);
+      font-weight: 700;
     }
 
     .about-story-prose p:last-child {
@@ -231,21 +316,27 @@
     .about-leaders-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .about-leader-light-card {
-      background: linear-gradient(145deg, #F8F5EC 0%, #EEF3EE 100%);
-      border: 1px solid rgba(22, 74, 56, 0.16);
+      background: linear-gradient(145deg, #FAF7EE 0%, #ECF2EC 100%);
+      border: 1px solid rgba(22, 74, 56, 0.15);
       border-left: 3px solid var(--sunburst-gold);
-      border-radius: 16px;
-      padding: 18px 20px;
+      border-radius: 18px;
+      padding: 20px 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .about-leader-light-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(11, 51, 37, 0.08);
     }
 
     .about-leader-role {
       font-size: 0.7rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--gold-text);
       margin-bottom: 4px;
@@ -253,39 +344,41 @@
 
     .about-leader-name {
       font-family: var(--font-serif);
-      font-size: 1.22rem;
+      font-size: 1.26rem;
       color: var(--forest-green);
       margin: 0 0 6px;
     }
 
     .about-leader-bio {
-      font-size: 0.92rem;
-      line-height: 1.64;
+      font-size: 0.93rem;
+      line-height: 1.66;
       color: var(--charcoal-muted);
       margin: 0;
     }
 
-    /* 3. Chapter: What Walking Into a Gathering Feels Like (3-Scene Storyboard) */
+    /* ============================================================
+       ACT III: CINEMATIC 3-SCENE STORYBOARD ("INSIDE THE ROOM")
+       ============================================================ */
     .about-scenes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
     }
 
     .about-scene-card {
       background: var(--about-glass);
-      border: 1px solid rgba(197, 154, 63, 0.28);
-      border-radius: 22px;
+      border: 1px solid var(--about-hairline);
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 16px 40px rgba(11, 51, 37, 0.08);
+      box-shadow: 0 18px 44px rgba(11, 51, 37, 0.08);
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .about-scene-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 22px 48px rgba(11, 51, 37, 0.12);
+      transform: translateY(-6px);
+      box-shadow: 0 26px 56px rgba(11, 51, 37, 0.14);
     }
 
     .about-scene-media {
@@ -295,90 +388,107 @@
       background: #164A38;
     }
 
+    .about-scene-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 26, 19, 0.14) 0%, rgba(10, 26, 19, 0.32) 100%);
+      pointer-events: none;
+    }
+
     .about-scene-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: saturate(1.06) contrast(1.03);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .about-scene-card:hover .about-scene-media img {
+      transform: scale(1.06);
     }
 
     .about-scene-step {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(255, 254, 250, 0.94);
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
       color: var(--forest-green);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(197, 154, 63, 0.4);
+      border: 1px solid rgba(197, 154, 63, 0.44);
     }
 
     .about-scene-body {
-      padding: 20px 22px 24px;
+      padding: 22px 24px 26px;
     }
 
     .about-scene-body h3 {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       color: var(--forest-green);
       margin: 0 0 8px;
     }
 
     .about-scene-body p {
-      font-size: 0.94rem;
-      line-height: 1.68;
+      font-size: 0.95rem;
+      line-height: 1.72;
       color: var(--charcoal-muted);
       margin: 0;
     }
 
-    /* 4. Chapter: Core Values */
+    /* ============================================================
+       ACT IV: CORE VALUES & TRANSPARENCY
+       ============================================================ */
     .about-values-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
     .about-value-card {
-      background: linear-gradient(160deg, rgba(255, 254, 250, 0.96) 0%, rgba(238, 244, 239, 0.92) 100%);
-      border: 1px solid rgba(197, 154, 63, 0.28);
-      border-radius: 20px;
-      padding: 26px 24px;
-      box-shadow: 0 12px 32px rgba(11, 51, 37, 0.06);
+      background: linear-gradient(160deg, rgba(255, 253, 248, 0.96) 0%, rgba(235, 243, 237, 0.92) 100%);
+      border: 1px solid var(--about-hairline);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: 0 14px 36px rgba(11, 51, 37, 0.06);
     }
 
     .about-value-icon {
-      font-size: 1.5rem;
-      margin-bottom: 10px;
+      font-size: 1.55rem;
+      margin-bottom: 12px;
       display: inline-block;
     }
 
     .about-value-card h3 {
       font-family: var(--font-serif);
-      font-size: 1.28rem;
+      font-size: 1.32rem;
       color: var(--forest-green);
       margin: 0 0 8px;
     }
 
     .about-value-card p {
-      font-size: 0.95rem;
-      line-height: 1.7;
+      font-size: 0.96rem;
+      line-height: 1.72;
       color: var(--charcoal-muted);
       margin: 0;
     }
 
-    /* 5. Bottom Welcome & 501(c)(3) Bar */
     .about-facts-bar {
-      max-width: 1020px;
+      max-width: 1080px;
       margin: 0 auto;
-      background: rgba(255, 254, 250, 0.95);
-      border: 1px solid rgba(197, 154, 63, 0.34);
-      border-radius: 22px;
-      padding: 26px 28px;
-      box-shadow: 0 16px 40px rgba(11, 51, 37, 0.08);
+      background: rgba(255, 253, 248, 0.95);
+      border: 1px solid var(--about-hairline);
+      border-radius: 24px;
+      padding: 28px 30px;
+      box-shadow: 0 18px 44px rgba(11, 51, 37, 0.08);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -387,7 +497,7 @@
     }
 
     .about-fact-meta {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--charcoal-muted);
       line-height: 1.65;
     }
@@ -405,8 +515,14 @@
     }
 
     @media (max-width: 768px) {
+      .about-scroll-thread {
+        top: 0;
+      }
       .about-page-main {
-        padding-top: 24px;
+        padding-top: 22px;
+      }
+      .about-banner-frame {
+        border-radius: 20px;
       }
       .about-opening-card {
         margin-top: -18px;
@@ -417,6 +533,8 @@
 </head>
 <body class="about-cinema-page">
   <div class="about-sunlight-aura" aria-hidden="true"></div>
+  <div class="about-film-grain" aria-hidden="true"></div>
+  <div class="about-scroll-thread" id="aboutScrollThread" aria-hidden="true"></div>
 
   <nav id="sanctuary-nav" class="sanctuary-emerald-nav">
     <div class="container nav-inner">
@@ -456,14 +574,14 @@
   <main class="about-page-main">
     <div class="container">
 
-      <!-- Chapter 1: Cinematic Opening -->
+      <!-- ACT I: Cinematic Opening -->
       <section class="about-cinema-hero cinema-reveal is-revealed" aria-label="Welcome to Inner Sanctuary">
         <div class="about-banner-frame">
-          <img class="about-banner-img" src="images/sanctuary-rest-is-revolutionary-banner.jpg" alt="Inner Sanctuary Wellness Foundation — Rest is Revolutionary, Santa Ana, CA" width="1024" height="398">
+          <img class="about-banner-img" id="aboutParallaxBanner" src="images/sanctuary-rest-is-revolutionary-banner.jpg" alt="Inner Sanctuary Wellness Foundation — Rest is Revolutionary, Santa Ana, CA" width="1024" height="398">
         </div>
         <div class="about-opening-card">
           <span class="about-kicker">✦ Black-Founded &amp; Black-Led 501(c)(3) • Santa Ana, CA</span>
-          <h1 class="about-title">A Room Where You Don’t Have to Perform.</h1>
+          <h1 class="about-title">A Room Where You Don’t <em>Have</em> to Perform.</h1>
           <p class="about-lead">
             Most places ask you to buy a drink, chase an algorithm, or prove your worth just to belong. Inner Sanctuary Wellness Foundation exists to hold the opposite: an unhurried, 100% substance-free room where you can drop your shoulders, exhale, and be witnessed as you are.
           </p>
@@ -474,17 +592,23 @@
         </div>
       </section>
 
-      <!-- Chapter 2: Founders & Origin Story -->
+      <div class="about-ornament-divider" aria-hidden="true">✦</div>
+
+      <!-- ACT II: Founders & Origin Story (Editorial Magazine Spread) -->
       <section class="about-chapter cinema-reveal" aria-label="Our Story and Leadership">
         <div class="about-chapter-header">
-          <span class="about-chapter-eyebrow">✦ Who We Are</span>
+          <span class="about-chapter-eyebrow">Act I • Who We Are</span>
           <h2 class="about-chapter-heading">Two Creatives Making Space for Real Life.</h2>
           <p class="about-chapter-sub">
             Founded in August 2025 across Orange County and the Inland Empire, Inner Sanctuary bridges somatic nervous-system care with raw, neighborhood creative expression.
           </p>
         </div>
 
-        <div class="about-story-panel">
+        <div class="about-editorial-spread">
+          <blockquote class="about-pullquote">
+            “We built the room we wished existed — a free, alcohol-free sanctuary where breath, honesty, and art live under one roof.”
+          </blockquote>
+
           <div class="about-founders-photo-wrap">
             <img src="images/founders-teshia-marlon.jpg" alt="Founders Teshia Campbell and Marlon Smith reading and creating together at Inner Sanctuary" width="1024" height="576">
           </div>
@@ -496,7 +620,7 @@
                 We kept noticing the same gap in our communities: people were exhausted, carrying unspoken weight, and craving real connection — yet almost every evening space centered around alcohol, loud competition, or pricey tickets.
               </p>
               <p>
-                So we built the room we wished existed. A free, alcohol-free sanctuary where a first-time poet, a quiet listener, a parent, and a seasoned guitarist can share the same circle, breathe together, and leave lighter than they arrived.
+                So we opened our doors. Whether you are a first-time poet holding a trembling page, a quiet listener sitting in the back row, a parent catching your breath, or a seasoned guitarist — you belong in the circle, and you leave lighter than you arrived.
               </p>
             </div>
 
@@ -520,13 +644,13 @@
         </div>
       </section>
 
-      <!-- Chapter 3: What Walking In Feels Like -->
+      <!-- ACT III: What Walking In Feels Like -->
       <section class="about-chapter cinema-reveal" aria-label="What Walking Into a Gathering Feels Like">
         <div class="about-chapter-header">
-          <span class="about-chapter-eyebrow">✦ Inside The Room</span>
+          <span class="about-chapter-eyebrow">Act II • Inside The Room</span>
           <h2 class="about-chapter-heading">What Walking Into a Gathering Feels Like</h2>
           <p class="about-chapter-sub">
-            Never been to an open mic or wellness circle before? Here is the exact rhythm when you walk through the door.
+            Never been to an open mic or wellness circle before? Here is the exact rhythm when you step through the door.
           </p>
         </div>
 
@@ -534,7 +658,7 @@
           <article class="about-scene-card">
             <div class="about-scene-media">
               <img src="images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg" alt="Warm dusk gathering atmosphere at Inner Sanctuary" width="1024" height="768" loading="lazy">
-              <span class="about-scene-step">01 • Arrive &amp; Exhale</span>
+              <span class="about-scene-step">Scene 01 • Arrive &amp; Exhale</span>
             </div>
             <div class="about-scene-body">
               <h3>Warmth Without Pressure</h3>
@@ -547,7 +671,7 @@
           <article class="about-scene-card">
             <div class="about-scene-media">
               <img src="images/openmic/openmic-nov15-spoken-word-circle.jpg" alt="Spoken word and acoustic circle at Inner Sanctuary" width="1024" height="768" loading="lazy">
-              <span class="about-scene-step">02 • Tune In &amp; Express</span>
+              <span class="about-scene-step">Scene 02 • Tune In &amp; Express</span>
             </div>
             <div class="about-scene-body">
               <h3>Unhurried Voices</h3>
@@ -560,7 +684,7 @@
           <article class="about-scene-card">
             <div class="about-scene-media">
               <img src="images/openmic/community-sanctuary-family.jpg" alt="Neighbors connecting at Inner Sanctuary Clubhouse" width="1024" height="768" loading="lazy">
-              <span class="about-scene-step">03 • Connect</span>
+              <span class="about-scene-step">Scene 03 • Connect</span>
             </div>
             <div class="about-scene-body">
               <h3>Walk Out Lighter</h3>
@@ -572,10 +696,10 @@
         </div>
       </section>
 
-      <!-- Chapter 4: Core Values -->
+      <!-- ACT IV: Core Values -->
       <section class="about-chapter cinema-reveal" aria-label="Our Core Values">
         <div class="about-chapter-header">
-          <span class="about-chapter-eyebrow">✦ What Guides Us</span>
+          <span class="about-chapter-eyebrow">Act III • What Guides Us</span>
           <h2 class="about-chapter-heading">Rest Is Revolutionary.</h2>
         </div>
 
@@ -604,7 +728,7 @@
         </div>
       </section>
 
-      <!-- Chapter 5: Verification & Next Doors -->
+      <!-- Verification & Next Doors -->
       <section class="about-facts-bar cinema-reveal" aria-label="Organization Verification & Contact">
         <div class="about-fact-meta">
           <strong>Inner Sanctuary Wellness Foundation</strong> &bull; IRS 501(c)(3) Public Charity &bull; EIN: <strong>39-3757168</strong><br>
@@ -621,25 +745,37 @@
 
   <script>
     (function () {
+      // Scroll-reveal choreography
       const els = document.querySelectorAll('.cinema-reveal');
       if (!('IntersectionObserver' in window)) {
         els.forEach((el) => el.classList.add('is-revealed'));
-        return;
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        els.forEach((el) => {
+          if (!el.classList.contains('is-revealed')) io.observe(el);
+        });
       }
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed');
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-      );
-      els.forEach((el) => {
-        if (!el.classList.contains('is-revealed')) io.observe(el);
-      });
+
+      // Golden scroll thread + subtle hero depth
+      const thread = document.getElementById('aboutScrollThread');
+      const onScroll = () => {
+        if (!thread) return;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+        thread.style.width = pct.toFixed(1) + '%';
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     })();
   </script>
 </body>
