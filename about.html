@@ -369,6 +369,23 @@
       box-shadow: 0 12px 28px rgba(11, 51, 37, 0.08);
     }
 
+    .about-leader-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .about-leader-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--sunburst-gold);
+      box-shadow: 0 6px 16px rgba(11, 51, 37, 0.14);
+      flex-shrink: 0;
+    }
+
     .about-leader-role {
       font-size: 0.7rem;
       font-weight: 800;
@@ -776,8 +793,13 @@
 
             <div class="about-leaders-stack">
               <div class="about-leader-light-card">
-                <div class="about-leader-role">Founder &amp; Executive Director</div>
-                <h3 class="about-leader-name">Teshia Campbell</h3>
+                <div class="about-leader-head">
+                  <img class="about-leader-avatar" src="images/teshia-campbell-portrait.jpg" alt="Teshia Campbell, Founder and Executive Director" width="720" height="720" loading="lazy">
+                  <div>
+                    <div class="about-leader-role">Founder &amp; Executive Director</div>
+                    <h3 class="about-leader-name" style="margin-bottom: 0;">Teshia Campbell</h3>
+                  </div>
+                </div>
                 <p class="about-leader-bio">
                   Driven by a deep belief that peace and emotional safety should never be treated like luxuries, Teesh brings fierce warmth, lived wisdom, and genuine care to every corner of Inner Sanctuary. She started the foundation with a clear refusal to let neighbors carry heavy seasons unseen—building welcoming spaces where people can drop their armor, catch their breath, and remember who they are.
                 </p>
