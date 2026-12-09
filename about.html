@@ -83,60 +83,39 @@
     }
 
     /* ============================================================
-       ACT I: FULL-WIDTH CINEMATIC BANNER & FLOATING TITLE STAGE
+       ACT I: SEAMLESS CINEMATIC BANNER & AIRY EDITORIAL OPENING
        ============================================================ */
     .about-cinema-hero {
-      max-width: 1120px;
-      margin: 0 auto 72px;
+      max-width: 980px;
+      margin: 0 auto 56px;
+      text-align: center;
     }
 
     .about-banner-frame {
       position: relative;
-      border-radius: 30px;
+      border-radius: 24px;
       overflow: hidden;
-      border: 1px solid rgba(197, 154, 63, 0.42);
-      box-shadow:
-        0 32px 72px rgba(11, 51, 37, 0.16),
-        inset 0 0 0 1px rgba(255, 250, 235, 0.18);
+      border: 1px solid rgba(197, 154, 63, 0.36);
+      box-shadow: 0 24px 56px rgba(11, 51, 37, 0.14);
       background: #103224;
-    }
-
-    .about-banner-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(10, 28, 20, 0.05) 0%, rgba(10, 28, 20, 0.28) 100%);
+      margin-bottom: 34px;
     }
 
     .about-banner-img {
       width: 100%;
-      height: auto;
+      height: auto !important;
+      aspect-ratio: auto;
+      object-fit: contain;
       display: block;
-      will-change: transform;
-      animation: aboutSlowBreath 18s ease-in-out infinite alternate;
-    }
-
-    @keyframes aboutSlowBreath {
-      from { transform: scale(1.0); }
-      to { transform: scale(1.04); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .about-banner-img { animation: none; transform: none; }
     }
 
     .about-opening-card {
-      max-width: 880px;
-      margin: -46px auto 0;
-      position: relative;
-      z-index: 3;
-      padding: clamp(30px, 4.5vw, 52px) clamp(24px, 4.5vw, 54px);
-      background: rgba(255, 253, 248, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--about-hairline);
-      border-radius: 26px;
-      box-shadow: 0 28px 64px rgba(11, 51, 37, 0.12);
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 12px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       text-align: center;
     }
 
@@ -273,7 +252,9 @@
 
     .about-founders-photo-wrap img {
       width: 100%;
-      height: auto;
+      height: auto !important;
+      aspect-ratio: auto;
+      object-fit: contain;
       display: block;
     }
 
@@ -522,11 +503,11 @@
         padding-top: 22px;
       }
       .about-banner-frame {
-        border-radius: 20px;
+        border-radius: 18px;
+        margin-bottom: 24px;
       }
       .about-opening-card {
-        margin-top: -18px;
-        border-radius: 20px;
+        padding: 0 6px;
       }
     }
   </style>
