@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us | Inner Sanctuary Wellness Foundation (501(c)(3))</title>
-  <meta name="description" content="Learn about Inner Sanctuary Wellness Foundation — a Black-founded and Black-led California 501(c)(3) public charity (EIN: 39-3757168) creating substance-free somatic wellness, creative healing circles, and unhurried community spaces in Orange County." />
+  <meta name="description" content="Meet Teshia Campbell and Marlon Smith and discover Inner Sanctuary Wellness Foundation — a Black-founded and Black-led California 501(c)(3) public charity (EIN: 39-3757168) creating substance-free somatic wellness and creative healing circles." />
   <link rel="canonical" href="https://innersanctuarywellnessfoundation.org/about" />
   <link rel="icon" type="image/png" href="emblem.png" />
 
@@ -14,156 +14,410 @@
   <link rel="stylesheet" href="styles.css?v=8.1">
 
   <style>
-    .about-page-main {
-      padding-top: 96px;
-      padding-bottom: 64px;
-      background: linear-gradient(180deg, #F6F4EC 0%, #FAF9F4 55%, #EAEFE8 100%);
-      min-height: 100vh;
+    :root {
+      --about-ivory: #FAF8F2;
+      --about-sand: #F3EFE3;
+      --about-sage-mist: #E7EEE8;
+      --about-glass: rgba(255, 254, 250, 0.88);
     }
-    .about-hero-card {
-      max-width: 900px;
-      margin: 0 auto 40px;
-      padding: clamp(28px, 4.5vw, 52px) clamp(22px, 4vw, 48px);
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(197, 154, 63, 0.34);
+
+    body.about-cinema-page {
+      background: linear-gradient(180deg, var(--about-ivory) 0%, var(--about-sand) 42%, var(--about-sage-mist) 100%);
+      color: var(--earth-charcoal);
+      overflow-x: hidden;
+    }
+
+    /* Soft sunlit ambient aura behind the entire page */
+    .about-sunlight-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(197, 154, 63, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(46, 139, 110, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(197, 154, 63, 0.11) 0%, transparent 52%);
+    }
+
+    .about-page-main {
+      position: relative;
+      z-index: 1;
+      padding-top: 96px;
+      padding-bottom: 72px;
+    }
+
+    /* Cinematic reveal choreography */
+    .cinema-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cinema-reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cinema-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* 1. Cinematic Banner + Opening Manifesto */
+    .about-cinema-hero {
+      max-width: 1020px;
+      margin: 0 auto 56px;
+    }
+
+    .about-banner-frame {
+      position: relative;
       border-radius: 26px;
-      box-shadow: 0 22px 54px rgba(11, 51, 37, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(197, 154, 63, 0.38);
+      box-shadow: 0 26px 64px rgba(11, 51, 37, 0.14);
+      background: #123628;
+    }
+
+    .about-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: scale(1.01);
+      animation: aboutSlowBreath 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes aboutSlowBreath {
+      from { transform: scale(1.0); }
+      to { transform: scale(1.035); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-banner-img { animation: none; transform: none; }
+    }
+
+    .about-opening-card {
+      max-width: 860px;
+      margin: -34px auto 0;
+      position: relative;
+      z-index: 2;
+      padding: clamp(28px, 4.2vw, 46px) clamp(22px, 4vw, 46px);
+      background: rgba(255, 254, 250, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(197, 154, 63, 0.34);
+      border-radius: 24px;
+      box-shadow: 0 24px 56px rgba(11, 51, 37, 0.1);
       text-align: center;
     }
+
     .about-kicker {
       display: inline-block;
       font-family: var(--font-sans);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold-text);
       background: rgba(197, 154, 63, 0.12);
-      border: 1px solid rgba(197, 154, 63, 0.35);
+      border: 1px solid rgba(197, 154, 63, 0.32);
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
+
     .about-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-size: clamp(2rem, 4.1vw, 3.05rem);
       color: var(--forest-green);
       line-height: 1.12;
       margin: 0 0 14px;
+      letter-spacing: -0.015em;
     }
+
     .about-lead {
-      font-size: clamp(1.04rem, 1.5vw, 1.18rem);
-      line-height: 1.75;
+      font-size: clamp(1.03rem, 1.45vw, 1.16rem);
+      line-height: 1.78;
       color: var(--charcoal-muted);
-      max-width: 720px;
+      max-width: 700px;
       margin: 0 auto 24px;
     }
-    .about-grid {
-      max-width: 960px;
-      margin: 0 auto 36px;
+
+    /* 2. Chapter: Founders & Origin Story (Light Split) */
+    .about-chapter {
+      max-width: 1020px;
+      margin: 0 auto 56px;
+    }
+
+    .about-chapter-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .about-chapter-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .about-chapter-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      color: var(--forest-green);
+      margin: 0 0 10px;
+      line-height: 1.18;
+    }
+
+    .about-chapter-sub {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--charcoal-muted);
+      margin: 0;
+    }
+
+    .about-story-panel {
+      background: var(--about-glass);
+      border: 1px solid rgba(197, 154, 63, 0.3);
+      border-radius: 26px;
+      padding: clamp(22px, 3.5vw, 36px);
+      box-shadow: 0 20px 50px rgba(11, 51, 37, 0.08);
+    }
+
+    .about-founders-photo-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 154, 63, 0.34);
+      box-shadow: 0 14px 36px rgba(11, 51, 37, 0.12);
+      margin-bottom: 26px;
+    }
+
+    .about-founders-photo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .about-story-columns {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .about-story-prose h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--forest-green);
+      margin: 0 0 12px;
+    }
+
+    .about-story-prose p {
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--charcoal-muted);
+      margin: 0 0 14px;
+    }
+
+    .about-story-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-leaders-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .about-leader-light-card {
+      background: linear-gradient(145deg, #F8F5EC 0%, #EEF3EE 100%);
+      border: 1px solid rgba(22, 74, 56, 0.16);
+      border-left: 3px solid var(--sunburst-gold);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .about-leader-role {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: 4px;
+    }
+
+    .about-leader-name {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      color: var(--forest-green);
+      margin: 0 0 6px;
+    }
+
+    .about-leader-bio {
+      font-size: 0.92rem;
+      line-height: 1.64;
+      color: var(--charcoal-muted);
+      margin: 0;
+    }
+
+    /* 3. Chapter: What Walking Into a Gathering Feels Like (3-Scene Storyboard) */
+    .about-scenes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
-    .about-card {
-      background: rgba(255, 255, 255, 0.92);
+
+    .about-scene-card {
+      background: var(--about-glass);
+      border: 1px solid rgba(197, 154, 63, 0.28);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(11, 51, 37, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-scene-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(11, 51, 37, 0.12);
+    }
+
+    .about-scene-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #164A38;
+    }
+
+    .about-scene-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-scene-step {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 254, 250, 0.94);
+      color: var(--forest-green);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 154, 63, 0.4);
+    }
+
+    .about-scene-body {
+      padding: 20px 22px 24px;
+    }
+
+    .about-scene-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--forest-green);
+      margin: 0 0 8px;
+    }
+
+    .about-scene-body p {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--charcoal-muted);
+      margin: 0;
+    }
+
+    /* 4. Chapter: Core Values */
+    .about-values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .about-value-card {
+      background: linear-gradient(160deg, rgba(255, 254, 250, 0.96) 0%, rgba(238, 244, 239, 0.92) 100%);
       border: 1px solid rgba(197, 154, 63, 0.28);
       border-radius: 20px;
       padding: 26px 24px;
       box-shadow: 0 12px 32px rgba(11, 51, 37, 0.06);
     }
-    .about-card h2,
-    .about-card h3 {
+
+    .about-value-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .about-value-card h3 {
       font-family: var(--font-serif);
+      font-size: 1.28rem;
       color: var(--forest-green);
-      margin: 0 0 10px;
-      font-size: 1.35rem;
+      margin: 0 0 8px;
     }
-    .about-card p {
+
+    .about-value-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
       color: var(--charcoal-muted);
-      line-height: 1.72;
-      font-size: 0.98rem;
       margin: 0;
     }
-    .about-leadership-section {
-      max-width: 960px;
-      margin: 0 auto 36px;
-      padding: clamp(24px, 4vw, 40px);
-      background: #0B3325;
-      color: #F5F2EA;
-      border-radius: 24px;
-      border: 1px solid rgba(245, 215, 127, 0.35);
-      box-shadow: 0 20px 50px rgba(8, 24, 18, 0.22);
-    }
-    .about-leadership-section h2 {
-      font-family: var(--font-serif);
-      color: #FCE6A2;
-      font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-      margin: 0 0 8px;
-    }
-    .about-leaders-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-    .about-leader-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(245, 215, 127, 0.28);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .about-leader-role {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #F5D77F;
-      margin-bottom: 6px;
-    }
-    .about-leader-name {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      color: #FFFFFF;
-      margin: 0 0 8px;
-    }
-    .about-leader-bio {
-      font-size: 0.92rem;
-      line-height: 1.65;
-      color: #D3DFD8;
-      margin: 0;
-    }
+
+    /* 5. Bottom Welcome & 501(c)(3) Bar */
     .about-facts-bar {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(197, 154, 63, 0.32);
-      border-radius: 20px;
-      padding: 24px;
+      background: rgba(255, 254, 250, 0.95);
+      border: 1px solid rgba(197, 154, 63, 0.34);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 0 16px 40px rgba(11, 51, 37, 0.08);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
+
     .about-fact-meta {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--charcoal-muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
+
     .about-fact-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
+
+    @media (max-width: 820px) {
+      .about-story-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
       .about-page-main {
-        padding-top: 28px;
+        padding-top: 24px;
+      }
+      .about-opening-card {
+        margin-top: -18px;
+        border-radius: 20px;
       }
     }
   </style>
 </head>
-<body>
+<body class="about-cinema-page">
+  <div class="about-sunlight-aura" aria-hidden="true"></div>
+
   <nav id="sanctuary-nav" class="sanctuary-emerald-nav">
     <div class="container nav-inner">
       <div class="brand-group">
@@ -201,77 +455,192 @@
 
   <main class="about-page-main">
     <div class="container">
-      <section class="about-hero-card">
-        <img src="images/sanctuary-rest-is-revolutionary-banner.jpg" alt="Inner Sanctuary Wellness Foundation — Rest is Revolutionary, Santa Ana, CA" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 18px; margin-bottom: 24px; border: 1px solid rgba(197, 154, 63, 0.35); box-shadow: 0 12px 30px rgba(11, 51, 37, 0.14);" width="1024" height="398">
-        <span class="about-kicker">✦ Black-Founded &amp; Black-Led 501(c)(3) Public Charity</span>
-        <h1 class="about-title">Making Sense of the Human Experience, Together.</h1>
-        <p class="about-lead">
-          Inner Sanctuary Wellness Foundation was born in Orange County, California out of a simple truth: people don’t just need another productivity app or a loud bar—they need a warm, substance-free room where it is safe to slow down, breathe, and be fully human.
-        </p>
-        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-          <a href="index.html#open-mic" class="btn btn-gold" style="text-decoration: none;">🎟️ Attend a Gathering</a>
-          <a href="community-hub.html" class="btn btn-outline" style="text-decoration: none;">✨ Explore Community Hub</a>
-        </div>
-      </section>
 
-      <section class="about-grid" aria-label="Who We Are and What We Do">
-        <article class="about-card">
-          <h2>Why We Started</h2>
-          <p>
-            Too many creative and community spaces revolve around alcohol, competition, or hustle. Founded in August 2025, Inner Sanctuary builds accessible, trauma-informed spaces across Santa Ana, Orange County, and the Inland Empire where neighbors can rest without pressure or price tags.
-          </p>
-        </article>
-        <article class="about-card">
-          <h2>How We Practice</h2>
-          <p>
-            Every gathering follows our Threefold Method: <strong>Tune In</strong> through somatic breathwork and our 60-second Pause Booth, <strong>Express</strong> through unhurried acoustic &amp; spoken-word open mics, and <strong>Connect</strong> through intergenerational neighborhood circles.
-          </p>
-        </article>
-        <article class="about-card">
-          <h2>Who Is Welcome</h2>
-          <p>
-            First-time poets, seasoned musicians, elders, youth, and neighbors who simply want to sit quietly and listen. Every in-person gathering is 100% free, alcohol-free, and built on shared dignity.
-          </p>
-        </article>
-      </section>
-
-      <section class="about-leadership-section" aria-label="Foundation Leadership">
-        <h2>Leadership &amp; Stewardship</h2>
-        <p style="color: #CBD7D0; max-width: 680px; line-height: 1.7; margin: 0;">
-          Guided by grounded community leadership and transparent 501(c)(3) stewardship (Federal EIN: <strong>39-3757168</strong>).
-        </p>
-        <div style="margin-top: 20px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(245, 215, 127, 0.35); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);">
-          <img src="images/founders-teshia-marlon.jpg" alt="Founders Teshia Campbell and Marlon Smith reading and creating together at Inner Sanctuary" style="width: 100%; height: auto; display: block;" width="1024" height="576">
+      <!-- Chapter 1: Cinematic Opening -->
+      <section class="about-cinema-hero cinema-reveal is-revealed" aria-label="Welcome to Inner Sanctuary">
+        <div class="about-banner-frame">
+          <img class="about-banner-img" src="images/sanctuary-rest-is-revolutionary-banner.jpg" alt="Inner Sanctuary Wellness Foundation — Rest is Revolutionary, Santa Ana, CA" width="1024" height="398">
         </div>
-        <div class="about-leaders-grid">
-          <div class="about-leader-card">
-            <div class="about-leader-role">Founder &amp; Executive Director</div>
-            <h3 class="about-leader-name">Teshia Campbell</h3>
-            <p class="about-leader-bio">
-              Holistic health advocate and community builder leading Inner Sanctuary’s somatic wellness vision, trauma-informed programming, and neighborhood partnerships.
-            </p>
-          </div>
-          <div class="about-leader-card">
-            <div class="about-leader-role">President &amp; Primary MC</div>
-            <h3 class="about-leader-name">Marlon Smith</h3>
-            <p class="about-leader-bio">
-              Spoken-word artist and community leader hosting the Unplugged Playground &amp; Sanctuary Clubhouse circles—holding space where raw voices feel at home.
-            </p>
+        <div class="about-opening-card">
+          <span class="about-kicker">✦ Black-Founded &amp; Black-Led 501(c)(3) • Santa Ana, CA</span>
+          <h1 class="about-title">A Room Where You Don’t Have to Perform.</h1>
+          <p class="about-lead">
+            Most places ask you to buy a drink, chase an algorithm, or prove your worth just to belong. Inner Sanctuary Wellness Foundation exists to hold the opposite: an unhurried, 100% substance-free room where you can drop your shoulders, exhale, and be witnessed as you are.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="index.html#open-mic" class="btn btn-gold" style="text-decoration: none;">🎟️ Pull Up to a Gathering</a>
+            <a href="community-hub.html" class="btn btn-outline" style="text-decoration: none;">✨ Explore Community Hub</a>
           </div>
         </div>
       </section>
 
-      <section class="about-facts-bar" aria-label="Organization Verification & Contact">
+      <!-- Chapter 2: Founders & Origin Story -->
+      <section class="about-chapter cinema-reveal" aria-label="Our Story and Leadership">
+        <div class="about-chapter-header">
+          <span class="about-chapter-eyebrow">✦ Who We Are</span>
+          <h2 class="about-chapter-heading">Two Creatives Making Space for Real Life.</h2>
+          <p class="about-chapter-sub">
+            Founded in August 2025 across Orange County and the Inland Empire, Inner Sanctuary bridges somatic nervous-system care with raw, neighborhood creative expression.
+          </p>
+        </div>
+
+        <div class="about-story-panel">
+          <div class="about-founders-photo-wrap">
+            <img src="images/founders-teshia-marlon.jpg" alt="Founders Teshia Campbell and Marlon Smith reading and creating together at Inner Sanctuary" width="1024" height="576">
+          </div>
+
+          <div class="about-story-columns">
+            <div class="about-story-prose">
+              <h3>Why We Started</h3>
+              <p>
+                We kept noticing the same gap in our communities: people were exhausted, carrying unspoken weight, and craving real connection — yet almost every evening space centered around alcohol, loud competition, or pricey tickets.
+              </p>
+              <p>
+                So we built the room we wished existed. A free, alcohol-free sanctuary where a first-time poet, a quiet listener, a parent, and a seasoned guitarist can share the same circle, breathe together, and leave lighter than they arrived.
+              </p>
+            </div>
+
+            <div class="about-leaders-stack">
+              <div class="about-leader-light-card">
+                <div class="about-leader-role">Founder &amp; Executive Director</div>
+                <h3 class="about-leader-name">Teshia Campbell</h3>
+                <p class="about-leader-bio">
+                  Holistic health advocate and community builder guiding Inner Sanctuary’s somatic wellness vision, trauma-informed programming, and neighborhood partnerships.
+                </p>
+              </div>
+              <div class="about-leader-light-card">
+                <div class="about-leader-role">President &amp; Primary MC</div>
+                <h3 class="about-leader-name">Marlon Smith</h3>
+                <p class="about-leader-bio">
+                  Spoken-word artist and community leader hosting the Unplugged Playground &amp; Sanctuary Clubhouse circles — holding space where raw voices feel at home.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 3: What Walking In Feels Like -->
+      <section class="about-chapter cinema-reveal" aria-label="What Walking Into a Gathering Feels Like">
+        <div class="about-chapter-header">
+          <span class="about-chapter-eyebrow">✦ Inside The Room</span>
+          <h2 class="about-chapter-heading">What Walking Into a Gathering Feels Like</h2>
+          <p class="about-chapter-sub">
+            Never been to an open mic or wellness circle before? Here is the exact rhythm when you walk through the door.
+          </p>
+        </div>
+
+        <div class="about-scenes-grid">
+          <article class="about-scene-card">
+            <div class="about-scene-media">
+              <img src="images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg" alt="Warm dusk gathering atmosphere at Inner Sanctuary" width="1024" height="768" loading="lazy">
+              <span class="about-scene-step">01 • Arrive &amp; Exhale</span>
+            </div>
+            <div class="about-scene-body">
+              <h3>Warmth Without Pressure</h3>
+              <p>
+                No cover charge, no bar tab, no awkward networking. Grab tea, weave an intention bracelet if you feel like it, and let your nervous system settle.
+              </p>
+            </div>
+          </article>
+
+          <article class="about-scene-card">
+            <div class="about-scene-media">
+              <img src="images/openmic/openmic-nov15-spoken-word-circle.jpg" alt="Spoken word and acoustic circle at Inner Sanctuary" width="1024" height="768" loading="lazy">
+              <span class="about-scene-step">02 • Tune In &amp; Express</span>
+            </div>
+            <div class="about-scene-body">
+              <h3>Unhurried Voices</h3>
+              <p>
+                We open with a gentle guided breath. Then the mic opens for acoustic music, poetry, or honest reflection — or simply sitting back and soaking it in.
+              </p>
+            </div>
+          </article>
+
+          <article class="about-scene-card">
+            <div class="about-scene-media">
+              <img src="images/openmic/community-sanctuary-family.jpg" alt="Neighbors connecting at Inner Sanctuary Clubhouse" width="1024" height="768" loading="lazy">
+              <span class="about-scene-step">03 • Connect</span>
+            </div>
+            <div class="about-scene-body">
+              <h3>Walk Out Lighter</h3>
+              <p>
+                Real conversations with neighbors who actually listen. You don’t have to carry life’s noise alone — you leave knowing there is a circle in your corner.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapter 4: Core Values -->
+      <section class="about-chapter cinema-reveal" aria-label="Our Core Values">
+        <div class="about-chapter-header">
+          <span class="about-chapter-eyebrow">✦ What Guides Us</span>
+          <h2 class="about-chapter-heading">Rest Is Revolutionary.</h2>
+        </div>
+
+        <div class="about-values-grid">
+          <article class="about-value-card">
+            <span class="about-value-icon" aria-hidden="true">🕊️</span>
+            <h3>Come As You Are</h3>
+            <p>
+              No cover, no substances, no ego. Every gathering is 100% free and welcoming whether you step up to the mic or sit quietly in the back.
+            </p>
+          </article>
+          <article class="about-value-card">
+            <span class="about-value-icon" aria-hidden="true">🎶</span>
+            <h3>Body + Voice Together</h3>
+            <p>
+              We pair somatic breathwork and grounding with acoustic music, spoken word, and creative keepsakes so healing feels human, not clinical.
+            </p>
+          </article>
+          <article class="about-value-card">
+            <span class="about-value-icon" aria-hidden="true">🌿</span>
+            <h3>As Within, So Without</h3>
+            <p>
+              When individuals feel safe enough to pause and tell the truth, whole neighborhoods grow more connected, resilient, and alive.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapter 5: Verification & Next Doors -->
+      <section class="about-facts-bar cinema-reveal" aria-label="Organization Verification & Contact">
         <div class="about-fact-meta">
           <strong>Inner Sanctuary Wellness Foundation</strong> &bull; IRS 501(c)(3) Public Charity &bull; EIN: <strong>39-3757168</strong><br>
-          1601 W MacArthur Blvd Apt 4J, Santa Ana, CA 92704 &bull; <a href="mailto:hello@innersanctuarywellnessfoundation.org" style="color: var(--forest-green); font-weight: 600;">hello@innersanctuarywellnessfoundation.org</a>
+          1601 W MacArthur Blvd Apt 4J, Santa Ana, CA 92704 &bull; <a href="mailto:hello@innersanctuarywellnessfoundation.org" style="color: var(--forest-green); font-weight: 600; overflow-wrap: anywhere;">hello@innersanctuarywellnessfoundation.org</a>
         </div>
         <div class="about-fact-actions">
-          <a href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="text-decoration: none; padding: 9px 18px; font-size: 0.82rem;">🌱 Donate (0% Fees)</a>
+          <a href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="text-decoration: none; padding: 9px 18px; font-size: 0.82rem;">🌱 Plant a $1 Seed (0% Fees)</a>
           <a href="index.html#connect" class="btn btn-outline" style="text-decoration: none; padding: 9px 18px; font-size: 0.82rem;">🤝 Partner With Us</a>
         </div>
       </section>
+
     </div>
   </main>
+
+  <script>
+    (function () {
+      const els = document.querySelectorAll('.cinema-reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-revealed'));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      els.forEach((el) => {
+        if (!el.classList.contains('is-revealed')) io.observe(el);
+      });
+    })();
+  </script>
 </body>
 </html>
