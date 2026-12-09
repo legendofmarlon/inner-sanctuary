@@ -308,8 +308,23 @@
     return { name, anchor, element };
   }
 
-  function startOAuthSignIn(provider) {
+  async function startOAuthSignIn(provider) {
     const safeProvider = provider === 'facebook' ? 'facebook' : 'google';
+    const label = safeProvider === 'facebook' ? 'Facebook' : 'Google';
+    try {
+      const settingsRes = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+        headers: { apikey: SUPABASE_ANON_KEY }
+      });
+      if (settingsRes.ok) {
+        const settings = await settingsRes.json();
+        if (settings && settings.external && settings.external[safeProvider] === false) {
+          setGalaxyView('sanctuary');
+          setAuthTab('join');
+          showNotice(`${label} sign-in isn't enabled in Supabase yet — use Email Join above or Post as Guest on the Feed!`, 'info');
+          return;
+        }
+      }
+    } catch (_) {}
     const redirectTo = `${window.location.origin}${window.location.pathname}`;
     window.location.href = `${SUPABASE_URL}/auth/v1/authorize?provider=${encodeURIComponent(safeProvider)}&redirect_to=${encodeURIComponent(redirectTo)}`;
   }
@@ -440,7 +455,8 @@
     }
 
     try {
-      const res = await supaFetch('/auth/v1/signup', {
+      const redirectTo = encodeURIComponent(`${window.location.origin}/members.html`);
+      const res = await supaFetch(`/auth/v1/signup?redirect_to=${redirectTo}`, {
         method: 'POST',
         publicOnly: true,
         body: {
@@ -453,9 +469,6 @@
             element: 'fire',
             bio: '',
             is_public: false
-          },
-          options: {
-            emailRedirectTo: `${window.location.origin}/members.html`
           }
         }
       });
