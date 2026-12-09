@@ -358,10 +358,41 @@
     .about-leader-light-card {
       background: linear-gradient(145deg, #FAF7EE 0%, #ECF2EC 100%);
       border: 1px solid rgba(22, 74, 56, 0.15);
-      border-left: 3px solid var(--sunburst-gold);
+      border-top: 3px solid var(--sunburst-gold);
       border-radius: 18px;
-      padding: 20px 22px;
+      overflow: hidden;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .about-leader-vibe-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #164A38;
+    }
+
+    .about-leader-vibe-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 55%, rgba(16, 38, 28, 0.25) 100%);
+    }
+
+    .about-leader-vibe-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .about-leader-light-card:hover .about-leader-vibe-media img {
+      transform: scale(1.04);
+    }
+
+    .about-leader-body {
+      padding: 18px 22px 20px;
     }
 
     .about-leader-light-card:hover {
@@ -793,28 +824,28 @@
 
             <div class="about-leaders-stack">
               <div class="about-leader-light-card">
-                <div class="about-leader-head">
-                  <img class="about-leader-avatar" src="images/teshia-campbell-portrait.jpg" alt="Teshia Campbell, Founder and Executive Director" width="720" height="720" loading="lazy">
-                  <div>
-                    <div class="about-leader-role">Founder &amp; Executive Director</div>
-                    <h3 class="about-leader-name" style="margin-bottom: 0;">Teshia Campbell</h3>
-                  </div>
+                <div class="about-leader-vibe-media">
+                  <img src="images/teshia-campbell-vibe.jpg" alt="Teshia Campbell smiling outdoors by rustic barrels and greenery" style="object-position: center 22%;" width="2048" height="1700" loading="lazy">
                 </div>
-                <p class="about-leader-bio">
-                  Driven by a deep belief that peace and emotional safety should never be treated like luxuries, Teesh brings fierce warmth, lived wisdom, and genuine care to every corner of Inner Sanctuary. She started the foundation with a clear refusal to let neighbors carry heavy seasons unseen—building welcoming spaces where people can drop their armor, catch their breath, and remember who they are.
-                </p>
+                <div class="about-leader-body">
+                  <div class="about-leader-role">Founder &amp; Executive Director</div>
+                  <h3 class="about-leader-name">Teshia Campbell</h3>
+                  <p class="about-leader-bio">
+                    Driven by a deep belief that peace and emotional safety should never be treated like luxuries, Teesh brings fierce warmth, lived wisdom, and genuine care to every corner of Inner Sanctuary. She started the foundation with a clear refusal to let neighbors carry heavy seasons unseen—building welcoming spaces where people can drop their armor, catch their breath, and remember who they are.
+                  </p>
+                </div>
               </div>
               <div class="about-leader-light-card">
-                <div class="about-leader-head">
-                  <img class="about-leader-avatar" src="images/marlon-smith-portrait.jpg" alt="Marlon Smith, President and Co-Builder" width="720" height="720" loading="lazy">
-                  <div>
-                    <div class="about-leader-role">President &amp; Co-Builder</div>
-                    <h3 class="about-leader-name" style="margin-bottom: 0;">Marlon Smith</h3>
-                  </div>
+                <div class="about-leader-vibe-media">
+                  <img src="images/marlon-smith-vibe.jpg" alt="Marlon Smith by the ocean waves and pier under blue sky" style="object-position: center 15%;" width="1440" height="1080" loading="lazy">
                 </div>
-                <p class="about-leader-bio">
-                  Driven by a simple conviction that nobody should have to carry heavy seasons alone, Marlon brings warmth, humor, and relentless heart to Inner Sanctuary. Guided by lived resilience and a refusal to accept cold, transactional spaces as the norm, he helps build rooms where people can drop the mask, be fully human, and remember they still have plenty of life left to live.
-                </p>
+                <div class="about-leader-body">
+                  <div class="about-leader-role">President &amp; Co-Builder</div>
+                  <h3 class="about-leader-name">Marlon Smith</h3>
+                  <p class="about-leader-bio">
+                    Driven by a simple conviction that nobody should have to carry heavy seasons alone, Marlon brings warmth, humor, and relentless heart to Inner Sanctuary. Guided by lived resilience and a refusal to accept cold, transactional spaces as the norm, he helps build rooms where people can drop the mask, be fully human, and remember they still have plenty of life left to live.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
