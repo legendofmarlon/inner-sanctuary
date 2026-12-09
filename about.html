@@ -61,6 +61,61 @@
       transition: width 0.1s linear;
     }
 
+    /* Floating Golden Hour Motes */
+    .about-motes-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .about-mote {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 215, 127, 0.85) 0%, rgba(197, 154, 63, 0) 70%);
+      animation: aboutFloatMote linear infinite;
+      opacity: 0;
+    }
+    @keyframes aboutFloatMote {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-108vh) translateX(24px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-motes-layer { display: none; }
+    }
+
+    /* Ambient Room Audio Toggle Pill */
+    .about-sound-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.85);
+      border: 1px solid rgba(197, 154, 63, 0.4);
+      color: var(--forest-green);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .about-sound-pill:hover {
+      background: #FFFFFF;
+      border-color: var(--sunburst-gold);
+      transform: translateY(-1px);
+    }
+    .about-sound-pill.is-playing {
+      background: var(--forest-green);
+      color: #FCE6A2;
+      border-color: var(--sunburst-gold);
+    }
+
     .about-page-main {
       position: relative;
       z-index: 2;
@@ -343,7 +398,17 @@
     .about-scenes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .about-scenes-grid .about-scene-card:nth-child(2) {
+        transform: translateY(18px);
+      }
+      .about-scenes-grid .about-scene-card:nth-child(2):hover {
+        transform: translateY(12px);
+      }
     }
 
     .about-scene-card {
@@ -462,6 +527,45 @@
       margin: 0;
     }
 
+    /* Bottom Interactive Doorways */
+    .about-doorways-strip {
+      max-width: 1080px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+    .about-doorways-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      color: var(--forest-green);
+      margin: 0 0 16px;
+    }
+    .about-doorways-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .about-doorway-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid rgba(197, 154, 63, 0.42);
+      color: var(--forest-green);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(11, 51, 37, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .about-doorway-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--sunburst-gold);
+      background: #FFFFFF;
+    }
+
     .about-facts-bar {
       max-width: 1080px;
       margin: 0 auto;
@@ -499,7 +603,62 @@
       .about-scroll-thread {
         top: 0;
       }
-      .about-page-main {
+      /* Floating Golden Hour Motes */
+    .about-motes-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .about-mote {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 215, 127, 0.85) 0%, rgba(197, 154, 63, 0) 70%);
+      animation: aboutFloatMote linear infinite;
+      opacity: 0;
+    }
+    @keyframes aboutFloatMote {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-108vh) translateX(24px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-motes-layer { display: none; }
+    }
+
+    /* Ambient Room Audio Toggle Pill */
+    .about-sound-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.85);
+      border: 1px solid rgba(197, 154, 63, 0.4);
+      color: var(--forest-green);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .about-sound-pill:hover {
+      background: #FFFFFF;
+      border-color: var(--sunburst-gold);
+      transform: translateY(-1px);
+    }
+    .about-sound-pill.is-playing {
+      background: var(--forest-green);
+      color: #FCE6A2;
+      border-color: var(--sunburst-gold);
+    }
+
+    .about-page-main {
         padding-top: 22px;
       }
       .about-banner-frame {
@@ -515,6 +674,7 @@
 <body class="about-cinema-page">
   <div class="about-sunlight-aura" aria-hidden="true"></div>
   <div class="about-film-grain" aria-hidden="true"></div>
+  <div class="about-motes-layer" id="aboutMotesLayer" aria-hidden="true"></div>
   <div class="about-scroll-thread" id="aboutScrollThread" aria-hidden="true"></div>
 
   <nav id="sanctuary-nav" class="sanctuary-emerald-nav">
@@ -569,6 +729,12 @@
           <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
             <a href="index.html#open-mic" class="btn btn-gold" style="text-decoration: none;">🎟️ Pull Up to a Gathering</a>
             <a href="community-hub.html" class="btn btn-outline" style="text-decoration: none;">✨ Explore Community Hub</a>
+          </div>
+          <div>
+            <button type="button" id="aboutRoomAudioBtn" class="about-sound-pill" aria-pressed="false">
+              <span>🔊</span>
+              <span id="aboutRoomAudioLabel">Hear the Room (Singing Bowl)</span>
+            </button>
           </div>
         </div>
       </section>
@@ -709,6 +875,16 @@
         </div>
       </section>
 
+      <!-- Interactive Doorways -->
+      <section class="about-doorways-strip cinema-reveal" aria-label="Choose Your Doorway">
+        <h2 class="about-doorways-title">What Brings You Here Tonight?</h2>
+        <div class="about-doorways-pills">
+          <a href="index.html#open-mic" class="about-doorway-link">🎵 I’m an artist, poet, or listener →</a>
+          <a href="community-hub.html#breath" class="about-doorway-link">🌿 I just need a quiet place to breathe →</a>
+          <a href="index.html#connect" class="about-doorway-link">🤝 I want to support or partner →</a>
+        </div>
+      </section>
+
       <!-- Verification & Next Doors -->
       <section class="about-facts-bar cinema-reveal" aria-label="Organization Verification & Contact">
         <div class="about-fact-meta">
@@ -757,6 +933,48 @@
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+      // Golden hour floating motes
+      const motesLayer = document.getElementById('aboutMotesLayer');
+      if (motesLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        for (let i = 0; i < 14; i += 1) {
+          const m = document.createElement('span');
+          m.className = 'about-mote';
+          const size = 4 + (i % 4) * 3;
+          m.style.width = size + 'px';
+          m.style.height = size + 'px';
+          m.style.left = ((i * 7.3 + 4) % 96) + '%';
+          m.style.animationDuration = (14 + (i % 5) * 4) + 's';
+          m.style.animationDelay = -(i * 1.7) + 's';
+          motesLayer.appendChild(m);
+        }
+      }
+
+      // Optional ambient room sound (Singing Bowl)
+      const audioBtn = document.getElementById('aboutRoomAudioBtn');
+      const audioLabel = document.getElementById('aboutRoomAudioLabel');
+      let roomAudio = null;
+      if (audioBtn) {
+        audioBtn.addEventListener('click', () => {
+          if (!roomAudio) {
+            roomAudio = new Audio('audio/singingbowl.mp3');
+            roomAudio.loop = true;
+            roomAudio.volume = 0.22;
+          }
+          if (roomAudio.paused) {
+            roomAudio.play().then(() => {
+              audioBtn.classList.add('is-playing');
+              audioBtn.setAttribute('aria-pressed', 'true');
+              if (audioLabel) audioLabel.textContent = 'Listening to the Room (Tap to Pause)';
+            }).catch(() => {});
+          } else {
+            roomAudio.pause();
+            audioBtn.classList.remove('is-playing');
+            audioBtn.setAttribute('aria-pressed', 'false');
+            if (audioLabel) audioLabel.textContent = 'Hear the Room (Singing Bowl)';
+          }
+        });
+      }
     })();
   </script>
 </body>
