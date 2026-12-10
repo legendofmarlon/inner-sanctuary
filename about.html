@@ -321,11 +321,42 @@
       align-items: start;
     }
 
+    .about-story-prose {
+      background: linear-gradient(155deg, rgba(255, 253, 248, 0.95) 0%, rgba(236, 243, 237, 0.9) 100%);
+      border: 1px solid rgba(197, 154, 63, 0.3);
+      border-left: 4px solid var(--sunburst-gold);
+      border-radius: 20px;
+      padding: clamp(22px, 3vw, 30px);
+      box-shadow: 0 12px 32px rgba(11, 51, 37, 0.06);
+    }
+
+    .about-story-kicker {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: 8px;
+    }
+
     .about-story-prose h3 {
       font-family: var(--font-serif);
-      font-size: 1.5rem;
+      font-size: clamp(1.55rem, 2.4vw, 1.9rem);
       color: var(--forest-green);
-      margin: 0 0 14px;
+      margin: 0 0 16px;
+      line-height: 1.18;
+    }
+
+    .about-story-signoff {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(197, 154, 63, 0.28);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--forest-green);
     }
 
     .about-story-prose p {
@@ -813,13 +844,17 @@
 
           <div class="about-story-columns">
             <div class="about-story-prose">
+              <span class="about-story-kicker">✦ Our Origin</span>
               <h3>Why We Started</h3>
               <p>
-                We kept noticing the same quiet ache everywhere we went: people were exhausted, carrying unspoken weight, and starving for real connection—yet almost every place to gather came with a price tag, loud competition, or pressure to put on a show. And when life got heavy, the only doors left open felt clinical, rushed, or out of reach.
+                We kept noticing the same quiet ache everywhere we went: people were exhausted, carrying unspoken weight, and starving for real connection—yet almost every place to gather came with a price tag, loud competition, or pressure to put on a show.
               </p>
               <p>
-                So we stopped waiting for someone else to build the room we wished existed. Inner Sanctuary started with a simple belief: coming home to yourself shouldn’t require a cover charge or a mask. Whether you pull up ready to laugh, sing, move, share a trembling first page, or sit quietly in the back row until your shoulders drop—you belong in the circle, and you leave lighter than you arrived.
+                So we stopped waiting for someone else to build the room we wished existed. Inner Sanctuary started with a simple belief: coming home to yourself shouldn’t require a cover charge or a mask. Whether you pull up ready to laugh, sing, move, share a trembling first page, or sit quietly in the back row until your shoulders drop—you belong in the circle.
               </p>
+              <div class="about-story-signoff">
+                Come as you are. Leave lighter than you arrived.
+              </div>
             </div>
 
             <div class="about-leaders-stack">
