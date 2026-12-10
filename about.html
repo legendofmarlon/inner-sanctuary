@@ -11,16 +11,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8.1">
+  <link rel="stylesheet" href="styles.css?v=8.1" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="styles.css?v=8.1"></noscript>
 
   <style>
     :root {
+      --forest-green: #164A38;
+      --sunburst-gold: #C59A3F;
+      --gold-text: #7A540E;
+      --earth-charcoal: #13221B;
+      --charcoal-muted: #2B4237;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --about-ivory: #FAF7EF;
       --about-sand: #F2ECE0;
       --about-sage-mist: #E5ECE5;
       --about-glass: rgba(255, 253, 248, 0.86);
       --about-hairline: rgba(197, 154, 63, 0.34);
     }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
 
     body.about-cinema-page {
       background: linear-gradient(180deg, var(--about-ivory) 0%, var(--about-sand) 45%, var(--about-sage-mist) 100%);
@@ -38,15 +47,6 @@
         radial-gradient(ellipse 65% 45% at 15% 12%, rgba(212, 175, 55, 0.16) 0%, transparent 65%),
         radial-gradient(ellipse 55% 45% at 86% 26%, rgba(46, 139, 110, 0.11) 0%, transparent 65%),
         radial-gradient(ellipse 70% 50% at 50% 88%, rgba(197, 154, 63, 0.13) 0%, transparent 65%);
-    }
-
-    .about-film-grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* Top Golden Scroll Thread */
@@ -721,7 +721,6 @@
 </head>
 <body class="about-cinema-page">
   <div class="about-sunlight-aura" aria-hidden="true"></div>
-  <div class="about-film-grain" aria-hidden="true"></div>
   <div class="about-motes-layer" id="aboutMotesLayer" aria-hidden="true"></div>
   <div class="about-scroll-thread" id="aboutScrollThread" aria-hidden="true"></div>
 
@@ -729,7 +728,7 @@
     <div class="container nav-inner">
       <div class="brand-group">
         <a href="index.html" class="brand-group" style="text-decoration: none;">
-          <img class="nav-emblem" src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Emblem Logo" onerror="this.src='emblem.jpg'">
+          <img class="nav-emblem" src="images/nav-emblem-96.png" width="96" height="96" alt="Inner Sanctuary Emblem Logo" onerror="this.src='emblem.jpg'">
           <div class="brand-text-block">
             <span class="nav-title serif-brand">INNER SANCTUARY</span>
             <span class="nav-subtitle">WELLNESS FOUNDATION</span>
