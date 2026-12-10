@@ -14963,10 +14963,15 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 .home-glass-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+#sanctuary-nav.sanctuary-emerald-nav .primary-tab-pill {
+  padding: 5px 11px;
+  font-size: 0.72rem;
 }
 
 .home-glass-links a {
