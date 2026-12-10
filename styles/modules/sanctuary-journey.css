@@ -3,20 +3,18 @@
    Gentle crossfade transitions + next-room editorial invitations
    ============================================================ */
 
-/* Subtle entrance fade on load */
+/* Subtle entrance fade on load — opacity-only so body NEVER traps position:fixed backgrounds */
 @keyframes sanctuaryRoomEnter {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 body.sanctuary-journey-ready {
-  animation: sanctuaryRoomEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sanctuaryRoomEnter 0.4s ease-out;
 }
 
 body.sanctuary-room-leaving {

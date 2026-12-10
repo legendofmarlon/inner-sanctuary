@@ -117,6 +117,9 @@
 
   function enableSmoothPageDissolve() {
     document.body.classList.add('sanctuary-journey-ready');
+    setTimeout(() => {
+      document.body.classList.remove('sanctuary-journey-ready');
+    }, 450);
     const prefersReduced =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
