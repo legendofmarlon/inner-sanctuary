@@ -1,0 +1,211 @@
+/* ============================================================
+   INNER SANCTUARY — SEAMLESS ROOM-TO-ROOM JOURNEY
+   Gentle crossfade transitions + next-room editorial invitations
+   ============================================================ */
+
+/* Subtle entrance fade on load */
+@keyframes sanctuaryRoomEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.sanctuary-journey-ready {
+  animation: sanctuaryRoomEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.sanctuary-room-leaving {
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.sanctuary-journey-ready {
+    animation: none;
+  }
+  body.sanctuary-room-leaving {
+    transition: none;
+  }
+}
+
+/* Next-Room Invitation Card */
+.sanctuary-journey-bridge {
+  max-width: 960px;
+  margin: 44px auto 32px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.sanctuary-journey-card {
+  position: relative;
+  border-radius: 24px;
+  padding: clamp(24px, 3.8vw, 38px) clamp(22px, 4vw, 40px);
+  background: linear-gradient(145deg, rgba(255, 253, 248, 0.96) 0%, rgba(235, 243, 237, 0.94) 100%);
+  border: 1px solid rgba(197, 154, 63, 0.38);
+  box-shadow: 0 18px 46px rgba(11, 51, 37, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.sanctuary-journey-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #C59A3F, #2E8B6E, transparent);
+}
+
+/* Dark-surface variant for Community Hub & Members */
+body.community-hub-page .sanctuary-journey-card,
+body.members-galaxy-page .sanctuary-journey-card {
+  background: linear-gradient(145deg, rgba(14, 34, 25, 0.94) 0%, rgba(8, 22, 16, 0.96) 100%);
+  border-color: rgba(250, 210, 119, 0.38);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.36);
+}
+
+.sanctuary-journey-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.sanctuary-journey-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7A540E;
+  margin-bottom: 8px;
+}
+
+body.community-hub-page .sanctuary-journey-eyebrow,
+body.members-galaxy-page .sanctuary-journey-eyebrow {
+  color: #F5D77F;
+}
+
+.sanctuary-journey-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  color: #164A38;
+  margin: 0 0 8px;
+  line-height: 1.18;
+}
+
+body.community-hub-page .sanctuary-journey-title,
+body.members-galaxy-page .sanctuary-journey-title {
+  color: #FFFDF7;
+}
+
+.sanctuary-journey-desc {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #2B4237;
+  margin: 0 0 14px;
+  max-width: 560px;
+}
+
+body.community-hub-page .sanctuary-journey-desc,
+body.members-galaxy-page .sanctuary-journey-desc {
+  color: #CBD7D0;
+}
+
+/* 4-Room Constellation Progress Dots */
+.sanctuary-journey-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sanctuary-journey-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(22, 74, 56, 0.07);
+  border: 1px solid rgba(22, 74, 56, 0.16);
+  color: #2B4237;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.sanctuary-journey-dot.is-visited {
+  background: rgba(197, 154, 63, 0.16);
+  border-color: rgba(197, 154, 63, 0.45);
+  color: #7A540E;
+}
+
+.sanctuary-journey-dot.is-current {
+  background: #164A38;
+  border-color: #164A38;
+  color: #FCE6A2;
+}
+
+body.community-hub-page .sanctuary-journey-dot,
+body.members-galaxy-page .sanctuary-journey-dot {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(250, 210, 119, 0.24);
+  color: #CBD7D0;
+}
+
+body.community-hub-page .sanctuary-journey-dot.is-visited,
+body.members-galaxy-page .sanctuary-journey-dot.is-visited {
+  background: rgba(250, 210, 119, 0.16);
+  border-color: rgba(250, 210, 119, 0.5);
+  color: #FCE6A2;
+}
+
+body.community-hub-page .sanctuary-journey-dot.is-current,
+body.members-galaxy-page .sanctuary-journey-dot.is-current {
+  background: #FAD277;
+  border-color: #FAD277;
+  color: #0B3325;
+}
+
+.sanctuary-journey-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #D9A944 0%, #B88628 100%);
+  color: #FFFDF7;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(197, 154, 63, 0.34);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sanctuary-journey-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(197, 154, 63, 0.45);
+}
+
+@media (max-width: 640px) {
+  .sanctuary-journey-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
