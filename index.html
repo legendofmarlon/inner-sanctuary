@@ -327,10 +327,10 @@
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pulse-constellation.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/raffle-wheel.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/donor-spinwheel.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/community-popup.css?v=1.1">
-  <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0">
+  <link rel="stylesheet" href="styles/modules/raffle-wheel.css?v=1.0" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles/modules/donor-spinwheel.css?v=1.0" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles/modules/community-popup.css?v=1.1" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.8">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
@@ -436,7 +436,7 @@
     <div class="container nav-inner">
       <div class="brand-group">
         <a href="index.html" class="brand-group" style="text-decoration: none;">
-          <img class="nav-emblem" src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Emblem Logo" onerror="this.src='emblem.jpg'" onclick="handleSpeakeasyKnock(event)" title="Inner Sanctuary Sacred Medallion • Tap 3 times for healing bells">
+          <img class="nav-emblem" src="images/nav-emblem-96.png" width="96" height="96" alt="Inner Sanctuary Emblem Logo" onerror="this.src='emblem.jpg'" onclick="handleSpeakeasyKnock(event)" title="Inner Sanctuary Sacred Medallion • Tap 3 times for healing bells">
           <div class="brand-text-block">
             <span class="nav-title serif-brand">INNER SANCTUARY</span>
             <span class="nav-subtitle">WELLNESS FOUNDATION</span>
@@ -600,7 +600,7 @@
         <div class="hero-emblem-halo"></div>
         <div class="hero-emblem-ring"></div>
         <div class="hero-emblem-shimmer"></div>
-        <img class="hero-emblem" id="hero-emblem-img" src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Sacred Medallion Emblem" onerror="this.src='emblem.jpg'" onclick="handleSpeakeasyKnock(event)">
+        <img class="hero-emblem" id="hero-emblem-img" src="emblem.png" width="996" height="1024" alt="Inner Sanctuary Sacred Medallion Emblem" fetchpriority="high" decoding="async" onerror="this.src='emblem.jpg'" onclick="handleSpeakeasyKnock(event)">
       </div>
 
       <!-- Main Headline -->
@@ -1450,6 +1450,9 @@
                   <span>RSVP on Meetup</span> <span>↗</span>
                 </a>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <a href="https://maps.google.com/?q=1501+W+Alton+Ave+Santa+Ana+CA+92704" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size: 0.78rem; padding: 10px 12px; border-color: rgba(134, 239, 172, 0.55); color: #86EFAC; text-decoration: none;" title="Open Alton Studio in Maps">
+                    🗺️ Directions
+                  </a>
                   <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openInviteFlyer()" class="btn btn-outline" style="font-size: 0.78rem; padding: 10px 12px; border-color: rgba(134, 239, 172, 0.55); color: #86EFAC; cursor: pointer;" title="Generate &amp; Share Dec 10 Invite Flyer">
                     📲 Invite Flyer
                   </button>
@@ -2489,9 +2492,9 @@
   <script src="js/modules/adaptive-atmosphere.js?v=1.2"></script>
   <script src="js/modules/pause-booth.js?v=1.0"></script>
   <script src="js/modules/pulse-constellation.js?v=1.0"></script>
-  <script src="js/modules/raffle-wheel.js?v=1.0"></script>
-  <script src="js/modules/donor-spinwheel.js?v=1.0"></script>
-  <script src="js/modules/community-popup.js?v=1.0"></script>
+  <script src="js/modules/raffle-wheel.js?v=1.0" defer></script>
+  <script src="js/modules/donor-spinwheel.js?v=1.0" defer></script>
+  <script src="js/modules/community-popup.js?v=1.0" defer></script>
   <script src="js/modules/sanctuary-cinema.js?v=3.6"></script>
   <script src="js/modules/echo-spark.js?v=3.8"></script>
 
@@ -3189,8 +3192,8 @@
     </div>
   </div>
 
-  <script src="js/modules/telemetry-lens.js?v=1.0"></script>
-  <script src="js/modules/funder-dossier.js?v=1.0"></script>
-<script src="js/modules/sanctuary-journey.js?v=1.0"></script>
+  <script src="js/modules/telemetry-lens.js?v=1.0" defer></script>
+  <script src="js/modules/funder-dossier.js?v=1.0" defer></script>
+  <script src="js/modules/sanctuary-journey.js?v=1.0" defer></script>
 </body>
 </html>
