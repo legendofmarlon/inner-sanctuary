@@ -349,63 +349,36 @@
       line-height: 1.18;
     }
 
-    .about-story-promises {
+    .about-story-summary {
       margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(197, 154, 63, 0.24);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(197, 154, 63, 0.3);
     }
 
-    .about-story-promise-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.94rem;
-      line-height: 1.58;
-      color: var(--charcoal-muted);
-    }
-
-    .about-story-promise-dot {
-      color: var(--sunburst-gold);
-      font-weight: 800;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .about-story-roots {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .about-story-root-pill {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(197, 154, 63, 0.28);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .about-story-root-val {
-      display: block;
+    .about-story-summary-title {
       font-family: var(--font-serif);
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--forest-green);
-      line-height: 1.2;
+      margin: 0 0 8px;
     }
 
-    .about-story-root-lbl {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-text);
-      margin-top: 3px;
+    .about-story-summary p {
+      font-size: 0.96rem !important;
+      line-height: 1.72 !important;
+      color: var(--charcoal-muted);
+      margin: 0 !important;
+    }
+
+    .about-story-summary p::first-letter {
+      font-size: inherit !important;
+      float: none !important;
+      padding: 0 !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
     }
 
     .about-story-signoff {
@@ -911,38 +884,15 @@
               <p>
                 So we stopped waiting for someone else to build the room we wished existed. Inner Sanctuary started with a simple belief: coming home to yourself shouldn’t require a cover charge or a mask. Whether you pull up ready to laugh, sing, move, share a trembling first page, or sit quietly in the back row until your shoulders drop—you belong in the circle.
               </p>
-              <div class="about-story-promises" aria-label="What You Will Always Find Here">
-                <div class="about-story-promise-item">
-                  <span class="about-story-promise-dot" aria-hidden="true">✦</span>
-                  <span><strong>Zero Cover, Zero Catch:</strong> Every open mic and wellness circle is 100% free to walk into.</span>
-                </div>
-                <div class="about-story-promise-item">
-                  <span class="about-story-promise-dot" aria-hidden="true">✦</span>
-                  <span><strong>Room to Exhale:</strong> Gentle breathwork and unhurried presence before anyone touches a mic.</span>
-                </div>
-                <div class="about-story-promise-item">
-                  <span class="about-story-promise-dot" aria-hidden="true">✦</span>
-                  <span><strong>Real Neighbors, Real Art:</strong> Poets, acoustic guitars, and quiet listeners sharing one living room.</span>
-                </div>
-              </div>
-
-              <div class="about-story-roots" aria-label="Foundation Roots">
-                <div class="about-story-root-pill">
-                  <span class="about-story-root-val">Aug 2025</span>
-                  <span class="about-story-root-lbl">Founded</span>
-                </div>
-                <div class="about-story-root-pill">
-                  <span class="about-story-root-val">OC &amp; IE</span>
-                  <span class="about-story-root-lbl">Rooted In</span>
-                </div>
-                <div class="about-story-root-pill">
-                  <span class="about-story-root-val">$0 Entry</span>
-                  <span class="about-story-root-lbl">Always Free</span>
-                </div>
+              <div class="about-story-summary">
+                <div class="about-story-summary-title">In Short: A Living Room for Real Life</div>
+                <p>
+                  At its heart, Inner Sanctuary is two friends holding the door open—bringing breathwork, honest art, and genuine neighborhood care under one roof. No armor, no cover charge, and no one left to carry heavy seasons unseen.
+                </p>
               </div>
 
               <div class="about-story-signoff">
-                Come as you are. Leave lighter than you arrived.
+                “You don’t have to have it all figured out before you walk in. Just bring yourself.” — Teesh &amp; Marlon
               </div>
             </div>
 
