@@ -15799,8 +15799,3 @@ body.cinema-theater-mode .atmosphere-dock {
     opacity: 1 !important;
   }
 }
-
-[data-atmosphere="night"] .experience-pathway-inperson {
-  background: rgba(14, 34, 25, 0.92) !important;
-  border-color: rgba(250, 210, 119, 0.36) !important;
-}
