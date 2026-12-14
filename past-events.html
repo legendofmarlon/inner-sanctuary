@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Gatherings Living Exhibition | Inner Sanctuary Wellness Foundation</title>
+  <meta name="description" content="Step inside the Sanctuary Living Exhibition — verified photography, live video clips, and impact receipts from every substance-free gathering in Orange County." />
+  <link rel="canonical" href="https://innersanctuarywellnessfoundation.org/past-events" />
+  <link rel="icon" type="image/png" href="emblem.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=8.6">
+  <link rel="stylesheet" href="styles/modules/past-events.css?v=5.2">
+  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.9">
+</head>
+<body class="past-events-page" data-tint="indigo">
+  <!-- Layer 0: Smooth Cross-Fading Event Backdrop -->
+  <div id="peAmbientBackdrop" class="pe-ambient-backdrop" aria-hidden="true"></div>
+  <!-- Layer 1: Three.js Living Embers & Fireflies -->
+  <canvas id="peGalaxyCanvas" aria-hidden="true"></canvas>
+  <!-- Layer 2: Unified Twilight Palm-Indigo Scrim, Aurora, Moonlit Halo & OC Palm Horizon -->
+  <div class="pe-cinema-scrim" aria-hidden="true"></div>
+  <div class="pe-twilight-aurora" aria-hidden="true"></div>
+  <div class="pe-moon-halo" aria-hidden="true"></div>
+  <div class="pe-horizon-silhouette" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,160 L0,118 Q180,84 390,114 T820,104 T1220,112 L1440,96 L1440,160 Z" fill="#040814" fill-opacity="0.88" />
+      <path d="M0,160 L0,132 Q260,112 560,130 T1060,122 L1440,126 L1440,160 Z" fill="#030610" />
+      <!-- Distant California Palm Silhouettes -->
+      <path d="M126,120 Q130,86 135,54 L139,54 Q134,86 132,120 Z" fill="#030610" />
+      <path d="M137,55 Q116,42 98,54 Q118,52 135,57 Q112,62 103,75 Q122,64 136,59 Q148,72 162,76 Q152,62 139,58 Q160,52 174,58 Q156,43 137,55 Z" fill="#030610" />
+      <path d="M1290,118 Q1296,82 1304,48 L1308,48 Q1301,82 1297,118 Z" fill="#030610" />
+      <path d="M1306,49 Q1284,36 1265,48 Q1286,46 1304,51 Q1280,56 1272,70 Q1290,58 1305,53 Q1318,66 1332,70 Q1321,56 1308,52 Q1329,46 1344,52 Q1326,37 1306,49 Z" fill="#030610" />
+    </svg>
+  </div>
+  <div id="peScrollThread" class="pe-scroll-thread" aria-hidden="true"></div>
+
+  <!-- ==================== NAVIGATION (COMMUNITY HUB EMERALD GLASS) ==================== -->
+  <nav id="sanctuary-nav" class="sanctuary-emerald-nav">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-group" style="text-decoration: none;">
+          <img class="nav-emblem" src="images/nav-emblem-96.png" width="96" height="96" alt="Inner Sanctuary Emblem Logo" onerror="this.src='emblem.jpg'" title="Inner Sanctuary Wellness Foundation">
+          <div class="brand-text-block">
+            <span class="nav-title serif-brand">INNER SANCTUARY</span>
+            <span class="nav-subtitle">WELLNESS FOUNDATION</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="primary-hub-tabs" role="navigation" aria-label="Main Sanctuary Tabs">
+        <a href="index.html" class="primary-tab-pill">
+          <span>🏛️</span>
+          <span>Home</span>
+        </a>
+        <a href="about.html" class="primary-tab-pill">
+          <span>🌿</span>
+          <span>About</span>
+        </a>
+        <a href="community-hub.html" class="primary-tab-pill">
+          <span>✨</span>
+          <span>Community Hub</span>
+        </a>
+        <a href="past-events.html" class="primary-tab-pill active" aria-current="page">
+          <span>🎞️</span>
+          <span>Past Events</span>
+        </a>
+      </div>
+
+      <ul class="home-glass-links" role="navigation" aria-label="Archive Sections">
+        <li><a href="#peCinemaStage">Exhibition Stage</a></li>
+        <li><a href="#peStorySpread">Verified Receipt</a></li>
+        <li><a href="members.html" class="home-glass-hub-cta" title="Sanctuary Members Galaxy — Join, Sign In &amp; Dashboard">🌌 Members</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="pe-main">
+    <!-- ==================== HEADER & MEETUP SERIES FILTERS ==================== -->
+    <header class="pe-header">
+      <div class="pe-eyebrow">
+        <span>🎞️</span>
+        <span>LIVING EXHIBITION • VERIFIED GATHERINGS</span>
+      </div>
+      <h1 class="pe-title">Every Room We <em>Held Together</em></h1>
+      <p class="pe-whisper-line">5 Verified Gatherings · Santa Ana &amp; Tustin · 100% Substance-Free · $0 Cover</p>
+      <p class="pe-subtitle">
+        Come to share. Come to listen. Come to connect. Select any gathering along the constellation below to step inside its story, photography, and verified receipt.
+      </p>
+
+      <div class="pe-controls-bar" role="tablist" aria-label="Filter gatherings by series">
+        <button type="button" class="pe-filter-btn is-active" data-filter="all">All Gatherings (5)</button>
+        <button type="button" class="pe-filter-btn" data-filter="unplugged-jam">Unplugged Playground Jam Sessions</button>
+        <button type="button" class="pe-filter-btn" data-filter="open-mics">Open Mics</button>
+        <button type="button" class="pe-filter-btn" data-filter="somatic-circles">Friendsgiving &amp; Pause Circles</button>
+        <button type="button" id="peWishStarBtn" class="pe-tone-btn" title="Send a majestic wave of shooting stars across the night sky">🌠 Send a Wish</button>
+      </div>
+    </header>
+
+    <!-- ==================== 3D CURVED COVERFLOW + ANAMORPHIC CINEMA STAGE ==================== -->
+    <div id="peStageArena" class="pe-stage-arena">
+      <button type="button" id="peStageWingPrev" class="pe-stage-wing pe-stage-wing--prev" aria-label="Previous frame preview"></button>
+
+      <section id="peCinemaStage" class="pe-cinema-stage" aria-label="Active Past Gathering Cinema Stage">
+        <div id="peStageMediaWrap" class="pe-stage-media-wrap"></div>
+        <div class="pe-stage-gradient" aria-hidden="true"></div>
+        <div class="pe-stage-grain" aria-hidden="true"></div>
+        <div class="pe-letterbox-bar pe-letterbox-bar--top" aria-hidden="true"></div>
+        <div class="pe-letterbox-bar pe-letterbox-bar--bottom" aria-hidden="true"></div>
+
+        <div class="pe-stage-topbar">
+          <div class="pe-stage-badges">
+            <span id="peStageSeriesPill" class="pe-stage-series-pill"></span>
+            <span id="peStageLivePill" class="pe-stage-live-pill" hidden>🎬 LIVE CLIP</span>
+          </div>
+          <div class="pe-stage-controls">
+            <button type="button" id="pePrevFrameBtn" class="pe-stage-ctrl-btn" aria-label="Previous photo or video frame">‹ Prev</button>
+            <button type="button" id="peNextFrameBtn" class="pe-stage-ctrl-btn" aria-label="Next photo or video frame">Next ›</button>
+            <button type="button" id="peAutoReelBtn" class="pe-stage-ctrl-btn is-active" aria-label="Toggle automatic exhibition tour">⏸ Exhibition Tour</button>
+            <button type="button" id="peExpandBtn" class="pe-stage-ctrl-btn" aria-label="Open fullscreen lightbox">⛶ Expand</button>
+          </div>
+        </div>
+
+        <div class="pe-stage-overlay-bottom">
+          <div>
+            <div id="peStageDate" class="pe-stage-date"></div>
+            <h2 id="peStageTitle" class="pe-stage-title"></h2>
+            <p id="peStageCaption" class="pe-stage-caption"></p>
+          </div>
+          <span id="peStageCounter" class="pe-stage-counter"></span>
+        </div>
+
+        <div class="pe-stage-progress-track" aria-hidden="true">
+          <div id="peStageProgressFill" class="pe-stage-progress-fill"></div>
+        </div>
+      </section>
+
+      <button type="button" id="peStageWingNext" class="pe-stage-wing pe-stage-wing--next" aria-label="Next frame preview"></button>
+      <div class="pe-stage-floor-glow" aria-hidden="true"></div>
+    </div>
+
+    <!-- ==================== DATED CHAPTER TIMELINE DOCK ==================== -->
+    <div id="peChapterDock" class="pe-chapter-dock" role="navigation" aria-label="Select a verified past gathering"></div>
+
+    <!-- ==================== INSIDE THE ROOM EDITORIAL SPREAD ==================== -->
+    <section id="peStorySpread" class="pe-story-spread" aria-label="Gathering story, verified receipt, and photo mosaic"></section>
+
+    <!-- ==================== BOTTOM INVITATION ==================== -->
+    <section class="pe-bottom-cta">
+      <h2>Want to be in the next chapter?</h2>
+      <p>
+        Winter gatherings and open mic circles are loading next. Join the waitlist, practice in the Community Hub, or plant a $1 Community Seed to keep every door free.
+      </p>
+      <div class="pe-bottom-actions">
+        <a href="index.html#open-mic" class="btn btn-gold" style="text-decoration: none;">🎤 Upcoming Gatherings</a>
+        <a href="community-hub.html" class="btn btn-outline" style="border-color: rgba(134, 239, 172, 0.55); color: #86EFAC; text-decoration: none;">🏡 Enter Community Hub</a>
+        <a href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-inner-sanctuary-wellness-foundation" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="border-color: rgba(245, 215, 127, 0.5); color: #F5D77F; text-decoration: none;">🌱 Plant a $1 Seed</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
+  <div id="peLightboxBackdrop" class="pe-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="peLightboxTitle">
+    <div class="pe-lightbox-shell">
+      <div class="pe-lightbox-top">
+        <span id="peLightboxTitle" style="font-size: 0.85rem; font-weight: 700; color: #F5D77F;"></span>
+        <button type="button" id="peLightboxCloseBtn" class="pe-modal-close-btn" aria-label="Close lightbox">✕ Close</button>
+      </div>
+      <div id="peLightboxMedia" class="pe-lightbox-media">
+        <button type="button" id="peLightboxPrevBtn" class="pe-lightbox-arrow pe-lightbox-arrow--prev" aria-label="Previous frame">‹</button>
+        <button type="button" id="peLightboxNextBtn" class="pe-lightbox-arrow pe-lightbox-arrow--next" aria-label="Next frame">›</button>
+      </div>
+      <div id="peLightboxCaption" class="pe-lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/modules/past-events-galaxy.js?v=3.6"></script>
+  <script src="js/modules/past-events.js?v=5.1"></script>
+  <script src="js/modules/echo-spark.js?v=3.11"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

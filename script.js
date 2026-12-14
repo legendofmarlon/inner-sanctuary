@@ -4021,14 +4021,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function initOpenMicCountdown() {
+    const nowInit = Date.now();
+    initDynamicGatheringCalendar(nowInit);
+
     const daysEl = document.getElementById('countdownDays');
     const hoursEl = document.getElementById('countdownHours');
     const minutesEl = document.getElementById('countdownMinutes');
     const secondsEl = document.getElementById('countdownSeconds');
     if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-    const nowInit = Date.now();
-    initDynamicGatheringCalendar(nowInit);
 
     const activeEvent = SANCTUARY_GATHERING_SCHEDULE.find(
       (ev) => new Date(ev.endIso).getTime() > nowInit
@@ -5286,105 +5286,300 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // =========================================================================
-  // LIVING SANCTUARY 3D CINEMA COVERFLOW & LIGHTBOX MODAL ENGINE
+  // LIVING ARCHIVE & EVENT-MATCHED 3D CINEMA COVERFLOW ENGINE
   // =========================================================================
-  window.currentPhotoWheelIndex = 0;
-  const photoWheelData = [
+  const VERIFIED_LIVING_ARCHIVE_EVENTS = [
     {
-      src: "images/openmic/openmic-nov15-living-room-sanctuary.jpg",
-      caption: "Grounded Presence • Full Community Circle Gathered at the Hearth (Nov 15)",
-      alt: "Community circle gathered in the clubhouse living room around the indoor tree",
-      tag: "🔥 Hearth & Community",
-      categories: ["community", "stage"]
+      id: 'dec-10-2026',
+      dateLabel: 'December 10, 2026',
+      shortTitle: 'Dec 10, 2026 — Jam Session: The Unplugged Playground',
+      venueLine: 'Santa Ana, CA (SoCal Creatives • Alton Studio)',
+      metricsLine: '12 Creatives • Guitars, Ukulele, Mini Harp, Djembe, Improvised Piano • 100% Substance-Free',
+      storyHighlight:
+        'Intimate 12-person acoustic living-room jam session featuring guitars, ukulele, mini harp, djembe drum, improvised piano, and spontaneous community music—100% substance-free and pressure-free. Come to share. Come to listen. Come to connect.',
+      mediaKindBadge: '📸 Actual Gathering Photography',
+      receiptUrl: 'past-events.html',
+      receiptLabel: '🎞️ Full Screening Room →',
+      receiptExternal: false,
+      tint: 'hearth',
+      heroImage: 'images/openmic/dec10-unplugged-hearth-circle-wide.jpg',
+      media: [
+        {
+          src: 'images/openmic/dec10-unplugged-hearth-circle-wide.jpg',
+          caption: 'Actual Photography — Full 12-person acoustic living-room circle under cabin fairy lights (Dec 10)',
+          alt: 'Full acoustic jam circle under wagon-wheel chandelier and fairy lights on Dec 10',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'community']
+        },
+        {
+          src: 'images/openmic/dec10-unplugged-guitar-trio-hearth.jpg',
+          caption: 'Actual Photography — Three acoustic guitarists trading chords by the stone hearth (Dec 10)',
+          alt: 'Three acoustic guitarists playing in front of the stone fireplace on Dec 10',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'stage']
+        },
+        {
+          src: 'images/openmic/dec10-unplugged-teshia-djembe-groove.jpg',
+          caption: 'Actual Photography — Teshia locked into the djembe groove mid-jam (Dec 10)',
+          alt: 'Teshia playing djembe drum during Dec 10 unplugged jam session',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'stage']
+        },
+        {
+          src: 'images/openmic/dec10-unplugged-ukulele-guitar-circle.jpg',
+          caption: 'Actual Photography — Ukulele, classical guitar, and spontaneous community melody (Dec 10)',
+          alt: 'Guitarist and ukulele player sharing a melody in the Dec 10 jam circle',
+          tag: '🔥 Hearth & Community',
+          categories: ['music', 'community']
+        },
+        {
+          src: 'images/openmic/dec10-unplugged-fireplace-tambourine.jpg',
+          caption: 'Actual Photography — Acoustic strings and tambourine beneath the holiday wreath (Dec 10)',
+          alt: 'Guitarist and tambourine player in front of stone fireplace on Dec 10',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music']
+        },
+        {
+          src: 'images/openmic/dec10-unplugged-acoustic-quartet.jpg',
+          caption: 'Actual Photography — Acoustic quartet trading chord progressions in the armchair circle (Dec 10)',
+          alt: 'Four acoustic musicians playing together in living room circle on Dec 10',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'stage']
+        },
+        {
+          src: 'images/openmic/dec10-unplugged-teshia-djembe-joy.jpg',
+          caption: 'Actual Photography — Joyful expression & spontaneous djembe pulse (Dec 10)',
+          alt: 'Teshia smiling while playing djembe drum on Dec 10',
+          tag: '🔥 Hearth & Community',
+          categories: ['music', 'community']
+        },
+        {
+          src: 'images/openmic/dec10-unplugged-djembe-rhythm-lead.jpg',
+          caption: 'Actual Photography — Keeping the heartbeat steady for the living-room jam (Dec 10)',
+          alt: 'Djembe drummer leading rhythm with acoustic guitarist on Dec 10',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music']
+        },
+        {
+          src: 'images/openmic/dec10-unplugged-holiday-tree-circle.jpg',
+          caption: 'Actual Photography — Full circle fellowship beside the holiday tree (Dec 10)',
+          alt: 'Community musicians gathered beside holiday tree on Dec 10',
+          tag: '🔥 Hearth & Community',
+          categories: ['community']
+        }
+      ]
     },
     {
-      src: "images/openmic/openmic-nov15-spoken-word-circle.jpg",
-      caption: "Raw Vocal Truth • Spoken Word & Acoustic Expression in the Living Room (Nov 15)",
-      alt: "Spoken word performer standing before community circle in Reconnect shirt",
-      tag: "🎙️ Stage & Spoken Word",
-      categories: ["stage"]
+      id: 'nov-22-2026',
+      dateLabel: 'November 22, 2026',
+      shortTitle: 'Nov 22, 2026 — Friendsgiving: Good Food, Good Humans & Good Vibes',
+      venueLine: 'Santa Ana, CA (Co-hosted with RECONNECT)',
+      metricsLine: '24+ Guests • Shared Dishes, Acoustic Music, Drumming & Collective Release by the Fire',
+      storyHighlight:
+        'A warm, cabin-style community gathering with 24+ guests, shared dishes, acoustic music, drumming, gratitude reflections, and collective release around the fire. Come to share. Come to listen. Come to connect.',
+      mediaKindBadge: '📸 Cabin Fellowship & Hearth Media',
+      receiptUrl: 'https://www.meetup.com/socal-creatives-collective/events/317482553/',
+      receiptLabel: 'View Friendsgiving Recap on Meetup ↗',
+      receiptExternal: true,
+      tint: 'hearth',
+      heroImage: 'images/openmic/community-sanctuary-family.jpg',
+      media: [
+        {
+          src: 'images/openmic/community-sanctuary-family.jpg',
+          caption: 'Actual Photography — RECONNECT & Inner Sanctuary family smiling together in fellowship (Nov 2026)',
+          alt: 'RECONNECT and Inner Sanctuary community members smiling together',
+          tag: '🔥 Hearth & Community',
+          categories: ['community']
+        },
+        {
+          src: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+          webmSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
+          videoSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
+          caption: 'Cabin Hearth Atmosphere Clip — Drumming, movement & collective joy by the stone fireplace',
+          alt: 'Community members drumming and celebrating before the stone fireplace',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'community']
+        },
+        {
+          src: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg',
+          caption: 'Cabin Hearth Setting — Warm living-room sanctuary circle in Santa Ana',
+          alt: 'Community circle gathered in the cabin living room',
+          tag: '🔥 Hearth & Community',
+          categories: ['community', 'stage']
+        }
+      ]
     },
     {
-      src: "images/openmic/openmic-nov15-acoustic-duo-harmony.jpg",
-      caption: "Soulful Strings & Melody • Acoustic Guitar & Vocal Harmonies in Flow (Nov 15)",
-      alt: "Acoustic guitarist and soulful female singer performing together in armchair circle",
-      tag: "🎸 Music & Rhythm",
-      categories: ["music", "stage"]
+      id: 'nov-15-2026',
+      dateLabel: 'November 15, 2026',
+      shortTitle: 'Nov 15, 2026 — Sanctuary Clubhouse Open Mic',
+      venueLine: 'Santa Ana, CA (SoCal Creatives Collective | Open Mic & Creative Connection)',
+      metricsLine: '52 Attendees • 16 Artists • 156 Care Hours • Alcohol-Free Afternoon & Dusk Showcase',
+      storyHighlight:
+        'Creatives and neighbors gathered for an alcohol-free afternoon and evening of spoken word, poetry, acoustic music, and "Permission to Pause" intention bracelet crafting. Come to share. Come to listen. Come to connect.',
+      mediaKindBadge: '📸 Actual Photography & Live Clips',
+      receiptUrl: 'reports/receipts/2026-11-15-sanctuary-clubhouse-openmic-impact-receipt.html',
+      receiptLabel: '📄 View Nov 15 Verified Impact Receipt ↗',
+      receiptExternal: true,
+      tint: 'indigo',
+      heroImage: 'images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg',
+      media: [
+        {
+          src: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg',
+          caption: 'Actual Photography — Full community circle gathered at the Clubhouse hearth (Nov 15)',
+          alt: 'Community circle gathered in the clubhouse living room around the indoor tree',
+          tag: '🔥 Hearth & Community',
+          categories: ['community', 'stage']
+        },
+        {
+          src: 'images/openmic/openmic-nov15-spoken-word-circle.jpg',
+          caption: 'Actual Photography — Spoken word & original poetry in the living room (Nov 15)',
+          alt: 'Spoken word performer standing before community circle',
+          tag: '🎙️ Stage & Spoken Word',
+          categories: ['stage']
+        },
+        {
+          src: 'images/openmic/openmic-nov15-acoustic-duo-harmony.jpg',
+          caption: 'Actual Photography — Acoustic guitar & vocal harmony in flow (Nov 15)',
+          alt: 'Acoustic guitarist and female singer performing together',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'stage']
+        },
+        {
+          src: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+          webmSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
+          videoSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
+          caption: 'Live Clip — Drums, dancing & laughter before the grand stone hearth (Nov 15)',
+          alt: 'Community members dancing and drumming before the stone fireplace',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'community']
+        },
+        {
+          src: 'images/openmic/openmic-nov15-storyteller-reflection.jpg',
+          caption: 'Actual Photography — Unhurried storytelling & poetry by the staircase (Nov 15)',
+          alt: 'Community storyteller reading from phone on wooden stool',
+          tag: '🎙️ Stage & Spoken Word',
+          categories: ['stage']
+        },
+        {
+          src: 'images/openmic/openmic-nov15-elder-wisdom-words.jpg',
+          caption: 'Actual Photography — Generational wisdom & sacred listening (Nov 15)',
+          alt: 'Elder sharing stories with attentive audience in the clubhouse',
+          tag: '🎙️ Stage & Spoken Word',
+          categories: ['stage', 'community']
+        },
+        {
+          src: 'images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg',
+          caption: 'Actual Photography — Twilight reflection by the Clubhouse pool & palms (Nov 15)',
+          alt: 'Evening view of Sanctuary Clubhouse pool with illuminated palm trees',
+          tag: '🔥 Hearth & Community',
+          categories: ['community']
+        },
+        {
+          src: 'images/openmic/openmic-performer-singing.jpg',
+          caption: 'Actual Photography — Warm community fellowship on the lodge balcony (Nov 15)',
+          alt: 'Community members smiling on the wooden lodge balcony',
+          tag: '🔥 Hearth & Community',
+          categories: ['community']
+        },
+        {
+          src: 'images/openmic/sanctuary-clubhouse-chill-reel.jpg',
+          videoSrc: 'images/openmic/sanctuary-clubhouse-chill-reel.mp4',
+          caption: 'Live Clip — Unplugged Sanctuary guitar, vocals & chill 432Hz mix (Nov 15)',
+          alt: 'Sanctuary Clubhouse Unplugged chill music video',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'stage', 'community']
+        }
+      ]
     },
     {
-      src: "images/openmic/openmic-nov15-stone-hearth-celebration.gif",
-      webmSrc: "images/openmic/openmic-nov15-stone-hearth-celebration.webm",
-      videoSrc: "images/openmic/openmic-nov15-stone-hearth-celebration.mp4",
-      caption: "Joyful Embodiment • Drums, Dancing & Laughter Before the Grand Hearth (Nov 15 • Live Clip)",
-      alt: "Community members dancing and drumming with pure joy before the stone fireplace",
-      tag: "🎸 Music & Rhythm",
-      categories: ["music", "community"]
+      id: 'nov-08-2026',
+      dateLabel: 'November 8, 2026',
+      shortTitle: 'Nov 8, 2026 — Artists Village "Permission to Pause" Booth',
+      venueLine: 'Santa Ana Promenade, Santa Ana, CA',
+      metricsLine: '68 Neighbors • 8 Artists • 204 Care Hours • Mobile 60-Second Reset Station',
+      storyHighlight:
+        'Mobile 60-second nervous-system reset station engaging 68 community neighbors in guided breathwork, intention bracelet weaving, and worry-release jars along the Santa Ana Promenade. (Visuals below are conceptual sanctuary renderings of the booth experience.)',
+      mediaKindBadge: '🎨 Conceptual Sanctuary Renderings',
+      receiptUrl: 'reports/receipts/2026-11-08-santa-ana-artists-village-pause-booth-impact-receipt.html',
+      receiptLabel: '📄 View Nov 8 Verified Impact Receipt ↗',
+      receiptExternal: true,
+      tint: 'sage',
+      heroImage: 'images/video-frame-bead-weaver.jpg',
+      media: [
+        {
+          src: 'images/video-frame-bead-weaver.jpg',
+          caption: 'Conceptual Rendering — Intention bracelet weaving at the Permission to Pause station (Nov 8)',
+          alt: 'Conceptual rendering of handcrafted intention bracelet weaving station',
+          tag: '🔥 Hearth & Community',
+          categories: ['community']
+        },
+        {
+          src: 'images/video-frame-sound-bowl.jpg',
+          caption: 'Conceptual Rendering — Guided breathwork & 60-second nervous-system reset (Nov 8)',
+          alt: 'Conceptual rendering of calming sound bowl and breathwork space',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'community']
+        },
+        {
+          src: 'images/horizon-pause.jpg',
+          caption: 'Conceptual Rendering — Mobile Permission to Pause booth bringing stillness to Santa Ana Promenade',
+          alt: 'Conceptual rendering of mobile Permission to Pause booth',
+          tag: '🔥 Hearth & Community',
+          categories: ['community', 'stage']
+        }
+      ]
     },
     {
-      src: "images/openmic/openmic-acoustic-band.jpg",
-      caption: "Heartbeat of the Hearth • Djembe Rhythm & Joy by the Waterside (Nov 15)",
-      alt: "Musician playing red djembe drum poolside with smiling friend",
-      tag: "🎸 Music & Rhythm",
-      categories: ["music"]
-    },
-    {
-      src: "images/openmic/openmic-nov15-storyteller-reflection.jpg",
-      caption: "Unhurried Words • Vulnerable Storytelling & Poetry by the Staircase (Nov 15)",
-      alt: "Community storyteller reading from phone on wooden stool by rustic staircase",
-      tag: "🎙️ Stage & Spoken Word",
-      categories: ["stage"]
-    },
-    {
-      src: "images/openmic/community-sanctuary-family.jpg",
-      caption: "Radiant Fellowship • Reconnect & Joy at the Clubhouse Loft (Nov 15)",
-      alt: "Two smiling community members on the wooden staircase, one wearing Reconnect shirt",
-      tag: "🔥 Hearth & Community",
-      categories: ["community"]
-    },
-    {
-      src: "images/openmic/openmic-nov15-elder-wisdom-words.jpg",
-      caption: "Generational Wisdom • Lived Truth & Sacred Listening (Nov 15)",
-      alt: "Silver-haired elder sharing stories with attentive audience in the clubhouse",
-      tag: "🎙️ Stage & Spoken Word",
-      categories: ["stage", "community"]
-    },
-    {
-      src: "images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg",
-      caption: "Sanctuary Haven • Twilight Reflection by the Pool & Palm Grove (Nov 15)",
-      alt: "Evening view of the Sanctuary Clubhouse pool with illuminated palm trees and warm lighting",
-      tag: "🔥 Hearth & Community",
-      categories: ["community"]
-    },
-    {
-      src: "images/openmic/openmic-performer-singing.jpg",
-      caption: "Sacred Welcome • Safe Community Haven & True Belonging (Nov 15)",
-      alt: "Close portrait of community members smiling on the wooden lodge balcony",
-      tag: "🔥 Hearth & Community",
-      categories: ["community"]
-    },
-    {
-      src: "images/openmic/openmic-audience-cafe86.jpg",
-      caption: "Attentive Sanctuary • Neighbors & Creators Gathered in Grounded Presence",
-      alt: "Attentive audience gathered at open mic",
-      tag: "🔥 Hearth & Community",
-      categories: ["community", "stage"]
-    },
-    {
-      src: "images/openmic/openmic-community-joy.jpg",
-      caption: "Authentic Connection & Joy • MC Marlon Smith with Community Members",
-      alt: "Marlon Smith smiling with community",
-      tag: "🔥 Hearth & Community",
-      categories: ["community"]
-    },
-    {
-      src: "images/openmic/sanctuary-clubhouse-chill-reel.jpg",
-      videoSrc: "images/openmic/sanctuary-clubhouse-chill-reel.mp4",
-      caption: "Unplugged Sanctuary • Acoustic Guitar, Vocals & Chill 432Hz Mix (Music Video)",
-      alt: "Sanctuary Clubhouse Unplugged chill music video featuring guitar, spoken word, and community vocals",
-      tag: "🎸 Music & Rhythm",
-      categories: ["music", "stage", "community"]
+      id: 'sep-06-aug-02-2026',
+      dateLabel: 'Sep 6 & Aug 2, 2026',
+      shortTitle: 'Sep 6 & Aug 2, 2026 — Cafe 86 Open Mic & Community Showcase Series',
+      venueLine: 'Cafe 86 — The District at Tustin Legacy, Tustin, CA',
+      metricsLine: '$0 Cover Charge • Alcohol-Free Afternoon Open Mic & Neighborhood Family Showcase',
+      storyHighlight:
+        'Alcohol-free afternoon open mic and community showcase bringing together local poets, acoustic vocalists, and neighborhood families at Cafe 86 with a $0 cover charge. Come to share. Come to listen. Come to connect.',
+      mediaKindBadge: '📸 Actual Gathering Photography',
+      receiptUrl: 'past-events.html',
+      receiptLabel: '🎞️ Explore in Screening Room →',
+      receiptExternal: false,
+      tint: 'espresso',
+      heroImage: 'images/openmic/openmic-audience-cafe86.jpg',
+      media: [
+        {
+          src: 'images/openmic/openmic-audience-cafe86.jpg',
+          caption: 'Actual Photography — Neighbors and families locked into the afternoon showcase at Cafe 86',
+          alt: 'Attentive audience gathered at Cafe 86 open mic in Tustin',
+          tag: '🔥 Hearth & Community',
+          categories: ['community', 'stage']
+        },
+        {
+          src: 'images/openmic/openmic-acoustic-band.jpg',
+          caption: 'Actual Photography — Live acoustic guitar in front of the Cafe 86 Tustin mural',
+          alt: 'Guitarist performing live in front of Cafe 86 Tustin wall mural',
+          tag: '🎸 Music & Rhythm',
+          categories: ['music', 'stage']
+        },
+        {
+          src: 'images/openmic/openmic-vocalist-yellow.jpg',
+          caption: 'Actual Photography — Local vocalist & acoustic expression at Cafe 86',
+          alt: 'Vocalist performing at the Cafe 86 open mic showcase',
+          tag: '🎙️ Stage & Spoken Word',
+          categories: ['stage', 'music']
+        },
+        {
+          src: 'images/openmic/openmic-community-joy.jpg',
+          caption: 'Actual Photography — MC Marlon Smith with community neighbors at the Tustin showcase',
+          alt: 'Marlon Smith smiling with community members at Cafe 86',
+          tag: '🔥 Hearth & Community',
+          categories: ['community']
+        }
+      ]
     }
   ];
+
+  window.currentPhotoWheelIndex = 0;
+  let activeArchiveEventId = VERIFIED_LIVING_ARCHIVE_EVENTS[0].id;
+  let photoWheelData = VERIFIED_LIVING_ARCHIVE_EVENTS[0].media;
 
   let photoWheelTimer = null;
   let currentMomentFilter = 'all';
@@ -5438,21 +5633,27 @@ document.addEventListener('DOMContentLoaded', () => {
       if (delta === 0) {
         slide.classList.add('slot-center', 'active');
         slide.setAttribute('aria-hidden', 'false');
-      } else if (delta === -1) {
-        slide.classList.add('slot-left-1');
-        slide.setAttribute('aria-hidden', 'false');
-      } else if (delta === 1) {
-        slide.classList.add('slot-right-1');
-        slide.setAttribute('aria-hidden', 'false');
-      } else if (delta === -2) {
-        slide.classList.add('slot-left-2');
-        slide.setAttribute('aria-hidden', 'false');
-      } else if (delta === 2) {
-        slide.classList.add('slot-right-2');
-        slide.setAttribute('aria-hidden', 'false');
+        const vid = slide.querySelector('video');
+        if (vid) vid.play().catch(() => {});
       } else {
-        slide.classList.add('slot-hidden');
-        slide.setAttribute('aria-hidden', 'true');
+        const vid = slide.querySelector('video');
+        if (vid) vid.pause();
+        if (delta === -1) {
+          slide.classList.add('slot-left-1');
+          slide.setAttribute('aria-hidden', 'false');
+        } else if (delta === 1) {
+          slide.classList.add('slot-right-1');
+          slide.setAttribute('aria-hidden', 'false');
+        } else if (delta === -2) {
+          slide.classList.add('slot-left-2');
+          slide.setAttribute('aria-hidden', 'false');
+        } else if (delta === 2) {
+          slide.classList.add('slot-right-2');
+          slide.setAttribute('aria-hidden', 'false');
+        } else {
+          slide.classList.add('slot-hidden');
+          slide.setAttribute('aria-hidden', 'true');
+        }
       }
 
       if (Math.abs(delta) <= 1) {
@@ -5574,7 +5775,136 @@ document.addEventListener('DOMContentLoaded', () => {
   const coverflowStageTrack = document.getElementById('photoWheelSlides');
   const coverflowViewport = document.querySelector('#openmic-photo-wheel .photo-wheel-viewport');
 
+  function renderLivingArchiveEvent(ev) {
+    if (!ev) return;
+    photoWheelData = ev.media || [];
+    currentMomentFilter = 'all';
+
+    // Update ambient backdrop & accent tint
+    const section = document.getElementById('openmic-photo-wheel');
+    const backdrop = document.getElementById('livingArchiveBackdrop');
+    if (section) section.setAttribute('data-archive-tint', ev.tint || 'hearth');
+    if (backdrop && ev.heroImage) {
+      backdrop.style.backgroundImage = `url('${ev.heroImage}')`;
+    }
+
+    // Update selector tabs
+    document.querySelectorAll('#livingArchiveSelector .archive-event-tab').forEach((tab) => {
+      const isSelected = tab.getAttribute('data-archive-event') === ev.id;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+
+    // Update header & filter count
+    const kindTag = document.getElementById('livingArchiveMediaKindTag');
+    const stageTitle = document.getElementById('livingArchiveStageTitle');
+    const allFilterBtn = document.getElementById('momentFilterAllBtn');
+    if (kindTag) kindTag.textContent = ev.mediaKindBadge;
+    if (stageTitle) stageTitle.textContent = ev.shortTitle;
+    if (allFilterBtn) allFilterBtn.textContent = `✦ All Moments (${photoWheelData.length})`;
+
+    document.querySelectorAll('.moment-filter-btn').forEach((btn) => {
+      const isAll = btn.getAttribute('data-moment-filter') === 'all';
+      btn.classList.toggle('active', isAll);
+      btn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+    });
+
+    // Render event-matched slides
+    const slidesContainer = document.getElementById('photoWheelSlides');
+    const thumbStrip = document.getElementById('coverflowThumbStrip');
+    const dotsContainer = document.getElementById('photoWheelDots');
+
+    if (slidesContainer) {
+      slidesContainer.innerHTML = photoWheelData
+        .map((item, idx) => {
+          const cats = (item.categories || ['community']).join(' ');
+          const mediaHtml = item.videoSrc
+            ? `<video muted loop playsinline preload="metadata" poster="${item.src}" aria-label="${item.alt || item.caption}">
+                ${item.webmSrc ? `<source src="${item.webmSrc}" type="video/webm">` : ''}
+                <source src="${item.videoSrc}" type="video/mp4">
+              </video>
+              <span class="coverflow-gif-badge" aria-label="Live Video Clip">🎬 LIVE CLIP</span>`
+            : `<img src="${item.src}" alt="${item.alt || item.caption}" loading="lazy">`;
+
+          return `
+            <div class="photo-wheel-slide ${idx === 0 ? 'slot-center active' : 'slot-hidden'}" data-slide-idx="${idx}" data-categories="${cats}" onclick="handleCoverflowSlideClick(${idx}, event)">
+              ${mediaHtml}
+              <span class="coverflow-expand-hint">🔍 Click to Expand</span>
+              <div class="slide-caption-bar">
+                <span class="slide-caption-text">${item.caption}</span>
+                <span class="slide-counter">Moment ${idx + 1} of ${photoWheelData.length}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    if (thumbStrip) {
+      thumbStrip.innerHTML = photoWheelData
+        .map(
+          (item, idx) => `
+          <button type="button" class="coverflow-thumb-btn ${idx === 0 ? 'active' : ''}" data-thumb-idx="${idx}" onclick="goToPhotoSlide(${idx})" aria-label="Jump to Moment ${idx + 1}: ${item.alt || item.caption}" aria-current="${idx === 0 ? 'true' : 'false'}">
+            <img src="${item.src}" alt="${item.alt || ''}" loading="lazy">
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    if (dotsContainer) {
+      dotsContainer.innerHTML = photoWheelData
+        .map(
+          (_, idx) => `
+          <button type="button" class="wheel-dot ${idx === 0 ? 'active' : ''}" onclick="goToPhotoSlide(${idx})" aria-label="Slide ${idx + 1}"></button>
+        `
+        )
+        .join('');
+    }
+
+    // Update Verified Gathering Receipt Summary Bar
+    const receiptBadge = document.getElementById('receiptMediaBadge');
+    const receiptDateVenue = document.getElementById('receiptDateVenue');
+    const receiptMetrics = document.getElementById('receiptMetricsLine');
+    const receiptStory = document.getElementById('receiptStoryHighlights');
+    const receiptLink = document.getElementById('receiptActionLink');
+
+    if (receiptBadge) receiptBadge.textContent = ev.mediaKindBadge;
+    if (receiptDateVenue) receiptDateVenue.textContent = `${ev.dateLabel} • ${ev.venueLine}`;
+    if (receiptMetrics) receiptMetrics.textContent = ev.metricsLine;
+    if (receiptStory) receiptStory.textContent = ev.storyHighlight;
+    if (receiptLink) {
+      receiptLink.setAttribute('href', ev.receiptUrl);
+      receiptLink.textContent = ev.receiptLabel;
+      if (ev.receiptExternal) {
+        receiptLink.setAttribute('target', '_blank');
+        receiptLink.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        receiptLink.removeAttribute('target');
+        receiptLink.removeAttribute('rel');
+      }
+    }
+
+    window.currentPhotoWheelIndex = 0;
+    updatePhotoWheelUI(0);
+  }
+
+  window.selectLivingArchiveEvent = function(eventId) {
+    const ev = VERIFIED_LIVING_ARCHIVE_EVENTS.find((item) => item.id === eventId) || VERIFIED_LIVING_ARCHIVE_EVENTS[0];
+    if (!ev) return;
+    activeArchiveEventId = ev.id;
+    renderLivingArchiveEvent(ev);
+    restartAutoOrbitIfActive();
+  };
+
+  function restartAutoOrbitIfActive() {
+    if (!photoWheelPausedByUser) {
+      startPhotoWheelAuto();
+    }
+  }
+
   if (wheelCardInner) {
+    renderLivingArchiveEvent(VERIFIED_LIVING_ARCHIVE_EVENTS[0]);
     let pointerStartX = 0;
     let isPointerDown = false;
 

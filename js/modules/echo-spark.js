@@ -33,10 +33,10 @@
       actionLabel: '🎭 Theater Mode'
     },
     {
-      kicker: '✦ SPARK • SANTA ANA',
-      text: '"Pull up Dec 10 (6–8 PM) at Alton Studio in Santa Ana. Zero cover, zero alcohol, all heart — the kind of Thursday your soul remembers."',
-      actionType: 'open_flyer',
-      actionLabel: '🎨 Dec 10 Flyer'
+      kicker: '✦ SPARK • PAST GATHERINGS',
+      text: '"Missed a circle or want to relive the warmth? Step into the Past Events Archive — every gathering lives there with photos, stories, and the moments that moved the room."',
+      actionType: 'open_hub',
+      actionLabel: '🏡 Community Hub'
     },
     {
       kicker: '✦ SPARK • EXPRESS',
@@ -78,7 +78,7 @@
         perchSelector: '.hero-cta-group, .hero-mission-actions',
         id: 'home_hero',
         topic: 'WELCOME HOME',
-        text: "Yo, welcome inside Inner Sanctuary! I'm Echo — walk down the page with me. We're a California 501(c)(3) built by Teshia & Marlon so folks can actually breathe without putting on a front.",
+        text: "Welcome inside Inner Sanctuary! I'm Echo — walk down the page with me. We're a California 501(c)(3) built by Teshia & Marlon so folks can actually breathe without putting on a front.",
         actionType: 'breathe',
         actionLabel: '🌬️ 3 Slow Breaths'
       },
@@ -113,10 +113,10 @@
         selector: '#open-mic',
         perchSelector: '#open-mic button[onclick*="openInviteFlyer"], #open-mic',
         id: 'home_openmic',
-        topic: 'DEC 10 • SANTA ANA',
-        text: "Circle this date twice! Jam Session: The Unplugged Playground goes down Thursday, Dec 10 (6–8 PM PST) at Alton Studio, 1501 W Alton Ave. 100% Free, zero substances, wide open mic.",
-        actionType: 'open_flyer',
-        actionLabel: '🎨 Dec 10 Flyer'
+        topic: 'GATHERINGS & ARCHIVE',
+        text: "Dec 10's Unplugged Playground in Santa Ana was pure magic! Winter dates are loading next — meanwhile, step into our Past Events Archive or save your seat on the artist waitlist.",
+        actionType: 'scroll_next',
+        actionLabel: '👇 Next Stop'
       },
       {
         selector: '#horizons',
@@ -206,7 +206,7 @@
         perchSelector: '#stageTimerBox, .nav-emblem[onclick*="handleSpeakeasyKnock"], #stage-lounge',
         id: 'hub_stage',
         topic: 'STAGE & GREENROOM',
-        text: "Got 3 minutes of heat for Dec 10 in Santa Ana? Practice with the Stage Timer, jump in Pass-the-Verse, and psst… knock 3 times on the main emblem for the Greenroom 🗝️",
+        text: "Got 3 minutes of art or truth for the next circle? Practice with the Stage Timer, jump in Pass-the-Verse, and psst… knock 3 times on the main emblem for the Greenroom 🗝️",
         actionType: 'breathe',
         actionLabel: '🌬️ Ground Before Mic'
       }
@@ -217,7 +217,7 @@
         perchSelector: '#galaxyViewFeed',
         id: 'mem_feed',
         topic: 'LIVING CIRCLE FEED',
-        text: "You're inside the Members Galaxy! Catch real member stories, drop warm reactions, RSVP for Dec 10 in Santa Ana, and watch our $1 Seed ledger grow.",
+        text: "You're inside the Members Galaxy! Catch real member stories, drop warm reactions, RSVP for upcoming gatherings, and watch our $1 Seed ledger grow.",
         actionType: 'breathe',
         actionLabel: '🌬️ 3 Slow Breaths'
       },
@@ -239,6 +239,26 @@
         actionType: 'open_hub_sparks',
         actionLabel: '🏡 Community Hub'
       }
+    ],
+    'past-events': [
+      {
+        selector: '#peCinemaStage',
+        perchSelector: '#peChapterDock, #peCinemaStage',
+        id: 'pe_stage',
+        topic: 'SCREENING ROOM',
+        text: "Welcome to the Sanctuary Screening Room! Pick any dated card below to switch nights — each gathering shifts the fireflies, backdrop, and room gallery.",
+        actionType: 'breathe',
+        actionLabel: '🌬️ 3 Slow Breaths'
+      },
+      {
+        selector: '#peStorySpread',
+        perchSelector: '#peStorySpread',
+        id: 'pe_spread',
+        topic: 'INSIDE THE ROOM',
+        text: "Click any photo in the mosaic to spotlight it on the Cinema Stage, or tap Send a Wish to launch a shooting star shower across the sky.",
+        actionType: 'cycle_element',
+        actionLabel: '⚡ Shift Vibe'
+      }
     ]
   };
 
@@ -249,6 +269,7 @@
 
   function detectCurrentPage() {
     const p = (window.location.pathname || '').toLowerCase();
+    if (p.includes('past-events')) return 'past-events';
     if (p.includes('community-hub')) return 'community-hub';
     if (p.includes('members')) return 'members';
     if (p.includes('bracelet')) return 'bracelet-weaver';
@@ -380,7 +401,7 @@
         selector: 'main, body',
         id: 'room_welcome',
         topic: 'SANCTUARY ROOM',
-        text: "Yo, I'm Echo floating alongside you here! Tap Draw a Spark anytime you want a fresh line, or tap Breathe to take three slow grounding breaths ✨",
+        text: "Hey there, I'm Echo floating alongside you here! Tap Draw a Spark anytime you want a fresh line, or tap Breathe to take three slow grounding breaths ✨",
         actionType: 'breathe',
         actionLabel: '🌬️ 3 Slow Breaths'
       }

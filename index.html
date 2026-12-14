@@ -322,7 +322,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=8.3">
+  <link rel="stylesheet" href="styles.css?v=8.6">
   <!-- Modular Living Architecture Stylesheets -->
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0">
@@ -332,7 +332,7 @@
   <link rel="stylesheet" href="styles/modules/community-popup.css?v=1.1" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5">
-  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.8">
+  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.9">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
 </head>
 <body data-element="fire">
@@ -457,6 +457,10 @@
           <span>✨</span>
           <span>Community Hub</span>
         </a>
+        <a href="past-events.html" class="primary-tab-pill" title="Explore Dated Past Events Archive">
+          <span>🎞️</span>
+          <span>Past Events</span>
+        </a>
       </div>
 
       <ul class="home-glass-links" role="navigation" aria-label="Sanctuary Sections">
@@ -566,7 +570,7 @@
         <span class="element-cycle-tag" id="weekly-cycle-badge">✦ Weekly Focus</span>
         <span id="active-element-name" class="element-active-title"><strong>🔥 Fire Week</strong></span>
         <span class="weekly-dot-sep" aria-hidden="true">•</span>
-        <span id="active-element-date" class="element-date-range"></span>
+        <span id="active-element-date" class="element-date-range">Dec 14 – Dec 20</span>
         <span class="weekly-dot-sep desktop-only" aria-hidden="true">•</span>
         <span id="active-element-quote" class="element-quote-short">Sacred hearth warmth &amp; unhurried connection.</span>
       </div>
@@ -989,9 +993,11 @@
     </div>
   </section>
 
-  <!-- ==================== INTERACTIVE 3D COMMUNITY PHOTO GALLERY & DOCUMENTED GATHERINGS ==================== -->
-  <section id="openmic-photo-wheel" class="sanctuary-coverflow-showcase" aria-label="Living Sanctuary 3D Event Photo Carousel and Past Highlights">
-    <div class="container">
+  <!-- ==================== INTERACTIVE LIVING ARCHIVE & PAST GATHERINGS STAGE ==================== -->
+  <section id="openmic-photo-wheel" class="sanctuary-coverflow-showcase living-archive-section" data-archive-tint="hearth" aria-label="Living Sanctuary Past Gatherings Archive and Event-Matched Photo Stage">
+    <div id="livingArchiveBackdrop" class="living-archive-backdrop" aria-hidden="true" style="background-image: url('images/openmic/dec10-unplugged-hearth-circle-wide.jpg');"></div>
+    <div id="livingArchiveTint" class="living-archive-tint" aria-hidden="true"></div>
+    <div class="container" style="position: relative; z-index: 2;">
       <!-- Verified Gathering Highlights (Factual & Open) -->
       <div class="community-impact-metrics-bar" style="margin-bottom: 26px;">
         <div class="impact-metric-card">
@@ -1016,45 +1022,51 @@
         </div>
       </div>
 
-      <!-- Recent Gathering Recap Strip (Open Mics, Permission to Pause & Friendsgiving) -->
-      <div class="impact-story-gallery" aria-label="Recent Gathering Highlights">
-        <div class="impact-story-header">
+      <!-- Verified Chronological Past Events Selector (Reverse Chronological) -->
+      <div class="living-archive-selector-wrap" aria-label="Select a verified past gathering">
+        <div class="living-archive-selector-head">
           <div>
-            <span class="impact-story-eyebrow">📸 Real Gatherings &amp; Receipts</span>
-            <h3 class="impact-story-heading">Highlights from Recent Circles</h3>
+            <span class="impact-story-eyebrow">🎞️ Living Archive • Reverse Chronological</span>
+            <h3 class="impact-story-heading">Verified Past Gatherings</h3>
           </div>
+          <a href="past-events.html" class="impact-story-receipt-link" style="white-space: nowrap;">🌌 Open Full Screening Room ↗</a>
         </div>
-        <div class="impact-story-grid">
-          <article class="impact-story-card">
-            <div class="impact-story-meta">🍂 Nov 22 • Friendsgiving Gathering • Santa Ana</div>
-            <p style="font-size: 0.9rem; color: #DCEEE2; line-height: 1.6; margin: 0 0 10px;">
-              Co-hosted with RECONNECT &amp; Inner Sanctuary — shared table nourishment, unhurried conversation, and alcohol-free neighborhood fellowship.
-            </p>
-            <a href="https://www.meetup.com/socal-creatives-collective/events/317482553/" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">View Event Recap on Meetup ↗</a>
-          </article>
-          <article class="impact-story-card">
-            <div class="impact-story-meta">🔥 Nov 15 • Sanctuary Clubhouse Open Mic • 52 Attendees</div>
-            <p style="font-size: 0.9rem; color: #DCEEE2; line-height: 1.6; margin: 0 0 10px;">
-              16 local artists, live spoken word, acoustic sets, and djembe circles featured in the 12 real event moments below.
-            </p>
-            <a href="reports/receipts/2026-11-15-sanctuary-clubhouse-openmic-impact-receipt.html" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">📄 View Nov 15 Gathering Receipt ↗</a>
-          </article>
-          <article class="impact-story-card">
-            <div class="impact-story-meta">🕊️ Nov 8 • Artists Village Pause Booth • 68 Neighbors</div>
-            <p style="font-size: 0.9rem; color: #DCEEE2; line-height: 1.6; margin: 0 0 10px;">
-              Over 50 guided pause interactions and 30+ hands-on intention activities brought into Santa Ana’s art walk.
-            </p>
-            <a href="reports/receipts/2026-11-08-santa-ana-artists-village-pause-booth-impact-receipt.html" target="_blank" rel="noopener noreferrer" class="impact-story-receipt-link">📄 View Nov 8 Activation Receipt ↗</a>
-          </article>
+
+        <div id="livingArchiveSelector" class="living-archive-selector" role="tablist" aria-label="Verified past gatherings">
+          <button type="button" class="archive-event-tab is-active" role="tab" aria-selected="true" data-archive-event="dec-10-2026" onclick="window.selectLivingArchiveEvent && window.selectLivingArchiveEvent('dec-10-2026')">
+            <span class="archive-tab-date">Dec 10, 2026</span>
+            <span class="archive-tab-title">Jam Session: The Unplugged Playground</span>
+            <span class="archive-tab-meta">Santa Ana • Alton Studio • 12 Creatives</span>
+          </button>
+          <button type="button" class="archive-event-tab" role="tab" aria-selected="false" data-archive-event="nov-22-2026" onclick="window.selectLivingArchiveEvent && window.selectLivingArchiveEvent('nov-22-2026')">
+            <span class="archive-tab-date">Nov 22, 2026</span>
+            <span class="archive-tab-title">Friendsgiving: Good Food, Good Humans &amp; Good Vibes</span>
+            <span class="archive-tab-meta">Santa Ana • RECONNECT • 24+ Guests</span>
+          </button>
+          <button type="button" class="archive-event-tab" role="tab" aria-selected="false" data-archive-event="nov-15-2026" onclick="window.selectLivingArchiveEvent && window.selectLivingArchiveEvent('nov-15-2026')">
+            <span class="archive-tab-date">Nov 15, 2026</span>
+            <span class="archive-tab-title">Sanctuary Clubhouse Open Mic</span>
+            <span class="archive-tab-meta">Santa Ana • 52 Attendees • 16 Artists • 156 Care Hrs</span>
+          </button>
+          <button type="button" class="archive-event-tab" role="tab" aria-selected="false" data-archive-event="nov-08-2026" onclick="window.selectLivingArchiveEvent && window.selectLivingArchiveEvent('nov-08-2026')">
+            <span class="archive-tab-date">Nov 8, 2026</span>
+            <span class="archive-tab-title">Artists Village “Permission to Pause” Booth</span>
+            <span class="archive-tab-meta">Santa Ana Promenade • 68 Neighbors • 204 Care Hrs</span>
+          </button>
+          <button type="button" class="archive-event-tab" role="tab" aria-selected="false" data-archive-event="sep-06-aug-02-2026" onclick="window.selectLivingArchiveEvent && window.selectLivingArchiveEvent('sep-06-aug-02-2026')">
+            <span class="archive-tab-date">Sep 6 &amp; Aug 2, 2026</span>
+            <span class="archive-tab-title">Cafe 86 Open Mic &amp; Community Showcase Series</span>
+            <span class="archive-tab-meta">The District, Tustin • Alcohol-Free Showcase</span>
+          </button>
         </div>
       </div>
 
-      <!-- 3D Cinema Coverflow Stage Card -->
+      <!-- 3D Cinema Coverflow Stage Card (Event-Matched Media) -->
       <div class="photo-wheel-card">
         <div class="photo-wheel-header">
           <div>
-            <span class="photo-wheel-tag">📸 Actual Gathering Photography</span>
-            <h3 class="photo-wheel-title">Real Moments: Sanctuary Clubhouse Open Mic &amp; Community Gatherings</h3>
+            <span class="photo-wheel-tag" id="livingArchiveMediaKindTag">📸 Actual Gathering Photography</span>
+            <h3 class="photo-wheel-title" id="livingArchiveStageTitle">Dec 10, 2026 — Jam Session: The Unplugged Playground</h3>
           </div>
           <div class="coverflow-header-actions">
             <button type="button" class="btn-coverflow-auto" id="btnCoverflowAutoToggle" aria-pressed="true" onclick="togglePhotoWheelAutoPlay()" title="Pause or resume automatic 3D orbit">
@@ -1069,155 +1081,17 @@
 
         <div class="coverflow-toolbar">
           <div class="moment-filter-pills" role="group" aria-label="Filter community moments by atmosphere">
-            <button type="button" class="moment-filter-btn active" data-moment-filter="all" aria-pressed="true" onclick="filterPhotoMoments('all')">✦ All Moments (12)</button>
+            <button type="button" class="moment-filter-btn active" data-moment-filter="all" aria-pressed="true" onclick="filterPhotoMoments('all')" id="momentFilterAllBtn">✦ All Moments (9)</button>
             <button type="button" class="moment-filter-btn" data-moment-filter="stage" aria-pressed="false" onclick="filterPhotoMoments('stage')">🎙️ Stage &amp; Spoken Word</button>
             <button type="button" class="moment-filter-btn" data-moment-filter="music" aria-pressed="false" onclick="filterPhotoMoments('music')">🎸 Music &amp; Rhythm</button>
             <button type="button" class="moment-filter-btn" data-moment-filter="community" aria-pressed="false" onclick="filterPhotoMoments('community')">🔥 Hearth &amp; Community</button>
           </div>
-          <span class="coverflow-drag-hint">✦ Click any side card or swipe • Click center to expand</span>
+          <span class="coverflow-drag-hint">✦ Event-matched media only • Click center to expand</span>
         </div>
 
         <div class="photo-wheel-viewport">
           <div class="coverflow-stage-floor" aria-hidden="true"></div>
-          <div class="photo-wheel-slides" id="photoWheelSlides">
-
-              <!-- Slide 1: Full community circle gathered in the clubhouse living room around the indoor tree -->
-              <div class="photo-wheel-slide slot-center active" data-slide-idx="0" data-categories="community stage" onclick="handleCoverflowSlideClick(0, event)">
-                <img src="images/openmic/openmic-nov15-living-room-sanctuary.jpg" alt="Full community circle gathered in the clubhouse living room around the indoor tree" width="1024" height="576">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Grounded Presence • Full Community Circle Gathered at the Hearth • Nov 15</span>
-                  <span class="slide-counter">Photo 1 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 2: Spoken word artist performing before community circle in Reconnect shirt -->
-              <div class="photo-wheel-slide slot-right-1" data-slide-idx="1" data-categories="stage" onclick="handleCoverflowSlideClick(1, event)">
-                <img src="images/openmic/openmic-nov15-spoken-word-circle.jpg" alt="Spoken word artist performing before community circle in Reconnect shirt" width="1024" height="768">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Raw Vocal Truth • Spoken Word &amp; Acoustic Expression in the Living Room • Nov 15</span>
-                  <span class="slide-counter">Photo 2 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 3: Acoustic guitarist and soulful female singer performing together -->
-              <div class="photo-wheel-slide slot-right-2" data-slide-idx="2" data-categories="music stage" onclick="handleCoverflowSlideClick(2, event)">
-                <img src="images/openmic/openmic-nov15-acoustic-duo-harmony.jpg" alt="Acoustic guitarist and soulful female singer performing together" width="1024" height="576">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Soulful Strings &amp; Melody • Acoustic Guitar &amp; Vocal Harmonies in Flow • Nov 15</span>
-                  <span class="slide-counter">Photo 3 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 4: Community members dancing and drumming with pure joy before the stone fireplace -->
-              <div class="photo-wheel-slide slot-hidden" data-slide-idx="3" data-categories="music community" onclick="handleCoverflowSlideClick(3, event)">
-                <video autoplay muted loop playsinline preload="metadata" poster="images/openmic/openmic-nov15-stone-hearth-celebration.gif" width="576" height="1024" aria-label="Community members dancing and drumming with pure joy before the stone fireplace">
-                  <source src="images/openmic/openmic-nov15-stone-hearth-celebration.webm" type="video/webm">
-                  <source src="images/openmic/openmic-nov15-stone-hearth-celebration.mp4" type="video/mp4">
-                </video>
-                <span class="coverflow-gif-badge" aria-label="Live Video Moment">🎬 LIVE CLIP</span>
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Joyful Embodiment • Drums, Dancing &amp; Laughter Before the Grand Hearth • Nov 15</span>
-                  <span class="slide-counter">Photo 4 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 5: Musician playing red djembe drum poolside with smiling friend -->
-              <div class="photo-wheel-slide slot-hidden" data-slide-idx="4" data-categories="music" onclick="handleCoverflowSlideClick(4, event)">
-                <img src="images/openmic/openmic-acoustic-band.jpg" alt="Musician playing red djembe drum poolside with smiling friend" width="472" height="1024">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Heartbeat of the Hearth • Djembe Rhythm &amp; Joy by the Waterside • Nov 15</span>
-                  <span class="slide-counter">Photo 5 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 6: Community storyteller reading from phone on wooden stool by rustic staircase -->
-              <div class="photo-wheel-slide slot-hidden" data-slide-idx="5" data-categories="stage" onclick="handleCoverflowSlideClick(5, event)">
-                <img src="images/openmic/openmic-nov15-storyteller-reflection.jpg" alt="Community storyteller reading from phone on wooden stool by rustic staircase" width="1024" height="1024">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Unhurried Words • Vulnerable Storytelling &amp; Poetry by the Staircase • Nov 15</span>
-                  <span class="slide-counter">Photo 6 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 7: Two smiling community members on the wooden staircase, one wearing Reconnect shirt -->
-              <div class="photo-wheel-slide slot-hidden" data-slide-idx="6" data-categories="community" onclick="handleCoverflowSlideClick(6, event)">
-                <img src="images/openmic/community-sanctuary-family.jpg" alt="Two smiling community members on the wooden staircase, one wearing Reconnect shirt" width="722" height="1024">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Radiant Fellowship • Reconnect &amp; Joy at the Clubhouse Loft • Nov 15</span>
-                  <span class="slide-counter">Photo 7 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 8: Silver-haired elder sharing stories with attentive audience in the clubhouse -->
-              <div class="photo-wheel-slide slot-hidden" data-slide-idx="7" data-categories="stage community" onclick="handleCoverflowSlideClick(7, event)">
-                <img src="images/openmic/openmic-nov15-elder-wisdom-words.jpg" alt="Silver-haired elder sharing stories with attentive audience in the clubhouse" width="1024" height="576">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Generational Wisdom • Lived Truth &amp; Sacred Listening • Nov 15</span>
-                  <span class="slide-counter">Photo 8 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 9: Evening view of the Sanctuary Clubhouse pool with illuminated palm trees -->
-              <div class="photo-wheel-slide slot-hidden" data-slide-idx="8" data-categories="community" onclick="handleCoverflowSlideClick(8, event)">
-                <img src="images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg" alt="Evening view of the Sanctuary Clubhouse pool with illuminated palm trees" width="576" height="1024">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Sanctuary Haven • Twilight Reflection by the Pool &amp; Palm Grove • Nov 15</span>
-                  <span class="slide-counter">Photo 9 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 10: Close portrait of community members smiling on the wooden lodge balcony -->
-              <div class="photo-wheel-slide slot-hidden" data-slide-idx="9" data-categories="community" onclick="handleCoverflowSlideClick(9, event)">
-                <img src="images/openmic/openmic-performer-singing.jpg" alt="Close portrait of community members smiling on the wooden lodge balcony" width="669" height="1024">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Sacred Welcome • Safe Community Haven &amp; True Belonging • Nov 15</span>
-                  <span class="slide-counter">Photo 10 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 11: Attentive community audience gathered at Our Sanctuary Clubhouse -->
-              <div class="photo-wheel-slide slot-left-2" data-slide-idx="10" data-categories="community stage" onclick="handleCoverflowSlideClick(10, event)">
-                <img src="images/openmic/openmic-audience-cafe86.jpg" alt="Attentive community audience gathered at Our Sanctuary Clubhouse" width="768" height="1024">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Attentive Sanctuary • Neighbors &amp; Creators in Grounded Presence</span>
-                  <span class="slide-counter">Photo 11 of 12</span>
-                </div>
-              </div>
-
-              <!-- Slide 12: Marlon Smith smiling with community members -->
-              <div class="photo-wheel-slide slot-left-1" data-slide-idx="11" data-categories="community" onclick="handleCoverflowSlideClick(11, event)">
-                <img src="images/openmic/openmic-community-joy.jpg" alt="Marlon Smith smiling with community members" width="1024" height="768">
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Authentic Connection &amp; Joy • MC Marlon Smith with Community Members</span>
-                  <span class="slide-counter">Photo 12 of 13</span>
-                </div>
-              </div>
-
-              <!-- Slide 13: Clubhouse Unplugged Chill Music Video -->
-              <div class="photo-wheel-slide slot-hidden" data-slide-idx="12" data-categories="music stage community" onclick="handleCoverflowSlideClick(12, event)">
-                <video autoplay muted loop playsinline preload="metadata" poster="images/openmic/sanctuary-clubhouse-chill-reel.jpg" width="1280" height="720" aria-label="Sanctuary Clubhouse Unplugged chill music video featuring guitar, spoken word, and community vocals">
-                  <source src="images/openmic/sanctuary-clubhouse-chill-reel.mp4" type="video/mp4">
-                </video>
-                <span class="coverflow-gif-badge" aria-label="Chill Music Video">🎬 MUSIC VIDEO</span>
-                <span class="coverflow-expand-hint">🔍 Click to Expand</span>
-                <div class="slide-caption-bar">
-                  <span class="slide-caption-text">Unplugged Sanctuary • Acoustic Guitar, Vocals &amp; Chill 432Hz Mix</span>
-                  <span class="slide-counter">Moment 13 of 13</span>
-                </div>
-              </div>
-          </div>
+          <div class="photo-wheel-slides" id="photoWheelSlides"></div>
 
           <button type="button" class="wheel-nav-arrow wheel-arrow-prev" onclick="prevPhotoSlide(event)" aria-label="Previous Photo">‹</button>
           <button type="button" class="wheel-nav-arrow wheel-arrow-next" onclick="nextPhotoSlide(event)" aria-label="Next Photo">›</button>
@@ -1225,69 +1099,31 @@
 
         <div class="coverflow-active-bar">
           <div class="coverflow-active-info">
-            <span class="coverflow-active-tag" id="coverflowActiveTag">🔥 Hearth &amp; Community</span>
-            <span class="coverflow-active-caption" id="coverflowActiveCaption">Grounded Presence • Full Community Circle Gathered at the Hearth (Nov 15)</span>
+            <span class="coverflow-active-tag" id="coverflowActiveTag">🎸 Music &amp; Rhythm</span>
+            <span class="coverflow-active-caption" id="coverflowActiveCaption">Loading verified gathering photography...</span>
           </div>
-          <span class="coverflow-active-counter" id="coverflowActiveCounter">Moment 1 of 12</span>
+          <span class="coverflow-active-counter" id="coverflowActiveCounter">Moment 1 of 9</span>
         </div>
 
-        <div class="coverflow-thumb-strip" id="coverflowThumbStrip" aria-label="Quick photo thumbnails">
+        <div class="coverflow-thumb-strip" id="coverflowThumbStrip" aria-label="Quick photo thumbnails"></div>
 
-            <button type="button" class="coverflow-thumb-btn active" data-thumb-idx="0" onclick="goToPhotoSlide(0)" aria-label="Jump to Photo 1: Full community circle gathered in the clubhouse living room around the indoor tree" aria-current="true">
-              <img src="images/openmic/openmic-nov15-living-room-sanctuary.jpg" alt="Full community circle gathered in the clubhouse living room around the indoor tree" width="1024" height="576">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="1" onclick="goToPhotoSlide(1)" aria-label="Jump to Photo 2: Spoken word artist performing before community circle in Reconnect shirt" aria-current="false">
-              <img src="images/openmic/openmic-nov15-spoken-word-circle.jpg" alt="Spoken word artist performing before community circle in Reconnect shirt" width="1024" height="768">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="2" onclick="goToPhotoSlide(2)" aria-label="Jump to Photo 3: Acoustic guitarist and soulful female singer performing together" aria-current="false">
-              <img src="images/openmic/openmic-nov15-acoustic-duo-harmony.jpg" alt="Acoustic guitarist and soulful female singer performing together" width="1024" height="576">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="3" onclick="goToPhotoSlide(3)" aria-label="Jump to Photo 4: Community members dancing and drumming with pure joy before the stone fireplace" aria-current="false">
-              <img src="images/openmic/openmic-nov15-stone-hearth-celebration.gif" alt="Community members dancing and drumming with pure joy before the stone fireplace" width="576" height="1024">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="4" onclick="goToPhotoSlide(4)" aria-label="Jump to Photo 5: Musician playing red djembe drum poolside with smiling friend" aria-current="false">
-              <img src="images/openmic/openmic-acoustic-band.jpg" alt="Musician playing red djembe drum poolside with smiling friend" width="472" height="1024">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="5" onclick="goToPhotoSlide(5)" aria-label="Jump to Photo 6: Community storyteller reading from phone on wooden stool by rustic staircase" aria-current="false">
-              <img src="images/openmic/openmic-nov15-storyteller-reflection.jpg" alt="Community storyteller reading from phone on wooden stool by rustic staircase" width="1024" height="1024">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="6" onclick="goToPhotoSlide(6)" aria-label="Jump to Photo 7: Two smiling community members on the wooden staircase, one wearing Reconnect shirt" aria-current="false">
-              <img src="images/openmic/community-sanctuary-family.jpg" alt="Two smiling community members on the wooden staircase, one wearing Reconnect shirt" width="722" height="1024">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="7" onclick="goToPhotoSlide(7)" aria-label="Jump to Photo 8: Silver-haired elder sharing stories with attentive audience in the clubhouse" aria-current="false">
-              <img src="images/openmic/openmic-nov15-elder-wisdom-words.jpg" alt="Silver-haired elder sharing stories with attentive audience in the clubhouse" width="1024" height="576">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="8" onclick="goToPhotoSlide(8)" aria-label="Jump to Photo 9: Evening view of the Sanctuary Clubhouse pool with illuminated palm trees" aria-current="false">
-              <img src="images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg" alt="Evening view of the Sanctuary Clubhouse pool with illuminated palm trees" width="576" height="1024">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="9" onclick="goToPhotoSlide(9)" aria-label="Jump to Photo 10: Close portrait of community members smiling on the wooden lodge balcony" aria-current="false">
-              <img src="images/openmic/openmic-performer-singing.jpg" alt="Close portrait of community members smiling on the wooden lodge balcony" width="669" height="1024">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="10" onclick="goToPhotoSlide(10)" aria-label="Jump to Photo 11: Attentive community audience gathered at Our Sanctuary Clubhouse" aria-current="false">
-              <img src="images/openmic/openmic-audience-cafe86.jpg" alt="Attentive community audience gathered at Our Sanctuary Clubhouse" width="768" height="1024">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="11" onclick="goToPhotoSlide(11)" aria-label="Jump to Photo 12: Marlon Smith smiling with community members" aria-current="false">
-              <img src="images/openmic/openmic-community-joy.jpg" alt="Marlon Smith smiling with community members" width="1024" height="768">
-            </button>
-            <button type="button" class="coverflow-thumb-btn" data-thumb-idx="12" onclick="goToPhotoSlide(12)" aria-label="Jump to Video 13: Sanctuary Clubhouse Chill Music Video" aria-current="false">
-              <img src="images/openmic/sanctuary-clubhouse-chill-reel.jpg" alt="Sanctuary Clubhouse Unplugged chill music video" width="1280" height="720">
-            </button>
+        <div class="photo-wheel-dots" id="photoWheelDots"></div>
+      </div>
+
+      <!-- Verified Gathering Receipt Summary Bar -->
+      <div id="verifiedGatheringReceiptBar" class="verified-receipt-bar" aria-live="polite">
+        <div class="verified-receipt-main">
+          <div class="verified-receipt-meta-row">
+            <span class="verified-receipt-pill" id="receiptMediaBadge">📸 Actual Event Photography</span>
+            <span class="verified-receipt-date" id="receiptDateVenue">December 10, 2026 • Santa Ana, CA (SoCal Creatives • Alton Studio)</span>
+          </div>
+          <div class="verified-receipt-metrics" id="receiptMetricsLine">12 Creatives • Acoustic Guitars, Ukulele, Mini Harp, Djembe, Improvised Piano • 100% Substance-Free</div>
+          <p class="verified-receipt-story" id="receiptStoryHighlights">
+            Intimate 12-person acoustic living-room jam session featuring guitars, ukulele, mini harp, djembe drum, improvised piano, and spontaneous community music—100% substance-free and pressure-free. Come to share. Come to listen. Come to connect.
+          </p>
         </div>
-
-        <div class="photo-wheel-dots" id="photoWheelDots">
-            <button type="button" class="wheel-dot active" onclick="goToPhotoSlide(0)" aria-label="Slide 1"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(1)" aria-label="Slide 2"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(2)" aria-label="Slide 3"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(3)" aria-label="Slide 4"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(4)" aria-label="Slide 5"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(5)" aria-label="Slide 6"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(6)" aria-label="Slide 7"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(7)" aria-label="Slide 8"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(8)" aria-label="Slide 9"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(9)" aria-label="Slide 10"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(10)" aria-label="Slide 11"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(11)" aria-label="Slide 12"></button>
-            <button type="button" class="wheel-dot" onclick="goToPhotoSlide(12)" aria-label="Slide 13"></button>
+        <div class="verified-receipt-actions">
+          <a href="past-events.html" id="receiptActionLink" class="btn btn-gold" style="padding: 10px 16px; font-size: 0.8rem; text-decoration: none; white-space: nowrap;">🎞️ Full Screening Room →</a>
         </div>
       </div>
     </div>
@@ -1321,85 +1157,48 @@
       <div class="event-featured-card">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
           <div class="event-tag-badge" id="featuredEventTag">
-            <span>✦</span> NEXT UPCOMING · UNPLUGGED JAM SESSION
+            <span>✦</span> WINTER 2027 · UPCOMING GATHERINGS
           </div>
           <span id="featuredEventLocation" style="font-size: 0.76rem; color: #F8D98C; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">
-            📍 1501 W Alton Ave, Santa Ana • Alcohol-Free Creative Sanctuary
+            📍 Santa Ana &amp; Orange County • Alcohol-Free Creative Sanctuary
           </span>
         </div>
 
         <h3 id="featuredEventTitle" style="font-family: var(--font-serif, 'Fraunces', serif); font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: #FFFFFF; letter-spacing: 0.08em; margin-bottom: 8px;">
-          Jam Session: The Unplugged Playground
+          Winter Open Mic &amp; Unplugged Playground Series
         </h3>
         <p style="color: #CBD7D0; font-size: 0.95rem; margin-bottom: 0;">
-          Hosted by <strong>SoCal Creatives Collective</strong> &amp; <strong>Inner Sanctuary Wellness Foundation</strong>
+          Hosted by <strong>Inner Sanctuary Wellness Foundation</strong> &amp; <strong>SoCal Creatives Collective</strong>
         </p>
 
         <!-- Date / Time / Location Banner -->
         <div class="event-datetime-banner">
           <div>
-            <div class="date-highlight" id="featuredEventDate">THURSDAY, DECEMBER 10, 2026</div>
-            <div class="time-highlight" id="featuredEventTime">6:00 PM – 8:00 PM PST</div>
+            <div class="date-highlight" id="featuredEventDate">WINTER 2027 DATES ANNOUNCING SOON</div>
+            <div class="time-highlight" id="featuredEventTime">Evening &amp; Afternoon Circles</div>
           </div>
           <div style="border-left: 1.5px solid rgba(197, 154, 63, 0.35); padding-left: 20px;">
-            <div style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF;" id="featuredEventVenueTitle">SoCal Creatives • Alton Studio</div>
-            <div style="font-size: 0.88rem; color: #CBD7D0;" id="featuredEventVenueSub">1501 W Alton Ave • Santa Ana, CA</div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF;" id="featuredEventVenueTitle">Santa Ana &amp; Tustin Sanctuaries</div>
+            <div style="font-size: 0.88rem; color: #CBD7D0;" id="featuredEventVenueSub">100% Free &amp; Substance-Free</div>
           </div>
           <div style="border-left: 1.5px solid rgba(197, 154, 63, 0.35); padding-left: 20px;">
-            <div style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF;" id="featuredEventExpTitle">Unplugged Acoustic Jam</div>
-            <div style="font-size: 0.88rem; color: #CBD7D0;" id="featuredEventExpSub">10 Humans • Instruments &amp; Creative Flow</div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF;" id="featuredEventExpTitle">Open Mic &amp; Acoustic Jam</div>
+            <div style="font-size: 0.88rem; color: #CBD7D0;" id="featuredEventExpSub">Come to share. Come to listen. Come to connect.</div>
           </div>
         </div>
 
-        <!-- Live Gathering Real-Time Countdown Timer -->
-        <div class="openmic-countdown-card" id="openmic-countdown" aria-label="Real-time countdown to next Inner Sanctuary gathering">
+        <!-- Upcoming Schedule Notice (Replaces past Dec 10 countdown) -->
+        <div class="openmic-countdown-card" id="winterWaitlistNotice" aria-label="Upcoming Inner Sanctuary gathering schedule">
           <div class="countdown-badge-row">
             <span class="countdown-pulse-dot"></span>
-            <span class="countdown-badge-text">✦ LIVE GATHERING COUNTDOWN • SANTA ANA &amp; OC</span>
+            <span class="countdown-badge-text">✦ NEXT GATHERING DATES ANNOUNCING SOON • ORANGE COUNTY</span>
           </div>
-
-          <div class="countdown-clock-grid">
-            <div class="countdown-unit-box">
-              <span class="countdown-unit-val" id="countdownDays">00</span>
-              <span class="countdown-unit-label">DAYS</span>
-            </div>
-            <div class="countdown-sep">:</div>
-            <div class="countdown-unit-box">
-              <span class="countdown-unit-val" id="countdownHours">00</span>
-              <span class="countdown-unit-label">HOURS</span>
-            </div>
-            <div class="countdown-sep">:</div>
-            <div class="countdown-unit-box">
-              <span class="countdown-unit-val" id="countdownMinutes">00</span>
-              <span class="countdown-unit-label">MINUTES</span>
-            </div>
-            <div class="countdown-sep">:</div>
-            <div class="countdown-unit-box countdown-box-seconds">
-              <span class="countdown-unit-val" id="countdownSeconds">00</span>
-              <span class="countdown-unit-label">SECONDS</span>
-            </div>
-          </div>
-
-          <div class="countdown-foot-note" id="countdownFootNote">
-            Next Gathering: <strong>Thursday, December 10, 2026 at 6:00 PM PST</strong> • 🎶 Unplugged Playground • Free Community Circle
-          </div>
-        </div>
-
-        <!-- Event-Day / Live Tonight Auto-Switch Banner -->
-        <div id="liveTonightStageBanner" class="live-tonight-banner" hidden aria-live="polite">
-          <div class="live-tonight-pill">
-            <span class="live-tonight-dot" aria-hidden="true"></span>
-            <span id="liveTonightPillText">LIVE TONIGHT • SANCTUARY DOORS ARE OPEN</span>
-          </div>
-          <h4 class="live-tonight-heading">Welcome to Alton Studio — Pull Up &amp; Unplug</h4>
-          <p class="live-tonight-sub">
-            1501 W Alton Ave, Santa Ana • 6:00 PM – 8:00 PM PST • 100% Free &amp; Alcohol-Free Sanctuary
+          <p style="color: #E2ECE6; font-size: 0.95rem; line-height: 1.65; margin: 10px auto 16px; max-width: 680px;">
+            Our Dec 10 <em>Unplugged Playground</em> jam session just wrapped—explore the photos and verified highlights above in our <strong>Living Archive</strong>, or join the waitlist below for our next Winter gathering.
           </p>
-          <div class="live-tonight-actions">
-            <a href="https://maps.google.com/?q=1501+W+Alton+Ave+Santa+Ana+CA+92704" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding: 9px 16px; font-size: 0.8rem; text-decoration: none;">🗺️ Get Directions ↗</a>
-            <a href="#openmic-roster-drawer" onclick="if(window.toggleOpenMicRoster) window.toggleOpenMicRoster(true);" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.8rem; border-color: rgba(134, 239, 172, 0.55); color: #86EFAC; text-decoration: none;">🎙️ View / Claim Mic Slot ↓</a>
-            <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openInviteFlyer()" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.8rem; border-color: rgba(245, 215, 127, 0.5); color: #FCE6A2; cursor: pointer;">📲 Share Invite Flyer</button>
-            <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleTheater(true)" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.8rem; border-color: rgba(245, 215, 127, 0.5); color: #FCE6A2; cursor: pointer;">🎭 Projector Mode</button>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <a href="#connect" class="btn btn-gold" style="padding: 10px 18px; font-size: 0.84rem; text-decoration: none;">🎟️ Join Winter Guest &amp; Artist Waitlist ↓</a>
+            <a href="#openmic-photo-wheel" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.84rem; border-color: rgba(245, 215, 127, 0.55); color: #F5D77F; text-decoration: none;">🎞️ Relive Dec 10 in Living Archive ↑</a>
           </div>
         </div>
       </div>
@@ -1423,51 +1222,7 @@
 
           <div class="calendar-cards-grid" id="upcomingCalendarCardsContainer">
 
-          <!-- Event 1: Upcoming Jam Session (Dec 10, 2026) -->
-          <div class="calendar-event-card" data-event-id="jam-session" data-event-start="2026-12-10T18:00:00-08:00" data-event-end="2026-12-10T20:00:00-08:00" style="background: rgba(30, 49, 39, 0.96); border: 1.5px solid rgba(197, 154, 63, 0.55); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
-            <div class="event-card-img-wrap">
-              <img src="images/openmic/openmic-acoustic-band.jpg" alt="Acoustic djembe drumming and unplugged jam session rhythm at sunset" style="width: 100%; height: 100%; object-fit: cover;" width="472" height="1024">
-              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(17,29,22,0.85) 100%);"></div>
-              <span class="calendar-status-pill" style="position: absolute; top: 14px; left: 14px; background: #C59A3F; color: #111D16; font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.08em; text-transform: uppercase;">✦ NEXT GATHERING • DEC 10</span>
-              <span style="position: absolute; bottom: 12px; left: 14px; color: #F8D98C; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em;">📍 1501 W Alton Ave • Santa Ana, CA</span>
-            </div>
-            <div style="padding: 22px; display: flex; flex-direction: column; flex-grow: 1;">
-              <div style="font-size: 0.78rem; font-weight: 700; color: #86EFAC; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">
-                Thursday, December 10, 2026 • 6:00 PM – 8:00 PM PST
-              </div>
-              <h4 style="font-family: var(--font-serif, 'Fraunces', serif); font-size: 1.25rem; color: #FFFFFF; font-weight: 700; margin-bottom: 8px; line-height: 1.35;">
-                🎶 Jam Session: The Unplugged Playground
-              </h4>
-              <div class="openmic-slot-availability-pill" id="dec10SlotCounter" title="Reserve your spot before the room reaches capacity">
-                <span class="slot-live-dot"></span>
-                <span>🎶 Live Spots &amp; RSVP on Meetup • Free Entry</span>
-              </div>
-              <p style="color: #CBD7D0; font-size: 0.88rem; line-height: 1.6; margin-bottom: 18px; flex-grow: 1;">
-                An intimate unplugged circle co-hosted with SoCal Creatives Collective. Bring an acoustic instrument or simply come pause and listen. Check live spots and RSVP on Meetup.
-              </p>
-              <div class="calendar-card-actions-wrap" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto;">
-                <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="flex: 1; text-align: center; font-size: 0.82rem; padding: 10px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
-                  <span>RSVP on Meetup</span> <span>↗</span>
-                </a>
-                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                  <a href="https://maps.google.com/?q=1501+W+Alton+Ave+Santa+Ana+CA+92704" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size: 0.78rem; padding: 10px 12px; border-color: rgba(134, 239, 172, 0.55); color: #86EFAC; text-decoration: none;" title="Open Alton Studio in Maps">
-                    🗺️ Directions
-                  </a>
-                  <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openInviteFlyer()" class="btn btn-outline" style="font-size: 0.78rem; padding: 10px 12px; border-color: rgba(134, 239, 172, 0.55); color: #86EFAC; cursor: pointer;" title="Generate &amp; Share Dec 10 Invite Flyer">
-                    📲 Invite Flyer
-                  </button>
-                  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%F0%9F%8E%B6+Jam+Session%3A+The+Unplugged+Playground&dates=20261211T020000Z/20261211T040000Z&details=An+Intimate+Jam+Session+with+SoCal+Creatives+Collective.+RSVP%3A+https%3A%2F%2Fwww.meetup.com%2Fsocal-creatives-collective%2Fevents%2F317462800%2F&location=1501+W+Alton+Ave%2C+Santa+Ana%2C+CA+92704" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size: 0.78rem; padding: 10px 12px; border-color: rgba(197, 154, 63, 0.45); color: #F5D77F;" title="Add to Google Calendar">
-                    📅 Google
-                  </a>
-                  <button type="button" onclick="downloadEventIcs('jam-session')" class="btn btn-outline" style="font-size: 0.78rem; padding: 10px 12px; border-color: rgba(197, 154, 63, 0.45); color: #F5D77F; cursor: pointer;" title="Download Apple/Outlook iCal">
-                    🍏 Apple
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Event 2: Monthly Open Mic & Pause Activation Series (Rolling Waitlist) -->
+          <!-- Event 1: Monthly Open Mic & Pause Activation Series (Rolling Waitlist) -->
           <div class="calendar-event-card" style="background: rgba(30, 49, 39, 0.96); border: 1.5px solid rgba(197, 154, 63, 0.45); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
             <div class="event-card-img-wrap">
               <img src="images/openmic/openmic-community-joy.jpg" alt="Community Open Mic &amp; Pause Activation circle in Southern California" style="width: 100%; height: 100%; object-fit: cover;" width="1024" height="768">
@@ -1502,9 +1257,9 @@
           <!-- ==================== EXPANDABLE OPEN MIC STAGE ROSTER (10-SLOT GATHERING PIPELINE) ==================== -->
           <div class="openmic-roster-drawer" id="openmic-roster-drawer">
             <button type="button" id="openmicRosterToggleBtn" class="openmic-roster-toggle-btn" aria-expanded="false" aria-controls="openmic-roster-stage" onclick="toggleOpenMicRoster()">
-              <span>🎤 View &amp; Claim Dec 10 Stage Spots</span>
+              <span>🎤 Preview &amp; Claim Next Open Mic Stage Spots</span>
               <span class="openmic-roster-toggle-meta">
-                <span class="openmic-roster-spots-pill">RSVP on Meetup</span>
+                <span class="openmic-roster-spots-pill">Winter 2027 Waitlist</span>
                 <span class="openmic-roster-chevron" aria-hidden="true">▾</span>
               </span>
             </button>
@@ -1512,7 +1267,7 @@
             <div class="openmic-roster-card is-collapsed" id="openmic-roster-stage" hidden>
           <div class="roster-header">
             <div>
-              <span class="roster-badge">✦ Gathering Lineup • Thu, Dec 10 (Unplugged Playground)</span>
+              <span class="roster-badge">✦ Upcoming Stage Lineup • Winter 2027 Open Mic</span>
               <h4 class="roster-title serif-brand">Community Stage Roster</h4>
               <p class="roster-sub">10 unhurried 5-minute stage spots. Spoken word, acoustic music, or personal reflections.</p>
             </div>
@@ -2487,7 +2242,7 @@
     </div>
   </footer>
   <!-- Main Script File & 3D Sanctuary Discovery OS -->
-  <script src="script.js?v=7.2"></script>
+  <script src="script.js?v=7.4"></script>
   <!-- Living Atmosphere, Digital Pause Booth & Pulse Wall Modules -->
   <script src="js/modules/adaptive-atmosphere.js?v=1.2"></script>
   <script src="js/modules/pause-booth.js?v=1.0"></script>
@@ -2496,7 +2251,7 @@
   <script src="js/modules/donor-spinwheel.js?v=1.0" defer></script>
   <script src="js/modules/community-popup.js?v=1.0" defer></script>
   <script src="js/modules/sanctuary-cinema.js?v=3.6"></script>
-  <script src="js/modules/echo-spark.js?v=3.8"></script>
+  <script src="js/modules/echo-spark.js?v=3.9"></script>
 
   <!-- Hidden Netlify Form Definition for Community Circle Newsletter Alerts -->
   <form name="sanctuary-newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>
