@@ -73,6 +73,8 @@
       // Layer 1: Twilight Indigo Canopy Stars
       const starCount = w < 768 ? 220 : 440;
       const starGeo = new THREE.BufferGeometry();
+      this.bokehTex = bokehTex;
+      this.wishStars = [];
       const starPos = new Float32Array(starCount * 3);
       for (let i = 0; i < starCount; i++) {
         starPos[i * 3] = (Math.random() - 0.5) * 460;
@@ -267,6 +269,34 @@
       });
       // 2. Launch forefront 2D canvas shooting stars + have Echo weave through their trails
       this.launchForegroundWishShower();
+      // 3. Leave a lingering golden Wish Star twinkling in the night sky
+      this.addWishConstellationStar();
+    }
+
+    addWishConstellationStar() {
+      if (!this.scene || !this.bokehTex || typeof THREE === 'undefined') return;
+      if (!this.wishStars) this.wishStars = [];
+      if (this.wishStars.length >= 24) return;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(
+          [(Math.random() - 0.5) * 260, 20 + Math.random() * 95, -40 - Math.random() * 140],
+          3
+        )
+      );
+      const mat = new THREE.PointsMaterial({
+        size: 14,
+        map: this.bokehTex,
+        color: 0xf5d77f,
+        transparent: true,
+        opacity: 0.9,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const pt = new THREE.Points(geo, mat);
+      this.scene.add(pt);
+      this.wishStars.push({ mat, phase: Math.random() * Math.PI * 2 });
     }
 
     launchForegroundWishShower() {
@@ -564,6 +594,12 @@
           }
         }
         this.moteGeo.attributes.position.needsUpdate = true;
+      }
+
+      if (this.wishStars && this.wishStars.length) {
+        for (const ws of this.wishStars) {
+          ws.mat.opacity = 0.55 + Math.sin(elapsed * 2.4 + ws.phase) * 0.35;
+        }
       }
 
       this.updateShootingStars(dt);

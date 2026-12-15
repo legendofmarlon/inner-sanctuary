@@ -5499,34 +5499,27 @@ document.addEventListener('DOMContentLoaded', () => {
       venueLine: 'Santa Ana Promenade, Santa Ana, CA',
       metricsLine: '68 Neighbors • 8 Artists • 204 Care Hours • Mobile 60-Second Reset Station',
       storyHighlight:
-        'Mobile 60-second nervous-system reset station engaging 68 community neighbors in guided breathwork, intention bracelet weaving, and worry-release jars along the Santa Ana Promenade. (Visuals below are conceptual sanctuary renderings of the booth experience.)',
-      mediaKindBadge: '🎨 Conceptual Sanctuary Renderings',
+        'Mobile 60-second nervous-system reset station engaging 68 community neighbors in guided breathwork, intention bracelet weaving, and worry-release jars along the Santa Ana Promenade.',
+      mediaKindBadge: '📸 Co-Founders & Facilitators',
       receiptUrl: 'reports/receipts/2026-11-08-santa-ana-artists-village-pause-booth-impact-receipt.html',
       receiptLabel: '📄 View Nov 8 Verified Impact Receipt ↗',
       receiptExternal: true,
       tint: 'sage',
-      heroImage: 'images/video-frame-bead-weaver.jpg',
+      heroImage: 'images/teshia-campbell-vibe.jpg',
       media: [
         {
-          src: 'images/video-frame-bead-weaver.jpg',
-          caption: 'Conceptual Rendering — Intention bracelet weaving at the Permission to Pause station (Nov 8)',
-          alt: 'Conceptual rendering of handcrafted intention bracelet weaving station',
+          src: 'images/teshia-campbell-vibe.jpg',
+          caption: 'Co-Founder Teshia Campbell — Guiding community connection & nervous-system reset (Nov 8)',
+          alt: 'Co-Founder Teshia Campbell smiling outdoors',
           tag: '🔥 Hearth & Community',
           categories: ['community']
         },
         {
-          src: 'images/video-frame-sound-bowl.jpg',
-          caption: 'Conceptual Rendering — Guided breathwork & 60-second nervous-system reset (Nov 8)',
-          alt: 'Conceptual rendering of calming sound bowl and breathwork space',
-          tag: '🎸 Music & Rhythm',
-          categories: ['music', 'community']
-        },
-        {
-          src: 'images/horizon-pause.jpg',
-          caption: 'Conceptual Rendering — Mobile Permission to Pause booth bringing stillness to Santa Ana Promenade',
-          alt: 'Conceptual rendering of mobile Permission to Pause booth',
+          src: 'images/marlon-smith-vibe.jpg',
+          caption: 'Co-Founder Marlon Smith — Holding space for the Permission to Pause activation (Nov 8)',
+          alt: 'Co-Founder Marlon Smith outdoors in warm sunlight',
           tag: '🔥 Hearth & Community',
-          categories: ['community', 'stage']
+          categories: ['community']
         }
       ]
     },

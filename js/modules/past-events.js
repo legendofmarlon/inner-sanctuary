@@ -256,38 +256,32 @@
         { val: '8', lbl: 'Artists' },
         { val: '204', lbl: 'Care Hours' }
       ],
-      coverImage: 'images/video-frame-bead-weaver.jpg',
+      coverImage: 'images/teshia-campbell-vibe.jpg',
       story:
         'Mobile 60-second nervous-system reset station engaging 68 community neighbors and 8 artists across 204 care hours in guided breathwork, intention bracelet weaving, and worry-release jars along the Santa Ana Promenade.',
       highlights: [
         '68 community neighbors, 8 artists & 204 verified care hours',
         '60-second guided breathwork & nervous-system reset station',
         'Hands-on intention bracelet weaving & worry-release jars',
-        'Visuals below are clearly labeled Conceptual Sanctuary Renderings'
+        'Hosted by Co-Founders Teshia Campbell & Marlon Smith at Santa Ana Promenade'
       ],
       quote: '"Sixty quiet seconds on a busy promenade can change the whole rhythm of your week."',
       receiptUrl: 'reports/receipts/2026-11-08-santa-ana-artists-village-pause-booth-impact-receipt.html',
       receiptLabel: '📄 View Nov 8 Verified Impact Receipt ↗',
       receiptExternal: true,
-      tags: ['Permission to Pause', '68 Neighbors', '204 Care Hours', 'Conceptual Renderings'],
+      tags: ['Permission to Pause', '68 Neighbors', '204 Care Hours', 'Co-Founders'],
       media: [
         {
           type: 'image',
-          kind: 'conceptual',
-          src: 'images/video-frame-bead-weaver.jpg',
-          caption: 'Conceptual Sanctuary Rendering — Intention bracelet weaving at the Permission to Pause station.'
+          kind: 'actual',
+          src: 'images/teshia-campbell-vibe.jpg',
+          caption: 'Co-Founder Teshia Campbell — Guiding community connection & nervous-system reset (Nov 8).'
         },
         {
           type: 'image',
-          kind: 'conceptual',
-          src: 'images/video-frame-sound-bowl.jpg',
-          caption: 'Conceptual Sanctuary Rendering — Guided breathwork & 60-second nervous-system reset.'
-        },
-        {
-          type: 'image',
-          kind: 'conceptual',
-          src: 'images/horizon-pause.jpg',
-          caption: 'Conceptual Sanctuary Rendering — Mobile Permission to Pause activation booth vision.'
+          kind: 'actual',
+          src: 'images/marlon-smith-vibe.jpg',
+          caption: 'Co-Founder Marlon Smith — Holding space for the Permission to Pause activation (Nov 8).'
         }
       ]
     },
@@ -488,9 +482,15 @@
       const step = Number(ringCarouselEl.dataset.step) || 0;
       ringCarouselEl.style.transform =
         radius > 0 ? `translateZ(-${radius}px) rotateY(${-activeEvIdx * step}deg)` : 'none';
+      const totalCards = events.length || 1;
       ringCarouselEl.querySelectorAll('.pe-ring-card').forEach((card) => {
+        const idx = Number(card.dataset.ringIdx) || 0;
         const isFront = card.dataset.ringEventId === ev.id;
+        let diff = Math.abs(idx - activeEvIdx);
+        diff = Math.min(diff, totalCards - diff);
         card.classList.toggle('is-front', isFront);
+        card.classList.toggle('is-near', !isFront && diff <= 1);
+        card.classList.toggle('is-far', !isFront && diff > 1);
       });
     }
 
@@ -661,6 +661,7 @@
                 return `
                 <button type="button" class="pe-bento-tile ${idx === activeMediaIdx ? 'is-active' : ''}" data-mosaic-idx="${idx}" aria-label="Spotlight frame ${idx + 1}: ${m.caption || ev.title}">
                   <img src="${thumbSrc}" alt="${m.caption || ev.title}" loading="lazy" />
+                  ${m.type === 'video' ? `<video src="${m.src}" poster="${thumbSrc}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}
                   <span class="pe-bento-num">${numLabel}</span>
                   ${pillText ? `<span class="pe-bento-video-pill">${pillText}</span>` : ''}
                 </button>
@@ -787,6 +788,11 @@
       return;
     }
 
+    if (ringDragConsumed && e.target.closest('#peStageArena')) {
+      ringDragConsumed = false;
+      return;
+    }
+
     const ringCard = e.target.closest('[data-ring-event-id]');
     if (ringCard) {
       const rEventId = ringCard.dataset.ringEventId;
@@ -868,23 +874,92 @@
     }
   });
 
-  // 4D Interactive Pointer Tilt on Top 3D Ring Viewport
+  // Live Bento-to-Stage Preview & Video Hover Loops
+  document.addEventListener('pointerover', (e) => {
+    const tile = e.target.closest('[data-mosaic-idx]');
+    if (!tile || (e.relatedTarget && tile.contains(e.relatedTarget))) return;
+    const ev = getActiveEvent();
+    const idx = Number(tile.dataset.mosaicIdx) || 0;
+    const item = ev && ev.media[idx];
+    if (!ev || !item) return;
+    if (ambientBackdrop) {
+      const previewSrc = item.type === 'video' ? item.poster || ev.coverImage : item.src;
+      ambientBackdrop.style.backgroundImage = `url('${previewSrc}')`;
+    }
+    if (stageCaptionEl) {
+      stageCaptionEl.textContent = item.caption || '';
+    }
+    const vid = tile.querySelector('video');
+    if (vid) vid.play().catch(() => {});
+  });
+
+  document.addEventListener('pointerout', (e) => {
+    const tile = e.target.closest('[data-mosaic-idx]');
+    if (!tile || (e.relatedTarget && tile.contains(e.relatedTarget))) return;
+    const vid = tile.querySelector('video');
+    if (vid) vid.pause();
+    const ev = getActiveEvent();
+    const activeItem = ev && (ev.media[activeMediaIdx] || ev.media[0]);
+    if (ev && activeItem) {
+      if (ambientBackdrop) {
+        const bgSrc = activeItem.type === 'video' ? activeItem.poster || ev.coverImage : activeItem.src;
+        ambientBackdrop.style.backgroundImage = `url('${bgSrc}')`;
+      }
+      if (stageCaptionEl) {
+        stageCaptionEl.textContent = activeItem.caption || '';
+      }
+    }
+  });
+
+  // 4D Interactive Pointer Tilt & Drag-to-Orbit on Top 3D Ring Viewport
   const ringViewportEl = document.querySelector('.pe-ring-viewport');
   const stageArenaEl = document.getElementById('peStageArena');
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (stageArenaEl && ringViewportEl && !prefersReducedMotion) {
-    stageArenaEl.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
-      const rect = stageArenaEl.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      ringViewportEl.style.setProperty('--ring-ry', `${(nx * 10).toFixed(2)}deg`);
-      ringViewportEl.style.setProperty('--ring-rx', `${(-ny * 6).toFixed(2)}deg`);
+  let ringDragActive = false;
+  let ringDragStartX = 0;
+  let ringDragConsumed = false;
+
+  if (stageArenaEl && ringViewportEl) {
+    if (!prefersReducedMotion) {
+      stageArenaEl.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const rect = stageArenaEl.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        ringViewportEl.style.setProperty('--ring-ry', `${(nx * 10).toFixed(2)}deg`);
+        ringViewportEl.style.setProperty('--ring-rx', `${(-ny * 6).toFixed(2)}deg`);
+      });
+      stageArenaEl.addEventListener('pointerleave', () => {
+        ringViewportEl.style.setProperty('--ring-ry', '0deg');
+        ringViewportEl.style.setProperty('--ring-rx', '0deg');
+      });
+    }
+
+    ringViewportEl.addEventListener('pointerdown', (e) => {
+      if (e.button && e.button !== 0) return;
+      ringDragActive = true;
+      ringDragConsumed = false;
+      ringDragStartX = e.clientX;
+      if (ringCarouselEl) ringCarouselEl.classList.add('is-dragging');
     });
-    stageArenaEl.addEventListener('pointerleave', () => {
-      ringViewportEl.style.setProperty('--ring-ry', '0deg');
-      ringViewportEl.style.setProperty('--ring-rx', '0deg');
+
+    window.addEventListener('pointermove', (e) => {
+      if (!ringDragActive) return;
+      const dx = e.clientX - ringDragStartX;
+      if (Math.abs(dx) > 44) {
+        ringDragConsumed = true;
+        ringDragActive = false;
+        if (ringCarouselEl) ringCarouselEl.classList.remove('is-dragging');
+        stepEvent(dx < 0 ? 1 : -1, false);
+        restartAutoReel();
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!ringDragActive) return;
+      ringDragActive = false;
+      if (ringCarouselEl) ringCarouselEl.classList.remove('is-dragging');
     });
   }
 
