@@ -468,6 +468,11 @@
 
     if (ringCarouselEl) {
       if (ringEventRenderedId !== ev.id) {
+        const vp = ringCarouselEl.closest('.pe-ring-viewport');
+        if (vp && ringEventRenderedId !== null) {
+          vp.classList.add('is-event-warping');
+          setTimeout(() => vp.classList.remove('is-event-warping'), 320);
+        }
         renderRingCards(ev);
       }
       const radius = Number(ringCarouselEl.dataset.radius) || 380;
@@ -660,12 +665,12 @@
     }
   }
 
-  function stepEvent(delta) {
+  function stepEvent(delta, shouldScroll = true) {
     const events = getFilteredEvents();
     if (!events.length) return;
     const idx = Math.max(0, events.findIndex((e) => e.id === activeEventId));
     const nextEv = events[(idx + delta + events.length) % events.length];
-    if (nextEv) selectEvent(nextEv.id, true);
+    if (nextEv) selectEvent(nextEv.id, shouldScroll);
   }
 
   function stepFrame(delta) {
@@ -686,6 +691,13 @@
       const curr = ev && ev.media[activeMediaIdx];
       if (curr && curr.type === 'video') return;
       if (lightboxBackdrop && lightboxBackdrop.classList.contains('is-open')) return;
+      if (ev && activeMediaIdx + 1 >= ev.media.length) {
+        const events = getFilteredEvents();
+        if (events.length > 1) {
+          stepEvent(1, false);
+          return;
+        }
+      }
       stepFrame(1);
     }, 5200);
   }
