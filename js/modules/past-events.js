@@ -383,6 +383,7 @@
 
   // Dock & Editorial Spread
   const chapterDock = document.getElementById('peChapterDock');
+  const ringEventDotsEl = document.getElementById('peRingEventDots');
   const storySpread = document.getElementById('peStorySpread');
 
   // Lightbox
@@ -423,37 +424,49 @@
     return `<img src="${item.src}" alt="${item.caption || ''}" />`;
   }
 
-  let ringEventRenderedId = null;
+  let ringEventsKey = null;
 
-  function renderRingCards(ev) {
-    if (!ringCarouselEl || !ev) return;
-    const count = ev.media.length;
-    const angleStep = 360 / Math.max(1, count);
-    const cardW = count >= 7 ? 330 : 410;
-    const radius = count <= 2 ? 280 : Math.max(320, Math.round((cardW + 56) / (2 * Math.tan(Math.PI / count))));
+  function renderRingCards(events) {
+    if (!ringCarouselEl || !events || !events.length) return;
+    const count = events.length;
+    const angleStep = count === 1 ? 0 : count === 2 ? 65 : 360 / count;
+    const cardW = count >= 7 ? 330 : count === 1 ? 430 : 395;
+    const radius =
+      count === 1
+        ? 0
+        : count === 2
+        ? 290
+        : Math.max(320, Math.round((cardW + 64) / (2 * Math.tan(Math.PI / count))));
     ringCarouselEl.style.width = `${cardW}px`;
     ringCarouselEl.style.height = `${Math.round(cardW * 0.66)}px`;
     ringCarouselEl.dataset.radius = String(radius);
     ringCarouselEl.dataset.step = String(angleStep);
 
-    ringCarouselEl.innerHTML = ev.media
-      .map((item, idx) => {
-        const numLabel = String(idx + 1).padStart(2, '0');
+    ringCarouselEl.innerHTML = events
+      .map((itemEv, idx) => {
+        const isFront = itemEv.id === activeEventId;
         return `
-          <button type="button" class="pe-ring-card ${idx === activeMediaIdx ? 'is-front' : ''}" data-ring-idx="${idx}" style="transform: rotateY(${idx * angleStep}deg) translateZ(${radius}px);" aria-label="Frame ${idx + 1} of ${count}">
-            ${renderMediaElement(item, ev.coverImage, false)}
-            <span class="pe-ring-card-num">${numLabel}</span>
+          <button type="button" class="pe-ring-card ${isFront ? 'is-front' : ''}" data-ring-idx="${idx}" data-ring-event-id="${itemEv.id}" style="transform: rotateY(${idx * angleStep}deg) translateZ(${radius}px);" aria-label="${itemEv.shortDate}: ${itemEv.title}">
+            <img src="${itemEv.coverImage}" alt="${itemEv.title}" />
+            <span class="pe-ring-card-num">${itemEv.shortDate}</span>
+            <div class="pe-ring-card-info">
+              <div class="pe-ring-card-title">${itemEv.title}</div>
+              <div class="pe-ring-card-meta">${itemEv.metricChip}</div>
+            </div>
           </button>
         `;
       })
       .join('');
-    ringEventRenderedId = ev.id;
+    ringEventsKey = events.map((e) => e.id).join('|');
   }
 
   function renderCinemaStage() {
+    const events = getFilteredEvents();
     const ev = getActiveEvent();
     const item = ev.media[activeMediaIdx] || ev.media[0];
     if (!ev || !item) return;
+
+    const activeEvIdx = Math.max(0, events.findIndex((e) => e.id === ev.id));
 
     document.body.setAttribute('data-tint', ev.tint || 'hearth');
 
@@ -467,25 +480,17 @@
     }
 
     if (ringCarouselEl) {
-      if (ringEventRenderedId !== ev.id) {
-        const vp = ringCarouselEl.closest('.pe-ring-viewport');
-        if (vp && ringEventRenderedId !== null) {
-          vp.classList.add('is-event-warping');
-          setTimeout(() => vp.classList.remove('is-event-warping'), 320);
-        }
-        renderRingCards(ev);
+      const nextKey = events.map((e) => e.id).join('|');
+      if (ringEventsKey !== nextKey) {
+        renderRingCards(events);
       }
-      const radius = Number(ringCarouselEl.dataset.radius) || 380;
-      const step = Number(ringCarouselEl.dataset.step) || 60;
-      ringCarouselEl.style.transform = `translateZ(-${radius}px) rotateY(${-activeMediaIdx * step}deg)`;
+      const radius = Number(ringCarouselEl.dataset.radius) || 0;
+      const step = Number(ringCarouselEl.dataset.step) || 0;
+      ringCarouselEl.style.transform =
+        radius > 0 ? `translateZ(-${radius}px) rotateY(${-activeEvIdx * step}deg)` : 'none';
       ringCarouselEl.querySelectorAll('.pe-ring-card').forEach((card) => {
-        const isFront = Number(card.dataset.ringIdx) === activeMediaIdx;
+        const isFront = card.dataset.ringEventId === ev.id;
         card.classList.toggle('is-front', isFront);
-        const vid = card.querySelector('video');
-        if (vid) {
-          if (isFront) vid.play().catch(() => {});
-          else vid.pause();
-        }
       });
     }
 
@@ -507,10 +512,10 @@
       stageCaptionEl.textContent = item.caption || '';
     }
     if (stageCounterEl) {
-      stageCounterEl.textContent = `Frame ${activeMediaIdx + 1} / ${ev.media.length}`;
+      stageCounterEl.textContent = `Gathering ${activeEvIdx + 1} / ${events.length}`;
     }
     if (stageProgressFill) {
-      const pct = ((activeMediaIdx + 1) / ev.media.length) * 100;
+      const pct = ((activeEvIdx + 1) / Math.max(1, events.length)) * 100;
       stageProgressFill.style.width = `${pct.toFixed(1)}%`;
     }
 
@@ -520,12 +525,25 @@
   }
 
   function renderChapterDock() {
-    if (!chapterDock) return;
     const events = getFilteredEvents();
     if (!events.some((e) => e.id === activeEventId) && events.length) {
       activeEventId = events[0].id;
       activeMediaIdx = 0;
     }
+
+    if (ringEventDotsEl) {
+      ringEventDotsEl.innerHTML = events
+        .map(
+          (ev) => `
+        <button type="button" class="pe-ring-dot-pill ${ev.id === activeEventId ? 'is-active' : ''}" data-select-event="${ev.id}">
+          ${ev.shortDate}
+        </button>
+      `
+        )
+        .join('');
+    }
+
+    if (!chapterDock) return;
 
     chapterDock.innerHTML = events
       .map(
@@ -687,19 +705,12 @@
     if (autoReelTimer) clearInterval(autoReelTimer);
     if (!isAutoReel) return;
     autoReelTimer = setInterval(() => {
-      const ev = getActiveEvent();
-      const curr = ev && ev.media[activeMediaIdx];
-      if (curr && curr.type === 'video') return;
       if (lightboxBackdrop && lightboxBackdrop.classList.contains('is-open')) return;
-      if (ev && activeMediaIdx + 1 >= ev.media.length) {
-        const events = getFilteredEvents();
-        if (events.length > 1) {
-          stepEvent(1, false);
-          return;
-        }
+      const events = getFilteredEvents();
+      if (events.length > 1) {
+        stepEvent(1, false);
       }
-      stepFrame(1);
-    }, 5200);
+    }, 5500);
   }
 
   function syncLightbox() {
@@ -762,50 +773,46 @@
   document.addEventListener('click', (e) => {
     const dockBtn = e.target.closest('[data-select-event]');
     if (dockBtn) {
-      selectEvent(dockBtn.dataset.selectEvent);
+      selectEvent(dockBtn.dataset.selectEvent, false);
       return;
     }
 
-    const ringCard = e.target.closest('[data-ring-idx]');
+    const ringCard = e.target.closest('[data-ring-event-id]');
     if (ringCard) {
-      const rIdx = Number(ringCard.dataset.ringIdx) || 0;
-      if (rIdx === activeMediaIdx) {
+      const rEventId = ringCard.dataset.ringEventId;
+      if (rEventId === activeEventId) {
         openLightbox();
-      } else {
-        activeMediaIdx = rIdx;
-        renderCinemaStage();
-        restartAutoReel();
+      } else if (rEventId) {
+        selectEvent(rEventId, false);
       }
       return;
     }
 
-    // 3D preserve-3d hit-test fallback for side ring cards
-    if (ringCarouselEl && e.target.closest('#peStageArena') && !e.target.closest('button, a, .pe-stage-topbar, .pe-stage-overlay-bottom')) {
+    // 3D preserve-3d hit-test fallback for side ring event cards
+    if (ringCarouselEl && e.target.closest('#peStageArena') && !e.target.closest('button, a, .pe-stage-topbar, .pe-stage-overlay-bottom, .pe-ring-event-dots')) {
       const cards = Array.from(ringCarouselEl.querySelectorAll('.pe-ring-card'));
       const total = cards.length || 1;
-      let bestCard = null;
+      const activeIdx = Math.max(0, cards.findIndex((c) => c.dataset.ringEventId === activeEventId));
+      let bestEventId = null;
       let bestScore = Infinity;
       cards.forEach((card) => {
         const idx = Number(card.dataset.ringIdx) || 0;
-        let diff = Math.abs(idx - activeMediaIdx);
+        let diff = Math.abs(idx - activeIdx);
         diff = Math.min(diff, total - diff);
-        // Only consider cards on the front half of the ring
-        if (diff > total * 0.28) return;
+        if (diff > Math.max(1, total * 0.35)) return;
         const r = card.getBoundingClientRect();
         if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
           if (diff < bestScore) {
             bestScore = diff;
-            bestCard = idx;
+            bestEventId = card.dataset.ringEventId;
           }
         }
       });
-      if (bestCard !== null) {
-        if (bestCard === activeMediaIdx) {
+      if (bestEventId) {
+        if (bestEventId === activeEventId) {
           openLightbox();
         } else {
-          activeMediaIdx = bestCard;
-          renderCinemaStage();
-          restartAutoReel();
+          selectEvent(bestEventId, false);
         }
         return;
       }
@@ -814,13 +821,9 @@
     const mosaicTile = e.target.closest('[data-mosaic-idx]');
     if (mosaicTile) {
       const mIdx = Number(mosaicTile.dataset.mosaicIdx) || 0;
-      if (mIdx === activeMediaIdx) {
-        openLightbox();
-      } else {
-        activeMediaIdx = mIdx;
-        renderCinemaStage();
-        restartAutoReel();
-      }
+      activeMediaIdx = mIdx;
+      renderCinemaStage();
+      openLightbox();
       return;
     }
 
@@ -877,13 +880,13 @@
 
   if (prevFrameBtn) {
     prevFrameBtn.addEventListener('click', () => {
-      stepFrame(-1);
+      stepEvent(-1, false);
       restartAutoReel();
     });
   }
   if (nextFrameBtn) {
     nextFrameBtn.addEventListener('click', () => {
-      stepFrame(1);
+      stepEvent(1, false);
       restartAutoReel();
     });
   }
@@ -928,12 +931,15 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
+    const isLightboxOpen = lightboxBackdrop && lightboxBackdrop.classList.contains('is-open');
     if (e.key === 'ArrowLeft') {
-      stepFrame(-1);
+      if (isLightboxOpen) stepFrame(-1);
+      else stepEvent(-1, false);
       restartAutoReel();
     }
     if (e.key === 'ArrowRight') {
-      stepFrame(1);
+      if (isLightboxOpen) stepFrame(1);
+      else stepEvent(1, false);
       restartAutoReel();
     }
   });

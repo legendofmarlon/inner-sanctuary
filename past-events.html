@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css?v=8.6">
-  <link rel="stylesheet" href="styles/modules/past-events.css?v=8.5">
+  <link rel="stylesheet" href="styles/modules/past-events.css?v=8.6">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.9">
 </head>
 <body class="past-events-page" data-tint="indigo">
@@ -100,11 +100,8 @@
       </div>
     </header>
 
-    <!-- ==================== DATED CHAPTER TIMELINE DOCK ==================== -->
-    <div id="peChapterDock" class="pe-chapter-dock" role="navigation" aria-label="Select a verified past gathering"></div>
-
-    <!-- ==================== 3D ORBITING GALLERY RING STAGE ==================== -->
-    <section id="peStageArena" class="pe-stage-arena" aria-label="3D Orbiting Gallery Ring">
+    <!-- ==================== 3D ORBITING EVENT LINEUP CENTERPIECE ==================== -->
+    <section id="peStageArena" class="pe-stage-arena" aria-label="3D Orbiting Gatherings Centerpiece">
       <div class="pe-stage-topbar">
         <div class="pe-stage-badges">
           <span id="peStageSeriesPill" class="pe-stage-series-pill"></span>
@@ -130,6 +127,8 @@
         </div>
         <span id="peStageCounter" class="pe-stage-counter"></span>
       </div>
+
+      <div id="peRingEventDots" class="pe-ring-event-dots" role="navigation" aria-label="Orbit to gathering"></div>
 
       <div class="pe-stage-progress-track" aria-hidden="true">
         <div id="peStageProgressFill" class="pe-stage-progress-fill"></div>
@@ -171,7 +170,7 @@
 
   <script src="js/three.min.js"></script>
   <script src="js/modules/past-events-galaxy.js?v=3.7"></script>
-  <script src="js/modules/past-events.js?v=8.5"></script></script></script></script>
+  <script src="js/modules/past-events.js?v=8.6"></script></script></script></script></script>
   <script src="js/modules/echo-spark.js?v=3.12"></script>
   <script>
     if ('serviceWorker' in navigator) {
