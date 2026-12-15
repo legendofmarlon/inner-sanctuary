@@ -395,6 +395,10 @@
     let breathRaf = null;
     let breathCancelFn = null;
 
+    // Star-trail chase state (for Send a Wish meteor shower)
+    let starChaseUntil = 0;
+    let starChaseTarget = null;
+
     const currentPage = detectCurrentPage();
     const pageChapters = GUIDE_SECTIONS[currentPage] || [
       {
@@ -539,7 +543,15 @@
     function tickFlight(ts) {
       const t = ts || performance.now();
 
-      if (isBreathing) {
+      if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
+        clearPerch();
+        posX += (starChaseTarget.x - posX) * 0.14;
+        posY += (starChaseTarget.y - posY) * 0.14;
+        if (Date.now() - lastTrailAt > 42) {
+          lastTrailAt = Date.now();
+          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.06, (starChaseTarget.y - posY) * 0.06, true);
+        }
+      } else if (isBreathing) {
         clearPerch();
         const centerTargetX = Math.round(window.innerWidth * 0.5 - 26);
         const centerTargetY = Math.max(88, Math.min(148, Math.round(window.innerHeight * 0.17)));
@@ -911,7 +923,15 @@
     }
 
     function startBreathPacer() {
-      if (isBreathing) {
+      if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
+        clearPerch();
+        posX += (starChaseTarget.x - posX) * 0.14;
+        posY += (starChaseTarget.y - posY) * 0.14;
+        if (Date.now() - lastTrailAt > 42) {
+          lastTrailAt = Date.now();
+          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.06, (starChaseTarget.y - posY) * 0.06, true);
+        }
+      } else if (isBreathing) {
         stopBreathPacer(false);
         return;
       }
@@ -1077,7 +1097,15 @@
         const wasDrag = pointerMovedDuringDrag;
         finishSpritePointer(e);
         if (wasDrag) return;
-        if (isBreathing) {
+        if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
+        clearPerch();
+        posX += (starChaseTarget.x - posX) * 0.14;
+        posY += (starChaseTarget.y - posY) * 0.14;
+        if (Date.now() - lastTrailAt > 42) {
+          lastTrailAt = Date.now();
+          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.06, (starChaseTarget.y - posY) * 0.06, true);
+        }
+      } else if (isBreathing) {
           stopBreathPacer(false);
           return;
         }
@@ -1112,7 +1140,15 @@
       'keydown',
       (e) => {
         if (e.key === 'Escape') {
-          if (isBreathing) {
+          if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
+        clearPerch();
+        posX += (starChaseTarget.x - posX) * 0.14;
+        posY += (starChaseTarget.y - posY) * 0.14;
+        if (Date.now() - lastTrailAt > 42) {
+          lastTrailAt = Date.now();
+          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.06, (starChaseTarget.y - posY) * 0.06, true);
+        }
+      } else if (isBreathing) {
             e.stopPropagation();
             stopBreathPacer(false);
           } else if (whisperBubble && whisperBubble.classList.contains('is-visible')) {
@@ -1144,7 +1180,15 @@
       guideTo: scrollToGuideStop,
       breathe: startBreathPacer,
       stopBreath: () => stopBreathPacer(false),
-      cycleElement: cycleElementWithBurst
+      cycleElement: cycleElementWithBurst,
+      chaseStarPoint: (x, y, durationMs = 900) => {
+        starChaseTarget = {
+          x: Math.min(window.innerWidth - 62, Math.max(12, x - 26)),
+          y: Math.min(window.innerHeight - 68, Math.max(70, y - 26))
+        };
+        starChaseUntil = Date.now() + durationMs;
+      },
+      burst: (count = 10) => spawnStardustBurst(count)
     };
   }
 

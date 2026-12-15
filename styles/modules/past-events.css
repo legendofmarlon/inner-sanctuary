@@ -417,39 +417,37 @@ body.past-events-page {
 .pe-ring-event-dots {
   position: relative;
   z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(147, 197, 253, 0.16);
 }
 
-.pe-ring-dot-pill {
-  appearance: none;
-  border: 1px solid rgba(147, 197, 253, 0.28);
+.pe-ring-event-dots .pe-dock-card {
+  padding: 9px 10px;
+  gap: 6px;
+  border-radius: 14px;
   background: rgba(8, 14, 34, 0.72);
-  color: var(--pe-muted);
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: all 0.22s ease;
 }
 
-.pe-ring-dot-pill:hover {
-  border-color: var(--pe-border-strong);
-  color: #ffffff;
+.pe-ring-event-dots .pe-dock-card::before {
+  display: none;
 }
 
-.pe-ring-dot-pill.is-active {
-  background: rgba(24, 38, 76, 0.94);
-  border-color: var(--pe-gold-bright);
-  color: var(--pe-gold-bright);
-  box-shadow: 0 0 14px rgba(245, 215, 127, 0.28);
+.pe-ring-event-dots .pe-dock-thumb {
+  flex: 0 0 38px;
+  height: 38px;
+}
+
+.pe-ring-event-dots .pe-dock-title {
+  font-size: 0.78rem;
+  line-height: 1.24;
+}
+
+.pe-ring-event-dots .pe-dock-loc {
+  font-size: 0.66rem;
 }
 
 .pe-stage-floor-glow {
@@ -1498,7 +1496,8 @@ body.pe-lightbox-open #echoSparkLayer {
 }
 
 @media (max-width: 780px) {
-  .pe-chapter-dock {
+  .pe-chapter-dock,
+  .pe-ring-event-dots {
     display: flex;
     overflow-x: auto;
     gap: 10px;

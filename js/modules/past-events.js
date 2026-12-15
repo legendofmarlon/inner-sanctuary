@@ -535,8 +535,18 @@
       ringEventDotsEl.innerHTML = events
         .map(
           (ev) => `
-        <button type="button" class="pe-ring-dot-pill ${ev.id === activeEventId ? 'is-active' : ''}" data-select-event="${ev.id}">
-          ${ev.shortDate}
+        <button type="button" class="pe-dock-card ${ev.id === activeEventId ? 'is-active' : ''}" data-select-event="${ev.id}">
+          <div class="pe-dock-top-row">
+            <div class="pe-dock-thumb">
+              <img src="${ev.coverImage}" alt="${ev.title}" loading="lazy" />
+            </div>
+            <div style="min-width: 0; flex: 1;">
+              <div class="pe-dock-date">${ev.shortDate}</div>
+              <div class="pe-dock-metric-chip">${ev.metricChip}</div>
+            </div>
+          </div>
+          <div class="pe-dock-title">${ev.title}</div>
+          <div class="pe-dock-loc">${ev.location}</div>
         </button>
       `
         )

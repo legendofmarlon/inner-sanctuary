@@ -260,11 +260,156 @@
 
     launchWishStar() {
       if (this.prefersReducedMotion) return;
-      // Queue a majestic 6-star staggered meteor shower flowing across the sky
+      // 1. Keep background Three.js meteor shower flowing
       const delays = [0, 0.32, 0.68, 1.05, 1.48, 1.92];
       delays.forEach((delay) => {
         this.wishQueue.push({ delay });
       });
+      // 2. Launch forefront 2D canvas shooting stars + have Echo weave through their trails
+      this.launchForegroundWishShower();
+    }
+
+    launchForegroundWishShower() {
+      let canvas = document.getElementById('peWishOverlayCanvas');
+      if (!canvas) {
+        canvas = document.createElement('canvas');
+        canvas.id = 'peWishOverlayCanvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.cssText =
+          'position:fixed;inset:0;width:100%;height:100%;z-index:9500;pointer-events:none;display:block;';
+        document.body.appendChild(canvas);
+      }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const starSpecs = [
+        { delay: 0.0, sx: -60, sy: h * 0.22, ex: w + 100, ey: h * 0.56, dur: 1.35, color: '#FEF08A', glow: '#F59E0B' },
+        { delay: 0.35, sx: w + 60, sy: h * 0.16, ex: -100, ey: h * 0.48, dur: 1.45, color: '#E0F2FE', glow: '#60A5FA' },
+        { delay: 0.72, sx: -60, sy: h * 0.46, ex: w + 100, ey: h * 0.18, dur: 1.4, color: '#FDE68A', glow: '#F59E0B' },
+        { delay: 1.15, sx: w * 0.15, sy: -40, ex: w * 0.88, ey: h * 0.72, dur: 1.5, color: '#FFFFFF', glow: '#93C5FD' },
+        { delay: 1.55, sx: w + 60, sy: h * 0.52, ex: -100, ey: h * 0.22, dur: 1.35, color: '#FEF08A', glow: '#F59E0B' },
+        { delay: 1.95, sx: -60, sy: h * 0.3, ex: w + 100, ey: h * 0.68, dur: 1.55, color: '#BAE6FD', glow: '#38BDF8' }
+      ];
+
+      const sparks = [];
+      const startTime = performance.now();
+      if (window.sanctuaryEcho && typeof window.sanctuaryEcho.burst === 'function') {
+        window.sanctuaryEcho.burst(14);
+      }
+
+      const renderFrame = (now) => {
+        const elapsed = (now - startTime) / 1000;
+        ctx.clearRect(0, 0, w, h);
+
+        let anyAlive = false;
+        let activeLead = null;
+
+        for (const st of starSpecs) {
+          if (elapsed < st.delay) {
+            anyAlive = true;
+            continue;
+          }
+          const p = (elapsed - st.delay) / st.dur;
+          if (p >= 1) continue;
+          anyAlive = true;
+
+          const ease = 1 - Math.pow(1 - p, 2);
+          const hx = st.sx + (st.ex - st.sx) * ease;
+          const hy = st.sy + (st.ey - st.sy) * ease;
+          const dx = st.ex - st.sx;
+          const dy = st.ey - st.sy;
+          const len = Math.hypot(dx, dy) || 1;
+          const tailLen = 190;
+          const tx = hx - (dx / len) * tailLen;
+          const ty = hy - (dy / len) * tailLen;
+          const alpha = Math.sin(p * Math.PI);
+
+          activeLead = { x: hx, y: hy };
+
+          // Tapered glowing comet tail
+          const grad = ctx.createLinearGradient(hx, hy, tx, ty);
+          grad.addColorStop(0, st.color);
+          grad.addColorStop(0.35, st.glow);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.95;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.shadowColor = st.glow;
+          ctx.shadowBlur = 18;
+          ctx.beginPath();
+          ctx.moveTo(hx, hy);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+
+          // Brilliant star head bloom
+          const headGrad = ctx.createRadialGradient(hx, hy, 0, hx, hy, 22);
+          headGrad.addColorStop(0, '#FFFFFF');
+          headGrad.addColorStop(0.3, st.color);
+          headGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = headGrad;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Emit sparkling stardust wake particles
+          if (Math.random() > 0.25) {
+            sparks.push({
+              x: hx + (Math.random() - 0.5) * 10,
+              y: hy + (Math.random() - 0.5) * 10,
+              vx: -(dx / len) * 28 + (Math.random() - 0.5) * 32,
+              vy: -(dy / len) * 28 + (Math.random() - 0.5) * 32,
+              life: 1,
+              size: 1.5 + Math.random() * 2.5,
+              color: st.color
+            });
+          }
+        }
+
+        // Render & decay wake sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx * 0.016;
+          sp.y += sp.vy * 0.016;
+          sp.life -= 0.025;
+          if (sp.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          anyAlive = true;
+          ctx.save();
+          ctx.globalAlpha = sp.life * 0.9;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Have Echo weave around the active shooting star trails
+        if (activeLead && window.sanctuaryEcho && typeof window.sanctuaryEcho.chaseStarPoint === 'function') {
+          const swirlX = activeLead.x + Math.cos(elapsed * 5.2) * 58;
+          const swirlY = activeLead.y + Math.sin(elapsed * 5.2) * 44;
+          window.sanctuaryEcho.chaseStarPoint(swirlX, swirlY, 450);
+        }
+
+        if (anyAlive) {
+          requestAnimationFrame(renderFrame);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+        }
+      };
+
+      requestAnimationFrame(renderFrame);
     }
 
     updateShootingStars(dt) {
