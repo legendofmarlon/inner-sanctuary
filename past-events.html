@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css?v=8.6">
-  <link rel="stylesheet" href="styles/modules/past-events.css?v=5.2">
+  <link rel="stylesheet" href="styles/modules/past-events.css?v=8.3">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.9">
 </head>
 <body class="past-events-page" data-tint="indigo">
@@ -100,47 +100,39 @@
       </div>
     </header>
 
-    <!-- ==================== 3D CURVED COVERFLOW + ANAMORPHIC CINEMA STAGE ==================== -->
-    <div id="peStageArena" class="pe-stage-arena">
-      <button type="button" id="peStageWingPrev" class="pe-stage-wing pe-stage-wing--prev" aria-label="Previous frame preview"></button>
-
-      <section id="peCinemaStage" class="pe-cinema-stage" aria-label="Active Past Gathering Cinema Stage">
-        <div id="peStageMediaWrap" class="pe-stage-media-wrap"></div>
-        <div class="pe-stage-gradient" aria-hidden="true"></div>
-        <div class="pe-stage-grain" aria-hidden="true"></div>
-        <div class="pe-letterbox-bar pe-letterbox-bar--top" aria-hidden="true"></div>
-        <div class="pe-letterbox-bar pe-letterbox-bar--bottom" aria-hidden="true"></div>
-
-        <div class="pe-stage-topbar">
-          <div class="pe-stage-badges">
-            <span id="peStageSeriesPill" class="pe-stage-series-pill"></span>
-            <span id="peStageLivePill" class="pe-stage-live-pill" hidden>🎬 LIVE CLIP</span>
-          </div>
-          <div class="pe-stage-controls">
-            <button type="button" id="pePrevFrameBtn" class="pe-stage-ctrl-btn" aria-label="Previous photo or video frame">‹ Prev</button>
-            <button type="button" id="peNextFrameBtn" class="pe-stage-ctrl-btn" aria-label="Next photo or video frame">Next ›</button>
-            <button type="button" id="peAutoReelBtn" class="pe-stage-ctrl-btn is-active" aria-label="Toggle automatic exhibition tour">⏸ Exhibition Tour</button>
-            <button type="button" id="peExpandBtn" class="pe-stage-ctrl-btn" aria-label="Open fullscreen lightbox">⛶ Expand</button>
-          </div>
+    <!-- ==================== 3D ORBITING GALLERY RING STAGE ==================== -->
+    <section id="peStageArena" class="pe-stage-arena" aria-label="3D Orbiting Gallery Ring">
+      <div class="pe-stage-topbar">
+        <div class="pe-stage-badges">
+          <span id="peStageSeriesPill" class="pe-stage-series-pill"></span>
+          <span id="peStageLivePill" class="pe-stage-live-pill" hidden>🎬 LIVE CLIP</span>
         </div>
-
-        <div class="pe-stage-overlay-bottom">
-          <div>
-            <div id="peStageDate" class="pe-stage-date"></div>
-            <h2 id="peStageTitle" class="pe-stage-title"></h2>
-            <p id="peStageCaption" class="pe-stage-caption"></p>
-          </div>
-          <span id="peStageCounter" class="pe-stage-counter"></span>
+        <div class="pe-stage-controls">
+          <button type="button" id="pePrevFrameBtn" class="pe-stage-ctrl-btn" aria-label="Orbit previous frame">‹ Prev</button>
+          <button type="button" id="peNextFrameBtn" class="pe-stage-ctrl-btn" aria-label="Orbit next frame">Next ›</button>
+          <button type="button" id="peAutoReelBtn" class="pe-stage-ctrl-btn is-active" aria-label="Toggle automatic exhibition tour">⏸ Exhibition Tour</button>
+          <button type="button" id="peExpandBtn" class="pe-stage-ctrl-btn" aria-label="Open fullscreen lightbox">⛶ Expand</button>
         </div>
+      </div>
 
-        <div class="pe-stage-progress-track" aria-hidden="true">
-          <div id="peStageProgressFill" class="pe-stage-progress-fill"></div>
+      <div class="pe-ring-viewport">
+        <div id="peRingCarousel" class="pe-ring-carousel"></div>
+      </div>
+
+      <div class="pe-stage-overlay-bottom">
+        <div>
+          <div id="peStageDate" class="pe-stage-date"></div>
+          <h2 id="peStageTitle" class="pe-stage-title"></h2>
+          <p id="peStageCaption" class="pe-stage-caption"></p>
         </div>
-      </section>
+        <span id="peStageCounter" class="pe-stage-counter"></span>
+      </div>
 
-      <button type="button" id="peStageWingNext" class="pe-stage-wing pe-stage-wing--next" aria-label="Next frame preview"></button>
+      <div class="pe-stage-progress-track" aria-hidden="true">
+        <div id="peStageProgressFill" class="pe-stage-progress-fill"></div>
+      </div>
       <div class="pe-stage-floor-glow" aria-hidden="true"></div>
-    </div>
+    </section>
 
     <!-- ==================== DATED CHAPTER TIMELINE DOCK ==================== -->
     <div id="peChapterDock" class="pe-chapter-dock" role="navigation" aria-label="Select a verified past gathering"></div>
@@ -178,9 +170,9 @@
   </div>
 
   <script src="js/three.min.js"></script>
-  <script src="js/modules/past-events-galaxy.js?v=3.6"></script>
-  <script src="js/modules/past-events.js?v=5.1"></script>
-  <script src="js/modules/echo-spark.js?v=3.11"></script>
+  <script src="js/modules/past-events-galaxy.js?v=3.7"></script>
+  <script src="js/modules/past-events.js?v=8.3"></script></script>
+  <script src="js/modules/echo-spark.js?v=3.12"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

@@ -367,11 +367,8 @@
   const filterButtons = document.querySelectorAll('.pe-filter-btn');
   const wishStarBtn = document.getElementById('peWishStarBtn');
 
-  // Cinema Stage & 3D Coverflow Wings
-  const cinemaStageEl = document.getElementById('peCinemaStage');
-  const stageWingPrev = document.getElementById('peStageWingPrev');
-  const stageWingNext = document.getElementById('peStageWingNext');
-  const stageMediaWrap = document.getElementById('peStageMediaWrap');
+  // 3D Orbiting Gallery Ring References
+  const ringCarouselEl = document.getElementById('peRingCarousel');
   const stageSeriesPill = document.getElementById('peStageSeriesPill');
   const stageLivePill = document.getElementById('peStageLivePill');
   const stageDateEl = document.getElementById('peStageDate');
@@ -426,6 +423,33 @@
     return `<img src="${item.src}" alt="${item.caption || ''}" />`;
   }
 
+  let ringEventRenderedId = null;
+
+  function renderRingCards(ev) {
+    if (!ringCarouselEl || !ev) return;
+    const count = ev.media.length;
+    const angleStep = 360 / Math.max(1, count);
+    const cardW = count >= 7 ? 330 : 410;
+    const radius = count <= 2 ? 280 : Math.max(320, Math.round((cardW + 56) / (2 * Math.tan(Math.PI / count))));
+    ringCarouselEl.style.width = `${cardW}px`;
+    ringCarouselEl.style.height = `${Math.round(cardW * 0.66)}px`;
+    ringCarouselEl.dataset.radius = String(radius);
+    ringCarouselEl.dataset.step = String(angleStep);
+
+    ringCarouselEl.innerHTML = ev.media
+      .map((item, idx) => {
+        const numLabel = String(idx + 1).padStart(2, '0');
+        return `
+          <button type="button" class="pe-ring-card ${idx === activeMediaIdx ? 'is-front' : ''}" data-ring-idx="${idx}" style="transform: rotateY(${idx * angleStep}deg) translateZ(${radius}px);" aria-label="Frame ${idx + 1} of ${count}">
+            ${renderMediaElement(item, ev.coverImage, false)}
+            <span class="pe-ring-card-num">${numLabel}</span>
+          </button>
+        `;
+      })
+      .join('');
+    ringEventRenderedId = ev.id;
+  }
+
   function renderCinemaStage() {
     const ev = getActiveEvent();
     const item = ev.media[activeMediaIdx] || ev.media[0];
@@ -442,34 +466,24 @@
       atmosphere.setChapterTarget(idx, ev.tint);
     }
 
-    if (stageMediaWrap) {
-      stageMediaWrap.style.animation = 'none';
-      void stageMediaWrap.offsetWidth;
-      stageMediaWrap.style.animation = '';
-      stageMediaWrap.innerHTML = renderMediaElement(item, ev.coverImage, false);
+    if (ringCarouselEl) {
+      if (ringEventRenderedId !== ev.id) {
+        renderRingCards(ev);
+      }
+      const radius = Number(ringCarouselEl.dataset.radius) || 380;
+      const step = Number(ringCarouselEl.dataset.step) || 60;
+      ringCarouselEl.style.transform = `translateZ(-${radius}px) rotateY(${-activeMediaIdx * step}deg)`;
+      ringCarouselEl.querySelectorAll('.pe-ring-card').forEach((card) => {
+        const isFront = Number(card.dataset.ringIdx) === activeMediaIdx;
+        card.classList.toggle('is-front', isFront);
+        const vid = card.querySelector('video');
+        if (vid) {
+          if (isFront) vid.play().catch(() => {});
+          else vid.pause();
+        }
+      });
     }
 
-    // Update 3D Coverflow Wing Previews
-    if (ev.media.length > 1) {
-      const prevIdx = (activeMediaIdx - 1 + ev.media.length) % ev.media.length;
-      const nextIdx = (activeMediaIdx + 1) % ev.media.length;
-      const prevItem = ev.media[prevIdx];
-      const nextItem = ev.media[nextIdx];
-
-      if (stageWingPrev && prevItem) {
-        const prevSrc = prevItem.type === 'video' ? prevItem.poster || ev.coverImage : prevItem.src;
-        stageWingPrev.hidden = false;
-        stageWingPrev.innerHTML = `<img src="${prevSrc}" alt="" /><span class="pe-stage-wing-label">‹ Frame ${prevIdx + 1}</span>`;
-      }
-      if (stageWingNext && nextItem) {
-        const nextSrc = nextItem.type === 'video' ? nextItem.poster || ev.coverImage : nextItem.src;
-        stageWingNext.hidden = false;
-        stageWingNext.innerHTML = `<img src="${nextSrc}" alt="" /><span class="pe-stage-wing-label">Frame ${nextIdx + 1} ›</span>`;
-      }
-    } else {
-      if (stageWingPrev) stageWingPrev.hidden = true;
-      if (stageWingNext) stageWingNext.hidden = true;
-    }
     if (stageSeriesPill) {
       const mediaBadge =
         item.kind === 'conceptual' ? '🎨 Conceptual Rendering' : '📸 Actual Event Photography';
@@ -495,7 +509,7 @@
       stageProgressFill.style.width = `${pct.toFixed(1)}%`;
     }
 
-    document.querySelectorAll('.pe-polaroid-card').forEach((tile) => {
+    document.querySelectorAll('.pe-bento-tile').forEach((tile) => {
       tile.classList.toggle('is-active', Number(tile.dataset.mosaicIdx) === activeMediaIdx);
     });
   }
@@ -535,71 +549,72 @@
     const hasConceptual = ev.media.some((m) => m.kind === 'conceptual');
     const galleryLabel = hasConceptual
       ? `🎨 Conceptual Sanctuary Renderings (${ev.media.length} Frames)`
-      : `📸 Event-Matched Polaroid Spread (${ev.media.length} Moments)`;
+      : `🧱 3D Bento Room Gallery (${ev.media.length} Moments)`;
 
     storySpread.innerHTML = `
-      <!-- Beat A: Open-Sky Pull-Quote & Floating Glass Stat Orbs -->
-      <div class="pe-open-beat-hero">
-        <span class="pe-open-kicker">✦ ${ev.dateLabel} • ${ev.seriesName}</span>
-        <blockquote class="pe-open-quote">${ev.quote}</blockquote>
-        <div class="pe-open-meta">📍 ${ev.location} &nbsp;•&nbsp; 🤝 ${ev.coHost}</div>
-        <div class="pe-stat-orbs-row">
-          ${ev.stats
-            .map(
-              (s) => `
-            <div class="pe-stat-orb">
-              <span class="pe-stat-orb-val">${s.val}</span>
-              <span class="pe-stat-orb-lbl">${s.lbl}</span>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-      </div>
-
-      <!-- Blended 2-Column Open-Sky Spread: Verified Receipt Seal (Left) + Open-Sky Polaroids (Right) -->
+      <!-- Compact 2-Column Spread: Left Info/Receipt + Right 3D Bento Mosaic -->
       <div class="pe-blended-spread">
-        <!-- Gold-Trimmed Verified 501(c)(3) Gathering Receipt Seal -->
-        <article class="pe-receipt-seal">
-          <div class="pe-seal-top">
-            <span class="pe-seal-badge">✦ VERIFIED 501(c)(3) RECEIPT • ${ev.dateLabel}</span>
-            <span class="pe-seal-ein">EIN 39-3757168</span>
-          </div>
-          <h2 class="pe-story-heading">${ev.title}</h2>
-          <p class="pe-story-body">${ev.story}</p>
-
-          <div class="pe-highlights-box">
-            <h3 class="pe-highlights-heading">✦ Inside The Room</h3>
-            <ul class="pe-highlights-list">
-              ${ev.highlights.map((h) => `<li>${h}</li>`).join('')}
-            </ul>
-          </div>
-
-          <div class="pe-story-footer">
-            <div class="pe-tag-row">
-              ${ev.tags.map((t) => `<span class="pe-tag-chip">${t}</span>`).join('')}
-            </div>
-            <div class="pe-story-actions-row">
-              <button type="button" class="pe-chapter-jump-btn" id="peCopyNightLinkBtn" title="Copy shareable link to this gathering">🔗 Copy Night Link</button>
-              <a href="${ev.receiptUrl}" ${ev.receiptExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-gold" style="padding: 9px 16px; font-size: 0.78rem; text-decoration: none; white-space: nowrap;">
-                ${ev.receiptLabel}
-              </a>
+        <div class="pe-atelier-left">
+          <div class="pe-open-beat-hero">
+            <span class="pe-open-kicker">✦ ${ev.dateLabel} • ${ev.seriesName}</span>
+            <blockquote class="pe-open-quote">${ev.quote}</blockquote>
+            <div class="pe-open-meta">📍 ${ev.location} &nbsp;•&nbsp; 🤝 ${ev.coHost}</div>
+            <div class="pe-stat-orbs-row">
+              ${ev.stats
+                .map(
+                  (s) => `
+                <div class="pe-stat-orb">
+                  <span class="pe-stat-orb-val">${s.val}</span>
+                  <span class="pe-stat-orb-lbl">${s.lbl}</span>
+                </div>
+              `
+                )
+                .join('')}
             </div>
           </div>
 
-          <div class="pe-chapter-jump-row">
-            <button type="button" class="pe-chapter-jump-btn" id="pePrevGatheringBtn">← Previous Gathering</button>
-            <button type="button" class="pe-chapter-jump-btn" id="peNextGatheringBtn">Next Gathering →</button>
-          </div>
-        </article>
+          <!-- Gold-Trimmed Verified 501(c)(3) Gathering Receipt Seal -->
+          <article class="pe-receipt-seal">
+            <div class="pe-seal-top">
+              <span class="pe-seal-badge">✦ VERIFIED 501(c)(3) RECEIPT • ${ev.dateLabel}</span>
+              <span class="pe-seal-ein">EIN 39-3757168</span>
+            </div>
+            <h2 class="pe-story-heading">${ev.title}</h2>
+            <p class="pe-story-body">${ev.story}</p>
 
-        <!-- Open-Sky Staggered Polaroid Spread -->
-        <div class="pe-open-gallery-wrap" aria-label="Gathering Photo and Video Spread">
-          <div class="pe-open-gallery-head">
+            <div class="pe-highlights-box">
+              <h3 class="pe-highlights-heading">✦ Inside The Room</h3>
+              <ul class="pe-highlights-list">
+                ${ev.highlights.map((h) => `<li>${h}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="pe-story-footer">
+              <div class="pe-tag-row">
+                ${ev.tags.map((t) => `<span class="pe-tag-chip">${t}</span>`).join('')}
+              </div>
+              <div class="pe-story-actions-row">
+                <button type="button" class="pe-chapter-jump-btn" id="peCopyNightLinkBtn" title="Copy shareable link to this gathering">🔗 Copy Night Link</button>
+                <a href="${ev.receiptUrl}" ${ev.receiptExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-gold" style="padding: 9px 16px; font-size: 0.78rem; text-decoration: none; white-space: nowrap;">
+                  ${ev.receiptLabel}
+                </a>
+              </div>
+            </div>
+
+            <div class="pe-chapter-jump-row">
+              <button type="button" class="pe-chapter-jump-btn" id="pePrevGatheringBtn">← Previous Gathering</button>
+              <button type="button" class="pe-chapter-jump-btn" id="peNextGatheringBtn">Next Gathering →</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact 3D Bento Mosaic -->
+        <aside class="pe-open-gallery-wrap" aria-label="3D Bento Photo and Video Mosaic">
+          <div class="pe-open-gallery-head" style="margin-bottom: 14px;">
             <h3 class="pe-mosaic-title">${galleryLabel}</h3>
-            <span class="pe-mosaic-hint">Click to spotlight • Double-click fullscreen</span>
+            <span class="pe-mosaic-hint">Click to orbit 3D Ring • Double-click fullscreen</span>
           </div>
-          <div class="pe-polaroid-masonry">
+          <div class="pe-bento-grid">
             ${ev.media
               .map((m, idx) => {
                 const thumbSrc = m.type === 'video' ? m.poster || ev.coverImage : m.src;
@@ -611,19 +626,16 @@
                     : '';
                 const numLabel = String(idx + 1).padStart(2, '0');
                 return `
-                <button type="button" class="pe-polaroid-card ${idx === activeMediaIdx ? 'is-active' : ''}" data-mosaic-idx="${idx}" aria-label="Spotlight frame ${idx + 1}: ${m.caption || ev.title}">
-                  <div class="pe-polaroid-img-wrap">
-                    <img src="${thumbSrc}" alt="${m.caption || ev.title}" loading="lazy" />
-                    <span class="pe-bento-num">${numLabel}</span>
-                    ${pillText ? `<span class="pe-bento-video-pill">${pillText}</span>` : ''}
-                  </div>
-                  <div class="pe-polaroid-cap">${m.caption || ev.title}</div>
+                <button type="button" class="pe-bento-tile ${idx === activeMediaIdx ? 'is-active' : ''}" data-mosaic-idx="${idx}" aria-label="Spotlight frame ${idx + 1}: ${m.caption || ev.title}">
+                  <img src="${thumbSrc}" alt="${m.caption || ev.title}" loading="lazy" />
+                  <span class="pe-bento-num">${numLabel}</span>
+                  ${pillText ? `<span class="pe-bento-video-pill">${pillText}</span>` : ''}
                 </button>
               `;
               })
               .join('')}
           </div>
-        </div>
+        </aside>
       </div>
     `;
   }
@@ -742,14 +754,60 @@
       return;
     }
 
+    const ringCard = e.target.closest('[data-ring-idx]');
+    if (ringCard) {
+      const rIdx = Number(ringCard.dataset.ringIdx) || 0;
+      if (rIdx === activeMediaIdx) {
+        openLightbox();
+      } else {
+        activeMediaIdx = rIdx;
+        renderCinemaStage();
+        restartAutoReel();
+      }
+      return;
+    }
+
+    // 3D preserve-3d hit-test fallback for side ring cards
+    if (ringCarouselEl && e.target.closest('#peStageArena') && !e.target.closest('button, a, .pe-stage-topbar, .pe-stage-overlay-bottom')) {
+      const cards = Array.from(ringCarouselEl.querySelectorAll('.pe-ring-card'));
+      const total = cards.length || 1;
+      let bestCard = null;
+      let bestScore = Infinity;
+      cards.forEach((card) => {
+        const idx = Number(card.dataset.ringIdx) || 0;
+        let diff = Math.abs(idx - activeMediaIdx);
+        diff = Math.min(diff, total - diff);
+        // Only consider cards on the front half of the ring
+        if (diff > total * 0.28) return;
+        const r = card.getBoundingClientRect();
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+          if (diff < bestScore) {
+            bestScore = diff;
+            bestCard = idx;
+          }
+        }
+      });
+      if (bestCard !== null) {
+        if (bestCard === activeMediaIdx) {
+          openLightbox();
+        } else {
+          activeMediaIdx = bestCard;
+          renderCinemaStage();
+          restartAutoReel();
+        }
+        return;
+      }
+    }
+
     const mosaicTile = e.target.closest('[data-mosaic-idx]');
     if (mosaicTile) {
-      activeMediaIdx = Number(mosaicTile.dataset.mosaicIdx) || 0;
-      renderCinemaStage();
-      restartAutoReel();
-      const arenaEl = document.getElementById('peStageArena');
-      if (arenaEl) {
-        arenaEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const mIdx = Number(mosaicTile.dataset.mosaicIdx) || 0;
+      if (mIdx === activeMediaIdx) {
+        openLightbox();
+      } else {
+        activeMediaIdx = mIdx;
+        renderCinemaStage();
+        restartAutoReel();
       }
       return;
     }
@@ -777,10 +835,6 @@
       }
       return;
     }
-
-    if (cinemaStageEl && cinemaStageEl.contains(e.target) && !e.target.closest('button, a, video')) {
-      openLightbox();
-    }
   });
 
   document.addEventListener('dblclick', (e) => {
@@ -789,56 +843,23 @@
     }
   });
 
-  if (stageWingPrev) {
-    stageWingPrev.addEventListener('click', () => {
-      stepFrame(-1);
-      restartAutoReel();
-    });
-  }
-  if (stageWingNext) {
-    stageWingNext.addEventListener('click', () => {
-      stepFrame(1);
-      restartAutoReel();
-    });
-  }
-
-  // Interactive 3D Pointer Tilt & Specular Sheen on Cinema Stage + Bento Tiles
+  // 4D Interactive Pointer Tilt on Top 3D Ring Viewport
+  const ringViewportEl = document.querySelector('.pe-ring-viewport');
+  const stageArenaEl = document.getElementById('peStageArena');
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!prefersReducedMotion) {
-    if (cinemaStageEl) {
-      cinemaStageEl.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') return;
-        const rect = cinemaStageEl.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        cinemaStageEl.style.setProperty('--stage-ry', `${(nx * 5).toFixed(2)}deg`);
-        cinemaStageEl.style.setProperty('--stage-rx', `${(-ny * 3.5).toFixed(2)}deg`);
-        cinemaStageEl.style.setProperty('--sheen-x', `${((nx + 0.5) * 100).toFixed(1)}%`);
-        cinemaStageEl.style.setProperty('--sheen-y', `${((ny + 0.5) * 100).toFixed(1)}%`);
-      });
-      cinemaStageEl.addEventListener('pointerleave', () => {
-        cinemaStageEl.style.setProperty('--stage-ry', '0deg');
-        cinemaStageEl.style.setProperty('--stage-rx', '0deg');
-      });
-    }
-
-    document.addEventListener('pointermove', (e) => {
+  if (stageArenaEl && ringViewportEl && !prefersReducedMotion) {
+    stageArenaEl.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
-      const tile = e.target.closest('.pe-polaroid-card');
-      if (!tile) return;
-      const rect = tile.getBoundingClientRect();
+      const rect = stageArenaEl.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      tile.style.setProperty('--tile-ry', `${(nx * 8).toFixed(2)}deg`);
-      tile.style.setProperty('--tile-rx', `${(-ny * 6).toFixed(2)}deg`);
+      ringViewportEl.style.setProperty('--ring-ry', `${(nx * 10).toFixed(2)}deg`);
+      ringViewportEl.style.setProperty('--ring-rx', `${(-ny * 6).toFixed(2)}deg`);
     });
-
-    document.addEventListener('pointerout', (e) => {
-      const tile = e.target.closest('.pe-polaroid-card');
-      if (!tile) return;
-      tile.style.setProperty('--tile-ry', '0deg');
-      tile.style.setProperty('--tile-rx', '0deg');
+    stageArenaEl.addEventListener('pointerleave', () => {
+      ringViewportEl.style.setProperty('--ring-ry', '0deg');
+      ringViewportEl.style.setProperty('--ring-rx', '0deg');
     });
   }
 

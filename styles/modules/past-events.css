@@ -1,5 +1,5 @@
-/* ==========================================================================
-   Inner Sanctuary Wellness Foundation — Sanctuary Living Exhibition
+﻿/* ==========================================================================
+   Inner Sanctuary Wellness Foundation â€” Sanctuary Living Exhibition
    Dynamic Event-Matched Backdrops + Three.js Embers + Letterbox Cinema Stage
    ========================================================================== */
 
@@ -23,7 +23,7 @@ body.past-events-page {
   background-color: #090f1f !important;
   color: var(--pe-ivory) !important;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip !important;
   position: relative;
 }
 
@@ -250,149 +250,81 @@ body.past-events-page {
   box-shadow: 0 0 16px rgba(134, 239, 172, 0.25);
 }
 
-/* ==================== 3D CURVED COVERFLOW + ANAMORPHIC CINEMA STAGE ==================== */
+/* ==================== 3D ORBITING GALLERY RING STAGE ==================== */
 .pe-stage-arena {
   position: relative;
-  perspective: 1450px;
   margin-bottom: 24px;
+  border-radius: 26px;
+  border: 1px solid rgba(147, 197, 253, 0.32);
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(20, 34, 72, 0.45) 0%, rgba(7, 12, 26, 0.72) 100%);
+  backdrop-filter: blur(10px);
+  padding: 64px 20px 22px;
+  overflow: hidden;
+  perspective: 1450px;
+  box-shadow: 0 30px 80px rgba(4, 8, 22, 0.72);
+}
+
+.pe-ring-viewport {
+  position: relative;
+  z-index: 3;
+  height: clamp(290px, 42vh, 390px);
   display: flex;
   align-items: center;
   justify-content: center;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--ring-rx, 0deg)) rotateY(var(--ring-ry, 0deg));
+  transition: transform 0.18s ease-out;
 }
 
-.pe-stage-wing {
+.pe-ring-carousel {
+  position: relative;
+  width: min(470px, 76vw);
+  height: min(305px, 42vh);
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pe-ring-card {
   position: absolute;
-  top: 50%;
-  width: 24%;
-  height: clamp(270px, 42vh, 410px);
+  inset: 0;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(147, 197, 253, 0.34);
+  border: 1.5px solid rgba(147, 197, 253, 0.46);
   background: #060a16;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+  backface-visibility: hidden;
   cursor: pointer;
   padding: 0;
-  opacity: 0.62;
-  z-index: 2;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-color 0.3s ease;
-  box-shadow: 0 24px 56px rgba(4, 8, 22, 0.72);
+  opacity: 0.68;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.35s ease;
 }
 
-.pe-stage-wing img {
+.pe-ring-card.is-front {
+  opacity: 1;
+  border-color: var(--pe-gold-bright);
+  box-shadow: 0 28px 72px rgba(4, 8, 24, 0.85), 0 0 36px rgba(245, 215, 127, 0.24);
+  cursor: zoom-in;
+}
+
+.pe-ring-card img,
+.pe-ring-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: saturate(0.85) brightness(0.76);
-  transition: filter 0.35s ease;
 }
 
-.pe-stage-wing--prev {
-  left: 0;
-  transform: translateY(-50%) rotateY(24deg) scale(0.88);
-  transform-origin: left center;
-}
-
-.pe-stage-wing--next {
-  right: 0;
-  transform: translateY(-50%) rotateY(-24deg) scale(0.88);
-  transform-origin: right center;
-}
-
-.pe-stage-wing:hover {
-  opacity: 0.92;
-  border-color: var(--pe-gold-bright);
-}
-
-.pe-stage-wing:hover img {
-  filter: saturate(1.05) brightness(0.95);
-}
-
-.pe-stage-wing-label {
+.pe-ring-card-num {
   position: absolute;
-  bottom: 14px;
-  background: rgba(6, 10, 24, 0.84);
-  border: 1px solid rgba(147, 197, 253, 0.42);
-  color: #e0f2fe;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 5px 12px;
+  top: 10px;
+  left: 10px;
+  background: rgba(6, 10, 24, 0.8);
+  color: var(--pe-gold-bright);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 9px;
   border-radius: 999px;
-  backdrop-filter: blur(8px);
-}
-
-.pe-stage-wing--prev .pe-stage-wing-label { left: 12px; }
-.pe-stage-wing--next .pe-stage-wing-label { right: 12px; }
-
-.pe-cinema-stage {
-  position: relative;
-  width: 78%;
-  z-index: 4;
-  border-radius: 26px;
-  overflow: hidden;
-  border: 1.5px solid rgba(147, 197, 253, 0.62);
-  background: #060a16;
-  box-shadow:
-    0 34px 90px rgba(4, 8, 24, 0.85),
-    0 0 48px rgba(96, 165, 250, 0.18);
-  height: clamp(390px, 59vh, 575px);
-  transform-style: preserve-3d;
-  transform: rotateX(var(--stage-rx, 0deg)) rotateY(var(--stage-ry, 0deg));
-  transition: transform 0.18s ease-out, border-color 0.4s ease;
-  cursor: zoom-in;
-}
-
-.pe-cinema-stage::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: radial-gradient(
-    circle 360px at var(--sheen-x, 50%) var(--sheen-y, 50%),
-    rgba(255, 255, 255, 0.12),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.pe-cinema-stage:hover::after {
-  opacity: 1;
-}
-
-/* Anamorphic Letterbox Bars & Film Grain */
-.pe-letterbox-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 18px;
-  background: linear-gradient(180deg, rgba(4, 7, 16, 0.94), rgba(4, 7, 16, 0.78));
-  z-index: 4;
-  pointer-events: none;
-}
-
-.pe-letterbox-bar--top { top: 0; }
-.pe-letterbox-bar--bottom { bottom: 0; }
-
-.pe-stage-grain {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.55px, transparent 0.55px);
-  background-size: 3px 3px;
-}
-
-.pe-stage-media-wrap {
-  position: absolute;
-  inset: 0;
-  animation: peCrossfadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes peCrossfadeIn {
-  0% { opacity: 0.25; transform: scale(1.03); }
-  100% { opacity: 1; transform: scale(1); }
+  border: 1px solid rgba(245, 215, 127, 0.4);
 }
 
 .pe-stage-floor-glow {
@@ -513,11 +445,10 @@ body.past-events-page {
 }
 
 .pe-stage-overlay-bottom {
-  position: absolute;
-  bottom: 22px;
-  left: 24px;
-  right: 24px;
+  position: relative;
   z-index: 4;
+  margin-top: 14px;
+  padding: 0 4px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -725,31 +656,93 @@ body.past-events-page {
 
 .pe-blended-spread {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 26px;
+  grid-template-columns: 0.92fr 1.15fr;
+  gap: 28px;
   align-items: start;
+}
+
+.pe-atelier-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pe-atelier-left .pe-open-beat-hero {
+  text-align: left;
+  margin: 0;
+  padding: 0;
+}
+
+.pe-atelier-left .pe-open-quote {
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  margin-bottom: 8px;
+}
+
+.pe-atelier-left .pe-stat-orbs-row {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.pe-atelier-left .pe-stat-orb {
+  min-width: 105px;
+  padding: 10px 16px;
 }
 
 .pe-blended-spread .pe-receipt-seal {
   margin: 0;
-  padding: 24px 26px;
+  padding: 22px 24px;
 }
 
-.pe-blended-spread .pe-polaroid-masonry {
-  gap: 14px;
+/* Compact 3D Bento Mosaic (Right Column) */
+.pe-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 136px;
+  gap: 12px;
+  perspective: 1000px;
 }
 
-.pe-blended-spread .pe-polaroid-card {
-  padding: 8px 8px 11px;
-}
-
-.pe-blended-spread .pe-polaroid-cap {
-  font-size: 0.72rem;
-  line-height: 1.38;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+.pe-bento-tile {
+  position: relative;
+  border-radius: 16px;
   overflow: hidden;
+  border: 1.5px solid rgba(147, 197, 253, 0.36);
+  padding: 0;
+  background: #060a16;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 16px 36px rgba(4, 8, 22, 0.55);
+}
+
+.pe-bento-tile:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.pe-bento-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.pe-bento-tile:hover {
+  transform: translateY(-4px) translateZ(16px) scale(1.015);
+  border-color: var(--pe-gold-bright);
+  box-shadow: 0 22px 48px rgba(4, 8, 22, 0.75);
+}
+
+.pe-bento-tile:hover img {
+  transform: scale(1.04);
+}
+
+.pe-bento-tile.is-active {
+  border-color: var(--pe-gold-bright);
+  box-shadow: 0 0 24px rgba(245, 215, 127, 0.36);
 }
 
 /* Beat A: Open-Sky Pull-Quote & Floating Glass Stat Orbs */
@@ -1374,20 +1367,8 @@ body.pe-lightbox-open #echoSparkLayer {
 }
 
 @media (max-width: 980px) {
-  .pe-stage-wing {
-    display: none;
-  }
-  .pe-cinema-stage {
-    width: 100%;
-  }
   .pe-blended-spread {
     grid-template-columns: 1fr;
-  }
-  .pe-polaroid-masonry {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .pe-polaroid-card:nth-child(3n+2) {
-    margin-top: 0;
   }
 }
 
@@ -1408,10 +1389,12 @@ body.pe-lightbox-open #echoSparkLayer {
 }
 
 @media (max-width: 620px) {
-  .pe-cinema-stage {
-    height: 350px;
+  .pe-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 118px;
   }
-  .pe-polaroid-masonry {
-    grid-template-columns: 1fr;
+  .pe-bento-tile:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
   }
 }
