@@ -142,6 +142,140 @@
     });
   }
 
+  const SHARE_CAPTION =
+    'Help Inner Sanctuary Wellness Foundation raise $6,500 for Voices of SoCal — a free live community talent show & FUN-raiser in March 2027 paying local SoCal artists fairly! Every dollar via Zeffy has 0% platform fees (501(c)(3) EIN: 39-3757168). Support or share here: ' +
+    ZEFFY_CAMPAIGN_URL;
+
+  /* 5b. Smart Launch-Day Ribbon (Dec 20, 2026) */
+  function initLaunchDayRibbon() {
+    const ribbon = qs('evLaunchRibbon');
+    const tag = qs('evLaunchRibbonTag');
+    const text = qs('evLaunchRibbonText');
+    const kicker = qs('evCampaignKicker');
+    if (!ribbon || !tag || !text) return;
+
+    const now = new Date();
+    const launchStart = new Date(2026, 11, 20, 0, 0, 0);
+    const launchEnd = new Date(2026, 11, 21, 0, 0, 0);
+
+    if (now >= launchStart && now < launchEnd) {
+      ribbon.classList.add('is-live-today');
+      tag.textContent = '🎉 Live Today! Birthday Campaign Launch • December 20, 2026';
+      text.innerHTML =
+        'It’s launch day! Help us raise <strong>$6,500</strong> for <strong>Voices of SoCal</strong> via Zeffy (0% fees) to pay local artists fairly.';
+      if (kicker) kicker.textContent = '🎉 Live Today • Birthday Campaign (Dec 20, 2026)';
+    } else if (now >= launchEnd) {
+      tag.textContent = '💛 Birthday Campaign Live • Voices of SoCal';
+      text.innerHTML =
+        'Help us reach <strong>$6,500</strong> on Zeffy (0% platform fees) to pay local SoCal artists fairly — free admission planned!';
+      if (kicker) kicker.textContent = '💛 Campaign Live • Voices of SoCal';
+    } else {
+      const hoursLeft = Math.max(1, Math.ceil((launchStart - now) / (1000 * 60 * 60)));
+      if (hoursLeft <= 48) {
+        tag.textContent = `🎂 Birthday Campaign Launches in ${hoursLeft}h • December 20, 2026`;
+      }
+    }
+  }
+
+  /* 5c. 1-Tap Share the Launch Kit */
+  function initShareKit() {
+    const copyCapBtn = qs('btnCopyCaption');
+    const nativeBtn = qs('btnNativeShare');
+    const toast = qs('shareKitToast');
+
+    const showToast = (msg) => {
+      if (!toast) return;
+      toast.textContent = msg;
+      setTimeout(() => { toast.textContent = ''; }, 2800);
+    };
+
+    const copyText = async (value) => {
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (__) {}
+        ta.remove();
+      }
+    };
+
+    copyCapBtn?.addEventListener('click', async () => {
+      await copyText(SHARE_CAPTION);
+      showToast('✓ Caption copied — ready to paste!');
+    });
+
+    nativeBtn?.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Voices of SoCal — $6,500 Birthday Campaign',
+            text: SHARE_CAPTION,
+            url: ZEFFY_CAMPAIGN_URL
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      await copyText(ZEFFY_CAMPAIGN_URL);
+      showToast('✓ Campaign link copied!');
+    });
+  }
+
+  /* 5d. Full-Screen Smoked-Glass Poster Lightbox */
+  function initLightbox() {
+    const box = qs('evLightbox');
+    const img = qs('evLightboxImg');
+    const title = qs('evLightboxTitle');
+    const caption = qs('evLightboxCaption');
+    const dl = qs('evLightboxDownload');
+    if (!box || !img) return;
+
+    const open = (el) => {
+      const src = el.getAttribute('data-lightbox-src');
+      if (!src) return;
+      img.src = src;
+      img.alt = el.getAttribute('data-lightbox-title') || 'Event artwork preview';
+      if (title) title.textContent = el.getAttribute('data-lightbox-title') || '';
+      if (caption) caption.textContent = el.getAttribute('data-lightbox-caption') || '';
+      if (dl) {
+        dl.href = src;
+        dl.setAttribute('download', el.getAttribute('data-lightbox-download') || 'inner-sanctuary-event.jpg');
+      }
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const closeBtn = box.querySelector('.ev-lightbox-close');
+      if (closeBtn) closeBtn.focus();
+    };
+
+    const close = () => {
+      box.hidden = true;
+      img.src = '';
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('.ev-lightbox-trigger').forEach((el) => {
+      el.addEventListener('click', () => open(el));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open(el);
+        }
+      });
+    });
+
+    box.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', close);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !box.hidden) close();
+    });
+  }
+
   /* 6. Netlify Form Handling with Graceful Local Preview Confirmation */
   function bindNetlifyForm(formId, statusId, confirmationMsg) {
     const form = qs(formId);
@@ -236,6 +370,9 @@
 
   function init() {
     initScrollChoreography();
+    initLaunchDayRibbon();
+    initShareKit();
+    initLightbox();
     initRootedForms();
     initPhoenixToggle();
     initPathwayTabs();

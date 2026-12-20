@@ -1443,16 +1443,421 @@ body.events-season-page {
   font-size: 0.88rem;
 }
 
-/* Seamless dark velvet-to-emerald wrapper around Sanctuary Journey card */
+/* Seamless emerald-to-deep-forest wrapper around Sanctuary Journey card */
 body.events-season-page .sanctuary-journey-bridge {
   max-width: none;
   margin: 0;
   padding: 48px 22px 56px;
-  background: linear-gradient(180deg, #130914 0%, #0B251B 100%);
+  background: linear-gradient(180deg, #F4EFE2 0%, #153E2F 26%, #0B251B 100%);
 }
 body.events-season-page .sanctuary-journey-card {
   max-width: 1020px;
   margin: 0 auto;
+}
+
+/* ============================================================
+   PHASE 2 — LAUNCH LIVE PULSE, SHARE KIT, PROMO CARDS,
+   EDITORIAL FAQ ACCORDION & POSTER LIGHTBOX
+   ============================================================ */
+.ev-btn-sm {
+  padding: 9px 16px;
+  font-size: 0.78rem;
+}
+
+@keyframes evRibbonGlow {
+  0%, 100% { box-shadow: 0 14px 36px rgba(43, 22, 40, 0.2), 0 0 0 0 rgba(246, 216, 132, 0.28); }
+  50% { box-shadow: 0 14px 40px rgba(43, 22, 40, 0.28), 0 0 26px 2px rgba(246, 216, 132, 0.36); }
+}
+
+.ev-launch-ribbon.is-live-today {
+  border-color: #F6D884;
+  animation: evRibbonGlow 3.2s ease-in-out infinite;
+}
+
+/* 1-Tap Share the Launch Kit */
+.ev-share-kit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(246, 216, 132, 0.24);
+}
+
+.ev-share-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246, 216, 132, 0.9);
+}
+
+.ev-share-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ev-share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 216, 132, 0.36);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FBF6EE;
+  font-family: var(--ev-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ev-share-pill:hover {
+  background: rgba(246, 216, 132, 0.22);
+  border-color: #F6D884;
+  transform: translateY(-1px);
+}
+
+.ev-share-toast {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #86EFAC;
+}
+
+/* Lightbox Trigger Zoom Pill */
+.ev-lightbox-trigger {
+  cursor: zoom-in;
+  position: relative;
+}
+
+.ev-vision-media {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(197, 154, 63, 0.42);
+  box-shadow: 0 24px 58px rgba(11, 37, 27, 0.16);
+  background: #103728;
+}
+
+.ev-zoom-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(8, 24, 18, 0.72);
+  border: 1px solid rgba(246, 216, 132, 0.5);
+  color: #FFFDF7;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.ev-lightbox-trigger:hover .ev-zoom-pill,
+.ev-lightbox-trigger:focus-visible .ev-zoom-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Share the Stage Promo Graphics Strip */
+.ev-promo-strip {
+  margin-top: 64px;
+}
+
+.ev-promo-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
+.ev-promo-head h3 {
+  font-family: var(--ev-serif);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  color: #FFFDF7;
+  margin: 0 0 8px;
+}
+
+.ev-promo-head p {
+  font-size: 0.96rem;
+  color: var(--soc-lilac);
+  margin: 0;
+}
+
+.ev-promo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ev-promo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ev-promo-media {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(246, 216, 132, 0.42);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+  background: #1B0F1B;
+  aspect-ratio: 4 / 5;
+}
+
+.ev-promo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-promo-media:hover img {
+  transform: scale(1.04);
+}
+
+.ev-promo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  background: linear-gradient(180deg, rgba(16, 8, 16, 0.08) 0%, rgba(16, 8, 16, 0.25) 48%, rgba(14, 7, 15, 0.92) 100%);
+  color: #FFFDF7;
+  pointer-events: none;
+}
+
+.ev-promo-kicker {
+  font-family: var(--ev-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F6D884;
+  margin-bottom: 6px;
+}
+
+.ev-promo-overlay h4 {
+  font-family: var(--ev-serif);
+  font-size: 1.65rem;
+  line-height: 1.08;
+  margin: 0 0 6px;
+}
+
+.ev-promo-overlay p {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: rgba(255, 253, 247, 0.9);
+  margin: 0;
+}
+
+.ev-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .ev-promo-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+  }
+}
+
+/* Editorial FAQ Accordion */
+.ev-faq-section {
+  padding: 80px 0 64px;
+  background: linear-gradient(180deg, #F4EFE2 0%, #EFEADF 100%);
+  border-top: 1px solid rgba(197, 154, 63, 0.24);
+}
+
+.ev-faq-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.ev-faq-head h2 {
+  font-family: var(--ev-serif);
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  color: var(--ev-forest);
+  margin: 0 0 8px;
+}
+
+.ev-faq-head p {
+  font-size: 0.98rem;
+  color: var(--ev-muted);
+  margin: 0;
+}
+
+.ev-faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(17, 56, 42, 0.2);
+}
+
+.ev-faq-item {
+  border-bottom: 1px solid rgba(17, 56, 42, 0.18);
+}
+
+.ev-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 6px;
+  font-family: var(--ev-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--ev-forest);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  transition: color 0.2s ease;
+}
+
+.ev-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ev-faq-item summary::after {
+  content: '+';
+  font-family: var(--ev-sans);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ev-terracotta);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.ev-faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.ev-faq-item summary:hover {
+  color: var(--ev-terracotta);
+}
+
+.ev-faq-item p {
+  margin: 0 0 22px;
+  padding: 0 6px;
+  font-size: 0.97rem;
+  line-height: 1.72;
+  color: var(--ev-muted);
+}
+
+.ev-faq-item p strong {
+  color: var(--ev-forest);
+}
+
+/* Full-Screen Smoked-Glass Lightbox */
+.ev-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ev-lightbox[hidden] {
+  display: none !important;
+}
+
+.ev-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 18, 14, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ev-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(20, 32, 27, 0.94);
+  border: 1px solid rgba(246, 216, 132, 0.42);
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+  color: #FFFDF7;
+}
+
+.ev-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 216, 132, 0.5);
+  background: rgba(8, 24, 18, 0.86);
+  color: #FFFDF7;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ev-lightbox-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 68vh;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0B1913;
+}
+
+.ev-lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: 68vh;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.ev-lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 6px 4px;
+}
+
+.ev-lightbox-meta h3 {
+  font-family: var(--ev-serif);
+  font-size: 1.25rem;
+  margin: 0 0 2px;
+  color: #F6D884;
+}
+
+.ev-lightbox-meta p {
+  font-size: 0.86rem;
+  margin: 0;
+  color: rgba(255, 253, 247, 0.84);
 }
 
 .ev-footer a {
