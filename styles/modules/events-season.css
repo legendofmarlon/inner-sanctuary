@@ -547,10 +547,25 @@ body.events-season-page {
   background: #103728;
 }
 
+/* Gentle cinematic breath on Act I & II poster artworks */
+@keyframes evPosterBreath {
+  from { transform: scale(1.0); }
+  to { transform: scale(1.035); }
+}
+
 .ev-poster-frame img {
   width: 100%;
   height: auto;
   display: block;
+  will-change: transform;
+  animation: evPosterBreath 18s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-poster-frame img {
+    animation: none;
+    transform: none;
+  }
 }
 
 .ev-poster-overlay {
@@ -953,21 +968,42 @@ body.events-season-page {
   font-weight: 700;
 }
 
+@keyframes evGoldShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
 .ev-campaign-bar-track {
   width: 100%;
-  height: 10px;
+  height: 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
-  margin: 12px 0 14px;
+  margin: 12px 0 8px;
 }
 
 .ev-campaign-bar-fill {
   height: 100%;
-  width: 18%;
+  width: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #E59A5E, #F6D884, #49A8A1);
-  box-shadow: 0 0 14px rgba(246, 216, 132, 0.55);
+  background: linear-gradient(90deg, rgba(229, 154, 94, 0.25) 0%, #E59A5E 25%, #F6D884 50%, #49A8A1 75%, rgba(73, 168, 161, 0.25) 100%);
+  background-size: 200% 100%;
+  animation: evGoldShimmer 4.2s linear infinite;
+}
+
+.ev-campaign-bar-caption {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(246, 216, 132, 0.88);
+  margin-bottom: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-campaign-bar-fill {
+    animation: none;
+  }
 }
 
 .ev-campaign-copy {
