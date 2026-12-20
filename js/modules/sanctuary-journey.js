@@ -24,6 +24,17 @@
       label: 'About',
       href: 'about.html',
       match: (p) => p.includes('about'),
+      nextEyebrow: '✦ What’s Next in 2027',
+      nextTitle: 'Explore Rooted & Rising and Voices of SoCal',
+      nextDesc: 'See our upcoming February day retreat, March live talent show & FUN-raiser, and our $6,500 Dec 20 birthday campaign.',
+      nextCta: 'Explore 2027 Events →',
+      nextHref: 'events.html'
+    },
+    {
+      key: 'events',
+      label: '2027 Events',
+      href: 'events.html',
+      match: (p) => p.includes('/events') || p.endsWith('events.html'),
       nextEyebrow: '✦ Step Inside',
       nextTitle: 'Enter the Twilight Clubhouse',
       nextDesc: 'Take a 60-second breath, weave a digital intention bracelet, or draw a Spark inside our interactive community space.',

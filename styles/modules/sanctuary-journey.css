@@ -66,7 +66,8 @@ body.sanctuary-room-leaving {
 
 /* Dark-surface variant for Community Hub & Members */
 body.community-hub-page .sanctuary-journey-card,
-body.members-galaxy-page .sanctuary-journey-card {
+body.members-galaxy-page .sanctuary-journey-card,
+body.events-season-page .sanctuary-journey-card {
   background: linear-gradient(145deg, rgba(14, 34, 25, 0.94) 0%, rgba(8, 22, 16, 0.96) 100%);
   border-color: rgba(250, 210, 119, 0.38);
   box-shadow: 0 20px 52px rgba(0, 0, 0, 0.36);
@@ -91,7 +92,8 @@ body.members-galaxy-page .sanctuary-journey-card {
 }
 
 body.community-hub-page .sanctuary-journey-eyebrow,
-body.members-galaxy-page .sanctuary-journey-eyebrow {
+body.members-galaxy-page .sanctuary-journey-eyebrow,
+body.events-season-page .sanctuary-journey-eyebrow {
   color: #F5D77F;
 }
 
@@ -105,7 +107,8 @@ body.members-galaxy-page .sanctuary-journey-eyebrow {
 }
 
 body.community-hub-page .sanctuary-journey-title,
-body.members-galaxy-page .sanctuary-journey-title {
+body.members-galaxy-page .sanctuary-journey-title,
+body.events-season-page .sanctuary-journey-title {
   color: #FFFDF7;
 }
 
@@ -119,7 +122,8 @@ body.members-galaxy-page .sanctuary-journey-title {
 }
 
 body.community-hub-page .sanctuary-journey-desc,
-body.members-galaxy-page .sanctuary-journey-desc {
+body.members-galaxy-page .sanctuary-journey-desc,
+body.events-season-page .sanctuary-journey-desc {
   color: #CBD7D0;
 }
 
@@ -159,21 +163,24 @@ body.members-galaxy-page .sanctuary-journey-desc {
 }
 
 body.community-hub-page .sanctuary-journey-dot,
-body.members-galaxy-page .sanctuary-journey-dot {
+body.members-galaxy-page .sanctuary-journey-dot,
+body.events-season-page .sanctuary-journey-dot {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(250, 210, 119, 0.24);
   color: #CBD7D0;
 }
 
 body.community-hub-page .sanctuary-journey-dot.is-visited,
-body.members-galaxy-page .sanctuary-journey-dot.is-visited {
+body.members-galaxy-page .sanctuary-journey-dot.is-visited,
+body.events-season-page .sanctuary-journey-dot.is-visited {
   background: rgba(250, 210, 119, 0.16);
   border-color: rgba(250, 210, 119, 0.5);
   color: #FCE6A2;
 }
 
 body.community-hub-page .sanctuary-journey-dot.is-current,
-body.members-galaxy-page .sanctuary-journey-dot.is-current {
+body.members-galaxy-page .sanctuary-journey-dot.is-current,
+body.events-season-page .sanctuary-journey-dot.is-current {
   background: #FAD277;
   border-color: #FAD277;
   color: #0B3325;
