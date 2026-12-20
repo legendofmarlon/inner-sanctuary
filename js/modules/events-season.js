@@ -276,8 +276,59 @@
     });
   }
 
+  /* 5e. Interactive Giving Impact Tiers */
+  const IMPACT_COPY = {
+    25: '<strong>$25</strong> helps cover tea, water &amp; welcoming community hospitality.',
+    75: '<strong>$75</strong> fuels stage lighting, microphones &amp; live audio setup.',
+    150: '<strong>$150</strong> supports accessible production &amp; printed show programs.',
+    250: '<strong>$250</strong> helps honor a local SoCal artist with a fair, paid performance set.',
+    500: '<strong>$500</strong> powers a full showcase segment &amp; free community entry.'
+  };
+
+  function initImpactPicker() {
+    const pills = document.querySelectorAll('[data-impact-amount]');
+    const note = qs('evImpactNote');
+    const cta = qs('evZeffyPrimaryCta');
+    if (!pills.length || !note || !cta) return;
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const amt = pill.getAttribute('data-impact-amount');
+        pills.forEach((p) => p.classList.toggle('is-selected', p === pill));
+        if (IMPACT_COPY[amt]) note.innerHTML = IMPACT_COPY[amt];
+        cta.textContent = `💛 Give $${amt} on Zeffy ↗`;
+      });
+    });
+  }
+
+  /* 5f. Floating Act-Hopper & Mobile Sticky Quick-Action Bar */
+  function initFloatingNav() {
+    const hero = document.querySelector('.ev-hero');
+    const voices = qs('voices-of-socal');
+    const rooted = qs('rooted-and-rising');
+    const hopper = qs('evActHopper');
+    const mobileBar = qs('evMobileBar');
+    if (!hero) return;
+
+    const update = () => {
+      const pastHero = window.scrollY > Math.max(380, hero.offsetHeight - 120);
+      if (hopper) hopper.hidden = !pastHero;
+      if (mobileBar) mobileBar.hidden = !pastHero;
+
+      if (hopper && voices && rooted) {
+        const mid = window.scrollY + window.innerHeight * 0.4;
+        const inRooted = mid >= rooted.offsetTop;
+        hopper.querySelector('[data-hopper="voices"]')?.classList.toggle('is-current', !inRooted);
+        hopper.querySelector('[data-hopper="rooted"]')?.classList.toggle('is-current', inRooted);
+      }
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
   /* 6. Netlify Form Handling with Graceful Local Preview Confirmation */
-  function bindNetlifyForm(formId, statusId, confirmationMsg) {
+  function bindNetlifyForm(formId, statusId, confirmationMsg, nextActionsHtml) {
     const form = qs(formId);
     const status = qs(statusId);
     if (!form || !status) return;
@@ -319,6 +370,17 @@
         } catch (_) {}
 
         status.textContent = confirmationMsg;
+        if (nextActionsHtml) {
+          const next = document.createElement('div');
+          next.className = 'ev-status-next';
+          next.innerHTML = nextActionsHtml;
+          status.appendChild(next);
+          next.querySelector('[data-copy-share]')?.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(SHARE_CAPTION); } catch (_) {}
+            const b = next.querySelector('[data-copy-share]');
+            if (b) b.textContent = '✓ Caption Copied!';
+          });
+        }
         status.hidden = false;
         form.reset();
         status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -339,12 +401,14 @@
     bindNetlifyForm(
       'rootedInterestForm',
       'rootedInterestStatus',
-      '🌱 You’re on the Rooted & Rising list! We’ll share confirmed date, venue, and gathering details as soon as everything locks in.'
+      '🌱 You’re on the Rooted & Rising list! We’ll share confirmed date, venue, and gathering details as soon as everything locks in.',
+      '<a href="#voices-of-socal">Explore Voices of SoCal ↑</a><button type="button" data-copy-share>📝 Copy Share Caption</button>'
     );
     bindNetlifyForm(
       'rootedCollabForm',
       'rootedCollabStatus',
-      '🌿 Thank you for raising your hand to collaborate on Rooted & Rising! Teesh & Marlon will follow up personally.'
+      '🌿 Thank you for raising your hand to collaborate on Rooted & Rising! Teesh & Marlon will follow up personally.',
+      '<a href="about.html">Meet the Founders →</a>'
     );
     bindNetlifyForm(
       'phoenixInterestForm',
@@ -354,17 +418,20 @@
     bindNetlifyForm(
       'voicesAttendForm',
       'voicesAttendStatus',
-      '🎟️ You’re on the Voices of SoCal guest list! No donation is required — we’ll send your free Zeffy ticket link once the date and venue are confirmed.'
+      '🎟️ You’re on the Voices of SoCal guest list! No donation is required — we’ll send your free Zeffy ticket link once the date and venue are confirmed.',
+      '<button type="button" data-copy-share>📝 Share With a Friend</button><a href="' + ZEFFY_CAMPAIGN_URL + '" target="_blank" rel="noopener noreferrer">Peek at Zeffy (Optional) ↗</a>'
     );
     bindNetlifyForm(
       'voicesSponsorForm',
       'voicesSponsorStatus',
-      '💛 Thank you for supporting local Southern California artists! We received your sponsor inquiry separately from donations and will follow up personally.'
+      '💛 Thank you for supporting local Southern California artists! We received your sponsor inquiry separately from donations and will follow up personally.',
+      '<a href="' + ZEFFY_CAMPAIGN_URL + '" target="_blank" rel="noopener noreferrer">View Zeffy Campaign ↗</a>'
     );
     bindNetlifyForm(
       'voicesPerformForm',
       'voicesPerformStatus',
-      '🎤 Application received! Thank you for sharing your craft with Voices of SoCal. Selected artists will be contacted to agree on fair compensation, deliverables, and permissions in writing.'
+      '🎤 Application received! Thank you for sharing your craft with Voices of SoCal. Selected artists will be contacted to agree on fair compensation, deliverables, and permissions in writing.',
+      '<a href="images/events/voices-call-for-talent.jpg" download="voices-of-socal-call-for-talent.jpg">⬇ Save Call for Talent Card</a><button type="button" data-copy-share>📝 Copy Share Caption</button>'
     );
   }
 
@@ -372,6 +439,8 @@
     initScrollChoreography();
     initLaunchDayRibbon();
     initShareKit();
+    initImpactPicker();
+    initFloatingNav();
     initLightbox();
     initRootedForms();
     initPhoenixToggle();
