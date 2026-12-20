@@ -1,7 +1,7 @@
 // Inner Sanctuary Wellness Foundation — Progressive Web App Service Worker
 // Version: 1.0.0 (Sanctuary in Your Pocket)
 
-const CACHE_NAME = 'inner-sanctuary-cache-v156';
+const CACHE_NAME = 'inner-sanctuary-cache-v157';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,6 @@ const PRECACHE_ASSETS = [
   './images/events/rooted-rising-breath-circle.jpg',
   './images/events/voices-of-socal-poster.jpg',
   './images/events/voices-call-for-talent.jpg',
-  './images/events/voices-sponsor-card.jpg',
   './emblem.jpg',
   './images/icon-192.png',
   './images/icon-512.png',
