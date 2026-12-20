@@ -1138,12 +1138,97 @@ body.events-season-page {
   opacity: 0.85;
 }
 
-/* Dark Stage Form Panel */
+/* ============================================================
+   PROMINENT EDITORIAL DATE STAMP (FEB 2027 / MAR 2027)
+   ============================================================ */
+.ev-date-stamp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ev-date-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 14px;
+  font-family: var(--ev-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ev-date-stamp--rooted {
+  background: #11382A;
+  color: #F6D884;
+  border: 1px solid rgba(212, 164, 60, 0.5);
+  box-shadow: 0 8px 20px rgba(17, 56, 42, 0.2);
+}
+
+.ev-date-stamp--voices {
+  background: linear-gradient(135deg, #F6D884 0%, #E59A5E 100%);
+  color: #1A0F18;
+  border: 1px solid rgba(255, 245, 214, 0.5);
+  box-shadow: 0 10px 24px rgba(229, 154, 94, 0.34);
+}
+
+.ev-date-stamp-meta {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ev-muted);
+}
+
+.ev-voices-section .ev-date-stamp-meta {
+  color: #EBDCE6;
+}
+
+/* Soft floating cinematic dust motes (pure CSS, GPU-only) */
+.ev-ambient-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ev-ambient-motes span {
+  position: absolute;
+  bottom: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 216, 132, 0.75) 0%, rgba(246, 216, 132, 0) 70%);
+  animation: evDriftMote linear infinite;
+  opacity: 0;
+}
+
+@keyframes evDriftMote {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.35; }
+  100% { transform: translateY(-90vh) translateX(28px); opacity: 0; }
+}
+
+.ev-rooted-section .ev-container,
+.ev-voices-section .ev-container {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-ambient-motes { display: none; }
+}
+
+/* Cream High-Contrast Stage Form Panel (Easy to Read!) */
 .ev-stage-form-panel {
-  border-radius: 22px;
-  padding: clamp(22px, 3.2vw, 34px);
-  background: rgba(18, 9, 19, 0.82);
-  border: 1px solid rgba(246, 216, 132, 0.28);
+  border-radius: 24px;
+  padding: clamp(24px, 3.4vw, 38px);
+  background: linear-gradient(180deg, #FAF7EF 0%, #F4EFE3 100%);
+  border: 1.5px solid rgba(246, 216, 132, 0.58);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  color: var(--ev-ink);
 }
 
 .ev-stage-form-panel[hidden] {
@@ -1152,53 +1237,74 @@ body.events-season-page {
 
 .ev-stage-form-panel .ev-field label,
 .ev-stage-form-panel .ev-fieldset-legend {
-  color: #F6D884;
+  color: #163A2C;
 }
 
 .ev-stage-form-panel .ev-field input,
 .ev-stage-form-panel .ev-field select,
 .ev-stage-form-panel .ev-field textarea {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(246, 216, 132, 0.28);
-  color: #FFFDF7;
+  background: #FFFFFF;
+  border-color: rgba(43, 22, 40, 0.22);
+  color: #16241E;
 }
 
 .ev-stage-form-panel .ev-field input::placeholder,
 .ev-stage-form-panel .ev-field textarea::placeholder {
-  color: rgba(235, 222, 232, 0.56);
+  color: #6B7872;
 }
 
 .ev-stage-form-panel .ev-field select option {
   color: #16241E;
-  background: #FAF7EF;
+  background: #FFFFFF;
 }
 
 .ev-stage-form-panel .ev-field input:focus,
 .ev-stage-form-panel .ev-field select:focus,
 .ev-stage-form-panel .ev-field textarea:focus {
-  background: rgba(255, 255, 255, 0.13);
-  border-color: #F6D884;
+  background: #FFFFFF;
+  border-color: #C26E52;
+  box-shadow: 0 0 0 3px rgba(194, 110, 82, 0.18);
 }
 
 .ev-stage-form-panel .ev-checkbox-row {
-  color: #E7DAE3;
+  color: #2B3B33;
 }
 
 .ev-stage-form-panel .ev-checkbox-row input[type="checkbox"] {
-  accent-color: #F6D884;
+  accent-color: #11382A;
 }
 
 .ev-stage-form-panel .ev-form-status {
-  background: rgba(52, 211, 153, 0.14);
-  border-color: rgba(134, 239, 172, 0.55);
-  color: #DCFCE7;
+  background: #E7F3EA;
+  border-color: #8FC09B;
+  color: #123E26;
 }
 
-.ev-form-note {
-  font-size: 0.84rem;
-  color: #D9CBD9;
-  margin: 0 0 18px;
-  line-height: 1.6;
+.ev-stage-form-panel .ev-form-note {
+  font-size: 0.9rem;
+  color: #3A4D43;
+  margin: 0 0 20px;
+  line-height: 1.65;
+}
+
+.ev-stage-form-panel .ev-chip-check {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(43, 22, 40, 0.2);
+  color: #2B1628;
+}
+
+.ev-stage-form-panel .ev-chip-check:hover {
+  border-color: #C26E52;
+  background: #FDF7F2;
+}
+
+.ev-stage-form-panel .ev-chip-check input[type="checkbox"] {
+  accent-color: #2B1628;
+}
+
+.ev-stage-form-panel .ev-form-divider {
+  border-top-color: rgba(43, 22, 40, 0.16);
+  color: #9E4E34;
 }
 
 .ev-multi-checks {
