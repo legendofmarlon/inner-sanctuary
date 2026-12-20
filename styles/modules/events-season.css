@@ -1,6 +1,6 @@
 /* ============================================================
-   INNER SANCTUARY — 2027 UPCOMING EVENTS EXPERIENCE
-   Day Retreat (Rooted & Rising) → Velvet Stage (Voices of SoCal)
+   INNER SANCTUARY â€” 2027 UPCOMING EVENTS EXPERIENCE
+   Day Retreat (Rooted & Rising) â†’ Velvet Stage (Voices of SoCal)
    Zero transform on body so position:fixed stays locked.
    ============================================================ */
 
@@ -295,7 +295,7 @@ body.events-season-page {
 }
 
 /* ============================================================
-   OPENING HERO — 2027 SEASON DUAL-DOOR SHOWCASE
+   OPENING HERO â€” 2027 SEASON DUAL-DOOR SHOWCASE
    ============================================================ */
 .ev-hero {
   position: relative;
@@ -506,7 +506,7 @@ body.events-season-page {
 }
 
 /* ============================================================
-   ACT I — ROOTED & RISING (EARTHY BOTANICAL DAY RETREAT)
+   ACT I â€” ROOTED & RISING (EARTHY BOTANICAL DAY RETREAT)
    ============================================================ */
 .ev-rooted-section {
   position: relative;
@@ -774,7 +774,7 @@ body.events-season-page {
   flex-shrink: 0;
 }
 
-/* Form Inputs — Light */
+/* Form Inputs â€” Light */
 .ev-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -854,7 +854,7 @@ body.events-season-page {
 }
 
 /* ============================================================
-   INTERLUDE — VOICES OF A SEED + PHOENIX RISING INTEREST
+   INTERLUDE â€” VOICES OF A SEED + PHOENIX RISING INTEREST
    ============================================================ */
 .ev-seed-bridge {
   padding: 64px 0;
@@ -906,7 +906,7 @@ body.events-season-page {
 }
 
 /* ============================================================
-   ACT II — VOICES OF SOCAL (VELVET PLUM & STAGE SPOTLIGHT)
+   ACT II â€” VOICES OF SOCAL (VELVET PLUM & STAGE SPOTLIGHT)
    ============================================================ */
 .ev-voices-section {
   position: relative;
@@ -1074,7 +1074,7 @@ body.events-season-page {
   color: #86EFAC;
 }
 
-/* Frequencies Liner-Note List (Editorial — zero bubbles) */
+/* Frequencies Liner-Note List (Editorial â€” zero bubbles) */
 .ev-frequencies-wrap {
   margin-bottom: 26px;
 }
@@ -1131,7 +1131,7 @@ body.events-season-page {
   }
 }
 
-/* Three Pathways, One Stage — Tabbed Forms */
+/* Three Pathways, One Stage â€” Tabbed Forms */
 .ev-pathways-shell {
   margin-top: 64px;
   border-radius: 30px;
@@ -1456,7 +1456,7 @@ body.events-season-page .sanctuary-journey-card {
 }
 
 /* ============================================================
-   PHASE 2 — LAUNCH LIVE PULSE, SHARE KIT, PROMO CARDS,
+   PHASE 2 â€” LAUNCH LIVE PULSE, SHARE KIT, PROMO CARDS,
    EDITORIAL FAQ ACCORDION & POSTER LIGHTBOX
    ============================================================ */
 .ev-btn-sm {
@@ -1827,7 +1827,7 @@ body.events-season-page .sanctuary-journey-card {
 }
 
 /* ============================================================
-   PHASE 3 — SEASON ROADMAP, IMPACT TIERS, ACT-HOPPER,
+   PHASE 3 â€” SEASON ROADMAP, IMPACT TIERS, ACT-HOPPER,
    MOBILE STICKY BAR & POST-SUBMIT NEXT STEPS
    ============================================================ */
 .ev-roadmap {
@@ -2044,12 +2044,12 @@ body.events-season-page .sanctuary-journey-card {
   font-size: 0.7rem;
 }
 
-/* Mobile Sticky Quick-Action Bar (≤768px) */
+/* Mobile Sticky Quick-Action Bar (â‰¤768px) */
 .ev-mobile-bar {
   display: none;
 }
 
-/* Gear 5 — Interactive warm stage spotlight tracking cursor (desktop) */
+/* Gear 5 â€” Interactive warm stage spotlight tracking cursor (desktop) */
 @media (hover: hover) and (pointer: fine) {
   .ev-voices-section {
     background-image:
@@ -2111,7 +2111,7 @@ body.events-season-page .sanctuary-journey-card {
 }
 
 /* ============================================================
-   GEAR 4 — SILKY PARALLAX, FEATHERED TRANSITIONS, STAGGERED
+   GEAR 4 â€” SILKY PARALLAX, FEATHERED TRANSITIONS, STAGGERED
    REVEALS, VELVET FILM GRAIN & HERO SCROLL CUE
    (Zero transform on body so position:fixed stays locked.)
    ============================================================ */
@@ -2249,7 +2249,7 @@ body.events-season-page .sanctuary-journey-card {
   }
 }
 
-/* Gear 5 — Interactive warm stage spotlight tracking cursor (desktop) */
+/* Gear 5 â€” Interactive warm stage spotlight tracking cursor (desktop) */
 @media (hover: hover) and (pointer: fine) {
   .ev-voices-section {
     background-image:
@@ -2326,7 +2326,7 @@ body.events-season-page .sanctuary-journey-card {
   }
 }
 
-/* Gear 5 — Interactive warm stage spotlight tracking cursor (desktop) */
+/* Gear 5 â€” Interactive warm stage spotlight tracking cursor (desktop) */
 @media (hover: hover) and (pointer: fine) {
   .ev-voices-section {
     background-image:
@@ -2400,7 +2400,7 @@ body.events-season-page .sanctuary-journey-card {
     justify-content: center;
   }
 }
-/* Gear 5 � Interactive warm stage spotlight tracking cursor (desktop) */
+/* Gear 5 — Interactive warm stage spotlight tracking cursor (desktop) */
 @media (hover: hover) and (pointer: fine) {
   .ev-voices-section {
     background-image:
@@ -2426,4 +2426,35 @@ body.events-season-page .sanctuary-journey-card {
 .ev-scroll-thread.is-retreat {
   background: linear-gradient(90deg, #164A38, #49A8A1, #C9923A);
   box-shadow: 0 0 10px rgba(73, 168, 161, 0.5);
+}
+/* ============================================================
+   VOICES OF SOCAL — BALANCED FULL-WIDTH $6,500 CAMPAIGN BAND
+   ============================================================ */
+.ev-campaign-card--wide {
+  margin: 52px 0 0;
+  padding: clamp(26px, 3.6vw, 38px);
+}
+
+.ev-campaign-wide-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 34px;
+  align-items: center;
+}
+
+.ev-campaign-col-left .ev-campaign-funds-grid {
+  margin-bottom: 0;
+}
+
+.ev-campaign-col-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .ev-campaign-wide-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
 }
