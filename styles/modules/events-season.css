@@ -633,46 +633,61 @@ body.events-season-page {
   color: var(--ev-forest);
 }
 
-/* 3-Step Retreat Rhythm */
+/* 3-Step Retreat Flow (Open Editorial Hairline Rows — no squeezed boxes) */
 .ev-three-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(17, 56, 42, 0.16);
+  margin-bottom: 24px;
 }
 
 .ev-step-card {
-  border-radius: 18px;
-  padding: 20px 18px;
-  border: 1px solid rgba(17, 56, 42, 0.1);
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 4px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(17, 56, 42, 0.14);
+  transition: padding-left 0.2s ease, border-color 0.2s ease;
 }
 
-.ev-step-card--seed { background: #F1E4D4; }
-.ev-step-card--water { background: #DFECE2; }
-.ev-step-card--rise { background: #F3E0DA; }
+.ev-step-card:hover {
+  padding-left: 8px;
+  border-bottom-color: rgba(194, 110, 82, 0.5);
+}
+
+.ev-step-card--seed,
+.ev-step-card--water,
+.ev-step-card--rise {
+  background: transparent;
+}
 
 .ev-step-num {
   font-family: var(--ev-serif);
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #A8573D;
+  font-style: italic;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #B05B3E;
   line-height: 1;
-  margin-bottom: 6px;
+  padding-top: 2px;
 }
 
-.ev-step-card h3 {
+.ev-step-body h3 {
   font-family: var(--ev-mono);
   font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ev-forest);
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
-.ev-step-card p {
-  font-size: 0.88rem;
-  line-height: 1.55;
+.ev-step-body p {
+  font-size: 0.94rem;
+  line-height: 1.58;
   color: var(--ev-muted);
   margin: 0;
 }
@@ -1003,6 +1018,37 @@ body.events-season-page {
 @media (prefers-reduced-motion: reduce) {
   .ev-campaign-bar-fill {
     animation: none;
+  }
+}
+
+.ev-campaign-funds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(246, 216, 132, 0.24);
+}
+
+.ev-campaign-fund-item strong {
+  display: block;
+  font-family: var(--ev-serif);
+  font-size: 0.98rem;
+  color: #F6D884;
+  margin-bottom: 2px;
+}
+
+.ev-campaign-fund-item span {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #E8DAE4;
+}
+
+@media (max-width: 640px) {
+  .ev-campaign-funds-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 
