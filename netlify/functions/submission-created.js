@@ -1,3 +1,21 @@
+const { EVENT_FORMS, generateEventSubmissionPdf } = require('./_event-pdf');
+
+function escapeHtml(val) {
+  return String(val == null ? '' : val).replace(/[&<>"']/g, (ch) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+}
+
+function getEventRecipients() {
+  const raw = (process.env.EVENT_FORM_RECIPIENTS || '').trim();
+  const parsed = raw
+    .split(/[,;]+/)
+    .map((e) => e.trim())
+    .filter((e) => e && e.includes('@'));
+  if (parsed.length) return parsed.map((e) => ({ email: e }));
+  return [{ email: 'hello@innersanctuarywellnessfoundation.org', name: 'Inner Sanctuary Team' }];
+}
+
 /**
  * Netlify Serverless Event Function: submission-created
  * Automatically triggered by Netlify Forms when a submission is verified.
@@ -94,6 +112,92 @@ exports.handler = async function (event) {
   const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
   const isWelcomeForm = formName === 'community-loop' || formName === 'sanctuary-newsletter';
   const isTrackedBrevoForm = isWelcomeForm || formName === 'sanctuary-intake';
+  const isEventForm = Boolean(EVENT_FORMS[formName]);
+
+  // 0. Branded HTML + PDF Attachment Email for 2027 Event Forms
+  if (brevoApiKey && isEventForm) {
+    try {
+      const pdfResult = await generateEventSubmissionPdf(
+        formName,
+        data,
+        payload.created_at || new Date().toISOString()
+      );
+      if (pdfResult) {
+        const recipients = getEventRecipients();
+        const rowsHtml = pdfResult.entries
+          .map(
+            (item, idx) => `
+              <tr>
+                <td style="padding:10px 14px;background:${idx % 2 === 0 ? '#FFFFFF' : '#F4EEE6'};border-bottom:1px solid #E5DDD0;border-left:3px solid ${pdfResult.accentHex};">
+                  <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#584C56;margin-bottom:3px;">${escapeHtml(item.label)}</div>
+                  <div style="font-size:14px;color:#16241E;line-height:1.5;white-space:pre-wrap;">${escapeHtml(item.value)}</div>
+                </td>
+              </tr>`
+          )
+          .join('');
+
+        const eventEmailHtml = `
+          <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;max-width:640px;margin:0 auto;background:#FAF7EF;border:1.5px solid ${pdfResult.accentHex};border-radius:16px;overflow:hidden;">
+            <div style="background:${pdfResult.headerHex};padding:26px 28px;text-align:center;border-bottom:3px solid ${pdfResult.accentHex};">
+              <img src="https://innersanctuarywellnessfoundation.org/images/nav-emblem-96.png" alt="Inner Sanctuary Emblem" width="58" height="58" style="display:block;margin:0 auto 10px;border-radius:50%;border:2px solid #F6D884;" />
+              <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#F6D884;font-weight:700;">Inner Sanctuary Wellness Foundation &bull; ${escapeHtml(pdfResult.meta.badge)}</div>
+              <h1 style="margin:8px 0 4px;font-size:22px;color:#FFFDF7;font-family:Georgia,serif;">${escapeHtml(pdfResult.meta.title)}</h1>
+              <div style="font-size:13px;color:#EAE3DC;">${escapeHtml(pdfResult.meta.subtitle)}</div>
+              <div style="font-size:12px;color:#F6D884;margin-top:6px;">Submitted: ${escapeHtml(pdfResult.formattedDate)}</div>
+            </div>
+            <div style="padding:22px 24px;">
+              <p style="margin:0 0 14px;font-size:13px;color:#3C5046;">A branded PDF copy (<strong>${escapeHtml(pdfResult.filename)}</strong>) is attached to this email for easy saving and printing.</p>
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #DED6C6;border-radius:8px;overflow:hidden;">
+                ${rowsHtml}
+              </table>
+              <p style="margin:18px 0 0;font-size:12px;color:#526359;text-align:center;">Inner Sanctuary Wellness Foundation &bull; California 501(c)(3) &bull; EIN: 39-3757168</p>
+            </div>
+          </div>
+        `.trim();
+
+        const submitterLabel =
+          data.name || data.contact_name || data.name_stage_contact || 'New Submission';
+
+        const eventEmailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+          method: 'POST',
+          headers: {
+            'api-key': brevoApiKey,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            sender: {
+              name: 'Inner Sanctuary Events',
+              email: 'hello@innersanctuarywellnessfoundation.org'
+            },
+            to: recipients,
+            subject: `[${pdfResult.meta.badge}] ${pdfResult.meta.title} — ${submitterLabel}`.slice(0, 140),
+            htmlContent: eventEmailHtml,
+            attachment: [
+              {
+                name: pdfResult.filename,
+                content: pdfResult.base64
+              }
+            ]
+          })
+        });
+
+        if (!eventEmailRes.ok) {
+          const errBody = await eventEmailRes.text().catch(() => '');
+          console.error('[submission-created] Event PDF email failed:', eventEmailRes.status, errBody.slice(0, 200));
+        } else {
+          console.log('[submission-created] Event PDF email sent:', {
+            status: eventEmailRes.status,
+            formName,
+            filename: pdfResult.filename,
+            recipientCount: recipients.length
+          });
+        }
+      }
+    } catch (err) {
+      console.error('[submission-created] Event PDF email error:', err.message);
+    }
+  }
 
   if (brevoApiKey && email && isTrackedBrevoForm) {
     const nameParts = name ? name.split(/\s+/) : [];
