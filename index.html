@@ -334,6 +334,7 @@
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.9">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
+  <link rel="stylesheet" href="styles/modules/home-2027.css?v=1.0">
 </head>
 <body data-element="fire">
 
@@ -608,6 +609,14 @@
   <!-- ==================== HERO SECTION ==================== -->
   <header class="hero cinema-hero-stage hero-sanctuary-v2">
     <div class="container">
+
+      <!-- Slim Dismissible Dec 20 Birthday Campaign Strip -->
+      <div id="homeDec20Ribbon" class="home-launch-strip" role="region" aria-label="December 20 Birthday Campaign">
+        <span class="home-launch-strip-text">🎂 <strong>Dec 20 Launch:</strong> Help raise <strong>$6,500</strong> for <strong>Voices of SoCal</strong> (0% Zeffy fees)</span>
+        <a href="https://www.zeffy.com/en-US/donation-form/voices-of-socal-raising-voices-raising-the-frequency-of-fun" target="_blank" rel="noopener noreferrer" class="home-launch-strip-cta">Support ↗</a>
+        <button type="button" class="home-launch-strip-close" aria-label="Dismiss launch announcement" onclick="var r=document.getElementById('homeDec20Ribbon');if(r){r.hidden=true;}try{sessionStorage.setItem('iswf_dec20_dismissed','1');}catch(e){}">&times;</button>
+      </div>
+      <script>try{if(sessionStorage.getItem('iswf_dec20_dismissed')==='1'){document.getElementById('homeDec20Ribbon').hidden=true;}}catch(e){}</script>
       
       <!-- Emblem Medallion with Celestial Ring & 3D Shimmer Aura -->
       <div class="hero-emblem-container" id="hero-emblem-container" onclick="handleSpeakeasyKnock(event)" title="Inner Sanctuary Sacred Medallion • Tap 3 times for healing bells">
@@ -673,6 +682,11 @@
         </div>
       </div>
 
+      <a href="#season-2027" class="home-hero-cue" aria-label="Scroll to 2027 Upcoming Events">
+        <span>Explore 2027 Season</span>
+        <span class="home-hero-cue-line" aria-hidden="true"></span>
+      </a>
+
     </div>
   </header>
 
@@ -717,6 +731,53 @@
       </div>
     </div>
   </aside>
+
+  <!-- ==================== 2027 SEASON PREMIERE SPOTLIGHT ==================== -->
+  <section id="season-2027" class="home-season-band" aria-label="Upcoming 2027 Season">
+    <div class="container">
+      <div class="home-season-head">
+        <span class="home-season-kicker">✦ 2027 Season Premiere • Orange County &amp; SoCal</span>
+        <h2 class="home-season-title">Two Brand-New Gatherings Ahead.</h2>
+        <p class="home-season-sub">
+          From live stage lights honoring local artists with fair pay to a culturally rooted day retreat of breath, rest, and seed planting.
+        </p>
+      </div>
+
+      <div class="home-season-grid">
+        <article class="home-season-card home-season-card--voices">
+          <img class="home-season-bg" src="images/events/voices-of-socal-poster.jpg" alt="Voices of SoCal March 2027 poster artwork" width="960" height="1280" decoding="async" />
+          <div class="home-season-scrim" aria-hidden="true"></div>
+          <div class="home-season-body">
+            <span class="home-season-tag">March 2027 • $6,500 Dec 20 Campaign</span>
+            <h3>Voices of SoCal</h3>
+            <p>Live talent show &amp; community FUN-raiser. Free planned admission &amp; paid engagements for local SoCal artists.</p>
+            <div class="home-season-actions">
+              <a href="voices-of-socal.html" class="home-season-btn home-season-btn--gold">Step Onto the Stage →</a>
+              <a href="https://www.zeffy.com/en-US/donation-form/voices-of-socal-raising-voices-raising-the-frequency-of-fun" target="_blank" rel="noopener noreferrer" class="home-season-btn home-season-btn--ghost">💛 Donate on Zeffy ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="home-season-card home-season-card--rooted">
+          <img class="home-season-bg" src="images/events/rooted-and-rising-poster.jpg" alt="Rooted and Rising February 2027 poster artwork" width="960" height="1280" decoding="async" />
+          <div class="home-season-scrim" aria-hidden="true"></div>
+          <div class="home-season-body">
+            <span class="home-season-tag">February 2027 • Black History Month</span>
+            <h3>Rooted &amp; Rising</h3>
+            <p>A culturally rooted day retreat in Santa Ana / OC honoring Black history, African heritage, breath, rest, and community.</p>
+            <div class="home-season-actions">
+              <a href="rooted-and-rising.html" class="home-season-btn home-season-btn--gold">Explore Retreat →</a>
+              <a href="rooted-and-rising.html#rootedInterestPanel" class="home-season-btn home-season-btn--ghost">🌱 Join Interest List</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="home-season-footer">
+        <a href="events.html" class="home-season-all-link">View Full 2027 Season, FAQ &amp; All 6 Forms →</a>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== CHAPTER 2: OUR APPROACH & COMMUNITY OFFERINGS ==================== -->
   <section id="method" class="section-padding method-section" style="background: rgba(250, 248, 243, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.2);">
