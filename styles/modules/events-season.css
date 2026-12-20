@@ -1021,36 +1021,61 @@ body.events-season-page {
   color: #86EFAC;
 }
 
-/* Frequencies Strip */
+/* Frequencies Liner-Note List (Editorial — zero bubbles) */
 .ev-frequencies-wrap {
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .ev-frequencies-title {
   font-family: var(--ev-serif);
-  font-size: 1.3rem;
+  font-size: 1.38rem;
   color: #FFFDF7;
   margin: 0 0 12px;
+  font-weight: 600;
 }
 
 .ev-frequencies-grid {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  border-top: 1px solid rgba(246, 216, 132, 0.26);
 }
 
 .ev-freq-chip {
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(246, 216, 132, 0.34);
-  color: #FBF6EE;
-  font-size: 0.83rem;
-  font-weight: 600;
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 10px 2px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(246, 216, 132, 0.18);
+  color: #EDE1EA;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.48;
+  transition: border-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.ev-freq-chip:hover {
+  border-bottom-color: rgba(246, 216, 132, 0.55);
+  padding-left: 6px;
 }
 
 .ev-freq-chip strong {
+  font-family: var(--ev-serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  font-weight: 600;
   color: var(--ev-gold-bright);
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 540px) {
+  .ev-freq-chip {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
 }
 
 /* Three Pathways, One Stage — Tabbed Forms */
