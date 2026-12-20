@@ -435,12 +435,103 @@
     );
   }
 
+  /* 5g. Gear 4 Subtle GPU Scroll Parallax (Zero transform on body) */
+  function initParallax() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const doorImgs = document.querySelectorAll('.ev-door-bg');
+    const visionImg = document.querySelector('.ev-vision-media img');
+    if (!doorImgs.length && !visionImg) return;
+
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      // Subtle drift on hero door artwork while near the top
+      if (y < 900) {
+        const shift = (y * 0.06).toFixed(1);
+        doorImgs.forEach((img) => {
+          img.style.transform = `translate3d(0, ${shift}px, 0) scale(1.04)`;
+        });
+      }
+      // Subtle cinematic float on Rooted & Rising breath-circle banner
+      if (visionImg) {
+        const rect = visionImg.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        if (rect.bottom > 0 && rect.top < vh) {
+          const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+          const vShift = (progress * -18).toFixed(1);
+          visionImg.style.transform = `translate3d(0, ${vShift}px, 0) scale(1.06)`;
+        }
+      }
+      ticking = false;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  /* 5h. Gear 5 — Interactive Stage Spotlight & Chapter-Aware Scroll Thread */
+  function initGear5() {
+    const reduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer =
+      window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const voices = qs('voices-of-socal');
+    const rooted = qs('rooted-and-rising');
+    const thread = qs('evScrollThread');
+
+    if (voices && finePointer && !reduced) {
+      let rafId = null;
+      let nextX = '50%';
+      let nextY = '26%';
+      voices.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = voices.getBoundingClientRect();
+          nextX = `${(((e.clientX - rect.left) / Math.max(1, rect.width)) * 100).toFixed(1)}%`;
+          nextY = `${(((e.clientY - rect.top) / Math.max(1, rect.height)) * 100).toFixed(1)}%`;
+          if (!rafId) {
+            rafId = window.requestAnimationFrame(() => {
+              voices.style.setProperty('--spot-x', nextX);
+              voices.style.setProperty('--spot-y', nextY);
+              rafId = null;
+            });
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    if (thread && voices && rooted) {
+      const updateThread = () => {
+        const y = window.scrollY + window.innerHeight * 0.35;
+        const inRooted = y >= rooted.offsetTop;
+        const inVoices = !inRooted && y >= voices.offsetTop;
+        thread.classList.toggle('is-stage', inVoices);
+        thread.classList.toggle('is-retreat', inRooted);
+      };
+      window.addEventListener('scroll', updateThread, { passive: true });
+      updateThread();
+    }
+  }
+
   function init() {
     initScrollChoreography();
     initLaunchDayRibbon();
     initShareKit();
     initImpactPicker();
     initFloatingNav();
+    initParallax();
+    initGear5();
     initLightbox();
     initRootedForms();
     initPhoenixToggle();

@@ -2049,6 +2049,34 @@ body.events-season-page .sanctuary-journey-card {
   display: none;
 }
 
+/* Gear 5 — Interactive warm stage spotlight tracking cursor (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  .ev-voices-section {
+    background-image:
+      radial-gradient(620px circle at var(--spot-x, 50%) var(--spot-y, 26%), rgba(246, 216, 132, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 42% at 22% 16%, rgba(229, 154, 94, 0.2) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 84% 32%, rgba(73, 168, 161, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 50% at 50% 92%, rgba(224, 109, 101, 0.16) 0%, transparent 65%),
+      linear-gradient(180deg, var(--soc-plum-top) 0%, var(--soc-plum-mid) 52%, var(--soc-plum-deep) 100%);
+  }
+}
+
+/* Smooth chapter-aware glow on scroll thread */
+.ev-scroll-thread {
+  transition: background 0.6s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 10px rgba(246, 216, 132, 0.45);
+}
+
+.ev-scroll-thread.is-stage {
+  background: linear-gradient(90deg, #E59A5E, #F6D884, #E06D65);
+  box-shadow: 0 0 12px rgba(246, 216, 132, 0.6);
+}
+
+.ev-scroll-thread.is-retreat {
+  background: linear-gradient(90deg, #164A38, #49A8A1, #C9923A);
+  box-shadow: 0 0 10px rgba(73, 168, 161, 0.5);
+}
+
 @media (max-width: 768px) {
   .ev-act-hopper {
     display: none !important;
@@ -2079,6 +2107,186 @@ body.events-season-page .sanctuary-journey-card {
   }
   .ev-footer {
     padding-bottom: 92px;
+  }
+}
+
+/* ============================================================
+   GEAR 4 — SILKY PARALLAX, FEATHERED TRANSITIONS, STAGGERED
+   REVEALS, VELVET FILM GRAIN & HERO SCROLL CUE
+   (Zero transform on body so position:fixed stays locked.)
+   ============================================================ */
+
+/* Slightly tighter section pacing for effortless scrolling */
+.ev-hero {
+  padding: 104px 0 46px;
+}
+.ev-voices-section {
+  padding: 76px 0 72px;
+  overflow-x: clip;
+}
+.ev-rooted-section {
+  padding: 74px 0 72px;
+  overflow-x: clip;
+}
+.ev-faq-section {
+  padding: 64px 0 54px;
+}
+
+/* Feathered room-to-room transitions (zero harsh seams) */
+.ev-voices-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(244, 239, 226, 0.16) 0%, rgba(43, 22, 40, 0) 100%);
+}
+
+/* Ultra-light cinema film grain on the velvet stage */
+.ev-voices-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(255, 253, 247, 0.7) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+
+.ev-voices-section .ev-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Feathered hero-to-stage edge */
+.ev-hero {
+  border-bottom: none;
+}
+
+/* Smooth hero scroll-to-enter cue */
+.ev-scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 26px auto 0;
+  width: 100%;
+  text-decoration: none;
+  font-family: var(--ev-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(17, 56, 42, 0.68);
+  transition: color 0.2s ease;
+}
+
+.ev-scroll-cue:hover {
+  color: var(--ev-terracotta);
+}
+
+.ev-scroll-cue-line {
+  display: block;
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, rgba(194, 110, 82, 0.85) 0%, rgba(194, 110, 82, 0) 100%);
+  animation: evCuePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes evCuePulse {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: 0.9; }
+  50% { transform: translateY(5px) scaleY(0.82); opacity: 0.4; }
+}
+
+/* Choreographed staggered reveal curve */
+.ev-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ev-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ev-reveal.is-visible > * {
+  animation: evStaggerRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ev-reveal.is-visible > *:nth-child(2) {
+  animation-delay: 85ms;
+}
+
+.ev-reveal.is-visible > *:nth-child(3) {
+  animation-delay: 165ms;
+}
+
+@keyframes evStaggerRise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Subtle GPU parallax target readiness */
+.ev-door-bg,
+.ev-vision-media img {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-scroll-cue-line,
+  .ev-reveal.is-visible > * {
+    animation: none;
+  }
+  .ev-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Gear 5 — Interactive warm stage spotlight tracking cursor (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  .ev-voices-section {
+    background-image:
+      radial-gradient(620px circle at var(--spot-x, 50%) var(--spot-y, 26%), rgba(246, 216, 132, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 42% at 22% 16%, rgba(229, 154, 94, 0.2) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 84% 32%, rgba(73, 168, 161, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 50% at 50% 92%, rgba(224, 109, 101, 0.16) 0%, transparent 65%),
+      linear-gradient(180deg, var(--soc-plum-top) 0%, var(--soc-plum-mid) 52%, var(--soc-plum-deep) 100%);
+  }
+}
+
+/* Smooth chapter-aware glow on scroll thread */
+.ev-scroll-thread {
+  transition: background 0.6s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 10px rgba(246, 216, 132, 0.45);
+}
+
+.ev-scroll-thread.is-stage {
+  background: linear-gradient(90deg, #E59A5E, #F6D884, #E06D65);
+  box-shadow: 0 0 12px rgba(246, 216, 132, 0.6);
+}
+
+.ev-scroll-thread.is-retreat {
+  background: linear-gradient(90deg, #164A38, #49A8A1, #C9923A);
+  box-shadow: 0 0 10px rgba(73, 168, 161, 0.5);
+}
+
+@media (max-width: 768px) {
+  .ev-hero {
+    padding: 118px 0 36px;
+  }
+  .ev-voices-section,
+  .ev-rooted-section {
+    padding: 58px 0;
+  }
+  .ev-scroll-cue {
+    margin-top: 18px;
   }
 }
 
@@ -2116,6 +2324,34 @@ body.events-season-page .sanctuary-journey-card {
   .ev-pathway-tabs {
     grid-template-columns: 1fr;
   }
+}
+
+/* Gear 5 — Interactive warm stage spotlight tracking cursor (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  .ev-voices-section {
+    background-image:
+      radial-gradient(620px circle at var(--spot-x, 50%) var(--spot-y, 26%), rgba(246, 216, 132, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 42% at 22% 16%, rgba(229, 154, 94, 0.2) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 84% 32%, rgba(73, 168, 161, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 50% at 50% 92%, rgba(224, 109, 101, 0.16) 0%, transparent 65%),
+      linear-gradient(180deg, var(--soc-plum-top) 0%, var(--soc-plum-mid) 52%, var(--soc-plum-deep) 100%);
+  }
+}
+
+/* Smooth chapter-aware glow on scroll thread */
+.ev-scroll-thread {
+  transition: background 0.6s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 10px rgba(246, 216, 132, 0.45);
+}
+
+.ev-scroll-thread.is-stage {
+  background: linear-gradient(90deg, #E59A5E, #F6D884, #E06D65);
+  box-shadow: 0 0 12px rgba(246, 216, 132, 0.6);
+}
+
+.ev-scroll-thread.is-retreat {
+  background: linear-gradient(90deg, #164A38, #49A8A1, #C9923A);
+  box-shadow: 0 0 10px rgba(73, 168, 161, 0.5);
 }
 
 @media (max-width: 768px) {
@@ -2163,4 +2399,31 @@ body.events-season-page .sanctuary-journey-card {
   .ev-actions-row {
     justify-content: center;
   }
+}
+/* Gear 5 � Interactive warm stage spotlight tracking cursor (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  .ev-voices-section {
+    background-image:
+      radial-gradient(620px circle at var(--spot-x, 50%) var(--spot-y, 26%), rgba(246, 216, 132, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 42% at 22% 16%, rgba(229, 154, 94, 0.2) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 84% 32%, rgba(73, 168, 161, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 50% at 50% 92%, rgba(224, 109, 101, 0.16) 0%, transparent 65%),
+      linear-gradient(180deg, var(--soc-plum-top) 0%, var(--soc-plum-mid) 52%, var(--soc-plum-deep) 100%);
+  }
+}
+
+/* Smooth chapter-aware glow on scroll thread */
+.ev-scroll-thread {
+  transition: background 0.6s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 10px rgba(246, 216, 132, 0.45);
+}
+
+.ev-scroll-thread.is-stage {
+  background: linear-gradient(90deg, #E59A5E, #F6D884, #E06D65);
+  box-shadow: 0 0 12px rgba(246, 216, 132, 0.6);
+}
+
+.ev-scroll-thread.is-retreat {
+  background: linear-gradient(90deg, #164A38, #49A8A1, #C9923A);
+  box-shadow: 0 0 10px rgba(73, 168, 161, 0.5);
 }
