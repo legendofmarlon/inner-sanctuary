@@ -135,22 +135,23 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        // 1. Vibrant diagonal golden sunbeams slicing down across the sky & water
+        // 1. Heavenly, prominent diagonal golden sunbeams pouring across sky & ocean
         const sunX = w * (0.76 + (mouseX - 0.5) * 0.10);
-        const sunY = -h * 0.10;
-        const orb = ctx.createRadialGradient(sunX, h * 0.08, 0, sunX, h * 0.08, Math.max(w, h) * 0.52);
-        orb.addColorStop(0, rgba(pal.rayA, 0.34));
-        orb.addColorStop(0.4, rgba(pal.rayB, 0.14));
+        const sunY = -h * 0.08;
+        const orb = ctx.createRadialGradient(sunX, h * 0.06, 0, sunX, h * 0.06, Math.max(w, h) * 0.58);
+        orb.addColorStop(0, rgba([255, 250, 225], 0.48));
+        orb.addColorStop(0.28, rgba(pal.rayA, 0.30));
+        orb.addColorStop(0.62, rgba(pal.rayB, 0.10));
         orb.addColorStop(1, rgba(pal.rayB, 0));
         ctx.fillStyle = orb;
         ctx.fillRect(0, 0, w, h);
 
-        for (let i = 0; i < 6; i++) {
-          const drift = Math.sin(t * 0.22 + i * 1.4) * 0.06;
-          const angle = 1.92 + i * 0.13 + drift;
-          const len = Math.max(w, h) * 1.45;
-          const spread = 0.048 + (i % 2) * 0.028;
-          const alpha = 0.12 + (Math.sin(t * 0.42 + i * 1.9) * 0.5 + 0.5) * 0.09;
+        for (let i = 0; i < 7; i++) {
+          const drift = Math.sin(t * 0.20 + i * 1.35) * 0.055;
+          const angle = 1.88 + i * 0.125 + drift;
+          const len = Math.max(w, h) * 1.5;
+          const spread = 0.052 + (i % 2) * 0.032;
+          const alpha = 0.20 + (Math.sin(t * 0.40 + i * 1.8) * 0.5 + 0.5) * 0.13;
           const c = i % 2 === 0 ? pal.rayA : pal.rayB;
 
           const grad = ctx.createLinearGradient(
@@ -159,8 +160,9 @@
             sunX + Math.cos(angle) * len,
             sunY + Math.sin(angle) * len
           );
-          grad.addColorStop(0, rgba(c, alpha * 1.8));
-          grad.addColorStop(0.5, rgba(c, alpha * 0.75));
+          grad.addColorStop(0, rgba([255, 252, 238], Math.min(0.65, alpha * 2.1)));
+          grad.addColorStop(0.38, rgba(c, alpha * 1.15));
+          grad.addColorStop(0.75, rgba(c, alpha * 0.42));
           grad.addColorStop(1, rgba(c, 0));
 
           ctx.fillStyle = grad;

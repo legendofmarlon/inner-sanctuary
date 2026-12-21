@@ -482,27 +482,25 @@ section#season-2027 .home-season-all-link {
   100% { background-position: 0% 50%; opacity: 0.22; }
 }
 
-/* Alive, slow-drifting open sky on Air mode (and gentle breath across fixed plate) */
+/* Alive, vibrant, haze-free open sky over the ocean on Air mode */
 body[data-element="air"] .realistic-sky-bg {
   will-change: transform;
   animation: airFreedomDrift 28s ease-in-out infinite alternate;
-  filter: saturate(1.1) brightness(0.94);
+  filter: saturate(1.28) brightness(1.06) contrast(1.05);
 }
 
-/* Soft sweeping wind-light sheen across the sky (pure pointer-events: none) */
+/* Light, sunlit atmospheric sparkle (no muddy haze!) */
 body[data-element="air"] .realistic-sky-bg::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 65% 45% at 78% 18%, rgba(255, 240, 200, 0.28) 0%, transparent 62%),
-    linear-gradient(115deg, rgba(16, 44, 62, 0.16) 0%, rgba(255, 250, 236, 0.08) 42%, rgba(12, 34, 52, 0.22) 100%);
-  background-size: 160% 160%;
+  background: radial-gradient(ellipse 60% 42% at 78% 14%, rgba(255, 246, 212, 0.24) 0%, transparent 62%);
+  background-size: 140% 140%;
   animation: airWindSheen 18s ease-in-out infinite;
 }
 
-/* Subtle feathered backdrop behind unboxed hero title — keeps sky wide & open */
+/* Minimal tight halo behind hero — lets vibrant turquoise sky & ocean shine wide open */
 body[data-element="air"] .hero-sanctuary-v2 {
   position: relative;
 }
@@ -513,7 +511,7 @@ body[data-element="air"] .hero-sanctuary-v2::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(ellipse 68% 58% at 50% 34%, rgba(10, 28, 44, 0.34) 0%, rgba(10, 28, 44, 0.12) 55%, transparent 80%);
+  background: radial-gradient(ellipse 52% 38% at 50% 34%, rgba(8, 28, 46, 0.14) 0%, transparent 72%);
 }
 
 body[data-element="air"] .hero-sanctuary-v2 > .container {
