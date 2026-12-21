@@ -332,3 +332,52 @@
     min-height: 340px;
   }
 }
+
+/* ============================================================
+   WAVE 2 — AIR WEEK GLASS BREATH & SUBTLE EMBLEM FLOAT
+   (Zero transform on body so position:fixed sky/water stays locked.)
+   ============================================================ */
+@keyframes homeEmblemBreath {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+.hero-sanctuary-v2 .hero-emblem-container {
+  will-change: transform;
+  animation: homeEmblemBreath 6.5s ease-in-out infinite;
+}
+
+/* Lighter frosted sanctuary glass so the sky/water breathes gently through */
+#method.method-section,
+#stay-in-loop {
+  background: rgba(250, 248, 243, 0.84) !important;
+  backdrop-filter: blur(18px) saturate(128%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(128%) !important;
+}
+
+#open-mic {
+  background: rgba(242, 237, 226, 0.82) !important;
+  backdrop-filter: blur(18px) saturate(128%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(128%) !important;
+}
+
+#horizons {
+  background: rgba(255, 253, 248, 0.85) !important;
+  backdrop-filter: blur(18px) saturate(128%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(128%) !important;
+}
+
+/* Soft feathered gold divider line on main homepage sections */
+#method.method-section,
+#open-mic,
+#horizons,
+#stay-in-loop {
+  border-top: 1px solid rgba(197, 154, 63, 0.24) !important;
+  border-bottom: 1px solid rgba(197, 154, 63, 0.16) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sanctuary-v2 .hero-emblem-container {
+    animation: none;
+  }
+}

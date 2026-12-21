@@ -2458,3 +2458,105 @@ body.events-season-page .sanctuary-journey-card {
     gap: 22px;
   }
 }
+
+/* ============================================================
+   WAVE 2 — FIRST WAVE ARTISTS OPEN-DISCIPLINE STAGE RAIL
+   ============================================================ */
+.ev-firstwave-rail {
+  margin: 34px auto 0;
+  max-width: 1080px;
+}
+
+.ev-firstwave-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  padding: 0 2px;
+}
+
+.ev-firstwave-head h4 {
+  font-family: var(--ev-serif);
+  font-size: 1.3rem;
+  color: #FFFDF7;
+  margin: 0;
+}
+
+.ev-firstwave-head span {
+  font-family: var(--ev-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F6D884;
+}
+
+.ev-firstwave-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ev-firstwave-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 16px;
+  border-radius: 18px;
+  text-decoration: none;
+  background: linear-gradient(155deg, rgba(255, 253, 248, 0.08) 0%, rgba(43, 22, 40, 0.55) 100%);
+  border: 1px dashed rgba(246, 216, 132, 0.42);
+  color: #FFFDF7;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ev-firstwave-slot:hover {
+  transform: translateY(-4px);
+  border-style: solid;
+  border-color: #F6D884;
+  background: linear-gradient(155deg, rgba(246, 216, 132, 0.18) 0%, rgba(43, 22, 40, 0.72) 100%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+}
+
+.ev-firstwave-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.ev-firstwave-slot strong {
+  display: block;
+  font-family: var(--ev-serif);
+  font-size: 1.08rem;
+  color: #F6D884;
+  margin-bottom: 2px;
+}
+
+.ev-firstwave-slot small {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: rgba(235, 220, 230, 0.88);
+}
+
+.ev-firstwave-cta {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFD5A6;
+}
+
+@media (max-width: 960px) {
+  .ev-firstwave-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ev-firstwave-grid {
+    grid-template-columns: 1fr;
+  }
+}
