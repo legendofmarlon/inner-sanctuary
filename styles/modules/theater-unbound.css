@@ -24,38 +24,30 @@
   transition: opacity 0.8s ease;
 }
 
-/* Ensure HUD, center quote, and dock float above 3D sky & ripple layer */
+/* Keep existing flex positioning from sanctuary-cinema.css intact — just raise z-index above 3D sky & ripple layer! */
 #cinemaTheaterStage .cinema-theater-top-hud,
 #cinemaTheaterStage .cinema-theater-center,
 #cinemaTheaterStage .cinema-theater-dock {
-  position: relative;
-  z-index: 4;
+  position: relative !important;
+  z-index: 4 !important;
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
-#cinemaTheaterStage .cinema-theater-dock {
-  position: fixed;
-}
-
-#cinemaTheaterStage .cinema-theater-top-hud {
-  position: fixed;
-}
-
-/* True Cinema Auto-Hide HUD after 4s stillness */
+/* True Cinema Auto-Hide HUD after 4s stillness (zero horizontal shift!) */
 #cinemaTheaterStage.is-idle-cinema .cinema-theater-top-hud {
-  opacity: 0;
-  transform: translateY(-14px);
-  pointer-events: none;
+  opacity: 0 !important;
+  transform: translateY(-10px) !important;
+  pointer-events: none !important;
 }
 
 #cinemaTheaterStage.is-idle-cinema .cinema-theater-dock {
-  opacity: 0.14;
-  transform: translateX(-50%) translateY(10px);
+  opacity: 0.16 !important;
+  transform: translateY(8px) !important;
 }
 
 #cinemaTheaterStage.is-idle-cinema .cinema-theater-dock:hover {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  opacity: 1 !important;
+  transform: translateY(0) !important;
 }
 
 /* Pure Presence Zen Mode */
@@ -69,9 +61,10 @@
   opacity: 0.18;
 }
 
-/* Interactive Quote Drift */
+/* Interactive Quote Drift (override parent pointer-events: none!) */
 #theaterMainQuote {
   cursor: pointer;
+  pointer-events: auto !important;
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
