@@ -465,3 +465,109 @@ section#season-2027 .home-season-all-link {
     animation: none;
   }
 }
+
+/* ============================================================
+   AIR WEEK — LIVING FREEDOM SKY & FLOATING TEXT READABILITY
+   (Zero transform on body so position:fixed sky stays locked.)
+   ============================================================ */
+@keyframes airFreedomDrift {
+  0%   { transform: scale(1.03) translate3d(-0.6%, 0, 0); }
+  50%  { transform: scale(1.06) translate3d(0.6%, -0.5%, 0); }
+  100% { transform: scale(1.04) translate3d(-0.2%, 0.4%, 0); }
+}
+
+@keyframes airWindSheen {
+  0%   { background-position: 0% 50%; opacity: 0.22; }
+  50%  { background-position: 100% 50%; opacity: 0.42; }
+  100% { background-position: 0% 50%; opacity: 0.22; }
+}
+
+/* Alive, slow-drifting open sky on Air mode (and gentle breath across fixed plate) */
+body[data-element="air"] .realistic-sky-bg {
+  will-change: transform;
+  animation: airFreedomDrift 28s ease-in-out infinite alternate;
+  filter: saturate(1.1) brightness(0.94);
+}
+
+/* Soft sweeping wind-light sheen across the sky (pure pointer-events: none) */
+body[data-element="air"] .realistic-sky-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 45% at 78% 18%, rgba(255, 240, 200, 0.28) 0%, transparent 62%),
+    linear-gradient(115deg, rgba(16, 44, 62, 0.16) 0%, rgba(255, 250, 236, 0.08) 42%, rgba(12, 34, 52, 0.22) 100%);
+  background-size: 160% 160%;
+  animation: airWindSheen 18s ease-in-out infinite;
+}
+
+/* Subtle feathered backdrop behind unboxed hero title — keeps sky wide & open */
+body[data-element="air"] .hero-sanctuary-v2 {
+  position: relative;
+}
+
+body[data-element="air"] .hero-sanctuary-v2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 68% 58% at 50% 34%, rgba(10, 28, 44, 0.34) 0%, rgba(10, 28, 44, 0.12) 55%, transparent 80%);
+}
+
+body[data-element="air"] .hero-sanctuary-v2 > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Crisp floating-on-sky contrast for unboxed words (no heavy boxes needed!) */
+body[data-element="air"] .hero-h1,
+body[data-element="air"] .hero-tagline-motto,
+body[data-element="air"] .hero-inner-headline,
+body[data-element="air"] .hero-supporting-tagline,
+body[data-element="air"] .home-hero-cue,
+body[data-element="air"] .flourish-divider,
+body[data-element="air"] .coverflow-section-title,
+body[data-element="air"] .cinema-reel-section .section-subtitle,
+body[data-element="air"] .cinema-reel-section p,
+body[data-element="water"] .hero-h1,
+body[data-element="water"] .hero-tagline-motto {
+  color: #FFFDF7 !important;
+  text-shadow:
+    0 1px 3px rgba(6, 18, 28, 0.72),
+    0 4px 18px rgba(8, 24, 38, 0.56) !important;
+}
+
+/* Slightly elevate gold accent text so it glows cleanly over open daylight clouds */
+body[data-element="air"] .hero-tagline-motto,
+body[data-element="air"] .flourish-divider,
+body[data-element="air"] .home-hero-cue {
+  color: #FCE39A !important;
+}
+
+/* Soft smoked-pill readability on bare social link floating over sky */
+body[data-element="air"] .hero-social-footnote .hero-ig-subtle {
+  background: rgba(10, 28, 44, 0.48) !important;
+  border-color: rgba(252, 227, 154, 0.45) !important;
+  color: #FFFDF7 !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Unboxed white text over sky inside non-card section headers */
+body[data-element="air"] #sanctuary-cinema-reel .section-header p,
+body[data-element="air"] #openmic-photo-wheel .coverflow-header p,
+body[data-element="air"] #openmic-photo-wheel .coverflow-header h2 {
+  color: #FFFDF7 !important;
+  text-shadow:
+    0 1px 4px rgba(6, 18, 28, 0.7),
+    0 4px 20px rgba(8, 24, 38, 0.52) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-element="air"] .realistic-sky-bg,
+  body[data-element="air"] .realistic-sky-bg::after {
+    animation: none;
+  }
+}
