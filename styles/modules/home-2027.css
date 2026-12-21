@@ -519,20 +519,33 @@ body[data-element="air"] .hero-sanctuary-v2 > .container {
   z-index: 1;
 }
 
-/* Crisp floating-on-sky contrast for unboxed words (no heavy boxes needed!) */
+/* Crisp floating-on-sky contrast for unboxed words (thicker, razor-sharp outline halo!) */
 body[data-element="air"] .hero-h1,
+body[data-element="water"] .hero-h1 {
+  color: #FFFDF7 !important;
+  -webkit-text-stroke: 0.9px rgba(8, 24, 38, 0.58);
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 0 rgba(6, 18, 28, 0.85),
+    0 2px 6px rgba(6, 18, 28, 0.85),
+    0 6px 22px rgba(8, 24, 38, 0.65),
+    0 0 28px rgba(255, 244, 200, 0.28) !important;
+}
+
 body[data-element="air"] .hero-tagline-motto,
 body[data-element="air"] .home-hero-cue,
 body[data-element="air"] .flourish-divider,
 body[data-element="air"] .coverflow-section-title,
 body[data-element="air"] .cinema-reel-section .section-subtitle,
 body[data-element="air"] .cinema-reel-section p,
-body[data-element="water"] .hero-h1,
 body[data-element="water"] .hero-tagline-motto {
   color: #FFFDF7 !important;
+  -webkit-text-stroke: 0.35px rgba(6, 18, 28, 0.45);
+  paint-order: stroke fill;
   text-shadow:
-    0 1px 3px rgba(6, 18, 28, 0.72),
-    0 4px 18px rgba(8, 24, 38, 0.56) !important;
+    0 1px 2px rgba(4, 14, 24, 0.95),
+    0 2px 8px rgba(6, 18, 28, 0.82),
+    0 4px 18px rgba(8, 24, 38, 0.62) !important;
 }
 
 /* Keep text INSIDE the light cream hero manifesto card dark & crisp! */
