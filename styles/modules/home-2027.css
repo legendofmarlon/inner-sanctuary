@@ -114,18 +114,73 @@
 
 /* ============================================================
    2027 SEASON PREMIERE BAND (RIGHT AFTER TRUST RIBBON)
+   High-specificity locks so Air/Daylight/Water themes never wash it out.
    ============================================================ */
-.home-season-band {
+section#season-2027.home-season-band {
   position: relative;
   padding: 68px 0 64px;
   background:
-    radial-gradient(ellipse 52% 48% at 18% 20%, rgba(229, 154, 94, 0.2) 0%, transparent 65%),
-    radial-gradient(ellipse 52% 48% at 82% 75%, rgba(73, 168, 161, 0.16) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(26, 14, 25, 0.96) 0%, rgba(14, 38, 28, 0.97) 100%);
-  border-top: 1px solid rgba(246, 216, 132, 0.32);
-  border-bottom: 1px solid rgba(246, 216, 132, 0.28);
-  color: #FFFDF7;
+    radial-gradient(ellipse 52% 48% at 18% 20%, rgba(229, 154, 94, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 48% at 82% 75%, rgba(73, 168, 161, 0.18) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(26, 14, 25, 0.96) 0%, rgba(14, 38, 28, 0.97) 100%) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-top: 1px solid rgba(246, 216, 132, 0.36) !important;
+  border-bottom: 1px solid rgba(246, 216, 132, 0.32) !important;
+  color: #FFFDF7 !important;
   overflow-x: clip;
+}
+
+section#season-2027 .home-season-title {
+  color: #FFFDF7 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+section#season-2027 .home-season-sub {
+  color: rgba(244, 238, 230, 0.94) !important;
+}
+
+section#season-2027 .home-season-card h3 {
+  color: #FFFDF7 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+section#season-2027 .home-season-card p {
+  color: rgba(255, 253, 247, 0.94) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45) !important;
+}
+
+section#season-2027 .home-season-tag {
+  color: #F6D884 !important;
+}
+
+section#season-2027 .home-season-btn--gold {
+  color: #1A1008 !important;
+}
+
+section#season-2027 .home-season-btn--ghost {
+  color: #FFFDF7 !important;
+}
+
+section#season-2027 .home-season-all-link {
+  color: #F6D884 !important;
+}
+
+/* Keep desktop 1440px navbar fitting cleanly with zero right-edge clipping */
+@media (min-width: 1025px) and (max-width: 1560px) {
+  .primary-hub-tabs {
+    gap: 3px !important;
+  }
+  .primary-tab-pill {
+    padding: 6px 10px !important;
+    font-size: 0.74rem !important;
+  }
+  .home-glass-links {
+    gap: 12px !important;
+  }
+  .home-glass-links a {
+    font-size: 0.74rem !important;
+  }
 }
 
 .home-season-head {
