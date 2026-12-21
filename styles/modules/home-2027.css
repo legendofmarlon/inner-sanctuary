@@ -167,19 +167,43 @@ section#season-2027 .home-season-all-link {
 }
 
 /* Keep desktop 1440px navbar fitting cleanly with zero right-edge clipping */
-@media (min-width: 1025px) and (max-width: 1560px) {
+@media (min-width: 1025px) and (max-width: 1580px) {
+  .navbar .nav-container,
+  .nav-container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    gap: 10px !important;
+  }
+  .brand-text-block .nav-subtitle {
+    display: none !important;
+  }
+  .brand-text-block .nav-title {
+    font-size: 0.88rem !important;
+    letter-spacing: 0.05em !important;
+  }
   .primary-hub-tabs {
-    gap: 3px !important;
+    gap: 2px !important;
+    padding: 3px !important;
   }
   .primary-tab-pill {
-    padding: 6px 10px !important;
-    font-size: 0.74rem !important;
+    padding: 5px 8px !important;
+    font-size: 0.72rem !important;
+    gap: 4px !important;
   }
   .home-glass-links {
-    gap: 12px !important;
+    gap: 10px !important;
   }
   .home-glass-links a {
-    font-size: 0.74rem !important;
+    font-size: 0.72rem !important;
+  }
+  .nav-actions-group {
+    gap: 6px !important;
+  }
+  .nav-actions-group .btn,
+  .nav-actions-group a {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    font-size: 0.72rem !important;
   }
 }
 
