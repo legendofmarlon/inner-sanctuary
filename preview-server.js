@@ -59,8 +59,18 @@ const sseClients = new Set();
 let reloadTimeout;
 fs.watch(ROOT_DIR, { recursive: true }, (eventType, filename) => {
   if (!filename) return;
-  // Ignore git, server itself, or temp files
-  if (filename.includes('.git') || filename === 'preview-server.js') return;
+  // Ignore git, node_modules, generated reports, supabase, server itself, or temp files
+  const norm = String(filename).replace(/\\/g, '/');
+  if (
+    norm.startsWith('.git') ||
+    norm.includes('/.git') ||
+    norm.startsWith('node_modules') ||
+    norm.startsWith('reports/') ||
+    norm.startsWith('supabase') ||
+    norm.startsWith('.netlify') ||
+    norm === 'preview-server.js' ||
+    norm.endsWith('.tmp')
+  ) return;
 
   clearTimeout(reloadTimeout);
   reloadTimeout = setTimeout(() => {
@@ -72,7 +82,7 @@ fs.watch(ROOT_DIR, { recursive: true }, (eventType, filename) => {
         sseClients.delete(res);
       }
     }
-  }, 150);
+  }, 500);
 });
 
 const LIVE_RELOAD_SCRIPT = `
