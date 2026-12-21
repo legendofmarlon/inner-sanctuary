@@ -334,7 +334,7 @@
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.9">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/home-2027.css?v=10.0">
+  <link rel="stylesheet" href="styles/modules/home-2027.css?v=11.0">
 </head>
 <body data-element="fire">
 
@@ -492,83 +492,86 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav-drawer" class="hidden" style="display: none; padding: 20px 20px; background: rgba(12, 26, 19, 0.98); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 2px solid var(--sunburst-gold); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);">
-      <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0;">
-        <li style="display: flex; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
-          <a href="community-hub.html" class="btn-outline-gold" style="flex: 1; min-width: 130px; padding: 10px 12px; border-radius: 8px; font-size: 0.80rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(255, 255, 255, 0.08); color: #FFFDF7; border: 1.5px solid var(--sunburst-gold);" title="Open Community Hub">
-            <span>✨ Community Hub</span>
-          </a>
-          <a href="members.html" class="btn-outline-gold" style="flex: 1; min-width: 110px; padding: 10px 12px; border-radius: 8px; font-size: 0.80rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(52, 211, 153, 0.14); color: #FFFDF7; border: 1.5px solid rgba(250, 210, 119, 0.72);" title="Open Members Galaxy">
-            <span>🌌 Members</span>
-          </a>
-          <button type="button" onclick="openZeffyModal(event); document.getElementById('mobile-nav-drawer').style.display='none';" class="btn btn-gold btn-liquid-gold pulse-gold" style="flex: 1; min-width: 100px; padding: 10px 12px; border-radius: 8px; font-size: 0.80rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" title="Donate to Inner Sanctuary">
-            <span>🌱 Donate</span>
-          </button>
-          <button type="button" onclick="openFunderModal(event); document.getElementById('mobile-nav-drawer').style.display='none';" style="flex: 1; min-width: 120px; padding: 10px 12px; border-radius: 8px; font-size: 0.80rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(250, 210, 119, 0.16); color: #FCE39A; border: 1.5px solid rgba(250, 210, 119, 0.72);" title="Open 501(c)(3) Grants &amp; Funder Hub">
-            <span>🏛️ Grants Hub</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" onclick="openFunderModal(event); document.getElementById('mobile-nav-drawer').style.display='none';" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: rgba(197, 154, 63, 0.16); border: 1.5px solid #F5D77F; color: #F8D98C; border-radius: 999px; font-weight: 700; font-size: 0.84rem; cursor: pointer;">
-            <span>🏛️ Grants Hub &amp; Funder Dossier</span>
-          </button>
-        </li>
+    <!-- Mobile Navigation Drawer (Vibrant, Scroll-Safe & Glitch-Free) -->
+    <div id="mobile-nav-drawer" class="hidden" aria-label="Mobile navigation menu">
+      <div class="m-drawer-actions">
+        <a href="community-hub.html" class="m-drawer-btn m-drawer-btn--hub" onclick="this.closest('#mobile-nav-drawer').style.display='none';this.closest('#mobile-nav-drawer').classList.add('hidden');var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
+          <span>✨ Community Hub</span>
+        </a>
+        <a href="members.html" class="m-drawer-btn m-drawer-btn--members" onclick="this.closest('#mobile-nav-drawer').style.display='none';this.closest('#mobile-nav-drawer').classList.add('hidden');var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
+          <span>🌌 Members</span>
+        </a>
+        <button type="button" class="m-drawer-btn m-drawer-btn--grants" onclick="openFunderModal(event);var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
+          <span>🏛️ Grants Hub</span>
+        </button>
+        <button type="button" class="m-drawer-btn m-drawer-btn--donate" onclick="openZeffyModal(event);var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
+          <span>🌱 Donate</span>
+        </button>
+      </div>
+
+      <ul class="m-drawer-list">
         <li id="mobilePwaInstallItem" style="display: none;">
-          <button type="button" id="btnPwaMobileInstall" class="mobile-nav-pwa-btn" onclick="triggerPwaInstall(event)" style="width: 100%; text-align: left; background: rgba(197, 154, 63, 0.12); border: 1px dashed var(--sunburst-gold); border-radius: 8px; padding: 10px 14px; color: #F8D98C; font-size: 0.95rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-            <span>📱 Add to Home Screen</span>
+          <button type="button" id="btnPwaMobileInstall" class="m-drawer-link m-drawer-link--pwa" onclick="triggerPwaInstall(event)">
+            <span class="mobile-nav-main">📱 Add to Home Screen</span>
+            <span class="mobile-nav-sub">Install Sanctuary as an app on your phone</span>
           </button>
         </li>
         <li>
-          <a href="events.html" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+          <a href="events.html" class="m-drawer-link m-drawer-link--featured" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
             <span class="mobile-nav-main">🎟️ 2027 Upcoming Events</span>
-            <span class="mobile-nav-sub">Rooted &amp; Rising • Voices of SoCal ($6,500 Campaign)</span>
+            <span class="mobile-nav-sub">Voices of SoCal &bull; Rooted &amp; Rising ($6,500 Campaign Live)</span>
           </a>
         </li>
         <li>
-          <a href="about.html" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
-            <span class="mobile-nav-main">About Inner Sanctuary</span>
+          <a href="about.html" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
+            <span class="mobile-nav-main">🌿 About Inner Sanctuary</span>
             <span class="mobile-nav-sub">Our Story, Leadership &amp; 501(c)(3) Mission</span>
           </a>
         </li>
         <li>
-          <a href="#remember" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+          <a href="past-events.html" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
+            <span class="mobile-nav-main">🎞️ Past Events Archive</span>
+            <span class="mobile-nav-sub">Open Mic Reels &amp; Community Moments</span>
+          </a>
+        </li>
+        <li>
+          <a href="#remember" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
             <span class="mobile-nav-main">1. Come Home to Yourself</span>
             <span class="mobile-nav-sub">Mission &amp; Philosophy</span>
           </a>
         </li>
         <li>
-          <a href="#method" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+          <a href="#method" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
             <span class="mobile-nav-main">2. Approach &amp; Offerings</span>
-            <span class="mobile-nav-sub">Tune In • Express • Connect &amp; Programs</span>
+            <span class="mobile-nav-sub">Tune In &bull; Express &bull; Connect</span>
           </a>
         </li>
         <li>
-          <a href="#sanctuary-cinema-reel" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+          <a href="#sanctuary-cinema-reel" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
             <span class="mobile-nav-main">3. Community in Living Color</span>
             <span class="mobile-nav-sub">Gallery, Reel &amp; Impact</span>
           </a>
         </li>
         <li>
-          <a href="#open-mic" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+          <a href="#open-mic" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
             <span class="mobile-nav-main">4. Experience Inner Sanctuary</span>
-            <span class="mobile-nav-sub">In Person Gatherings &amp; Online Hub</span>
+            <span class="mobile-nav-sub">In-Person Gatherings &amp; Online Hub</span>
           </a>
         </li>
         <li>
-          <a href="#horizons" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+          <a href="#horizons" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
             <span class="mobile-nav-main">5. Future Horizons</span>
             <span class="mobile-nav-sub">Innertunement Studio &amp; Retreat Center</span>
           </a>
         </li>
         <li>
-          <a href="#circle-growth" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+          <a href="#circle-growth" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
             <span class="mobile-nav-main">6. Plant a Seed</span>
             <span class="mobile-nav-sub">One-Time &amp; Monthly Giving</span>
           </a>
         </li>
         <li>
-          <a href="#connect" class="mobile-nav-item" onclick="document.getElementById('mobile-nav-drawer').style.display='none';">
+          <a href="#connect" class="m-drawer-link" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
             <span class="mobile-nav-main">Connect</span>
             <span class="mobile-nav-sub">Get Involved &amp; Partner</span>
           </a>
