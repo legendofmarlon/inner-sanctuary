@@ -33,6 +33,7 @@
   function isStageOpen(stage) {
     if (!stage) return false;
     return (
+      document.body.classList.contains('cinema-theater-mode') ||
       stage.classList.contains('is-open') ||
       stage.classList.contains('active') ||
       stage.getAttribute('aria-hidden') === 'false'
@@ -189,8 +190,8 @@
       }
     });
 
-    // 7. Auto-start cleanup when Theater closes
-    const mo = new MutationObserver(() => {
+    // 7. Auto-start cleanup when Theater closes (watch both stage & body class!)
+    const handleStateChange = () => {
       if (isStageOpen(stage)) {
         wakeHud();
       } else {
@@ -206,8 +207,11 @@
         if (skyBtn) skyBtn.classList.remove('is-active');
         if (zenBtn) zenBtn.classList.remove('is-active');
       }
-    });
+    };
+    const mo = new MutationObserver(handleStateChange);
     mo.observe(stage, { attributes: true, attributeFilter: ['class', 'aria-hidden', 'style'] });
+    const bodyMo = new MutationObserver(handleStateChange);
+    bodyMo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
   if (document.readyState === 'loading') {

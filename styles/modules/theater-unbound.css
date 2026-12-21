@@ -5,23 +5,39 @@
 
 /* Live 3D WebGL Sky Layer inside Theater Mode */
 #theaterSky3dCanvas {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: 0;
+  display: block;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.9s ease;
+  transition: opacity 0.8s ease;
+}
+
+#cinemaTheaterStage.is-sky3d-on {
+  background: transparent !important;
 }
 
 #cinemaTheaterStage.is-sky3d-on #theaterSky3dCanvas {
-  opacity: 1;
+  opacity: 1 !important;
 }
 
-#cinemaTheaterStage.is-sky3d-on .cinema-theater-slides {
-  opacity: 0.12 !important;
-  transition: opacity 0.8s ease;
+#cinemaTheaterStage.is-sky3d-on .cinema-theater-slides,
+#cinemaTheaterStage.is-sky3d-on .cinema-theater-canvas {
+  opacity: 0.14 !important;
+  transition: opacity 0.7s ease;
+}
+
+/* Soft edge legibility scrim over live 3D sky */
+#cinemaTheaterStage.is-sky3d-on::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, rgba(6, 20, 34, 0.22) 0%, rgba(4, 14, 28, 0.56) 100%);
 }
 
 /* Keep existing flex positioning from sanctuary-cinema.css intact — just raise z-index above 3D sky & ripple layer! */
