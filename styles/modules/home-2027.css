@@ -223,6 +223,48 @@ section#season-2027 .home-season-all-link {
     background: rgba(250, 210, 119, 0.28) !important;
     transform: translateY(-1px) !important;
   }
+  /* Prominent Celestial Members Galaxy Pill */
+  #btnNavMembersGalaxy.nav-members-prominent-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(56, 189, 248, 0.18) 100%) !important;
+    border: 1.5px solid rgba(110, 231, 183, 0.78) !important;
+    color: #ECFDF5 !important;
+    font-size: 0.74rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.03em !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.24) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+  }
+  #btnNavMembersGalaxy.nav-members-prominent-tab:hover {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.36) 0%, rgba(56, 189, 248, 0.28) 100%) !important;
+    box-shadow: 0 6px 22px rgba(52, 211, 153, 0.4) !important;
+    transform: translateY(-1px) !important;
+  }
+}
+
+/* Signature Prominent Theater Button (both top bar & floating capsule) */
+#cinemaTheaterToggleBtn,
+#dockTheaterQuickBtn,
+.cinema-theater-toggle-btn {
+  background: linear-gradient(135deg, rgba(64, 24, 58, 0.92) 0%, rgba(168, 72, 62, 0.85) 100%) !important;
+  border: 1.5px solid rgba(252, 227, 154, 0.82) !important;
+  color: #FFFDF7 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 20px rgba(229, 154, 94, 0.36), inset 0 1px 0 rgba(255, 248, 220, 0.25) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#cinemaTheaterToggleBtn:hover,
+#dockTheaterQuickBtn:hover,
+.cinema-theater-toggle-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 26px rgba(252, 227, 154, 0.48) !important;
 }
 
 /* Below 1620px: tuck secondary in-page jump links so primary tabs, Members, Grants Hub & Donate breathe effortlessly */

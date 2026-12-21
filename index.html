@@ -334,7 +334,7 @@
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.9">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/home-2027.css?v=12.0">
+  <link rel="stylesheet" href="styles/modules/home-2027.css?v=13.0">
   <link rel="stylesheet" href="styles/modules/theater-unbound.css?v=3.0">
 </head>
 <body data-element="fire">
@@ -474,15 +474,15 @@
         <li><a href="#sanctuary-cinema-reel">Community</a></li>
         <li><a href="#open-mic">Experience</a></li>
         <li><a href="#horizons">Horizons</a></li>
-        <li><a href="members.html" class="home-glass-hub-cta" title="Sanctuary Members Galaxy — Join, Sign In &amp; Dashboard">🌌 Members</a></li>
+        <li><button type="button" id="btnNavFunderDossier" class="nav-grant-prominent-tab" onclick="openFunderModal(event)" title="Institutional 501(c)(3) &amp; Grants Hub"><span>🏛️</span><span>Grants Hub</span></button></li>
       </ul>
 
       <div class="nav-actions-group">
-        <!-- Institutional Grants & Funder Dossier -->
-        <button type="button" id="btnNavFunderDossier" class="nav-grant-prominent-tab" onclick="openFunderModal(event)" title="Institutional 501(c)(3) &amp; Grants Hub">
-          <span>🏛️</span>
-          <span>Grants Hub</span>
-        </button>
+        <!-- Prominent Celestial Members Galaxy Pill -->
+        <a href="members.html" id="btnNavMembersGalaxy" class="nav-members-prominent-tab" title="Sanctuary Members Galaxy — Join, Sign In &amp; Dashboard">
+          <span>🌌</span>
+          <span>Members</span>
+        </a>
 
         <button type="button" onclick="openZeffyModal(event)" class="btn nav-donate-cta" style="padding: 7px 16px; font-size: 0.74rem; font-weight: 700; cursor: pointer; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;" title="Donate to Inner Sanctuary (0% Fee Zeffy)">
           <span>🌱 Donate</span>

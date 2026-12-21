@@ -189,3 +189,22 @@
     display: none !important;
   }
 }
+
+/* Signature Prominent Theater Button across Home & Community Hub */
+#cinemaTheaterToggleBtn,
+#dockTheaterQuickBtn,
+.cinema-theater-toggle-btn {
+  background: linear-gradient(135deg, rgba(64, 24, 58, 0.92) 0%, rgba(168, 72, 62, 0.85) 100%) !important;
+  border: 1.5px solid rgba(252, 227, 154, 0.82) !important;
+  color: #FFFDF7 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 20px rgba(229, 154, 94, 0.36), inset 0 1px 0 rgba(255, 248, 220, 0.25) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#cinemaTheaterToggleBtn:hover,
+#dockTheaterQuickBtn:hover,
+.cinema-theater-toggle-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 26px rgba(252, 227, 154, 0.48) !important;
+}
