@@ -191,13 +191,18 @@ section#season-2027 .home-season-all-link {
     gap: 4px !important;
   }
   .home-glass-links {
-    gap: 10px !important;
+    gap: 8px !important;
   }
   .home-glass-links a {
-    font-size: 0.72rem !important;
+    font-size: 0.7rem !important;
+  }
+  .home-glass-links li:nth-child(1),
+  .home-glass-links li:nth-child(4) {
+    display: none !important;
   }
   .nav-actions-group {
-    gap: 6px !important;
+    gap: 5px !important;
+    flex-shrink: 0 !important;
   }
   .nav-actions-group .btn,
   .nav-actions-group a {
