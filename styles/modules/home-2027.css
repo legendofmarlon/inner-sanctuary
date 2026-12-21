@@ -524,8 +524,6 @@ body[data-element="air"] .hero-sanctuary-v2 > .container {
 /* Crisp floating-on-sky contrast for unboxed words (no heavy boxes needed!) */
 body[data-element="air"] .hero-h1,
 body[data-element="air"] .hero-tagline-motto,
-body[data-element="air"] .hero-inner-headline,
-body[data-element="air"] .hero-supporting-tagline,
 body[data-element="air"] .home-hero-cue,
 body[data-element="air"] .flourish-divider,
 body[data-element="air"] .coverflow-section-title,
@@ -537,6 +535,17 @@ body[data-element="water"] .hero-tagline-motto {
   text-shadow:
     0 1px 3px rgba(6, 18, 28, 0.72),
     0 4px 18px rgba(8, 24, 38, 0.56) !important;
+}
+
+/* Keep text INSIDE the light cream hero manifesto card dark & crisp! */
+body[data-element="air"] .hero-manifesto-v2 .hero-inner-headline {
+  color: #11382A !important;
+  text-shadow: none !important;
+}
+
+body[data-element="air"] .hero-manifesto-v2 .hero-supporting-tagline {
+  color: #8C6218 !important;
+  text-shadow: none !important;
 }
 
 /* Slightly elevate gold accent text so it glows cleanly over open daylight clouds */
