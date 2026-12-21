@@ -166,49 +166,89 @@ section#season-2027 .home-season-all-link {
   color: #F6D884 !important;
 }
 
-/* Keep desktop 1440px navbar fitting cleanly with zero right-edge clipping */
-@media (min-width: 1025px) and (max-width: 1580px) {
-  .navbar .nav-container,
-  .nav-container {
-    padding-left: 14px !important;
-    padding-right: 14px !important;
+/* Bulletproof, balanced desktop navbar — zero clipping & prominent Grants Hub */
+@media (min-width: 1025px) {
+  #sanctuary-nav .nav-inner {
+    max-width: 1440px !important;
+    width: 100% !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
     gap: 10px !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
   }
-  .brand-text-block .nav-subtitle {
-    display: none !important;
-  }
-  .brand-text-block .nav-title {
-    font-size: 0.88rem !important;
-    letter-spacing: 0.05em !important;
-  }
-  .primary-hub-tabs {
-    gap: 2px !important;
-    padding: 3px !important;
-  }
-  .primary-tab-pill {
-    padding: 5px 8px !important;
-    font-size: 0.72rem !important;
-    gap: 4px !important;
-  }
-  .home-glass-links {
-    gap: 8px !important;
-  }
-  .home-glass-links a {
-    font-size: 0.7rem !important;
-  }
-  .home-glass-links li:nth-child(1),
-  .home-glass-links li:nth-child(4) {
-    display: none !important;
-  }
-  .nav-actions-group {
-    gap: 5px !important;
+  #sanctuary-nav .brand-group {
     flex-shrink: 0 !important;
   }
-  .nav-actions-group .btn,
-  .nav-actions-group a {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-    font-size: 0.72rem !important;
+  #sanctuary-nav .primary-hub-tabs {
+    flex-shrink: 1 !important;
+    gap: 3px !important;
+    padding: 3px !important;
+  }
+  #sanctuary-nav .primary-tab-pill {
+    padding: 6px 10px !important;
+    font-size: 0.74rem !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+  }
+  #sanctuary-nav .home-glass-links {
+    flex-shrink: 0 !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+  #sanctuary-nav .nav-actions-group {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  #btnNavFunderDossier.nav-grant-prominent-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    background: rgba(250, 210, 119, 0.16) !important;
+    border: 1.5px solid rgba(250, 210, 119, 0.75) !important;
+    color: #FCE39A !important;
+    font-size: 0.74rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.03em !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+    cursor: pointer !important;
+    transition: background 0.2s ease, transform 0.2s ease !important;
+  }
+  #btnNavFunderDossier.nav-grant-prominent-tab:hover {
+    background: rgba(250, 210, 119, 0.28) !important;
+    transform: translateY(-1px) !important;
+  }
+}
+
+/* Below 1620px: tuck secondary in-page jump links so primary tabs, Members, Grants Hub & Donate breathe effortlessly */
+@media (min-width: 1025px) and (max-width: 1620px) {
+  #sanctuary-nav .brand-text-block .nav-subtitle {
+    display: none !important;
+  }
+  #sanctuary-nav .brand-text-block .nav-title {
+    font-size: 0.9rem !important;
+    letter-spacing: 0.05em !important;
+  }
+  #sanctuary-nav .home-glass-links li:not(:last-child) {
+    display: none !important;
+  }
+}
+
+/* Slightly tighter pills on compact 1025–1240px laptops */
+@media (min-width: 1025px) and (max-width: 1240px) {
+  #sanctuary-nav .primary-tab-pill {
+    padding: 5px 7px !important;
+    font-size: 0.69rem !important;
+  }
+  #btnNavFunderDossier.nav-grant-prominent-tab,
+  #sanctuary-nav .nav-donate-cta {
+    padding: 6px 10px !important;
+    font-size: 0.69rem !important;
   }
 }
 
