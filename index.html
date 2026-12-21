@@ -334,7 +334,7 @@
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=3.9">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/home-2027.css?v=11.0">
+  <link rel="stylesheet" href="styles/modules/home-2027.css?v=12.0">
 </head>
 <body data-element="fire">
 
@@ -493,7 +493,11 @@
     </div>
 
     <!-- Mobile Navigation Drawer (Vibrant, Scroll-Safe & Glitch-Free) -->
-    <div id="mobile-nav-drawer" class="hidden" aria-label="Mobile navigation menu">
+    <div id="mobile-nav-drawer" class="hidden" style="display: none;" aria-label="Mobile navigation menu">
+      <div class="m-drawer-top-bar">
+        <span class="m-drawer-top-label">✦ Sanctuary Menu</span>
+        <button type="button" class="m-drawer-close-btn" aria-label="Close mobile menu" onclick="var d=document.getElementById('mobile-nav-drawer');if(d){d.style.display='none';d.classList.add('hidden');}var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">✕ Close</button>
+      </div>
       <div class="m-drawer-actions">
         <a href="community-hub.html" class="m-drawer-btn m-drawer-btn--hub" onclick="this.closest('#mobile-nav-drawer').style.display='none';this.closest('#mobile-nav-drawer').classList.add('hidden');var t=document.getElementById('mobile-nav-toggle');if(t)t.setAttribute('aria-expanded','false');">
           <span>✨ Community Hub</span>

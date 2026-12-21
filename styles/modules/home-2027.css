@@ -635,6 +635,38 @@ body[data-element="air"] #openmic-photo-wheel .coverflow-header h2 {
 /* ============================================================
    VIBRANT, HIGH-CONTRAST MOBILE NAVIGATION DRAWER
    ============================================================ */
+#mobile-nav-drawer.hidden {
+  display: none !important;
+}
+
+.m-drawer-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.m-drawer-top-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FCE39A;
+}
+
+.m-drawer-close-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 227, 154, 0.58);
+  background: rgba(255, 253, 247, 0.12);
+  color: #FFFDF7;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 #mobile-nav-drawer {
   padding: 18px 16px 26px !important;
   max-height: calc(100vh - 68px) !important;
