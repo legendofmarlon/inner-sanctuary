@@ -190,12 +190,16 @@
       }
     });
 
-    // 7. Auto-start cleanup when Theater closes (watch both stage & body class!)
+    // 7. Auto-start cleanup ONLY on real open/close transitions (prevents MutationObserver loops!)
+    let lastOpen = isStageOpen(stage);
     const handleStateChange = () => {
-      if (isStageOpen(stage)) {
+      const nowOpen = isStageOpen(stage);
+      if (nowOpen === lastOpen) return;
+      lastOpen = nowOpen;
+
+      if (nowOpen) {
         wakeHud();
       } else {
-        stage.classList.remove('is-idle-cinema', 'is-zen-mode');
         if (idleTimer) clearTimeout(idleTimer);
         if (skyInst) {
           skyInst.destroy();
@@ -203,13 +207,15 @@
         }
         skyOn = false;
         zenOn = false;
-        stage.classList.remove('is-sky3d-on');
+        if (stage.classList.contains('is-idle-cinema')) stage.classList.remove('is-idle-cinema');
+        if (stage.classList.contains('is-zen-mode')) stage.classList.remove('is-zen-mode');
+        if (stage.classList.contains('is-sky3d-on')) stage.classList.remove('is-sky3d-on');
         if (skyBtn) skyBtn.classList.remove('is-active');
         if (zenBtn) zenBtn.classList.remove('is-active');
       }
     };
     const mo = new MutationObserver(handleStateChange);
-    mo.observe(stage, { attributes: true, attributeFilter: ['class', 'aria-hidden', 'style'] });
+    mo.observe(stage, { attributes: true, attributeFilter: ['class', 'aria-hidden'] });
     const bodyMo = new MutationObserver(handleStateChange);
     bodyMo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }

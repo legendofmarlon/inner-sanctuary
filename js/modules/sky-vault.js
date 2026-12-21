@@ -15,11 +15,15 @@
     return document.getElementById(id);
   }
 
-  /* 1. Lazy 3D WebGL Sky Lifecycle */
+  /* 1. Lazy 3D WebGL Sky Lifecycle (edge-triggered to prevent loops) */
+  let lastVaultOpen = false;
   function syncSkyState() {
     const modal = qs('speakeasyModal');
     if (!modal) return;
     const isOpen = modal.style.display !== 'none' && modal.getAttribute('aria-hidden') !== 'true';
+    if (isOpen === lastVaultOpen) return;
+    lastVaultOpen = isOpen;
+
     if (isOpen && !skyInstance && typeof window.mountAirSky3D === 'function') {
       skyInstance = window.mountAirSky3D('skyVaultCanvas');
     } else if (!isOpen && skyInstance) {
