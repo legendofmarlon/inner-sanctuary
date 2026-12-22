@@ -20,8 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/modules/events-season.css?v=6.0" />
+  <link rel="stylesheet" href="styles/modules/events-season.css?v=7.0" />
   <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.1" />
+  <link rel="stylesheet" href="styles/modules/echo-spark.css?v=4.0" />
+  <link rel="stylesheet" href="styles/modules/echo-upgrade.css?v=2.0" />
 
   <!-- Structured Data for Rich Search & Previews (No invented exact dates/venues) -->
   <script type="application/ld+json">
@@ -186,6 +188,24 @@
           </a>
         </nav>
 
+        <!-- 3-Second Both Gatherings at a Glance Strip + .ics Save-the-Season -->
+        <div class="ev-glance-strip" aria-label="Quick comparison of 2027 gatherings">
+          <div class="ev-glance-card">
+            <div class="ev-glance-top">
+              <span class="ev-glance-title">🌿 Rooted &amp; Rising</span>
+              <button type="button" class="ev-ics-btn" data-ics-event="rooted">📅 Save Feb 2027</button>
+            </div>
+            <div class="ev-glance-meta"><strong>Feb 2027 (TBD)</strong> &bull; Day Retreat &bull; Breathwork, rest, storytelling &amp; seed planting &bull; Santa Ana / OC</div>
+          </div>
+          <div class="ev-glance-card">
+            <div class="ev-glance-top">
+              <span class="ev-glance-title">🎤 Voices of SoCal</span>
+              <button type="button" class="ev-ics-btn" data-ics-event="voices">📅 Save Mar 2027</button>
+            </div>
+            <div class="ev-glance-meta"><strong>Mar 2027 (TBD)</strong> &bull; Live Talent Show &bull; <strong>$0 Entry</strong> &amp; Fair Artist Pay &bull; Southern California</div>
+          </div>
+        </div>
+
         <a href="#voices-of-socal" class="ev-scroll-cue" aria-label="Scroll to Voices of SoCal">
           <span>Scroll to enter</span>
           <span class="ev-scroll-cue-line" aria-hidden="true"></span>
@@ -262,6 +282,12 @@
         </div>
 
 
+        <!-- Why Fair Pay Matters Pull-Quote -->
+        <figure class="ev-fairpay-quote ev-reveal">
+          <blockquote>&ldquo;Applause is beautiful. Paying artists fairly builds a culture where creatives can keep creating.&rdquo;</blockquote>
+          <cite>✦ Voices of SoCal &bull; Fair Pay Promise</cite>
+        </figure>
+
         <!-- Full-Width Horizontal $6,500 Campaign Spotlight -->
         
             <div class="ev-campaign-card ev-campaign-card--wide ev-reveal" role="region" aria-label="Voices of SoCal $6,500 Zeffy Campaign">
@@ -330,6 +356,7 @@
                   <button type="button" id="btnNativeShare" class="ev-share-pill">📤 Share</button>
                   <a id="linkShareSms" class="ev-share-pill" href="sms:?&body=Help%20Inner%20Sanctuary%20raise%20%246%2C500%20for%20Voices%20of%20SoCal%20%E2%80%94%20a%20free%20community%20talent%20show%20paying%20local%20artists%20fairly%21%20https%3A%2F%2Fwww.zeffy.com%2Fen-US%2Fdonation-form%2Fvoices-of-socal-raising-voices-raising-the-frequency-of-fun">💬 Text</a>
                   <a class="ev-share-pill" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.zeffy.com%2Fen-US%2Fdonation-form%2Fvoices-of-socal-raising-voices-raising-the-frequency-of-fun">Facebook ↗</a>
+                  <a class="ev-share-pill" href="flyers-2027.html">🖨️ QR Flyer</a>
                 </div>
                 <span id="shareKitToast" class="ev-share-toast" role="status" aria-live="polite"></span>
               </div>
@@ -934,8 +961,10 @@
     <a href="#voicesPathways" class="ev-btn ev-btn-ghost-light ev-btn-sm" data-jump-pathway="perform">🎤 Apply</a>
   </div>
 
-  <script src="js/modules/events-season.js?v=4.0" defer></script>
+  <script src="js/modules/events-season.js?v=5.0" defer></script>
   <script src="js/modules/sanctuary-journey.js?v=1.1" defer></script>
   <script src="js/modules/voices-lineup.js?v=1.0" defer></script>
+  <script src="js/modules/echo-spark.js?v=3.9" defer></script>
+  <script src="js/modules/echo-upgrade.js?v=1.0" defer></script>
 </body>
 </html>

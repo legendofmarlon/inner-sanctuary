@@ -524,10 +524,71 @@
     }
   }
 
+  /* 5i. 1-Tap Save-the-Season Calendar Download (.ics, exact date TBD) */
+  function initCalendarButtons() {
+    const eventsMeta = {
+      rooted: {
+        uid: 'rooted-and-rising-2027@innersanctuarywellnessfoundation.org',
+        dtStart: '20270201',
+        dtEnd: '20270202',
+        summary: 'Save the Month: Rooted & Rising (Feb 2027 - Date TBD)',
+        location: 'Santa Ana / Orange County, CA (Venue TBD)',
+        desc: 'Black History Month Wellness Retreat by Inner Sanctuary Wellness Foundation. Exact date & venue TBD — join the interest list at https://innersanctuarywellnessfoundation.org/rooted-and-rising',
+        filename: 'rooted-and-rising-feb-2027-reminder.ics'
+      },
+      voices: {
+        uid: 'voices-of-socal-2027@innersanctuarywellnessfoundation.org',
+        dtStart: '20270301',
+        dtEnd: '20270302',
+        summary: 'Save the Month: Voices of SoCal (Mar 2027 - Date TBD)',
+        location: 'Southern California (Venue TBD)',
+        desc: 'Live Talent Show & Community FUN-raiser ($0 entry planned, fair artist pay). Exact date & venue TBD — details & $6,500 Zeffy campaign at https://innersanctuarywellnessfoundation.org/voices-of-socal',
+        filename: 'voices-of-socal-mar-2027-reminder.ics'
+      }
+    };
+
+    document.querySelectorAll('[data-ics-event]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-ics-event');
+        const ev = eventsMeta[key];
+        if (!ev) return;
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Inner Sanctuary Wellness Foundation//2027 Season//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          `UID:${ev.uid}`,
+          `DTSTAMP:20261222T000000Z`,
+          `DTSTART;VALUE=DATE:${ev.dtStart}`,
+          `DTEND;VALUE=DATE:${ev.dtEnd}`,
+          `SUMMARY:${ev.summary}`,
+          `LOCATION:${ev.location}`,
+          `DESCRIPTION:${ev.desc}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = ev.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const orig = btn.textContent;
+        btn.textContent = '✓ Saved!';
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      });
+    });
+  }
+
   function init() {
     initScrollChoreography();
     initLaunchDayRibbon();
     initShareKit();
+    initCalendarButtons();
     initImpactPicker();
     initFloatingNav();
     initParallax();
