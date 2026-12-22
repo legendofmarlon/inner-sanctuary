@@ -34,11 +34,11 @@ body[data-element="ether"] {
   --echo-glow: rgba(192, 132, 252, 0.58);
 }
 
-/* Flying Spark Actor Layer */
+/* Flying Spark Actor Layer (kept below open modals like Labyrinth 10000 & Sky Vault 12000!) */
 .echo-spark-layer {
   position: fixed;
   inset: 0;
-  z-index: 12450;
+  z-index: 8800;
   pointer-events: none;
   overflow: hidden;
   transition: opacity 0.35s ease;

@@ -21,9 +21,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/modules/events-season.css?v=6.0" />
   <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.1" />
-</head>
-<body class="events-season-page">
+  <style>.ev-reveal { opacity: 1 !important; transform: none !important; }</style>
 
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -38,7 +38,7 @@
       {
         "@type": "Event",
         "name": "Voices of SoCal — Live Talent Show & Community FUN-raiser",
-        "description": "A March 2027 live talent show and community FUN-raiser celebrating emerging and established Southern California artists with fair pay and planned free admission.",
+        "description": "A March 2027 live talent show and community FUN-raiser celebrating emerging and established Southern California artists with fair pay and planned $0 entry.",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
@@ -50,6 +50,45 @@
             "addressCountry": "US"
           }
         },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Inner Sanctuary Wellness Foundation",
+          "url": "https://innersanctuarywellnessfoundation.org"
+        },
+        "image": "https://innersanctuarywellnessfoundation.org/images/events/voices-of-socal-poster.jpg"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="events-season-page">
+
+  <!-- Sticky Navigation -->
+  <nav class="ev-nav" aria-label="Main Sanctuary Navigation">
+    <div class="ev-nav-inner">
+      <a href="index.html" class="ev-brand">
+        <img src="images/nav-emblem-96.png" width="96" height="96" alt="Inner Sanctuary Emblem" onerror="this.src='emblem.png'" />
+        <span class="ev-brand-text">
+          <span class="ev-brand-title">INNER SANCTUARY</span>
+          <span class="ev-brand-sub">WELLNESS FOUNDATION</span>
+        </span>
+      </a>
+
+      <div class="ev-nav-tabs" role="navigation" aria-label="Primary Pages">
+        <a href="index.html" class="ev-tab-pill"><span>🏛️</span><span>Home</span></a>
+        <a href="about.html" class="ev-tab-pill"><span>🌿</span><span>About</span></a>
+        <a href="events.html" class="ev-tab-pill active" aria-current="page"><span>🎟️</span><span>Events</span></a>
+        <a href="community-hub.html" class="ev-tab-pill"><span>✨</span><span>Hub</span></a>
+        <a href="members.html" class="ev-tab-pill"><span>🌌</span><span>Members</span></a>
+      </div>
+
+      <a href="https://www.zeffy.com/en-US/donation-form/voices-of-socal-raising-voices-raising-the-frequency-of-fun" target="_blank" rel="noopener noreferrer" class="ev-nav-cta">
+        <span>🌱 Donate</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="ev-scroll-thread" id="evScrollThread" aria-hidden="true"></div>
 
   <main id="main-content">
 
