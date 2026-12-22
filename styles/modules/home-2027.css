@@ -630,15 +630,45 @@ body[data-element="water"] .hero-tagline-motto {
     0 4px 18px rgba(8, 24, 38, 0.62) !important;
 }
 
-/* Keep text INSIDE the light cream hero manifesto card dark & crisp! */
+/* Always keep the hero manifesto card warm cream with crisp dark emerald & gold contrast (day AND night!) */
+.hero-manifesto-box.hero-manifesto-v2,
+[data-atmosphere="night"] .hero-manifesto-box.hero-manifesto-v2,
+body[data-element="air"] .hero-manifesto-box.hero-manifesto-v2 {
+  background: rgba(252, 250, 245, 0.96) !important;
+  border-color: rgba(212, 164, 60, 0.55) !important;
+  color: #16241E !important;
+}
+
+.hero-manifesto-v2 .hero-inner-headline,
+[data-atmosphere="night"] .hero-manifesto-v2 .hero-inner-headline,
 body[data-element="air"] .hero-manifesto-v2 .hero-inner-headline {
   color: #11382A !important;
   text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
 }
 
+.hero-manifesto-v2 .hero-supporting-tagline,
+[data-atmosphere="night"] .hero-manifesto-v2 .hero-supporting-tagline,
 body[data-element="air"] .hero-manifesto-v2 .hero-supporting-tagline {
   color: #8C6218 !important;
   text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+.hero-manifesto-v2 p,
+[data-atmosphere="night"] .hero-manifesto-v2 p {
+  color: #243830 !important;
+  text-shadow: none !important;
+}
+
+.hero-manifesto-v2 .manifesto-lead-title,
+[data-atmosphere="night"] .hero-manifesto-v2 .manifesto-lead-title {
+  color: #2D5A46 !important;
+}
+
+.hero-manifesto-v2 .manifesto-closing span,
+[data-atmosphere="night"] .hero-manifesto-v2 .manifesto-closing span {
+  color: #8C6218 !important;
 }
 
 /* Slightly elevate gold accent text so it glows cleanly over open daylight clouds */
