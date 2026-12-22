@@ -95,3 +95,48 @@ body[data-element="ether"] .echo-spark-layer {
 @media (prefers-reduced-motion: reduce) {
   .echo-easter-ring { display: none !important; }
 }
+
+/* Liquid Smoked-Crystal Glass Whisper Bubble — Crystal Clear Readability */
+#echoWhisperBubble.echo-whisper-bubble {
+  background: linear-gradient(155deg, rgba(10, 26, 22, 0.78) 0%, rgba(16, 36, 42, 0.72) 100%) !important;
+  backdrop-filter: blur(24px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
+  border: 1.5px solid rgba(252, 227, 154, 0.48) !important;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 253, 247, 0.22) !important;
+  color: #FFFDF7 !important;
+}
+
+#echoWhisperBubble .echo-whisper-text {
+  color: #FFFDF7 !important;
+  font-size: 0.94rem !important;
+  line-height: 1.52 !important;
+  font-weight: 500 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+}
+
+#echoWhisperBubble .echo-whisper-kicker {
+  color: #FCE39A !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+}
+
+#echoWhisperBubble .echo-whisper-close,
+#echoWhisperBubble .echo-whisper-mini-nav {
+  background: rgba(255, 253, 247, 0.12) !important;
+  border: 1px solid rgba(252, 227, 154, 0.42) !important;
+  color: #FFFDF7 !important;
+}
+
+#echoWhisperBubble .echo-mood-pill {
+  background: rgba(255, 253, 247, 0.10) !important;
+  border-color: rgba(252, 227, 154, 0.45) !important;
+  color: #FCE6A2 !important;
+}
+
+#echoWhisperBubble .echo-mood-pill:hover,
+#echoWhisperBubble .echo-mood-pill.is-picked {
+  background: rgba(252, 227, 154, 0.28) !important;
+  color: #FFFFFF !important;
+}
