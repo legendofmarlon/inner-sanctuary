@@ -2851,3 +2851,42 @@ body.events-season-page .sanctuary-journey-card {
     animation: none !important;
   }
 }
+
+/* ============================================================
+   EVENTS VISUAL POLISH — WAVE 3 (v10.0)
+   FAQ golden open glow, Swiss tabular numerals, gallery rims
+   & crisp accessible focus-visible rings
+   ============================================================ */
+.ev-faq-item {
+  transition: background 0.24s ease, padding 0.24s ease, border-radius 0.24s ease;
+}
+
+.ev-faq-item[open] {
+  background: rgba(255, 253, 247, 0.72);
+  border-left: 3px solid #D4A43C;
+  padding-left: 16px;
+  padding-right: 12px;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 8px 22px rgba(17, 56, 42, 0.06);
+}
+
+.ev-campaign-goal,
+.ev-impact-pill,
+.ev-step-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-vision-media {
+  box-shadow:
+    0 28px 66px rgba(11, 37, 27, 0.22),
+    inset 0 1px 0 rgba(255, 248, 220, 0.35);
+}
+
+.ev-step-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+body.events-season-page :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid #D4A43C !important;
+  outline-offset: 3px !important;
+}
