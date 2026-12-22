@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printable 2027 QR Flyers | Inner Sanctuary Wellness Foundation</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="emblem.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px 60px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #10281F;
+      color: #FFFDF7;
+    }
+    .toolbar {
+      max-width: 980px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: rgba(255, 253, 247, 0.08);
+      border: 1px solid rgba(246, 216, 132, 0.45);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      background: linear-gradient(135deg, #FCE39A 0%, #D99B38 100%);
+      color: #161008;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #FCE39A;
+      border: 1px solid rgba(246, 216, 132, 0.5);
+    }
+    .grid {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .flyer {
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 2px solid #D4A43C;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .flyer--voices {
+      background: linear-gradient(180deg, #2B1628 0%, #160A16 100%);
+      color: #FFFDF7;
+    }
+    .flyer--rooted {
+      background: linear-gradient(180deg, #11382A 0%, #0A241A 100%);
+      color: #FFFDF7;
+    }
+    .flyer--zeffy {
+      grid-column: 1 / -1;
+      background: #FAF7EF;
+      color: #16241E;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+      text-align: left;
+    }
+    .logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid #F6D884;
+      margin-bottom: 10px;
+    }
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F6D884;
+      margin-bottom: 6px;
+    }
+    .flyer--zeffy .eyebrow { color: #8C6218; }
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.9rem;
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+    p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin: 0 0 16px;
+      opacity: 0.92;
+    }
+    .qr-frame {
+      display: inline-block;
+      padding: 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 2px solid #D4A43C;
+      margin: 4px 0 12px;
+    }
+    .qr-frame img {
+      display: block;
+      width: 168px;
+      height: 168px;
+    }
+    .url {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FCE39A;
+      word-break: break-word;
+    }
+    .flyer--zeffy .url { color: #11382A; }
+    .ein {
+      font-size: 0.72rem;
+      opacity: 0.78;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px) {
+      .grid, .flyer--zeffy { grid-template-columns: 1fr; text-align: center; }
+    }
+    @media print {
+      body { background: #FFFFFF; color: #000000; padding: 0; }
+      .toolbar { display: none !important; }
+      .grid { max-width: none; gap: 16px; }
+      .flyer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>🖨️ Inner Sanctuary — Printable 2027 QR Flyer Kit</strong>
+      <div style="font-size:0.78rem;opacity:0.85;">Ready for coffee shops, open mics, tables &amp; community boards.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      <a href="events.html" class="btn btn-ghost">← 2027 Events</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="flyer flyer--voices">
+      <img src="images/nav-emblem-96.png" class="logo" alt="Inner Sanctuary Logo" />
+      <div class="eyebrow">March 2027 • $0 Entry Planned</div>
+      <h2>Voices of SoCal</h2>
+      <p>Raising Voices. Raising the Frequency of FUN! Live talent show &amp; community FUN-raiser paying local SoCal artists fairly.</p>
+      <div class="qr-frame">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=https%3A%2F%2Finnersanctuarywellnessfoundation.org%2Fvoices-of-socal" alt="QR Code to Voices of SoCal page" />
+      </div>
+      <div class="url">innersanctuarywellnessfoundation.org/voices-of-socal</div>
+      <div class="ein">Inner Sanctuary Wellness Foundation • 501(c)(3) • EIN: 39-3757168</div>
+    </article>
+
+    <article class="flyer flyer--rooted">
+      <img src="images/nav-emblem-96.png" class="logo" alt="Inner Sanctuary Logo" />
+      <div class="eyebrow">February 2027 • Black History Month</div>
+      <h2>Rooted &amp; Rising</h2>
+      <p>A restorative wellness retreat in Santa Ana / OC honoring Black heritage, African-centered breathwork, rest, storytelling &amp; belonging.</p>
+      <div class="qr-frame">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=https%3A%2F%2Finnersanctuarywellnessfoundation.org%2Frooted-and-rising" alt="QR Code to Rooted and Rising page" />
+      </div>
+      <div class="url">innersanctuarywellnessfoundation.org/rooted-and-rising</div>
+      <div class="ein">Inner Sanctuary Wellness Foundation • 501(c)(3) • EIN: 39-3757168</div>
+    </article>
+
+    <article class="flyer flyer--zeffy">
+      <div>
+        <div class="eyebrow">💛 $6,500 Birthday Campaign • 0% Platform Fees via Zeffy</div>
+        <h2>Help Pay Local Artists Fairly &amp; Keep Entry $0</h2>
+        <p style="margin-bottom:8px;">Every tax-deductible dollar fuels fair artist pay, live production, and free community access across Orange County &amp; Southern California.</p>
+        <div class="url">zeffy.com/en-US/donation-form/voices-of-socal-raising-voices-raising-the-frequency-of-fun</div>
+        <div class="ein">Inner Sanctuary Wellness Foundation • Black-Founded &amp; Black-Led 501(c)(3) • EIN: 39-3757168</div>
+      </div>
+      <div class="qr-frame" style="margin:0;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=https%3A%2F%2Fwww.zeffy.com%2Fen-US%2Fdonation-form%2Fvoices-of-socal-raising-voices-raising-the-frequency-of-fun" alt="QR Code to Zeffy $6,500 Campaign" />
+      </div>
+    </article>
+  </div>
+</body>
+</html>
