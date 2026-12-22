@@ -2772,3 +2772,82 @@ body.events-season-page .sanctuary-journey-card {
     display: none;
   }
 }
+
+/* ============================================================
+   EVENTS VISUAL POLISH — WAVE 2 (v9.0)
+   Smooth pathway panel transitions, luminous button blooms,
+   active tab accent & editorial chapter flourish rules
+   ============================================================ */
+@keyframes evPanelRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ev-stage-form-panel:not([hidden]),
+.ev-inline-form-card:not([hidden]),
+.ev-phoenix-box:not([hidden]) {
+  animation: evPanelRise 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ev-pathway-tab.is-active {
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.34),
+    0 0 22px rgba(246, 216, 132, 0.24),
+    inset 0 1px 0 rgba(255, 248, 220, 0.28);
+}
+
+.ev-btn-gold {
+  box-shadow:
+    0 10px 26px rgba(229, 154, 94, 0.34),
+    inset 0 1px 0 rgba(255, 252, 235, 0.45);
+}
+
+.ev-btn-gold:active,
+.ev-btn-forest:active,
+.ev-btn-terracotta:active {
+  transform: scale(0.97) !important;
+}
+
+.ev-btn-forest:hover {
+  box-shadow: 0 14px 32px rgba(17, 56, 42, 0.36), 0 0 18px rgba(212, 164, 60, 0.22);
+}
+
+/* Editorial hairline flourish rule framing key transitions */
+.ev-seed-bridge::before {
+  content: '✦  •  ✦';
+  display: block;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.55em;
+  color: rgba(246, 216, 132, 0.55);
+  margin-bottom: 18px;
+}
+
+.ev-faq-head::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #D4A43C 50%, transparent 100%);
+}
+
+/* Tactile hover lift on glance strip cards */
+.ev-glance-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.ev-glance-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 164, 60, 0.5);
+  box-shadow: 0 12px 26px rgba(17, 56, 42, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-stage-form-panel:not([hidden]),
+  .ev-inline-form-card:not([hidden]),
+  .ev-phoenix-box:not([hidden]) {
+    animation: none !important;
+  }
+}
