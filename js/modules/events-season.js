@@ -584,11 +584,33 @@
     });
   }
 
+  /* 5j. Luxury 3D Foil-Tilt on Door Cards & Posters (Desktop fine pointer only) */
+  function initFoilTilt() {
+    if (!window.matchMedia) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    document.querySelectorAll('.ev-door-card, .ev-poster-frame').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        const py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+        const rx = (-py * 5).toFixed(2);
+        const ry = (px * 6).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
   function init() {
     initScrollChoreography();
     initLaunchDayRibbon();
     initShareKit();
     initCalendarButtons();
+    initFoilTilt();
     initImpactPicker();
     initFloatingNav();
     initParallax();
