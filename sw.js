@@ -1,7 +1,7 @@
 // Inner Sanctuary Wellness Foundation — Progressive Web App Service Worker
 // Version: 1.0.0 (Sanctuary in Your Pocket)
 
-const CACHE_NAME = 'inner-sanctuary-cache-v193';
+const CACHE_NAME = 'inner-sanctuary-cache-v217';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
   './members.html',
   './styles.css',
   './styles/modules/home-2027.css',
+  './styles/modules/winter-frost.css',
   './script.js',
   './manifest.json',
   './emblem.png',
@@ -41,6 +42,7 @@ const PRECACHE_ASSETS = [
   './js/modules/community-hub-wings.js',
   './js/modules/community-popup.js',
   './js/modules/echo-spark.js',
+  './js/modules/echo-upgrade.js',
   './js/modules/funder-dossier.js',
   './js/modules/members-portal.js',
   './js/modules/pause-booth.js',
@@ -53,6 +55,9 @@ const PRECACHE_ASSETS = [
   './js/modules/sanctuary-cinema.js',
   './js/modules/sanctuary-journey.js',
   './js/modules/events-season.js',
+  './js/modules/home-2027-aura.js',
+  './js/modules/winter-frost.js',
+  './js/modules/voices-lineup.js',
   './js/modules/sanctuary-os.js',
   './js/modules/telemetry-lens.js',
   './styles/modules/adaptive-atmosphere.css',

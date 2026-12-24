@@ -868,3 +868,581 @@ body[data-element="air"] #openmic-photo-wheel .coverflow-header h2 {
   background: rgba(246, 216, 132, 0.14);
   border: 1px dashed #F6D884;
 }
+
+/* ============================================================
+   CINEMATIC FROSTED GLASS, AMBIENT POSTER AURA & FOIL SHEEN
+   Added Dec 23, 2026 — A24 sanctuary lightbox polish
+   ============================================================ */
+
+/* Multi-layered outward ambient color-bleed halos */
+section#season-2027 .home-season-card {
+  --mx: 50%;
+  --my: 25%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  border: 1px solid rgba(252, 227, 154, 0.48);
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+  will-change: transform;
+}
+
+section#season-2027 .home-season-card--rooted {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.30),
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    0 0 68px -12px rgba(52, 168, 122, 0.44),
+    0 0 110px -22px rgba(246, 216, 132, 0.28);
+}
+
+section#season-2027 .home-season-card--rooted:hover {
+  border-color: rgba(167, 243, 208, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 238, 0.46),
+    0 34px 80px rgba(0, 0, 0, 0.50),
+    0 0 92px -8px rgba(52, 198, 140, 0.62),
+    0 0 140px -18px rgba(246, 216, 132, 0.42);
+}
+
+section#season-2027 .home-season-card--voices {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 224, 0.30),
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    0 0 68px -12px rgba(196, 112, 184, 0.46),
+    0 0 110px -22px rgba(246, 216, 132, 0.30);
+}
+
+section#season-2027 .home-season-card--voices:hover {
+  border-color: rgba(252, 227, 154, 0.80);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 238, 0.48),
+    0 34px 80px rgba(0, 0, 0, 0.52),
+    0 0 94px -8px rgba(218, 128, 202, 0.64),
+    0 0 145px -18px rgba(246, 216, 132, 0.44);
+}
+
+/* Cursor-following warm golden specular foil sheen on cards */
+section#season-2027 .home-season-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(255, 248, 218, 0.24) 0%,
+    rgba(246, 216, 132, 0.10) 32%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.35s ease;
+}
+
+section#season-2027 .home-season-card:hover::after {
+  opacity: 1;
+}
+
+section#season-2027 .home-season-body {
+  z-index: 3;
+}
+
+/* Subtle glass shimmer sweep on gold CTAs */
+section#season-2027 .home-season-btn--gold {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 10px 26px rgba(217, 155, 56, 0.34);
+}
+
+section#season-2027 .home-season-btn--gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.52) 50%, transparent 100%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+section#season-2027 .home-season-btn--gold:hover::before {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+/* Frosted linen & golden-hairline polish for main cream glass cards */
+.hero-manifesto-v2,
+.lsd-focus-card {
+  --mx: 50%;
+  --my: 15%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(217, 178, 92, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 247, 0.85),
+    0 20px 54px rgba(14, 34, 24, 0.14),
+    0 0 42px -16px rgba(245, 208, 120, 0.30) !important;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.35s ease;
+}
+
+.lsd-focus-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(197, 154, 63, 0.72) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 28px 68px rgba(14, 34, 24, 0.18),
+    0 0 60px -14px rgba(245, 208, 120, 0.42) !important;
+}
+
+.hero-manifesto-v2::before,
+.lsd-focus-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--mx) var(--my),
+    rgba(255, 245, 210, 0.34) 0%,
+    rgba(246, 216, 132, 0.10) 38%,
+    transparent 70%
+  );
+  transition: opacity 0.38s ease;
+}
+
+.hero-manifesto-v2:hover::before,
+.lsd-focus-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section#season-2027 .home-season-card,
+  .lsd-focus-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   35MM FILM GRAIN, SOFT CINEMA VIGNETTE & BREATHING MEDALLION
+   Added Dec 23, 2026 — IMAX sanctuary immersion layer
+   ============================================================ */
+
+/* Clean, crystal-clear cinema vignette (no grain) */
+.cinema-film-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 72% at 50% 44%, transparent 52%, rgba(8, 16, 14, 0.30) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Soft breathing hearth halo behind the hero emblem medallion */
+.hero-emblem-wrap,
+.hero-medallion-wrap {
+  position: relative;
+}
+
+.hero-emblem-wrap img,
+.hero-medallion-wrap img {
+  filter: drop-shadow(0 0 28px rgba(252, 227, 154, 0.48)) drop-shadow(0 14px 36px rgba(0, 0, 0, 0.32));
+  animation: sanctuaryMedallionBreath 7.2s ease-in-out infinite;
+}
+
+@keyframes sanctuaryMedallionBreath {
+  0%, 100% {
+    filter: drop-shadow(0 0 24px rgba(252, 227, 154, 0.40)) drop-shadow(0 14px 36px rgba(0, 0, 0, 0.30));
+  }
+  50% {
+    filter: drop-shadow(0 0 42px rgba(252, 227, 154, 0.72)) drop-shadow(0 16px 40px rgba(0, 0, 0, 0.36));
+  }
+}
+
+/* Scroll-linked cinematic chapter rise (progressive enhancement, instant fallback) */
+@supports (animation-timeline: view()) {
+  section#season-2027 .home-season-card,
+  .lsd-focus-card {
+    animation: cinemaChapterRise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
+  }
+}
+
+@keyframes cinemaChapterRise {
+  from {
+    opacity: 0.72;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-emblem-wrap img,
+  .hero-medallion-wrap img,
+  section#season-2027 .home-season-card,
+  .lsd-focus-card {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   WAVE 2: VOICES OF SOCAL $6,500 SHIMMER GOAL BAR
+   Honest factual copy — live raised total tracked on Zeffy
+   ============================================================ */
+.voices-goal-bar {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(14, 7, 14, 0.52);
+  border: 1px solid rgba(246, 216, 132, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.voices-goal-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.voices-goal-bar-label {
+  color: #FCE39A;
+  text-transform: uppercase;
+}
+
+.voices-goal-bar-meta {
+  color: rgba(255, 253, 247, 0.78);
+}
+
+.voices-goal-bar-track {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.14);
+  overflow: hidden;
+}
+
+.voices-goal-bar-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(217, 155, 56, 0.30) 0%, rgba(252, 227, 154, 0.92) 50%, rgba(217, 155, 56, 0.30) 100%);
+  background-size: 200% 100%;
+  animation: voicesGoalPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes voicesGoalPulse {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voices-goal-bar-fill {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   WAVE 3: "IN THE ROOM" EDITORIAL HIGHLIGHT BAND
+   Sparse magazine-grade candid photo + verified Nov 15 highlights
+   ============================================================ */
+.in-the-room-band {
+  position: relative;
+  padding: 84px 0;
+  background: rgba(12, 18, 22, 0.74);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(246, 216, 132, 0.24);
+  border-bottom: 1px solid rgba(246, 216, 132, 0.24);
+  color: #FFFDF7;
+}
+
+.in-the-room-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.in-the-room-media {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(246, 216, 132, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 238, 0.28),
+    0 26px 68px rgba(0, 0, 0, 0.44),
+    0 0 72px -18px rgba(246, 216, 132, 0.28);
+}
+
+.in-the-room-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.in-the-room-media:hover img {
+  transform: scale(1.04);
+}
+
+.in-the-room-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 14, 18, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(246, 216, 132, 0.36);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FCE39A;
+}
+
+.in-the-room-kicker {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #F6D884;
+  margin-bottom: 14px;
+}
+
+.in-the-room-quote {
+  margin: 0 0 18px;
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: #FFFDF7;
+  font-style: italic;
+}
+
+.in-the-room-note {
+  margin: 0 0 24px;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: rgba(244, 238, 230, 0.88);
+}
+
+.in-the-room-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 18px 0 26px;
+  margin-bottom: 4px;
+  border-top: 1px solid rgba(246, 216, 132, 0.24);
+  border-bottom: 1px solid rgba(246, 216, 132, 0.24);
+}
+
+.in-the-room-stats strong {
+  display: block;
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: #FCE39A;
+}
+
+.in-the-room-stats span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244, 238, 230, 0.78);
+}
+
+@media (max-width: 860px) {
+  .in-the-room-band {
+    padding: 58px 0;
+  }
+  .in-the-room-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ============================================================
+   MEET THE HEARTS BEHIND THE ROOM (RIGHT UNDER HERO)
+   + "IN THE ROOM" FROSTED GLASS CARD FRAMING
+   ============================================================ */
+.hearts-preview-band {
+  position: relative;
+  padding: 28px 0 36px;
+}
+
+.hearts-preview-card {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 28px;
+  border-radius: 26px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  background: rgba(14, 24, 20, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(246, 216, 132, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 238, 0.24),
+    0 22px 58px rgba(0, 0, 0, 0.36),
+    0 0 64px -18px rgba(246, 216, 132, 0.28);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.4s ease;
+}
+
+.hearts-preview-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(252, 227, 154, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 245, 0.34),
+    0 28px 72px rgba(0, 0, 0, 0.44),
+    0 0 82px -14px rgba(246, 216, 132, 0.42);
+}
+
+.hearts-preview-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid #F6D884;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 28px rgba(246, 216, 132, 0.28);
+}
+
+.hearts-preview-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #F6D884;
+  margin-bottom: 5px;
+}
+
+.hearts-preview-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: #FFFDF7;
+}
+
+.hearts-preview-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: rgba(244, 238, 230, 0.88);
+}
+
+.hearts-preview-cta {
+  white-space: nowrap;
+}
+
+/* Frame "In the Room" cleanly inside a sleek frosted-glass card */
+.in-the-room-band {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: none;
+  border-bottom: none;
+  padding: 54px 0;
+}
+
+.in-the-room-card {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 44px);
+  border-radius: 30px;
+  background: rgba(12, 18, 22, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(246, 216, 132, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 238, 0.24),
+    0 28px 74px rgba(0, 0, 0, 0.42),
+    0 0 80px -18px rgba(246, 216, 132, 0.28);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.42s ease;
+}
+
+.in-the-room-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(252, 227, 154, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 245, 0.34),
+    0 34px 86px rgba(0, 0, 0, 0.48),
+    0 0 96px -14px rgba(246, 216, 132, 0.40);
+}
+
+@media (max-width: 860px) {
+  .hearts-preview-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 24px 20px;
+    gap: 16px;
+  }
+}
+
+/* ============================================================
+   COZY WINTER FROSTED SNOW CRESTS ON CARD TOP BORDERS
+   Added Dec 23, 2026 — Soft cabin-windowsill snow edge
+   ============================================================ */
+.hero-manifesto-v2::after,
+.hearts-preview-card::after,
+.in-the-room-card::after,
+.lsd-focus-card::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 18px;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 26px 26px 0 0;
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 260px 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='18' viewBox='0 0 260 18'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.96'/%3E%3Cstop offset='55%25' stop-color='%23EEF6FF' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%23DCEBFF' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L260,0 L260,7 Q244,16 226,8 Q206,2 186,10 Q168,17 148,9 Q126,3 106,11 Q86,17 64,8 Q44,2 24,10 Q10,15 0,7 Z' fill='url(%23s)'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 5px rgba(210, 232, 255, 0.55));
+}
+
+section#season-2027 .home-season-card .home-season-scrim::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  z-index: 4;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 260px 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='20' viewBox='0 0 260 20'%3E%3Cdefs%3E%3ClinearGradient id='s2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.97'/%3E%3Cstop offset='55%25' stop-color='%23EDF5FF' stop-opacity='0.84'/%3E%3Cstop offset='100%25' stop-color='%23DCEBFF' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L260,0 L260,8 Q242,18 224,9 Q204,2 184,11 Q166,19 144,10 Q124,3 104,12 Q84,18 62,9 Q42,2 22,11 Q9,16 0,8 Z' fill='url(%23s2)'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 6px rgba(220, 238, 255, 0.65));
+}
+
+.hearts-preview-card,
+.in-the-room-card {
+  position: relative;
+  overflow: hidden;
+}

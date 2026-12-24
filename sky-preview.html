@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Week — Live 3D Sky vs Video Loop Preview | Inner Sanctuary</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #FFFDF7;
+      background: #0d2b4e;
+      overflow-x: clip;
+    }
+    #airSky3dCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      display: block;
+    }
+    #conceptBg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      object-fit: cover;
+      display: none;
+      animation: kenBurns 24s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1.0) translate3d(0, 0, 0); }
+      to   { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+    }
+    .hud {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 20px 36px;
+      text-align: center;
+    }
+    .top-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(8, 22, 38, 0.56);
+      border: 1px solid rgba(252, 227, 154, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 253, 247, 0.85);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, #FCE39A 0%, #E59A5E 100%);
+      color: #161008;
+      box-shadow: 0 6px 18px rgba(229, 154, 94, 0.35);
+    }
+    .hero-demo {
+      max-width: 720px;
+      margin: auto 0;
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #FCE39A;
+      text-shadow: 0 1px 4px rgba(6, 18, 28, 0.72), 0 4px 16px rgba(6, 18, 28, 0.55);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      line-height: 1.04;
+      margin: 0 0 12px;
+      color: #FFFDF7;
+      text-shadow: 0 2px 6px rgba(6, 18, 28, 0.65), 0 8px 32px rgba(6, 18, 28, 0.45);
+    }
+    h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: #FCE39A;
+    }
+    p.lead {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      line-height: 1.65;
+      margin: 0 auto 24px;
+      max-width: 580px;
+      color: #FFFDF7;
+      text-shadow: 0 1px 4px rgba(6, 18, 28, 0.75), 0 4px 20px rgba(6, 18, 28, 0.58);
+    }
+    .controls {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(8, 22, 38, 0.58);
+      border: 1px solid rgba(252, 227, 154, 0.35);
+      backdrop-filter: blur(14px);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .controls input[type="range"] {
+      accent-color: #FCE39A;
+      width: 110px;
+    }
+    .back-link {
+      color: #FCE39A;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(8, 22, 38, 0.5);
+      border: 1px solid rgba(252, 227, 154, 0.35);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="airSky3dCanvas" aria-hidden="true"></canvas>
+  <img id="conceptBg" src="images/air-week-freedom-sky-concept.jpg" alt="Option A vibrant volumetric 3D sky keyframe concept" />
+
+  <div class="hud">
+    <div class="top-bar" role="tablist" aria-label="Preview mode">
+      <button type="button" class="tab-btn is-active" id="btnWebgl" role="tab" aria-selected="true">✨ Option B: Live 3D WebGL Sky</button>
+      <button type="button" class="tab-btn" id="btnConcept" role="tab" aria-selected="false">🎬 Option A: Video Loop Concept</button>
+    </div>
+
+    <div class="hero-demo">
+      <div class="eyebrow">✦ Air Week • Live Freedom Preview</div>
+      <h1>Move your mouse.<br /><em>Breathe it in.</em></h1>
+      <p class="lead" id="modeNote">
+        Real-time GLSL 3D volumetric clouds, golden god rays, and floating sunlit air motes — infinite loop, zero video download, silky 60fps.
+      </p>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;">
+      <div class="controls" id="speedWrap">
+        <label for="speedSlider">Flight Speed</label>
+        <input id="speedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+        <span id="speedVal">1.0×</span>
+      </div>
+      <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+  </div>
+
+  <script src="js/modules/air-sky-3d.js"></script>
+  <script>
+    const sky = window.mountAirSky3D && window.mountAirSky3D('airSky3dCanvas');
+    const canvas = document.getElementById('airSky3dCanvas');
+    const concept = document.getElementById('conceptBg');
+    const btnWebgl = document.getElementById('btnWebgl');
+    const btnConcept = document.getElementById('btnConcept');
+    const modeNote = document.getElementById('modeNote');
+    const speedWrap = document.getElementById('speedWrap');
+    const slider = document.getElementById('speedSlider');
+    const speedVal = document.getElementById('speedVal');
+
+    slider.addEventListener('input', () => {
+      const v = parseFloat(slider.value);
+      speedVal.textContent = v.toFixed(1) + '×';
+      if (sky) sky.setSpeed(v);
+    });
+
+    btnWebgl.addEventListener('click', () => {
+      canvas.style.display = 'block';
+      concept.style.display = 'none';
+      speedWrap.style.display = 'inline-flex';
+      btnWebgl.classList.add('is-active');
+      btnConcept.classList.remove('is-active');
+      modeNote.textContent = 'Real-time GLSL 3D volumetric clouds, golden god rays, and floating sunlit air motes — infinite loop, zero video download, silky 60fps.';
+    });
+
+    btnConcept.addEventListener('click', () => {
+      canvas.style.display = 'none';
+      concept.style.display = 'block';
+      speedWrap.style.display = 'none';
+      btnConcept.classList.add('is-active');
+      btnWebgl.classList.remove('is-active');
+      modeNote.textContent = 'Keyframe concept preview for Option A (smooth Ken Burns preview). Ready to animate into a true 4K looping video in Kling AI / Runway / Veo!';
+    });
+  </script>
+</body>
+</html>

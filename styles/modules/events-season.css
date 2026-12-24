@@ -209,8 +209,8 @@ body.events-season-page {
    ============================================================ */
 .ev-reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(12px);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ev-reveal.is-visible {
@@ -2889,4 +2889,67 @@ body.events-season-page .sanctuary-journey-card {
 body.events-season-page :is(a, button, summary, input, select, textarea):focus-visible {
   outline: 2px solid #D4A43C !important;
   outline-offset: 3px !important;
+}
+
+/* ============================================================
+   CLEAN CINEMA GLASS, AMBIENT GLOW & GOLD CTA SHIMMER (NO GRAIN)
+   Added Dec 23, 2026 — Matches homepage A24 lightbox polish
+   ============================================================ */
+
+.ev-door-card,
+.ev-step-card,
+.ev-campaign-card,
+.ev-glance-card,
+.ev-inline-form-card {
+  border-color: rgba(246, 216, 132, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 240, 0.18),
+    0 18px 46px rgba(0, 0, 0, 0.24),
+    0 0 54px -18px rgba(246, 216, 132, 0.22);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.32s ease;
+}
+
+.ev-door-card:hover,
+.ev-step-card:hover,
+.ev-campaign-card:hover,
+.ev-glance-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(252, 227, 154, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 245, 0.28),
+    0 26px 64px rgba(0, 0, 0, 0.34),
+    0 0 76px -14px rgba(246, 216, 132, 0.38);
+}
+
+.ev-btn-gold {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 10px 26px rgba(217, 155, 56, 0.30);
+}
+
+.ev-btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.48) 50%, transparent 100%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ev-btn-gold:hover::before {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-door-card,
+  .ev-step-card,
+  .ev-campaign-card,
+  .ev-glance-card,
+  .ev-inline-form-card {
+    transform: none !important;
+    transition: none !important;
+  }
 }

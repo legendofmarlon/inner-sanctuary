@@ -960,7 +960,7 @@
         chapter: 0,
         type: 'video',
         durationMs: 8500,
-        poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+        poster: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg',
         webm: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
         mp4: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
         hasLiveAudio: true,
@@ -1022,10 +1022,10 @@
           type: 'video',
           tag: 'Film 01 • Stone Hearth Gathering',
           title: 'Nov 15 Stone Hearth Circle',
-          poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+          poster: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg',
           webm: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
           mp4: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
-          thumb: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif'
+          thumb: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg'
         },
         {
           type: 'video',
@@ -1067,7 +1067,7 @@
       slideshow: [
         { type: 'image', tag: 'Chapter 01 • Hearth Warmth', title: '52 Neighbors Finding Home in One Room', src: 'images/openmic/community-sanctuary-family.jpg', thumb: 'images/openmic/community-sanctuary-family.jpg' },
         { type: 'image', tag: 'Chapter 02 • Acoustic Harmony', title: 'Unplugged Strings & Pure Breath', src: 'images/openmic/openmic-nov15-acoustic-duo-harmony.jpg', thumb: 'images/openmic/openmic-nov15-acoustic-duo-harmony.jpg' },
-        { type: 'image', tag: 'Chapter 03 • Stone Hearth', title: 'Where Nobody Has to Wear a Mask', src: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif', thumb: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif' },
+        { type: 'image', tag: 'Chapter 03 • Stone Hearth', title: 'Where Nobody Has to Wear a Mask', src: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg', thumb: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg' },
         { type: 'image', tag: 'Chapter 04 • Twilight Stillness', title: 'Poolside Dusk & Gathering', src: 'images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg', thumb: 'images/openmic/openmic-nov15-clubhouse-pool-dusk.jpg' },
         { type: 'image', tag: 'Chapter 05 • Spoken Word', title: 'Honoring the Sacred Voice', src: 'images/openmic/openmic-nov15-spoken-word-circle.jpg', thumb: 'images/openmic/openmic-nov15-spoken-word-circle.jpg' },
         { type: 'image', tag: 'Chapter 06 • Storytelling', title: 'Stories That Mend the Spirit', src: 'images/openmic/openmic-nov15-storyteller-reflection.jpg', thumb: 'images/openmic/openmic-nov15-storyteller-reflection.jpg' },
@@ -1655,7 +1655,7 @@
         chip: '🎬 Stone Hearth Loop',
         title: 'Nov 15 • Stone Hearth Celebration',
         desc: 'Candlelight, laughter, and unplugged instruments in our Orange County circle.',
-        poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+        poster: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg',
         webm: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
         mp4: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4'
       },
@@ -3132,14 +3132,14 @@
               <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.stepMiniReel(-1)">‹ Prev</button>
               <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.stepMiniReel(1)">Next ›</button>
             </div>
-            <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.openInviteFlyer && window.sanctuaryCinema.openInviteFlyer()">🎨 Dec 10 Flyer</button>
+            <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.openInviteFlyer && window.sanctuaryCinema.openInviteFlyer()">🎨 2027 Flyer</button>
           </div>
         `;
       } else if (key === 'notes') {
         bodyEl.innerHTML = `
           <div class="theater-subtabs" role="tablist">
             <button type="button" class="theater-subtab-btn ${notesTab === 'note' ? 'active' : ''}" onclick="window.sanctuaryCinema.setTheaterNotesTab('note')">🌻 Gratitude Notes</button>
-            <button type="button" class="theater-subtab-btn ${notesTab === 'dec10' ? 'active' : ''}" onclick="window.sanctuaryCinema.setTheaterNotesTab('dec10')">🎶 Dec 10 Jam Night</button>
+            <button type="button" class="theater-subtab-btn ${notesTab === 'dec10' ? 'active' : ''}" onclick="window.sanctuaryCinema.setTheaterNotesTab('dec10')">✨ 2027 Season</button>
           </div>
           ${
             notesTab === 'note'
@@ -3159,15 +3159,15 @@
               `
               : `
                 <div class="theater-card-box">
-                  <div class="theater-card-label">Next Gathering • Orange County</div>
-                  <div style="font-family:var(--font-serif,'Fraunces',serif);font-size:0.96rem;color:#FFFDF7;font-weight:700;margin-bottom:4px;">Jam Session: The Unplugged Playground</div>
-                  <div style="font-size:0.78rem;color:#CBD7D0;">📅 Thu, Dec 10, 2026 • 6:00 – 8:00 PM PST</div>
-                  <div style="font-size:0.78rem;color:#86EFAC;margin-top:3px;">📍 1501 W Alton Ave, Santa Ana, CA</div>
-                  <div style="font-size:0.74rem;color:#F8D98C;margin-top:4px;">100% Free Admission • Substance-Free • All Welcome</div>
+                  <div class="theater-card-label">2027 Season • Southern California</div>
+                  <div style="font-family:var(--font-serif,'Fraunces',serif);font-size:0.96rem;color:#FFFDF7;font-weight:700;margin-bottom:4px;">Voices of SoCal (March 2027)</div>
+                  <div style="font-size:0.76rem;color:#CBD7D0;">Live Talent Show &amp; FUN-raiser • Raising Voices &amp; Paying Local Artists Fairly</div>
+                  <div style="font-family:var(--font-serif,'Fraunces',serif);font-size:0.96rem;color:#FFFDF7;font-weight:700;margin:9px 0 4px;">Rooted &amp; Rising (February 2027)</div>
+                  <div style="font-size:0.76rem;color:#86EFAC;">Black History Month Wellness Day Retreat • Santa Ana / Orange County</div>
                 </div>
                 <div class="theater-action-row">
-                  <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="theater-mini-btn theater-mini-btn--green">🎟️ RSVP on Meetup ↗</a>
-                  <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.openInviteFlyer && window.sanctuaryCinema.openInviteFlyer()">🎨 Bring-a-Friend Flyer</button>
+                  <a href="events.html" class="theater-mini-btn theater-mini-btn--green">🎟️ 2027 Events →</a>
+                  <button type="button" class="theater-mini-btn" onclick="window.sanctuaryCinema.openInviteFlyer && window.sanctuaryCinema.openInviteFlyer()">🎨 2027 Share Flyer</button>
                   <button type="button" class="theater-mini-btn" onclick="if(typeof openZeffyModal==='function') openZeffyModal(event)">🌱 $1 Community Seed</button>
                 </div>
               `
@@ -3812,6 +3812,50 @@
 
   function initInviteFlyer() {
     let lastBlob = null;
+    let activeKey = 'voices';
+
+    const FLYERS = {
+      voices: {
+        eyebrow: '2027 SEASON • LIVE TALENT SHOW & FUN-RAISER',
+        title: 'Voices of SoCal',
+        subtitle: 'Raising Voices. Raising the Frequency of FUN.',
+        date: 'MARCH 2027',
+        time: 'Southern California • Free Admission Planned',
+        venue: 'Supporting Local Artists Fairly • $6,500 Goal',
+        note1: 'Singers • Spoken Word • Musicians • Storytellers',
+        note2: '0% Fee Giving via Zeffy • 501(c)(3) Public Charity',
+        poster: 'images/events/voices-of-socal-poster.jpg',
+        bgTop: '#2B1628',
+        bgMid: '#1C1022',
+        bgBot: '#0F0712',
+        glow: 'rgba(245, 196, 86, 0.28)',
+        filename: 'voices-of-socal-2027-flyer.png',
+        modalTitle: 'Share Voices of SoCal',
+        shareUrl: 'https://innersanctuarywellnessfoundation.org/voices-of-socal',
+        shareText: 'Check out Voices of SoCal (March 2027) — a free community talent show & FUN-raiser by Inner Sanctuary Wellness Foundation paying local SoCal artists fairly! https://innersanctuarywellnessfoundation.org/voices-of-socal',
+        copyText: 'Pull up to Voices of SoCal! 🎤\nMarch 2027 • Southern California\nFree community talent show & FUN-raiser paying local artists fairly.\nDetails & apply: https://innersanctuarywellnessfoundation.org/voices-of-socal'
+      },
+      rooted: {
+        eyebrow: '2027 SEASON • BLACK HISTORY MONTH DAY RETREAT',
+        title: 'Rooted & Rising',
+        subtitle: 'Plant the Seed. Water Yourself. Allow Yourself to Rise.',
+        date: 'FEBRUARY 2027',
+        time: 'Santa Ana / Orange County, CA',
+        venue: 'African-Centered Breath, Rest & Community',
+        note1: 'Breathwork • Yoga • Ho’oponopono • Live Music',
+        note2: 'Substance-Free Sanctuary • Join the Interest List',
+        poster: 'images/events/rooted-and-rising-poster.jpg',
+        bgTop: '#0B1F16',
+        bgMid: '#153A2A',
+        bgBot: '#07130D',
+        glow: 'rgba(245, 196, 86, 0.24)',
+        filename: 'rooted-and-rising-2027-flyer.png',
+        modalTitle: 'Share Rooted & Rising',
+        shareUrl: 'https://innersanctuarywellnessfoundation.org/rooted-and-rising',
+        shareText: 'Join the interest list for Rooted & Rising (February 2027) — a Black History Month wellness day retreat in Santa Ana / Orange County hosted by Inner Sanctuary Wellness Foundation! https://innersanctuarywellnessfoundation.org/rooted-and-rising',
+        copyText: 'Come breathe & rest with us at Rooted & Rising! 🌿\nFebruary 2027 • Santa Ana / Orange County, CA\nBlack History Month Day Retreat: breathwork, yoga, live music & community.\nInterest list: https://innersanctuarywellnessfoundation.org/rooted-and-rising'
+      }
+    };
 
     function loadImg(src) {
       return new Promise((resolve) => {
@@ -3839,7 +3883,8 @@
       return lines;
     }
 
-    async function renderInviteCanvas() {
+    async function renderInviteCanvas(key) {
+      const cfg = FLYERS[key] || FLYERS.voices;
       const canvas = document.getElementById('inviteFlyerCanvas');
       const preview = document.getElementById('inviteFlyerPreviewImg');
       if (!canvas || !preview) return;
@@ -3847,72 +3892,66 @@
       const W = 1080;
       const H = 1920;
 
-      // Background emerald obsidian gradient
       const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#0B1F16');
-      bg.addColorStop(0.45, '#153A2A');
-      bg.addColorStop(1, '#07130D');
+      bg.addColorStop(0, cfg.bgTop);
+      bg.addColorStop(0.48, cfg.bgMid);
+      bg.addColorStop(1, cfg.bgBot);
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Warm radial hearth halo
       const glow = ctx.createRadialGradient(W / 2, 520, 40, W / 2, 520, 560);
-      glow.addColorStop(0, 'rgba(245, 196, 86, 0.28)');
+      glow.addColorStop(0, cfg.glow);
       glow.addColorStop(0.5, 'rgba(197, 154, 63, 0.08)');
       glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
-      // Outer gold frame border
       ctx.strokeStyle = 'rgba(245, 215, 127, 0.55)';
       ctx.lineWidth = 4;
       ctx.strokeRect(42, 42, W - 84, H - 84);
 
       const [emblemImg, heroImg] = await Promise.all([
         loadImg('emblem.png'),
-        loadImg('images/openmic/community-sanctuary-family.jpg')
+        loadImg(cfg.poster)
       ]);
 
-      // Sacred Emblem
       if (emblemImg) {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(W / 2, 185, 86, 0, Math.PI * 2);
+        ctx.arc(W / 2, 180, 82, 0, Math.PI * 2);
         ctx.closePath();
         ctx.clip();
-        ctx.drawImage(emblemImg, W / 2 - 86, 99, 172, 172);
+        ctx.drawImage(emblemImg, W / 2 - 82, 98, 164, 164);
         ctx.restore();
 
         ctx.beginPath();
-        ctx.arc(W / 2, 185, 90, 0, Math.PI * 2);
+        ctx.arc(W / 2, 180, 86, 0, Math.PI * 2);
         ctx.strokeStyle = '#F5D77F';
         ctx.lineWidth = 4;
         ctx.stroke();
       }
 
-      // Eyebrow & Title
       ctx.textAlign = 'center';
       ctx.fillStyle = '#F8D98C';
-      ctx.font = '700 28px Montserrat, sans-serif';
-      ctx.fillText("YOU'RE INVITED • FREE COMMUNITY GATHERING", W / 2, 340);
+      ctx.font = '700 26px "Plus Jakarta Sans", Montserrat, sans-serif';
+      ctx.fillText(cfg.eyebrow, W / 2, 330);
 
       ctx.fillStyle = '#FFFDF7';
-      ctx.font = '700 66px Cinzel, Georgia, serif';
-      const titleLines = wrapLines(ctx, 'Jam Session: The Unplugged Playground', W - 160);
+      ctx.font = '700 84px Fraunces, Georgia, serif';
+      const titleLines = wrapLines(ctx, cfg.title, W - 150);
       titleLines.forEach((ln, idx) => {
-        ctx.fillText(ln, W / 2, 430 + idx * 78);
+        ctx.fillText(ln, W / 2, 438 + idx * 92);
       });
 
       ctx.fillStyle = '#DCEEE2';
-      ctx.font = '500 32px Montserrat, sans-serif';
-      ctx.fillText('10 Humans • A Few Instruments • Endless Possibilities', W / 2, 608);
+      ctx.font = '500 32px "Plus Jakarta Sans", Montserrat, sans-serif';
+      ctx.fillText(cfg.subtitle, W / 2, 438 + titleLines.length * 92 + 12);
 
-      // Community photo card
       if (heroImg) {
-        const px = 96;
-        const py = 670;
-        const pw = W - 192;
-        const ph = 520;
+        const px = 120;
+        const py = 620;
+        const pw = W - 240;
+        const ph = 590;
         ctx.save();
         ctx.beginPath();
         ctx.roundRect(px, py, pw, ph, 28);
@@ -3929,39 +3968,37 @@
         ctx.stroke();
       }
 
-      // Details Box
-      ctx.fillStyle = 'rgba(9, 22, 16, 0.88)';
+      ctx.fillStyle = 'rgba(9, 16, 14, 0.88)';
       ctx.strokeStyle = 'rgba(245, 215, 127, 0.5)';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.roundRect(96, 1245, W - 192, 410, 26);
+      ctx.roundRect(96, 1265, W - 192, 390, 26);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = '#F5D77F';
-      ctx.font = '700 42px Cinzel, Georgia, serif';
-      ctx.fillText('THURSDAY, DECEMBER 10, 2026', W / 2, 1325);
+      ctx.font = '700 50px Fraunces, Georgia, serif';
+      ctx.fillText(cfg.date, W / 2, 1348);
 
       ctx.fillStyle = '#FFFDF7';
-      ctx.font = '700 38px Montserrat, sans-serif';
-      ctx.fillText('6:00 PM – 8:00 PM PST', W / 2, 1390);
+      ctx.font = '700 34px "Plus Jakarta Sans", Montserrat, sans-serif';
+      ctx.fillText(cfg.time, W / 2, 1416);
 
       ctx.fillStyle = '#86EFAC';
-      ctx.font = '600 34px Montserrat, sans-serif';
-      ctx.fillText('📍 1501 W Alton Ave • Santa Ana, CA', W / 2, 1465);
+      ctx.font = '600 31px "Plus Jakarta Sans", Montserrat, sans-serif';
+      ctx.fillText(cfg.venue, W / 2, 1482);
 
       ctx.fillStyle = '#DCEEE2';
-      ctx.font = '500 29px Montserrat, sans-serif';
-      ctx.fillText('Bring an acoustic instrument or just your ears.', W / 2, 1545);
-      ctx.fillText('100% Free Admission • Substance-Free Sanctuary', W / 2, 1595);
+      ctx.font = '500 28px "Plus Jakarta Sans", Montserrat, sans-serif';
+      ctx.fillText(cfg.note1, W / 2, 1554);
+      ctx.fillText(cfg.note2, W / 2, 1602);
 
-      // Footer
       ctx.fillStyle = '#F8D98C';
-      ctx.font = '700 28px Cinzel, Georgia, serif';
-      ctx.fillText('Inner Sanctuary Wellness Foundation × SoCal Creatives Collective', W / 2, 1745);
+      ctx.font = '700 30px Fraunces, Georgia, serif';
+      ctx.fillText('Inner Sanctuary Wellness Foundation', W / 2, 1745);
       ctx.fillStyle = '#CBD7D0';
-      ctx.font = '600 26px Montserrat, sans-serif';
-      ctx.fillText('@ourinnersanctuary • innersanctuarywellnessfoundation.org', W / 2, 1805);
+      ctx.font = '600 26px "Plus Jakarta Sans", Montserrat, sans-serif';
+      ctx.fillText('501(c)(3) • EIN 39-3757168 • innersanctuarywellnessfoundation.org', W / 2, 1805);
 
       preview.src = canvas.toDataURL('image/png');
       canvas.toBlob((blob) => {
@@ -3974,13 +4011,35 @@
       if (el) el.textContent = msg;
     };
 
-    window.sanctuaryCinema.openInviteFlyer = function () {
+    const syncFlyerTabs = () => {
+      const titleEl = document.querySelector('#inviteFlyerModal .invite-flyer-title');
+      if (titleEl && FLYERS[activeKey]) titleEl.textContent = FLYERS[activeKey].modalTitle;
+      document.querySelectorAll('[data-flyer-event]').forEach((btn) => {
+        const isOn = btn.getAttribute('data-flyer-event') === activeKey;
+        btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        btn.style.background = isOn ? 'linear-gradient(135deg, #FCE39A 0%, #D99B38 100%)' : 'transparent';
+        btn.style.color = isOn ? '#161008' : '#FCE6A2';
+        btn.style.borderColor = isOn ? 'transparent' : 'rgba(245, 215, 127, 0.45)';
+      });
+    };
+
+    window.sanctuaryCinema.setInviteFlyerEvent = function (key) {
+      if (!FLYERS[key]) return;
+      activeKey = key;
+      syncFlyerTabs();
+      setFlyerToast('Rendering ' + FLYERS[key].title + ' flyer...');
+      renderInviteCanvas(key).then(() => setFlyerToast('Ready to save or share!'));
+    };
+
+    window.sanctuaryCinema.openInviteFlyer = function (eventKey) {
       const modal = document.getElementById('inviteFlyerModal');
       if (!modal) return;
+      if (eventKey && FLYERS[eventKey]) activeKey = eventKey;
+      syncFlyerTabs();
       modal.style.display = 'flex';
       modal.setAttribute('aria-hidden', 'false');
-      setFlyerToast('Rendering your Dec 10 invite flyer...');
-      renderInviteCanvas().then(() => setFlyerToast('Ready to save or text to a friend!'));
+      setFlyerToast('Rendering your ' + FLYERS[activeKey].title + ' flyer...');
+      renderInviteCanvas(activeKey).then(() => setFlyerToast('Ready to save or text to a friend!'));
     };
 
     window.sanctuaryCinema.closeInviteFlyer = function () {
@@ -3993,25 +4052,25 @@
     window.sanctuaryCinema.downloadInviteFlyer = function () {
       const canvas = document.getElementById('inviteFlyerCanvas');
       if (!canvas) return;
+      const cfg = FLYERS[activeKey] || FLYERS.voices;
       const link = document.createElement('a');
-      link.download = 'dec10-unplugged-playground-invite.png';
+      link.download = cfg.filename;
       link.href = canvas.toDataURL('image/png');
       link.click();
       setFlyerToast('✓ Flyer saved as PNG!');
     };
 
     window.sanctuaryCinema.shareInviteFlyer = async function () {
-      const text =
-        'Come pull up to Jam Session: The Unplugged Playground on Thu, Dec 10 (6–8 PM) at 1501 W Alton Ave, Santa Ana! 100% free & alcohol-free. RSVP: https://www.meetup.com/socal-creatives-collective/events/317462800/';
+      const cfg = FLYERS[activeKey] || FLYERS.voices;
       try {
         if (navigator.share && lastBlob) {
-          const file = new File([lastBlob], 'dec10-inner-sanctuary-invite.png', { type: 'image/png' });
+          const file = new File([lastBlob], cfg.filename, { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ title: 'Jam Session: The Unplugged Playground (Dec 10)', text, files: [file] });
+            await navigator.share({ title: cfg.title, text: cfg.shareText, files: [file] });
             setFlyerToast('✓ Shared invite flyer!');
             return;
           }
-          await navigator.share({ title: 'Jam Session: The Unplugged Playground (Dec 10)', text });
+          await navigator.share({ title: cfg.title, text: cfg.shareText, url: cfg.shareUrl });
           setFlyerToast('✓ Invite shared!');
           return;
         }
@@ -4020,10 +4079,9 @@
     };
 
     window.sanctuaryCinema.copyInviteText = function () {
-      const text =
-        'Come pull up with me to Jam Session: The Unplugged Playground! 🎶\nThu, Dec 10 • 6:00–8:00 PM PST\n📍 1501 W Alton Ave, Santa Ana, CA\n100% Free • Alcohol-Free Sanctuary\nRSVP: https://www.meetup.com/socal-creatives-collective/events/317462800/';
+      const cfg = FLYERS[activeKey] || FLYERS.voices;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => setFlyerToast('✓ Invite message copied—paste into a text!'));
+        navigator.clipboard.writeText(cfg.copyText).then(() => setFlyerToast('✓ Invite message copied—paste into a text!'));
       }
     };
 

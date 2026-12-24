@@ -322,7 +322,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=8.6">
+  <link rel="stylesheet" href="styles.css?v=9.2">
   <!-- Modular Living Architecture Stylesheets -->
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0">
@@ -331,14 +331,16 @@
   <link rel="stylesheet" href="styles/modules/donor-spinwheel.css?v=1.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles/modules/community-popup.css?v=1.1" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5">
+  <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.6">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=4.0">
   <link rel="stylesheet" href="styles/modules/echo-upgrade.css?v=2.0">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/home-2027.css?v=14.0">
+  <link rel="stylesheet" href="styles/modules/home-2027.css?v=17.2">
+  <link rel="stylesheet" href="styles/modules/winter-frost.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/theater-unbound.css?v=3.0">
 </head>
 <body data-element="fire">
+  <div class="cinema-film-veil" aria-hidden="true"></div>
 
   <!-- Accessible Skip-to-Content Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -671,20 +673,6 @@
           <button type="button" onclick="openZeffyModal(event)" class="btn btn-liquid-gold pulse-gold hero-seed-cta">🌱 Plant a Seed</button>
         </div>
 
-        <!-- 20-Second Guided Voice Grounding Bar -->
-        <div id="heroVoiceGroundingBar" class="hero-voice-grounding-bar hero-voice-v2" role="region" aria-label="Guided Voice Grounding Clip">
-          <button type="button" id="voiceGroundingToggleBtn" class="voice-grounding-btn" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleVoiceGrounding()">
-            <span>🎙️</span><span>20s Voice Grounding</span>
-          </button>
-          <div id="voiceGroundingStatus" class="voice-grounding-status" aria-live="polite">Guided breath cue • Hear a 20-sec sanctuary reset</div>
-          <div id="voicePhaseDots" class="voice-phase-dots" aria-hidden="true">
-            <span class="voice-phase-dot">Inhale</span>
-            <span class="voice-phase-dot">Hold</span>
-            <span class="voice-phase-dot">Exhale</span>
-            <span class="voice-phase-dot">Remember</span>
-          </div>
-        </div>
-
         <!-- Subtle Community Social Link -->
         <div class="hero-social-footnote">
           <a href="https://www.instagram.com/ourinnersanctuary/" target="_blank" rel="noopener noreferrer" class="badge-ig-sky hero-ig-subtle" title="Follow @ourinnersanctuary on Instagram">
@@ -744,6 +732,23 @@
     </div>
   </aside>
 
+  <!-- ==================== MEET THE HEARTS BEHIND THE ROOM (RIGHT UNDER HERO) ==================== -->
+  <section id="meet-hearts-preview" class="hearts-preview-band" aria-label="Meet the Hearts Behind the Room">
+    <div class="container">
+      <div class="hearts-preview-card">
+        <img class="hearts-preview-photo" src="images/founders-teshia-marlon.jpg" alt="Founders Teshia Campbell and Marlon Smith smiling together" width="220" height="220" loading="lazy" decoding="async" />
+        <div class="hearts-preview-copy">
+          <div class="hearts-preview-kicker">✦ The Heart of the Room</div>
+          <h2 class="hearts-preview-title">Meet the Hearts Behind the Room</h2>
+          <p class="hearts-preview-desc">
+            See why Teesh &amp; Marlon opened these doors in Santa Ana — and what walking into a gathering actually feels like.
+          </p>
+        </div>
+        <a href="about.html" class="home-season-btn home-season-btn--gold hearts-preview-cta">Meet Teesh &amp; Marlon →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 2027 SEASON PREMIERE SPOTLIGHT ==================== -->
   <section id="season-2027" class="home-season-band" aria-label="Upcoming 2027 Gatherings" style="background: linear-gradient(180deg, rgba(26, 14, 25, 0.96) 0%, rgba(14, 38, 28, 0.97) 100%) !important; color: #FFFDF7 !important;">
     <div class="container">
@@ -777,6 +782,15 @@
             <span class="home-season-tag">Card 02 • March 2027 • $0 Entry</span>
             <h3>Voices of SoCal: Raising Voices. Raising the Frequency of FUN.</h3>
             <p>Our signature community wellness and creative showcase. Live music, open mic, breathwork, and our Pause Activation Booth—all under one roof at $0 entry.</p>
+            <div class="voices-goal-bar" aria-label="Voices of SoCal $6,500 artist stipend goal via Zeffy">
+              <div class="voices-goal-bar-top">
+                <span class="voices-goal-bar-label">✦ $6,500 Artist Stipend Goal</span>
+                <span class="voices-goal-bar-meta">0% Fee Tracking on Zeffy</span>
+              </div>
+              <div class="voices-goal-bar-track" aria-hidden="true">
+                <div class="voices-goal-bar-fill"></div>
+              </div>
+            </div>
             <div class="home-season-actions">
               <a href="voices-of-socal.html#voicesPathways" class="home-season-btn home-season-btn--gold">RSVP &amp; Help Keep It Free →</a>
               <a href="https://www.zeffy.com/en-US/donation-form/voices-of-socal-raising-voices-raising-the-frequency-of-fun" target="_blank" rel="noopener noreferrer" class="home-season-btn home-season-btn--ghost">💛 $6,500 Zeffy Goal ↗</a>
@@ -786,7 +800,10 @@
       </div>
 
       <div class="home-season-footer">
-        <a href="events.html" class="home-season-all-link">View Full 2027 Season, FAQ &amp; All 6 Forms →</a>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px;">
+          <a href="events.html" class="home-season-all-link">View Full 2027 Season, FAQ &amp; All 6 Forms →</a>
+          <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openInviteFlyer && window.sanctuaryCinema.openInviteFlyer('voices')" class="btn btn-gold" style="padding: 10px 18px; font-size: 0.84rem; border-radius: 999px; cursor: pointer;">🎨 Share 2027 Flyers</button>
+        </div>
         <p style="margin: 14px auto 0; font-size: 0.78rem; color: rgba(244, 238, 230, 0.78) !important; max-width: 780px; line-height: 1.55;">
           Inner Sanctuary Wellness Foundation &middot; Black-Founded &amp; Black-Led 501(c)(3) Public Charity (EIN 39-3757168) &middot; Teshia Campbell &amp; Marlon Smith
         </p>
@@ -985,7 +1002,7 @@
             <img src="images/openmic/community-sanctuary-family.jpg" alt="Real gathering photograph of Inner Sanctuary community members smiling together" width="1024" height="595" style="object-position: center 22%;" />
           </figure>
           <figure class="cinema-reel-slide" data-chapter="0" aria-hidden="true">
-            <video class="cinema-reel-video" muted playsinline preload="metadata" poster="images/openmic/openmic-nov15-stone-hearth-celebration.gif">
+            <video class="cinema-reel-video" muted playsinline preload="metadata" poster="images/openmic/openmic-nov15-living-room-sanctuary.jpg">
               <source src="images/openmic/openmic-nov15-stone-hearth-celebration.webm" type="video/webm" />
               <source src="images/openmic/openmic-nov15-stone-hearth-celebration.mp4" type="video/mp4" />
             </video>
@@ -1029,7 +1046,7 @@
               <div class="reel-curtain-kicker">Pause. Breathe. Remember.</div>
               <h4 class="reel-curtain-title">Step Into the Living Sanctuary</h4>
               <div class="reel-curtain-ctas">
-                <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding: 9px 18px; font-size: 0.8rem; text-decoration: none;">🎟️ Step Into the Room (Dec 10) ↗</a>
+                <a href="events.html" class="btn btn-gold" style="padding: 9px 18px; font-size: 0.8rem; text-decoration: none;">🎟️ Explore 2027 Gatherings →</a>
                 <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openCurtainSeed(event)" class="cinema-reel-play-btn" style="padding: 9px 16px;">🌱 Plant a $1 Seed</button>
               </div>
               <div class="reel-curtain-links">
@@ -1216,6 +1233,35 @@
   </section>
 
 
+
+  <!-- ==================== WAVE 3: "IN THE ROOM" EDITORIAL HIGHLIGHT ==================== -->
+  <section id="in-the-room" class="in-the-room-band" aria-label="In the Room">
+    <div class="container">
+      <div class="in-the-room-card">
+        <div class="in-the-room-grid">
+          <div class="in-the-room-media">
+            <img src="images/openmic/openmic-nov15-acoustic-duo-harmony.jpg" alt="Acoustic guitarist and vocalist performing in harmony at the November 15 Sanctuary Clubhouse Open Mic in Santa Ana" width="1200" height="900" loading="lazy" decoding="async" />
+            <span class="in-the-room-caption">Nov 15, 2026 &middot; Santa Ana, CA</span>
+          </div>
+          <div class="in-the-room-copy">
+            <div class="in-the-room-kicker">✦ In the Room</div>
+            <blockquote class="in-the-room-quote">
+              “Support spaces where people can pause, express, connect, and remember.”
+            </blockquote>
+            <p class="in-the-room-note">
+              Every gathering is 100% substance-free, trauma-informed, and open at zero cover charge — built so neighbors can show up whole.
+            </p>
+            <div class="in-the-room-stats" aria-label="Verified November 15 Gathering Highlights">
+              <div><strong>52</strong><span>Attendees</span></div>
+              <div><strong>16</strong><span>Artists</span></div>
+              <div><strong>156</strong><span>Care Hours</span></div>
+            </div>
+            <a href="past-events.html" class="home-season-btn home-season-btn--gold">Step Inside the Living Exhibition →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== CHAPTER 4: EXPERIENCE INNER SANCTUARY (IN PERSON & ONLINE) ==================== -->
   <section id="open-mic" class="section-padding" style="position: relative; background: rgba(240, 236, 225, 0.90); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(197, 154, 63, 0.25);">
@@ -2329,7 +2375,7 @@
     </div>
   </footer>
   <!-- Main Script File & 3D Sanctuary Discovery OS -->
-  <script src="script.js?v=7.4"></script>
+  <script src="script.js?v=7.5"></script>
   <!-- Living Atmosphere, Digital Pause Booth & Pulse Wall Modules -->
   <script src="js/modules/adaptive-atmosphere.js?v=1.2"></script>
   <script src="js/modules/pause-booth.js?v=1.0"></script>
@@ -2337,8 +2383,8 @@
   <script src="js/modules/raffle-wheel.js?v=1.0" defer></script>
   <script src="js/modules/donor-spinwheel.js?v=1.0" defer></script>
   <script src="js/modules/community-popup.js?v=1.0" defer></script>
-  <script src="js/modules/sanctuary-cinema.js?v=3.6"></script>
-  <script src="js/modules/echo-spark.js?v=3.9"></script>
+  <script src="js/modules/sanctuary-cinema.js?v=3.8"></script>
+  <script src="js/modules/echo-spark.js?v=3.15"></script>
 
   <!-- Hidden Netlify Form Definition for Community Circle Newsletter Alerts -->
   <form name="sanctuary-newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -2485,7 +2531,7 @@
 
       <div class="wheel-modal-stage">
         <img id="wheelModalImg" src="images/openmic/openmic-nov15-living-room-sanctuary.jpg" alt="Community circle gathered in the clubhouse living room around the indoor tree" width="1024" height="576">
-        <video id="wheelModalVideo" autoplay muted loop playsinline controls style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: 10px;"></video>
+        <video id="wheelModalVideo" preload="none" autoplay muted loop playsinline controls style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: 10px;"></video>
         <button type="button" class="modal-arrow modal-arrow-prev" onclick="modalPrevPhoto()" aria-label="Previous">‹</button>
         <button type="button" class="modal-arrow modal-arrow-next" onclick="modalNextPhoto()" aria-label="Next">›</button>
       </div>
@@ -2907,9 +2953,9 @@
         <h2 class="cinema-theater-quote">Come Home to Yourself.</h2>
         <p class="theater-curtain-sub">Four rooms of stillness and voice — now open in person across Santa Ana &amp; Orange County.</p>
         <div class="theater-curtain-ctas">
-          <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-gold theater-curtain-cta-primary">
+          <a href="events.html" class="btn btn-gold theater-curtain-cta-primary">
             <span>🎟️ Step Into the Room</span>
-            <span class="theater-curtain-cta-note">Dec 10 Unplugged Playground RSVP ↗</span>
+            <span class="theater-curtain-cta-note">Explore 2027 Gatherings →</span>
           </a>
           <button type="button" onclick="window.sanctuaryCinema && window.sanctuaryCinema.openCurtainSeed(event)" class="btn btn-outline theater-curtain-cta-secondary">
             <span>🌱 Plant a $1 Seed</span>
@@ -3015,15 +3061,19 @@
     </div>
   </div>
 
-  <!-- ==================== DEC 10 "BRING A FRIEND" INVITE FLYER MODAL ==================== -->
-  <div id="inviteFlyerModal" class="invite-flyer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Share Dec 10 Invite Flyer" style="display: none;" onclick="if(event.target === this && window.sanctuaryCinema) window.sanctuaryCinema.closeInviteFlyer()">
+  <!-- ==================== 2027 SEASON SHARE FLYER MODAL ==================== -->
+  <div id="inviteFlyerModal" class="invite-flyer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Share 2027 Season Flyer" style="display: none;" onclick="if(event.target === this && window.sanctuaryCinema) window.sanctuaryCinema.closeInviteFlyer()">
     <div class="invite-flyer-dialog">
       <button type="button" class="invite-flyer-close" onclick="window.sanctuaryCinema && window.sanctuaryCinema.closeInviteFlyer()" aria-label="Close invite flyer modal">&times;</button>
-      <div class="invite-flyer-badge">✦ BRING A FRIEND • DEC 10 FLYER ✦</div>
-      <h3 class="invite-flyer-title">Share Unplugged Playground</h3>
+      <div class="invite-flyer-badge">✦ SHARE THE 2027 SEASON ✦</div>
+      <h3 class="invite-flyer-title">Share Voices of SoCal</h3>
+      <div style="display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap;" role="group" aria-label="Choose 2027 flyer">
+        <button type="button" data-flyer-event="voices" aria-pressed="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setInviteFlyerEvent('voices')" style="font-size:0.78rem;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid transparent;cursor:pointer;background:linear-gradient(135deg,#FCE39A 0%,#D99B38 100%);color:#161008;">🎤 Voices of SoCal</button>
+        <button type="button" data-flyer-event="rooted" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setInviteFlyerEvent('rooted')" style="font-size:0.78rem;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid rgba(245,215,127,0.45);cursor:pointer;background:transparent;color:#FCE6A2;">🌿 Rooted &amp; Rising</button>
+      </div>
       <canvas id="inviteFlyerCanvas" width="1080" height="1920" style="display: none;"></canvas>
       <div class="invite-flyer-preview-wrap">
-        <img id="inviteFlyerPreviewImg" class="invite-flyer-preview-img" width="1080" height="1920" alt="Dec 10 Jam Session invite flyer preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
+        <img id="inviteFlyerPreviewImg" class="invite-flyer-preview-img" width="1080" height="1920" alt="2027 Season invite flyer preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
       </div>
       <div class="invite-flyer-actions">
         <button type="button" class="btn btn-gold" onclick="window.sanctuaryCinema && window.sanctuaryCinema.downloadInviteFlyer()" style="font-size: 0.8rem; padding: 9px 14px;">💾 Save PNG</button>
@@ -3037,7 +3087,9 @@
   <script src="js/modules/telemetry-lens.js?v=1.0" defer></script>
   <script src="js/modules/funder-dossier.js?v=1.0" defer></script>
   <script src="js/modules/sanctuary-journey.js?v=1.0" defer></script>
-  <script src="js/modules/air-atmosphere-fx.js?v=3.0" defer></script>
+  <script src="js/modules/air-atmosphere-fx.js?v=3.4" defer></script>
+  <script src="js/modules/home-2027-aura.js?v=1.0" defer></script>
+  <script src="js/modules/winter-frost.js?v=1.1" defer></script>
   <script src="js/modules/air-sky-3d.js?v=1.0" defer></script>
   <script src="js/modules/theater-unbound.js?v=3.0" defer></script>
   <script src="js/modules/sanctuary-scroll-thread.js?v=1.0" defer></script>

@@ -442,17 +442,13 @@
     function pickDriftTarget() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      // Wide expressive drift across the open sanctuary sky while respecting edges
-      const edgeChoice = Math.random();
-      let tx;
-      if (edgeChoice < 0.38) {
-        tx = Math.max(24, Math.min(w - 86, w - 76 - Math.random() * Math.min(180, w * 0.24)));
-      } else if (edgeChoice < 0.72) {
-        tx = 22 + Math.random() * Math.min(180, w * 0.24);
-      } else {
-        tx = 48 + Math.random() * Math.max(80, w - 128);
-      }
-      const ty = 92 + Math.random() * Math.max(120, h - 200);
+      // Graceful drift strictly along the outer sanctuary margins so Echo never blocks text, tabs, or posters
+      const marginSpan = w >= 1100 ? Math.min(82, Math.max(36, w * 0.055)) : 28;
+      const useRight = Math.random() < 0.62;
+      const tx = useRight
+        ? Math.max(18, w - 68 - Math.random() * marginSpan)
+        : 16 + Math.random() * marginSpan;
+      const ty = 104 + Math.random() * Math.max(120, h - 224);
       targetX = tx;
       targetY = ty;
     }
@@ -483,15 +479,17 @@
       const r = el.getBoundingClientRect();
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const rawY = Math.max(86, Math.min(h - 90, r.top - 16));
+      const rawY = Math.max(96, Math.min(h - 110, r.top - 12));
       let rawX;
-      if (sidePref === 'right' && r.right + 70 < w - 20) {
+      if (w >= 1180) {
+        // Always stay gracefully in the outer sanctuary margin rails on desktop
+        rawX = sidePref === 'left' ? 24 : w - 76;
+      } else if (sidePref === 'right' && r.right + 70 < w - 20) {
         rawX = r.right + 12;
       } else if (r.left - 76 > 16) {
         rawX = r.left - 64;
       } else {
-        // Element spans full width — rest cleanly on its top-right shoulder
-        rawX = Math.max(20, Math.min(w - 72, r.right - 68));
+        rawX = w - 68;
       }
       return {
         x: Math.max(16, Math.min(w - 68, rawX)),
@@ -612,6 +610,15 @@
       const maxX = Math.max(16, window.innerWidth - 62);
       const maxY = Math.max(70, window.innerHeight - 68);
       posX = Math.min(maxX, Math.max(12, posX));
+      // Keep Echo gracefully inside the outer sanctuary margins on desktop when not dragged or chasing a star
+      if (window.innerWidth >= 1180 && !isDragging && !starChaseTarget) {
+        const safeLeftMax = 96;
+        const safeRightMin = window.innerWidth - 116;
+        if (posX > safeLeftMax && posX < safeRightMin) {
+          const snapTarget = posX < window.innerWidth * 0.5 ? 24 : window.innerWidth - 76;
+          posX += (snapTarget - posX) * 0.16;
+        }
+      }
       posY = Math.min(maxY, Math.max(70, posY));
 
       if (actor) {

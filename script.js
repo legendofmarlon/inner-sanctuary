@@ -5392,7 +5392,7 @@ document.addEventListener('DOMContentLoaded', () => {
           categories: ['community']
         },
         {
-          src: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+          src: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg',
           webmSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
           videoSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
           caption: 'Cabin Hearth Atmosphere Clip — Drumming, movement & collective joy by the stone fireplace',
@@ -5446,7 +5446,7 @@ document.addEventListener('DOMContentLoaded', () => {
           categories: ['music', 'stage']
         },
         {
-          src: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+          src: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg',
           webmSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
           videoSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
           caption: 'Live Clip — Drums, dancing & laughter before the grand stone hearth (Nov 15)',

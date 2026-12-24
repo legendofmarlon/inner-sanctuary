@@ -191,7 +191,7 @@
           kind: 'actual',
           src: 'images/openmic/openmic-nov15-stone-hearth-celebration.mp4',
           webmSrc: 'images/openmic/openmic-nov15-stone-hearth-celebration.webm',
-          poster: 'images/openmic/openmic-nov15-stone-hearth-celebration.gif',
+          poster: 'images/openmic/openmic-nov15-living-room-sanctuary.jpg',
           caption: 'Live Clip — Drums, dancing, and joyful embodiment before the stone hearth (Nov 15).'
         },
         {

@@ -763,7 +763,7 @@ nav, header, section, footer, .container, .announcement-bar {
 
 /* Typography with Fluid clamp() */
 h1, h2, h3, h4, .serif-brand {
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: 'Fraunces', Georgia, serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--forest-green);
@@ -1502,7 +1502,7 @@ nav {
 }
 
 .release-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -1554,7 +1554,7 @@ nav {
 
 .purpose-title {
   color: var(--sunburst-gold);
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.25em;
@@ -1564,7 +1564,7 @@ nav {
 
 .purpose-headline {
   color: #FFFFFF;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.8rem, 3.2vw, 2.5rem);
   font-weight: 700;
   margin-bottom: 20px;
@@ -1580,7 +1580,7 @@ nav {
 }
 
 .releases-mantra {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.05rem, 2vw, 1.45rem);
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1926,7 +1926,7 @@ nav {
   border: 1.5px solid rgba(197, 154, 63, 0.4);
   background: #FAF8F3;
   border-radius: 8px;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -2127,7 +2127,7 @@ nav {
 
 .step-time {
   display: inline-block;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.85rem;
   font-weight: 700;
   background: var(--sunburst-gold);
@@ -2310,7 +2310,7 @@ nav {
 }
 
 .tier-price {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 2.3rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -2482,7 +2482,7 @@ footer {
 
 .footer-tagline {
   color: var(--sunburst-gold);
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.82rem;
   letter-spacing: 0.15em;
   margin-bottom: 16px;
@@ -2546,16 +2546,16 @@ footer {
 }
 
 .manifesto-lead-title {
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
   font-size: 1.6rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   color: var(--forest-green);
   margin-bottom: 20px;
   text-align: center;
 }
 
 .manifesto-lead-title span {
-  color: var(--gold-text);
+  color: #7A540E;
 }
 
 .manifesto-body-text {
@@ -2571,7 +2571,7 @@ footer {
 }
 
 .manifesto-body-text .highlight-question {
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--forest-green);
@@ -2831,7 +2831,7 @@ body[data-element="ether"] .breathing-orb {
 }
 
 .lsd-letter-badge {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.75rem;
   font-weight: 800;
   color: #FFFFFF;
@@ -2848,7 +2848,7 @@ body[data-element="ether"] .breathing-orb {
 }
 
 .lsd-focus-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.35rem;
   letter-spacing: 0.06em;
   color: var(--forest-green);
@@ -3096,7 +3096,7 @@ body[data-element="ether"] .breathing-orb {
 }
 
 .box-phase-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -3183,7 +3183,7 @@ body[data-element="ether"] .breathing-orb {
 }
 
 .event-datetime-banner .date-highlight {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: #FFFFFF;
@@ -3681,7 +3681,7 @@ body[data-element="ether"] .breathing-orb {
 }
 
 .element-active-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.95rem;
   font-weight: 700;
   color: #FFFFFF;
@@ -3957,7 +3957,7 @@ body[data-element="earth"] {
 }
 
 .facet-headline {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.25rem;
   color: #FFFFFF;
   margin-bottom: 10px;
@@ -4085,7 +4085,7 @@ body[data-element="earth"] {
 }
 
 .fiduciary-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -4163,7 +4163,7 @@ body[data-element="earth"] {
 }
 
 .funder-banner-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.6rem;
   color: #FFFFFF;
   margin-bottom: 10px;
@@ -4296,7 +4296,7 @@ body[data-element="earth"] {
 }
 
 .logic-step-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.06rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -4357,7 +4357,7 @@ body[data-element="earth"] {
 }
 
 .workplace-giving-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.12rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -4440,7 +4440,7 @@ body[data-element="earth"] {
 }
 
 .pathway-card-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.08rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -4528,7 +4528,7 @@ body[data-element="earth"] {
   background: linear-gradient(135deg, rgba(197, 154, 63, 0.22) 0%, rgba(245, 215, 127, 0.18) 100%);
   border: 1.5px solid #F5D77F;
   color: #FCE6A2;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-weight: 700;
   letter-spacing: 0.12em;
   font-size: clamp(0.86rem, 1.8vw, 1.2rem);
@@ -4540,7 +4540,7 @@ body[data-element="earth"] {
 
 .foundation-truth-title {
   color: #F5D77F !important;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -4550,7 +4550,7 @@ body[data-element="earth"] {
 
 .foundation-truth-headline {
   color: #FFFFFF !important;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.6rem, 3.2vw, 2.3rem) !important;
   font-weight: 700;
   margin-bottom: 20px;
@@ -4575,7 +4575,7 @@ body[data-element="earth"] {
 
 .foundation-truth-as-within {
   color: #FCE6A2 !important;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-weight: 700;
   letter-spacing: 0.16em;
   font-size: 1.2rem;
@@ -4881,7 +4881,7 @@ body[data-element="earth"] {
 }
 
 .sacred-phase-word {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.35rem;
   letter-spacing: 0.16em;
   color: #F5AF19;
@@ -5313,7 +5313,7 @@ body[data-element="earth"] {
 }
 
 .orb-breath-word {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -5363,9 +5363,9 @@ body[data-element="earth"] {
 /* 2. Smooth Scroll Reveal (cubic-bezier(0.16, 1, 0.3, 1)) */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(12px);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -5688,7 +5688,7 @@ body[data-element="earth"] {
 }
 
 .power-slider-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: #1E3A2B;
@@ -5739,7 +5739,7 @@ body[data-element="earth"] {
 }
 
 .slider-counter-display .value {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.45rem;
   font-weight: 700;
   color: #F8D98C;
@@ -5862,7 +5862,7 @@ body[data-element="earth"] {
 }
 
 .power-metric-card .metric-num {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.35rem;
   font-weight: 700;
   color: #1E3A2B;
@@ -6877,7 +6877,7 @@ body[data-element="ether"] nav::after {
   border-radius: 999px;
   border: 1.5px solid rgba(255, 246, 219, 0.7);
   text-decoration: none;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -6958,7 +6958,7 @@ body[data-element="ether"] nav::after {
 
 .back-to-top-text {
   font-size: 0.58rem;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -7035,7 +7035,7 @@ body[data-element="ether"] nav::after {
 }
 
 .impact-metric-num {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 2rem;
   font-weight: 800;
   color: var(--forest-green);
@@ -7111,7 +7111,7 @@ body[data-element="ether"] nav::after {
 }
 
 .photo-wheel-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.1rem, 1.8vw, 1.38rem);
   color: #FFFFFF;
   margin: 0;
@@ -7622,7 +7622,7 @@ body[data-element="ether"] nav::after {
 }
 
 .openmic-gallery-callout-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.05rem;
   color: #FFFFFF;
   margin: 0 0 4px;
@@ -9074,7 +9074,7 @@ body[data-element="ether"] nav::after {
 }
 
 .card-front-text {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -9269,7 +9269,7 @@ body[data-element="ether"] nav::after {
 }
 
 .countdown-unit-val {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.8rem, 3.2vw, 2.3rem);
   font-weight: 800;
   color: #F8D98C;
@@ -9286,7 +9286,7 @@ body[data-element="ether"] nav::after {
 }
 
 .countdown-sep {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.8rem;
   font-weight: 700;
   color: rgba(248, 217, 140, 0.65);
@@ -9440,7 +9440,7 @@ body[data-element="ether"] nav::after {
 }
 
 .slot-num {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.90rem;
   font-weight: 800;
   color: var(--sunburst-gold);
@@ -9708,7 +9708,7 @@ body[data-element="ether"] nav::after {
 }
 
 .reel-caption-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   color: #FFFFFF;
   font-weight: 700;
@@ -9887,7 +9887,7 @@ body[data-element="ether"] nav::after {
 }
 
 .orb-breath-counter {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 2.85rem;
   font-weight: 800;
   line-height: 1;
@@ -10110,7 +10110,7 @@ body[data-element="ether"] nav::after {
 }
 
 .bead-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -10299,7 +10299,7 @@ body[data-element="ether"] nav::after {
 }
 
 .ring-charm-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -10379,7 +10379,7 @@ body[data-element="ether"] nav::after {
 }
 
 .spark-quote {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-style: italic;
   font-size: 1.15rem;
   line-height: 1.65;
@@ -10493,7 +10493,7 @@ body[data-element="ether"] nav::after {
   padding: 18px 22px;
   background: transparent;
   border: none;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--forest-green);
@@ -11073,7 +11073,7 @@ body[data-element="ether"] nav::after {
 }
 
 .pwa-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.05rem;
   font-weight: 700;
   color: #FFFFFF;
@@ -11713,7 +11713,7 @@ body[data-element="ether"] nav::after {
 }
 
 .sanctuary-app-card-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.45rem;
   color: #FFFFFF;
   margin: 0 0 10px;
@@ -12127,7 +12127,7 @@ body[data-element="fire"] .explorer-pulse-dot {
 }
 
 .vinyl-label-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.52rem;
   font-weight: 900;
   letter-spacing: 0.06em;
@@ -12441,7 +12441,7 @@ body[data-element="fire"] .explorer-pulse-dot {
 }
 
 .recording-timer {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.2rem;
   font-weight: 800;
   color: #FFFFFF;
@@ -12655,7 +12655,7 @@ body[data-element="fire"] .explorer-pulse-dot {
 }
 
 .pass-all-access-tag {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.88rem;
   font-weight: 800;
   color: #FFFFFF;
@@ -13107,7 +13107,7 @@ body[data-element="fire"] .explorer-pulse-dot {
 }
 
 .discovery-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.8rem, 3.4vw, 2.6rem);
   font-weight: 700;
   color: #FFFDF7;
@@ -13586,7 +13586,7 @@ body[data-element="fire"] .explorer-pulse-dot {
 }
 
 .pause-phase-text {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.05rem;
   font-weight: 700;
   color: #FAF8F5;
@@ -13966,7 +13966,7 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 }
 
 .impact-story-heading {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: clamp(1.1rem, 1.8vw, 1.4rem);
   color: #FFFDF7;
   margin: 0;
@@ -14229,7 +14229,7 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 }
 
 .elixir-icon { font-size: 1.7rem; }
-.elixir-name { font-family: 'Cinzel', serif; font-size: 0.92rem; font-weight: 700; color: #FCE6A2; }
+.elixir-name { font-family: 'Fraunces', Georgia, serif; font-size: 0.92rem; font-weight: 700; color: #FCE6A2; }
 .elixir-vibe { font-size: 0.74rem; color: #CBD7D0; }
 
 .elixir-serving-card {
@@ -14249,7 +14249,7 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 }
 
 .elixir-serving-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1rem;
   font-weight: 700;
   color: #FCE6A2;
@@ -14687,7 +14687,7 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 
 .c-tip-word {
   display: block;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 0.9rem;
   font-weight: 700;
   color: #FCE6A2;
@@ -15216,26 +15216,34 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
 
 .atmosphere-dock {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: 16px;
+  right: 16px;
   z-index: 9998;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
+  gap: 8px;
+  opacity: 0.86;
+  transition: opacity 0.28s ease;
+}
+
+.atmosphere-dock:hover,
+.atmosphere-dock:focus-within,
+.atmosphere-dock.is-expanded {
+  opacity: 1;
 }
 
 .atmosphere-dock-pill {
   display: inline-flex;
   align-items: center;
-  background: rgba(16, 30, 22, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1.5px solid rgba(197, 154, 63, 0.65);
+  background: rgba(14, 24, 18, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(246, 216, 132, 0.45);
   border-radius: 999px;
-  padding: 4px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
-  gap: 4px;
+  padding: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 238, 0.16), 0 12px 30px rgba(0, 0, 0, 0.34);
+  gap: 3px;
 }
 
 .dock-pill-audio,
@@ -15248,10 +15256,10 @@ body.lens-neighbor main#main-content > #core-activations { order: 5; }
   border-radius: 999px;
   background: transparent;
   color: #FFFDF7;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
-  padding: 7px 11px;
+  padding: 6px 10px;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
 }
@@ -15628,7 +15636,7 @@ body.cinema-theater-mode .atmosphere-dock {
 }
 
 .hero-manifesto-v2 .manifesto-lead-title span {
-  color: var(--gold-text);
+  color: #7A540E !important;
 }
 
 .hero-manifesto-v2 .hero-inner-headline {
@@ -15840,32 +15848,14 @@ body.cinema-theater-mode .atmosphere-dock {
 }
 
 .living-archive-backdrop {
-  position: absolute;
-  display: block;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.16;
-  filter: blur(24px);
-  transform: scale(1.05);
-  transition: background-image 700ms ease, opacity 700ms ease;
+  display: none !important;
+  opacity: 0 !important;
+  filter: none !important;
 }
 
 .living-archive-tint {
-  position: absolute;
-  display: block;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  transition: background 700ms ease;
+  display: none !important;
+  background: none !important;
 }
 
 .living-archive-section[data-archive-tint="hearth"] .living-archive-tint {

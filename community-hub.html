@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#2B4436" />
 
   <!-- Core & Modular Stylesheets -->
-  <link rel="stylesheet" href="styles.css?v=8.1" />
+  <link rel="stylesheet" href="styles.css?v=9.2" />
   <link rel="stylesheet" href="styles/modules/adaptive-atmosphere.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/pause-booth.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/raffle-wheel.css?v=1.0" />
@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/promo-card-generator.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/community-hub-wings.css?v=2.7" />
-  <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.5" />
+  <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.6" />
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=4.0" />
   <link rel="stylesheet" href="styles/modules/echo-upgrade.css?v=2.0" />
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0" />
@@ -1212,7 +1212,7 @@
                 <div class="throwbacks-vinyl-actions">
                   <button type="button" class="btn btn-gold" onclick="window.sanctuaryHubWings.openThrowbacksVinyl('rnb')" style="padding: 9px 15px; font-size: 0.82rem;">💿 Spin Throwback Vinyl</button>
                   <button type="button" id="btnHubOpenPromoStudio" class="btn btn-outline" onclick="if(window.sanctuaryPromoCard) window.sanctuaryPromoCard.open()" style="padding: 9px 15px; font-size: 0.82rem; border-color: rgba(250, 210, 119, 0.58); color: #FAD277;">🎨 Artist Promo Studio</button>
-                  <a href="https://www.meetup.com/socal-creatives-collective/events/317462800/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 9px 14px; font-size: 0.82rem; border-color: rgba(134, 239, 172, 0.65); color: #A7F3D0; text-decoration: none;">🎶 RSVP Dec 10 Jam ↗</a>
+                  <a href="events.html" class="btn btn-outline" style="padding: 9px 14px; font-size: 0.82rem; border-color: rgba(134, 239, 172, 0.65); color: #A7F3D0; text-decoration: none;">🎶 2027 Gatherings →</a>
                 </div>
               </div>
             </div>
@@ -1830,15 +1830,19 @@
     </div>
   </div>
 
-  <!-- ==================== DEC 10 "BRING A FRIEND" INVITE FLYER MODAL ==================== -->
-  <div id="inviteFlyerModal" class="invite-flyer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Share Dec 10 Invite Flyer" style="display: none;" onclick="if(event.target === this && window.sanctuaryCinema) window.sanctuaryCinema.closeInviteFlyer()">
+  <!-- ==================== 2027 SEASON SHARE FLYER MODAL ==================== -->
+  <div id="inviteFlyerModal" class="invite-flyer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Share 2027 Season Flyer" style="display: none;" onclick="if(event.target === this && window.sanctuaryCinema) window.sanctuaryCinema.closeInviteFlyer()">
     <div class="invite-flyer-dialog">
       <button type="button" class="invite-flyer-close" onclick="window.sanctuaryCinema && window.sanctuaryCinema.closeInviteFlyer()" aria-label="Close invite flyer modal">&times;</button>
-      <div class="invite-flyer-badge">✦ BRING A FRIEND • DEC 10 FLYER ✦</div>
-      <h3 class="invite-flyer-title">Share Unplugged Playground</h3>
+      <div class="invite-flyer-badge">✦ SHARE THE 2027 SEASON ✦</div>
+      <h3 class="invite-flyer-title">Share Voices of SoCal</h3>
+      <div style="display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap;" role="group" aria-label="Choose 2027 flyer">
+        <button type="button" data-flyer-event="voices" aria-pressed="true" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setInviteFlyerEvent('voices')" style="font-size:0.78rem;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid transparent;cursor:pointer;background:linear-gradient(135deg,#FCE39A 0%,#D99B38 100%);color:#161008;">🎤 Voices of SoCal</button>
+        <button type="button" data-flyer-event="rooted" aria-pressed="false" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setInviteFlyerEvent('rooted')" style="font-size:0.78rem;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid rgba(245,215,127,0.45);cursor:pointer;background:transparent;color:#FCE6A2;">🌿 Rooted &amp; Rising</button>
+      </div>
       <canvas id="inviteFlyerCanvas" width="1080" height="1920" style="display: none;"></canvas>
       <div class="invite-flyer-preview-wrap">
-        <img id="inviteFlyerPreviewImg" class="invite-flyer-preview-img" width="1080" height="1920" alt="Dec 10 Jam Session invite flyer preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
+        <img id="inviteFlyerPreviewImg" class="invite-flyer-preview-img" width="1080" height="1920" alt="2027 Season invite flyer preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" />
       </div>
       <div class="invite-flyer-actions">
         <button type="button" class="btn btn-gold" onclick="window.sanctuaryCinema && window.sanctuaryCinema.downloadInviteFlyer()" style="font-size: 0.8rem; padding: 9px 14px;">💾 Save PNG</button>
@@ -1849,7 +1853,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=7.2"></script>
+  <script src="script.js?v=7.5"></script>
   <script src="js/modules/adaptive-atmosphere.js?v=1.1"></script>
   <script src="js/modules/pause-booth.js?v=1.0"></script>
   <script src="js/modules/raffle-wheel.js?v=1.0"></script>
@@ -1857,8 +1861,8 @@
   <script src="js/modules/community-hub-wings.js?v=2.1"></script>
   <script src="js/modules/clubhouse-community-sync.js?v=1.0"></script>
   <script src="js/modules/telemetry-lens.js?v=1.0"></script>
-  <script src="js/modules/sanctuary-cinema.js?v=3.6"></script>
-  <script src="js/modules/echo-spark.js?v=3.9"></script>
+  <script src="js/modules/sanctuary-cinema.js?v=3.8"></script>
+  <script src="js/modules/echo-spark.js?v=3.15"></script>
   <script src="js/modules/sanctuary-journey.js?v=1.0"></script>
   <script src="js/modules/air-sky-3d.js?v=1.0" defer></script>
   <script src="js/modules/sky-vault.js?v=2.0" defer></script>
