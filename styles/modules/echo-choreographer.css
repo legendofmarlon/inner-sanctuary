@@ -1,0 +1,121 @@
+/* ============================================================
+   ECHO CHOREOGRAPHER — FREE-ROAMING ORBITAL SPOTLIGHT
+   Pure pointer-events: none so Echo never blocks a click.
+   Safely below open modals (z-index: 8790).
+   ============================================================ */
+.echo-roam-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8790;
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+body.echo-ducked .echo-roam-layer,
+body.cinema-theater-mode .echo-roam-layer {
+  opacity: 0 !important;
+}
+
+/* Soft glowing orbit halo framing whatever Echo recommends */
+.echo-recommend-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 22px;
+  border: 1.5px solid rgba(252, 227, 154, 0.62);
+  box-shadow:
+    0 0 22px rgba(252, 227, 154, 0.28),
+    inset 0 0 14px rgba(252, 227, 154, 0.08);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease, width 0.5s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.echo-recommend-halo.is-active {
+  opacity: 1;
+}
+
+/* Tiny free-roaming luminous Echo star circling the recommended item */
+.echo-roam-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #FCE39A 45%, rgba(125, 211, 252, 0.72) 80%, rgba(125, 211, 252, 0) 100%);
+  box-shadow: 0 0 14px rgba(252, 227, 154, 0.9), 0 0 28px rgba(125, 211, 252, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+.echo-roam-orb.is-active {
+  opacity: 1;
+}
+
+/* Tiny subtle label floating right above the recommended highlight */
+.echo-recommend-tag {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(10, 26, 22, 0.88);
+  border: 1px solid rgba(252, 227, 154, 0.65);
+  color: #FCE39A;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Element-matched roaming tint */
+body[data-element="fire"] .echo-roam-orb {
+  background: radial-gradient(circle, #FFFFFF 0%, #FCD34D 45%, rgba(245, 158, 11, 0.72) 80%, rgba(245, 158, 11, 0) 100%);
+  box-shadow: 0 0 14px rgba(252, 211, 77, 0.9), 0 0 28px rgba(245, 158, 11, 0.55);
+}
+
+body[data-element="earth"] .echo-roam-orb {
+  background: radial-gradient(circle, #FFFFFF 0%, #A7F3D0 45%, rgba(52, 211, 153, 0.72) 80%, rgba(52, 211, 153, 0) 100%);
+  box-shadow: 0 0 14px rgba(167, 243, 208, 0.9), 0 0 28px rgba(52, 211, 153, 0.55);
+}
+
+body[data-element="ether"] .echo-roam-orb {
+  background: radial-gradient(circle, #FFFFFF 0%, #E9D5FF 45%, rgba(192, 132, 252, 0.72) 80%, rgba(192, 132, 252, 0) 100%);
+  box-shadow: 0 0 14px rgba(233, 213, 255, 0.9), 0 0 28px rgba(192, 132, 252, 0.55);
+}
+
+/* Delicate breadcrumb trail mote dropped while flying between stops */
+.echo-roam-mote {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: rgba(252, 227, 154, 0.85);
+  pointer-events: none;
+  animation: echoRoamFade 0.85s ease-out forwards;
+}
+
+@keyframes echoRoamFade {
+  from { opacity: 0.85; transform: translate3d(var(--mx), var(--my), 0) scale(1); }
+  to   { opacity: 0; transform: translate3d(var(--mx), calc(var(--my) - 10px), 0) scale(0.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echo-roam-layer {
+    display: none !important;
+  }
+}
