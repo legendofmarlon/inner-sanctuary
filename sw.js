@@ -1,7 +1,7 @@
 // Inner Sanctuary Wellness Foundation — Progressive Web App Service Worker
 // Version: 1.0.0 (Sanctuary in Your Pocket)
 
-const CACHE_NAME = 'inner-sanctuary-cache-v221';
+const CACHE_NAME = 'inner-sanctuary-cache-v222';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,8 @@ const PRECACHE_ASSETS = [
   './images/icon-512.png',
   './images/sanctuary-rest-is-revolutionary-banner.jpg',
   './images/founders-teshia-marlon.jpg',
+  './images/teshia-campbell-flip.jpg',
+  './images/marlon-smith-flip.jpg',
   './images/teshia-campbell-vibe.jpg',
   './images/marlon-smith-vibe.jpg',
   './images/openmic/community-sanctuary-family.jpg',

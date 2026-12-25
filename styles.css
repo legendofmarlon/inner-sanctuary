@@ -7777,8 +7777,10 @@ body[data-element="ether"] nav::after {
   html, body {
     width: 100% !important;
     max-width: 100% !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     position: relative !important;
+    scroll-behavior: auto !important;
+    -webkit-overflow-scrolling: auto !important;
   }
 
   .realistic-sky-bg {

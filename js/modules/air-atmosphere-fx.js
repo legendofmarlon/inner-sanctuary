@@ -187,10 +187,15 @@
     let t = 0;
     let smoothProgress = 0;
     let lastDraw = 0;
+    let cachedMaxScroll = Math.max(1, (document.documentElement.scrollHeight || 1) - h);
+    let lastVeilKey = '';
+    window.addEventListener('resize', () => {
+      cachedMaxScroll = Math.max(1, (document.documentElement.scrollHeight || 1) - h);
+    }, { passive: true });
 
     function frame(ts) {
       const mobile = window.innerWidth <= 768;
-      if (mobile && ts - lastDraw < 33) {
+      if (mobile && ts - lastDraw < 50) {
         window.requestAnimationFrame(frame);
         return;
       }
@@ -204,25 +209,32 @@
         t += dt;
         mouseX += (targetX - mouseX) * 0.05;
         mouseY += (targetY - mouseY) * 0.05;
-        const maxScroll = Math.max(1, (document.documentElement.scrollHeight || 1) - h);
+        const maxScroll = mobile ? cachedMaxScroll : Math.max(1, (document.documentElement.scrollHeight || 1) - h);
         const rawProgress = Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll));
         smoothProgress += (rawProgress - smoothProgress) * 0.06;
 
         const elKey = currentElement();
         const pal = currentPalette();
-        const scrollShift = (window.scrollY || 0) * 0.06;
+        const scrollShift = mobile ? 0 : (window.scrollY || 0) * 0.06;
         // Calm ~8.4s breathing pulse synced across the volumetric rays
         const breath = 0.88 + 0.12 * Math.sin(t * 0.75);
 
         // Scroll-reactive sky journey: Golden Hour (0) -> Candlelit Dusk (0.5) -> Starlit Stillness (1.0)
         const duskMix = smoothProgress <= 0.5 ? smoothProgress * 2 : (1 - smoothProgress) * 2;
         const nightMix = Math.max(0, (smoothProgress - 0.35) / 0.65);
-        if (skyVeil) {
+        if (skyVeil && !mobile) {
           // Gently deepen the bright sky into warm amber-plum dusk and calm starlit indigo
           skyVeil.style.opacity = (duskMix * 0.16 + nightMix * 0.56).toFixed(3);
           const topCol = mixRgb([58, 32, 42], [12, 16, 40], nightMix);
           const botCol = mixRgb([46, 22, 34], [8, 12, 28], nightMix);
           skyVeil.style.background = `linear-gradient(180deg, rgba(${topCol[0]},${topCol[1]},${topCol[2]},0.78) 0%, rgba(${botCol[0]},${botCol[1]},${botCol[2]},0.84) 100%)`;
+        } else if (skyVeil && mobile) {
+          // Gentle opacity-only dusk cue on mobile — zero gradient repaint thrash during scroll
+          const veilKey = (duskMix * 0.14 + nightMix * 0.44).toFixed(2);
+          if (veilKey !== lastVeilKey) {
+            lastVeilKey = veilKey;
+            skyVeil.style.opacity = veilKey;
+          }
         }
         const rayA = mixRgb(mixRgb(pal.rayA, [255, 198, 138], duskMix * 0.48), [232, 212, 168], nightMix * 0.35);
         const rayB = mixRgb(mixRgb(pal.rayB, [238, 162, 178], duskMix * 0.42), [172, 164, 244], nightMix * 0.58);

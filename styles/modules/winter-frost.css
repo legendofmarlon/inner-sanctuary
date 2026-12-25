@@ -119,9 +119,22 @@ body:not(.winter-frost-active) #winterFrostToggle {
 
 @media (max-width: 640px) {
   #winterFrostToggle {
-    left: 12px;
-    bottom: 12px;
-    padding: 7px 12px;
-    font-size: 0.70rem;
+    left: 12px !important;
+    bottom: 80px !important;
+    padding: 6px 10px !important;
+    font-size: 0.68rem !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(14, 24, 32, 0.90) !important;
+  }
+  body.winter-frost-active .event-featured-card::after,
+  body.winter-frost-active .about-leader-light-card::after,
+  body.winter-frost-active .about-story-card::after,
+  body.winter-frost-active .about-moment-card::after,
+  body.winter-frost-active .about-value-card::after,
+  body.winter-frost-active .about-horizon-card::after,
+  body.winter-frost-active .ev-door-card::after,
+  body.winter-frost-active .ev-campaign-card::after {
+    filter: none !important;
   }
 }

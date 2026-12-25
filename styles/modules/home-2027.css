@@ -743,6 +743,70 @@ body[data-element="air"] #openmic-photo-wheel .coverflow-header h2 {
     -webkit-backdrop-filter: none !important;
     background: rgba(242, 237, 226, 0.94) !important;
   }
+  /* Stop scroll-linked card jitter, fixed-layer blend thrash & URL-bar jump on phones */
+  body[data-element] .realistic-sky-bg,
+  .realistic-sky-bg {
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 100lvh !important;
+    min-height: 100lvh !important;
+  }
+  /* Cut heavy redundant fixed canvases & continuous animations on real phones */
+  #argon-dust-canvas,
+  #sanctuary-3d-canvas,
+  .ambient-swallows-layer,
+  .botanical-canopy {
+    display: none !important;
+  }
+  /* Kill stacked GPU backdrop-filter blurs & drop-shadow crests on phones */
+  main#main-content > section[id],
+  .hero-manifesto-v2,
+  .hearts-preview-card,
+  .in-the-room-card,
+  .in-the-room-band,
+  .voices-goal-bar,
+  .lsd-focus-card,
+  .impact-metric-card,
+  .method-media-badge,
+  .sanctuary-coverflow-showcase,
+  .openmic-countdown-card,
+  .weekly-focus-slim,
+  .trust-ribbon,
+  .atmosphere-dock-pill,
+  .back-to-top-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .btn-liquid-gold,
+  .pulse-gold,
+  .hero-emblem-wrap img,
+  .hero-medallion-wrap img,
+  .countdown-pulse-dot,
+  .photo-wheel-slide.slot-center img {
+    animation: none !important;
+  }
+  .cinema-film-veil {
+    mix-blend-mode: normal !important;
+    opacity: 0.48 !important;
+  }
+  .echo-roam-layer {
+    display: none !important;
+  }
+  section#season-2027 .home-season-card,
+  .lsd-focus-card,
+  .voices-goal-bar-fill {
+    animation: none !important;
+    animation-timeline: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* Ensure Echo never steals focus over mobile cards while scrolling */
+  .echo-spark-layer {
+    opacity: 0.9;
+  }
   #horizons {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;

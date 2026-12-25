@@ -351,9 +351,21 @@
 
   function initScrollParallax() {
     if (prefersReducedMotion) return;
+    // Keep background & hero emblem locked on mobile so momentum scroll never shakes
+    if (window.innerWidth <= 768) {
+      document.documentElement.style.setProperty('--cinema-bg-shift', '0px');
+      document.documentElement.style.setProperty('--cinema-emblem-shift', '0px');
+      return;
+    }
 
     let ticking = false;
     const updateParallax = () => {
+      if (window.innerWidth <= 768) {
+        document.documentElement.style.setProperty('--cinema-bg-shift', '0px');
+        document.documentElement.style.setProperty('--cinema-emblem-shift', '0px');
+        ticking = false;
+        return;
+      }
       const y = window.scrollY || 0;
       const bgShift = Math.max(-24, Math.min(24, -(y * 0.018)));
       const emblemShift = Math.max(-18, Math.min(18, y * 0.05));

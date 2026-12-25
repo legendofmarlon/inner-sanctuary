@@ -30,6 +30,8 @@
 
   function initChoreographer() {
     if (document.getElementById('echoRoamLayer')) return;
+    // Skip per-frame getBoundingClientRect() spotlight loop on phones to stop scroll jitter
+    if (window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
 
     const layer = document.createElement('div');
     layer.id = 'echoRoamLayer';

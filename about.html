@@ -951,7 +951,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="styles/modules/about-luxury.css?v=1.0">
+  <link rel="stylesheet" href="styles/modules/about-luxury.css?v=2.0">
 </head>
 <body class="about-cinema-page">
   <div class="about-sunlight-aura" aria-hidden="true"></div>
@@ -1069,16 +1069,23 @@
                 </p>
               </div>
 
-              <div class="about-story-signoff">
-                “You don’t have to have it all figured out before you walk in. Just bring yourself.” — Teesh &amp; Marlon
+              <div class="about-signature-block">
+                <p class="about-signature-line">“With warmth &amp; open doors — come as you are, leave lighter than you arrived.”</p>
+                <span class="about-signature-names">Teshia Campbell &amp; Marlon Smith</span>
+                <span class="about-signature-role">Founders &bull; Inner Sanctuary Wellness Foundation</span>
               </div>
             </div>
 
             <div class="about-leaders-stack">
-              <div class="about-leader-light-card">
-                <div class="about-leader-vibe-media">
+              <div class="about-leader-light-card" data-founder-card>
+                <div class="about-leader-vibe-media" title="Hover or tap to flip photo">
                   <img class="about-leader-img-base" src="images/teshia-campbell-vibe.jpg" alt="Teshia Campbell smiling outdoors by rustic barrels and greenery" style="object-position: center 22%;" width="2048" height="1700" decoding="async">
-                  <img class="about-leader-img-alt" src="images/teshia-campbell-portrait.jpg" alt="Portrait of Teshia Campbell, Founder and Executive Director" style="object-position: center 20%;" width="1080" height="1080" loading="lazy" decoding="async">
+                  <img class="about-leader-img-alt" src="images/teshia-campbell-flip.jpg" alt="Teshia Campbell laughing joyfully by rustic barrels with golden frequency waves" style="object-position: center 20%;" width="1439" height="1068" loading="lazy" decoding="async">
+                  <span class="about-leader-whisper" aria-hidden="true">Frequency in motion.</span>
+                  <button type="button" class="about-leader-flip-pill" aria-label="Flip Teshia Campbell photo" aria-pressed="false">
+                    <span class="about-leader-flip-icon" aria-hidden="true">✦</span>
+                    <span class="about-leader-flip-text">Flip Vibe</span>
+                  </button>
                 </div>
                 <div class="about-leader-body">
                   <div class="about-leader-role">Founder &amp; Executive Director</div>
@@ -1088,10 +1095,15 @@
                   </p>
                 </div>
               </div>
-              <div class="about-leader-light-card">
-                <div class="about-leader-vibe-media">
+              <div class="about-leader-light-card" data-founder-card>
+                <div class="about-leader-vibe-media" title="Hover or tap to flip photo">
                   <img class="about-leader-img-base" src="images/marlon-smith-vibe.jpg" alt="Marlon Smith outdoors in warm sunlight" style="object-position: center 28%;" width="1080" height="1080" decoding="async">
-                  <img class="about-leader-img-alt" src="images/marlon-smith-portrait.jpg" alt="Portrait of Marlon Smith, President and Co-Builder" style="object-position: center 20%;" width="1080" height="1080" loading="lazy" decoding="async">
+                  <img class="about-leader-img-alt" src="images/marlon-smith-flip.jpg?v=2" alt="Marlon Smith smiling in the ocean surf wearing a straw hat and locs" style="object-position: 28% 25%;" width="1080" height="505" loading="lazy" decoding="async">
+                  <span class="about-leader-whisper" aria-hidden="true">Ocean reset mode.</span>
+                  <button type="button" class="about-leader-flip-pill" aria-label="Flip Marlon Smith photo" aria-pressed="false">
+                    <span class="about-leader-flip-icon" aria-hidden="true">✦</span>
+                    <span class="about-leader-flip-text">Flip Vibe</span>
+                  </button>
                 </div>
                 <div class="about-leader-body">
                   <div class="about-leader-role">President &amp; Co-Builder</div>
@@ -1100,6 +1112,25 @@
                     Driven by a simple conviction that nobody should have to carry heavy seasons alone, Marlon brings warmth, humor, and relentless heart to Inner Sanctuary. Guided by lived resilience and a refusal to accept cold, transactional spaces as the norm, he helps build rooms where people can drop the mask, be fully human, and remember they still have plenty of life left to live.
                   </p>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- #2 Preview: "Instead of → We Build" Editorial Contrast Strip -->
+          <div class="about-contrast-strip" aria-label="What makes Inner Sanctuary different">
+            <div class="about-contrast-eyebrow">✦ What Makes This Room Different</div>
+            <div class="about-contrast-grid">
+              <div class="about-contrast-item">
+                <span class="about-contrast-old">Instead of cover charges</span>
+                <span class="about-contrast-new">$0 door, always.</span>
+              </div>
+              <div class="about-contrast-item">
+                <span class="about-contrast-old">Instead of cold waiting rooms</span>
+                <span class="about-contrast-new">Warm living-room circles.</span>
+              </div>
+              <div class="about-contrast-item">
+                <span class="about-contrast-old">Instead of unpaid exposure</span>
+                <span class="about-contrast-new">Fair pay for local artists.</span>
               </div>
             </div>
           </div>
@@ -1333,5 +1364,64 @@
   <script src="js/modules/sanctuary-journey.js?v=1.0"></script>
   <script src="js/modules/sanctuary-scroll-thread.js?v=1.0" defer></script>
   <script src="js/modules/winter-frost.js?v=1.1" defer></script>
+  <script>
+    // #5 Preview: Gentle desktop-only banner parallax (locked static on mobile & reduced motion)
+    (function(){
+      if (window.innerWidth <= 768) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var imgs = document.querySelectorAll('.about-banner-frame img, .about-photo-banner img, img[src*="rest-is-revolutionary"]');
+      if (!imgs.length) return;
+      var ticking = false;
+      function update(){
+        var vh = window.innerHeight || 800;
+        imgs.forEach(function(img){
+          var r = img.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < vh) {
+            var p = (r.top + r.height / 2 - vh / 2) / vh;
+            img.style.transform = 'translate3d(0,' + (p * -16).toFixed(1) + 'px,0) scale(1.04)';
+          }
+        });
+        ticking = false;
+      }
+      window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    })();
+  </script>
+  <script>
+    // #3 Preview: Discoverable founder card photo flip (tap/click + keyboard + one-time glint)
+    (function(){
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var cards = document.querySelectorAll('[data-founder-card]');
+      cards.forEach(function(card){
+        var media = card.querySelector('.about-leader-vibe-media');
+        var btn = card.querySelector('.about-leader-flip-pill');
+        var label = card.querySelector('.about-leader-flip-text');
+        var icon = card.querySelector('.about-leader-flip-icon');
+        if (!media || !btn) return;
+        function toggleFlip(ev){
+          if (ev) ev.stopPropagation();
+          var flipped = card.classList.toggle('is-flipped');
+          btn.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+          btn.setAttribute('aria-label', flipped ? 'Show original photo' : 'Flip photo');
+          if (icon) icon.textContent = flipped ? '↺' : '✦';
+          if (label) label.textContent = flipped ? 'Original' : 'Flip Vibe';
+        }
+        btn.addEventListener('click', toggleFlip);
+        media.addEventListener('click', toggleFlip);
+      });
+      if (!reduced && 'IntersectionObserver' in window && cards.length) {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            el.classList.add('is-glinting');
+            setTimeout(function(){ el.classList.remove('is-glinting'); }, 1400);
+            io.unobserve(el);
+          });
+        }, { threshold: 0.45 });
+        cards.forEach(function(c){ io.observe(c); });
+      }
+    })();
+  </script>
 </body>
 </html>
