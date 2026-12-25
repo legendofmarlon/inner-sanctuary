@@ -1,0 +1,166 @@
+/* ============================================================
+   INNER SANCTUARY — ABOUT PAGE LUXURY EDITORIAL POLISH (v1.0)
+   Warm cream/sand/sage Kinfolk magazine craft.
+   Zero transform on body. Mobile anti-flicker safe.
+   ============================================================ */
+
+/* Shimmering antique-gold italic word in hero headline */
+.about-title em {
+  background: linear-gradient(110deg, #9C4E32 0%, #C9923A 45%, #E8BC58 55%, #8C5624 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aboutGoldShimmer 8s ease-in-out infinite;
+}
+
+@keyframes aboutGoldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Editorial tapered gold rule beneath chapter headings */
+.about-chapter-heading {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.about-chapter-heading::after {
+  content: '';
+  display: block;
+  width: 68px;
+  height: 2px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C9923A 0%, rgba(201, 146, 58, 0.12) 100%);
+}
+
+/* Subtle section breathing & gallery depth */
+.about-chapter {
+  position: relative;
+  border-top: 1px solid rgba(197, 154, 63, 0.16);
+}
+
+/* Gallery-framed foil sheen on founder vibe portrait cards */
+.about-leader-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(197, 154, 63, 0.34) !important;
+  box-shadow:
+    0 20px 48px rgba(17, 56, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease !important;
+}
+
+.about-leader-card::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 250, 232, 0.28) 49%,
+    rgba(255, 250, 232, 0.06) 54%,
+    transparent 66%
+  );
+  transform: translateX(-115%) rotate(8deg);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-leader-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 164, 60, 0.62) !important;
+  box-shadow:
+    0 28px 62px rgba(17, 56, 42, 0.15),
+    0 0 28px rgba(212, 164, 60, 0.12) !important;
+}
+
+.about-leader-card:hover::after {
+  transform: translateX(115%) rotate(8deg);
+}
+
+.about-leader-card img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-leader-card:hover img {
+  transform: scale(1.03);
+}
+
+/* Tactile gallery lift on Why We Started + Values + Gathering Feel cards */
+.about-story-card,
+.about-feel-card,
+.about-value-card,
+.about-growth-card,
+.about-pillar-card,
+.about-horizon-card {
+  border-color: rgba(197, 154, 63, 0.26);
+  box-shadow:
+    0 12px 30px rgba(17, 56, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+
+.about-feel-card:hover,
+.about-value-card:hover,
+.about-growth-card:hover,
+.about-pillar-card:hover,
+.about-horizon-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 146, 58, 0.56);
+  box-shadow:
+    0 22px 46px rgba(17, 56, 42, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Crisp luxury doorway buttons */
+.about-doorways-strip {
+  border-top: 1px solid rgba(212, 164, 60, 0.32);
+  border-bottom: 1px solid rgba(212, 164, 60, 0.28);
+}
+
+.about-doorways-strip a,
+.about-doorways-strip button {
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.about-doorways-strip a:hover,
+.about-doorways-strip button:hover {
+  transform: translateY(-2px);
+}
+
+/* Crisp editorial verification bar */
+.about-facts-bar {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible gold focus rings */
+body :is(a, button):focus-visible {
+  outline: 2px solid #C9923A !important;
+  outline-offset: 3px !important;
+}
+
+/* Mobile Anti-Flicker & Smooth Scroll Lock */
+@media (max-width: 768px) {
+  .about-title em {
+    animation: none !important;
+  }
+  .about-leader-card::after {
+    display: none !important;
+  }
+  .about-chapter-heading::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-title em {
+    animation: none !important;
+  }
+  .about-leader-card::after {
+    display: none !important;
+  }
+}
