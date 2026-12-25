@@ -390,42 +390,46 @@ body :is(a, button):focus-visible {
   outline-offset: 3px !important;
 }
 
-/* Sweet-spot banner framing — 4 gentle gold motes, soft glow & a tad vibrant */
+/* Sweet-spot banner framing — enhanced gold motes & prominent couple medallion */
 .about-banner-frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(212, 168, 72, 0.44);
+  border: 1px solid rgba(224, 178, 76, 0.50);
   box-shadow:
-    0 24px 58px rgba(11, 51, 37, 0.18),
-    0 0 36px rgba(212, 164, 60, 0.12);
+    0 24px 58px rgba(11, 51, 37, 0.20),
+    0 0 40px rgba(224, 176, 68, 0.16);
 }
 
 .about-banner-img {
-  filter: saturate(1.09) brightness(1.03);
+  filter: saturate(1.13) brightness(1.05) contrast(1.07);
   transition: filter 0.5s ease;
 }
 
 .about-banner-frame:hover .about-banner-img {
-  filter: saturate(1.13) brightness(1.05);
+  filter: saturate(1.17) brightness(1.07) contrast(1.09);
 }
 
-/* Soft breathing radial sun halo behind the left gold medallion */
+/* Precision sunlit rim backlight lifting the man & woman silhouettes + golden moon */
 .about-banner-frame::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(circle at 21% 46%, rgba(255, 224, 138, 0.24) 0%, rgba(255, 206, 98, 0.08) 26%, transparent 52%);
-  animation: aboutBannerHalo 7.5s ease-in-out infinite;
+  background:
+    radial-gradient(circle at 20% 45%, rgba(255, 232, 164, 0.34) 0%, rgba(255, 212, 108, 0.16) 16%, transparent 34%),
+    radial-gradient(circle at 14% 44%, rgba(255, 246, 214, 0.14) 0%, transparent 22%),
+    radial-gradient(ellipse 30% 48% at 17% 46%, rgba(242, 194, 86, 0.14) 0%, transparent 62%);
+  mix-blend-mode: screen;
+  animation: aboutBannerHalo 6.8s ease-in-out infinite;
 }
 
 @keyframes aboutBannerHalo {
-  0%, 100% { opacity: 0.62; }
+  0%, 100% { opacity: 0.72; }
   50% { opacity: 1; }
 }
 
-/* 4 delicate sunlit gold pollen motes drifting softly upward */
+/* 6 refined sunlit gold pollen motes drifting softly around the medallion & blossoms */
 .about-banner-motes {
   position: absolute;
   inset: 0;
@@ -436,22 +440,24 @@ body :is(a, button):focus-visible {
 .about-banner-motes i {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, #FFF6D2 0%, #E8BC58 60%, transparent 100%);
-  box-shadow: 0 0 10px rgba(248, 214, 128, 0.76);
+  background: radial-gradient(circle, #FFFDF2 0%, #F4CA64 56%, transparent 100%);
+  box-shadow: 0 0 12px 2px rgba(252, 218, 128, 0.85);
   opacity: 0;
-  animation: aboutBannerMote 9s ease-in-out infinite;
+  animation: aboutBannerMote 8.5s ease-in-out infinite;
 }
 
-.about-banner-motes i:nth-child(1) { width: 5px; height: 5px; left: 26%; bottom: 18%; animation-delay: -1.5s; animation-duration: 8.5s; }
-.about-banner-motes i:nth-child(2) { width: 4px; height: 4px; left: 37%; bottom: 14%; animation-delay: -4.2s; animation-duration: 10s; }
-.about-banner-motes i:nth-child(3) { width: 6px; height: 6px; left: 16%; bottom: 26%; animation-delay: -6.1s; animation-duration: 9.2s; }
-.about-banner-motes i:nth-child(4) { width: 4px; height: 4px; left: 42%; bottom: 22%; animation-delay: -2.8s; animation-duration: 10.6s; }
+.about-banner-motes i:nth-child(1) { width: 6px; height: 6px; left: 26%; bottom: 20%; animation-delay: -1.4s; animation-duration: 8.2s; }
+.about-banner-motes i:nth-child(2) { width: 5px; height: 5px; left: 37%; bottom: 14%; animation-delay: -4.1s; animation-duration: 9.4s; }
+.about-banner-motes i:nth-child(3) { width: 7px; height: 7px; left: 15%; bottom: 28%; animation-delay: -5.8s; animation-duration: 8.8s; }
+.about-banner-motes i:nth-child(4) { width: 5px; height: 5px; left: 42%; bottom: 24%; animation-delay: -2.6s; animation-duration: 9.8s; }
+.about-banner-motes i:nth-child(5) { width: 4px; height: 4px; left: 22%; bottom: 38%; animation-delay: -3.5s; animation-duration: 7.8s; }
+.about-banner-motes i:nth-child(6) { width: 6px; height: 6px; left: 32%; bottom: 10%; animation-delay: -0.7s; animation-duration: 9.0s; }
 
 @keyframes aboutBannerMote {
-  0% { transform: translate3d(0, 0, 0) scale(0.72); opacity: 0; }
-  25% { opacity: 0.86; }
-  72% { opacity: 0.56; }
-  100% { transform: translate3d(14px, -68px, 0) scale(1.08); opacity: 0; }
+  0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  22% { opacity: 0.94; }
+  74% { opacity: 0.68; }
+  100% { transform: translate3d(16px, -78px, 0) scale(1.14); opacity: 0; }
 }
 
 /* Founders Lodge Banner — subtle warm amber glow & gentle vibrance */
@@ -490,6 +496,7 @@ body :is(a, button):focus-visible {
   .about-banner-motes,
   .about-founders-media::before {
     animation: none !important;
+    mix-blend-mode: normal !important;
   }
   .about-banner-motes {
     display: none !important;
