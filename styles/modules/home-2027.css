@@ -1280,6 +1280,158 @@ section#season-2027 .home-season-btn--gold:hover::before {
 }
 
 /* ============================================================
+   EXECUTIVE GRANTMAKER QUICK-FACT STRIP (#for-grantmakers)
+   Clean, warm cream & antique-gold due-diligence hub.
+   ============================================================ */
+.grantmaker-strip-section {
+  padding: 44px 0 56px;
+}
+
+.grantmaker-strip-card {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 34px 32px;
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(252, 249, 242, 0.97) 0%, rgba(242, 236, 224, 0.96) 100%);
+  border: 1px solid rgba(197, 154, 63, 0.46);
+  box-shadow:
+    0 22px 54px rgba(10, 32, 24, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #1A3127;
+}
+
+.grantmaker-strip-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.grantmaker-strip-eyebrow {
+  display: inline-block;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8C5E18;
+  margin-bottom: 8px;
+}
+
+.grantmaker-strip-title {
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  color: #11382A;
+  margin: 0 0 8px;
+  line-height: 1.18;
+}
+
+.grantmaker-strip-sub {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #34483F;
+  margin: 0;
+}
+
+.grantmaker-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.grantmaker-fact-box {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(17, 56, 42, 0.11);
+  border-top: 3px solid #C9923A;
+  text-align: center;
+}
+
+.grantmaker-fact-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6B7872;
+  margin-bottom: 5px;
+}
+
+.grantmaker-fact-value {
+  display: block;
+  font-size: 0.90rem;
+  font-weight: 700;
+  color: #11382A;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.grantmaker-actions-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.grantmaker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.grantmaker-btn:hover {
+  transform: translateY(-2px);
+}
+
+.grantmaker-btn--primary {
+  background: linear-gradient(135deg, #164A38 0%, #1F5E48 100%);
+  color: #FFFDF7;
+  border: 1px solid #C9923A;
+  box-shadow: 0 10px 24px rgba(17, 56, 42, 0.20);
+}
+
+.grantmaker-btn--secondary {
+  background: linear-gradient(135deg, #E8BC58 0%, #C9923A 100%);
+  color: #17201B;
+  border: 1px solid rgba(156, 106, 29, 0.55);
+  box-shadow: 0 10px 24px rgba(201, 146, 58, 0.22);
+}
+
+.grantmaker-btn--outline {
+  background: rgba(255, 255, 255, 0.78);
+  color: #11382A;
+  border: 1px solid rgba(17, 56, 42, 0.28);
+}
+
+@media (max-width: 860px) {
+  .grantmaker-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .grantmaker-strip-card {
+    padding: 24px 18px;
+  }
+  .grantmaker-facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .grantmaker-btn {
+    width: 100%;
+  }
+}
+
+/* ============================================================
    WAVE 3: "IN THE ROOM" EDITORIAL HIGHLIGHT BAND
    Sparse magazine-grade candid photo + verified Nov 15 highlights
    ============================================================ */
