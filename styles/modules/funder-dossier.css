@@ -1670,3 +1670,79 @@ body.funder-quick-view-active #sanctuary-nav {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   GRANTS HUB SPACIOUS FROSTED GLASS UPGRADE (v2.0)
+   Wide crystal-glass command panel — minimal scrolling, luxury depth.
+   ========================================================================== */
+.funder-modal-backdrop {
+  background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(36, 78, 118, 0.42) 0%, rgba(5, 12, 22, 0.74) 100%) !important;
+  backdrop-filter: blur(20px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
+  padding: 16px !important;
+}
+
+.funder-modal-dialog {
+  max-width: min(96vw, 1260px) !important;
+  width: 100% !important;
+  max-height: 92vh !important;
+  border-radius: 26px !important;
+  border: 1.5px solid rgba(232, 194, 108, 0.50) !important;
+  background:
+    radial-gradient(ellipse 72% 40% at 50% 0%, rgba(242, 206, 124, 0.14) 0%, transparent 62%),
+    linear-gradient(155deg, rgba(16, 40, 62, 0.74) 0%, rgba(11, 24, 42, 0.78) 52%, rgba(9, 18, 34, 0.82) 100%) !important;
+  backdrop-filter: blur(28px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
+  box-shadow:
+    0 32px 92px rgba(0, 0, 0, 0.56),
+    0 0 58px rgba(197, 154, 63, 0.18),
+    inset 0 1px 0 rgba(255, 250, 234, 0.36) !important;
+}
+
+.funder-modal-header {
+  padding: 20px 32px 14px !important;
+  background: linear-gradient(180deg, rgba(255, 248, 226, 0.08) 0%, rgba(16, 36, 60, 0) 100%) !important;
+  border-bottom: 1px solid rgba(232, 194, 108, 0.24) !important;
+}
+
+.funder-tabs-bar {
+  background: rgba(8, 18, 32, 0.38) !important;
+  padding: 12px 32px !important;
+  border-bottom: 1px solid rgba(232, 194, 108, 0.22) !important;
+}
+
+.funder-modal-body {
+  padding: 24px 32px 32px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 194, 108, 0.50) transparent;
+}
+
+.funder-modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.funder-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(232, 194, 108, 0.44);
+  border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+  .funder-modal-backdrop,
+  .funder-modal-dialog {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .funder-modal-dialog {
+    background: linear-gradient(160deg, rgba(16, 36, 56, 0.96) 0%, rgba(9, 18, 34, 0.98) 100%) !important;
+    max-width: 100% !important;
+    max-height: 94vh !important;
+    border-radius: 20px !important;
+  }
+  .funder-tabs-bar {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: 10px 14px !important;
+  }
+  .funder-modal-body {
+    padding: 16px 16px 24px !important;
+  }
+}
