@@ -611,7 +611,7 @@
       const maxY = Math.max(70, window.innerHeight - 68);
       posX = Math.min(maxX, Math.max(12, posX));
       // Keep Echo gracefully inside the outer sanctuary margins on desktop when not dragged or chasing a star
-      if (window.innerWidth >= 1180 && !isDragging && !starChaseTarget) {
+      if (window.innerWidth >= 1180 && !(typeof isDragging !== 'undefined' && isDragging) && !starChaseTarget) {
         const safeLeftMax = 96;
         const safeRightMin = window.innerWidth - 116;
         if (posX > safeLeftMax && posX < safeRightMin) {

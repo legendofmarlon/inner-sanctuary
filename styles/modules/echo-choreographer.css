@@ -7,7 +7,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 8790;
+  z-index: 950;
   overflow: hidden;
   transition: opacity 0.35s ease;
 }
