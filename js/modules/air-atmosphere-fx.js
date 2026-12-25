@@ -70,6 +70,7 @@
     const canvas = document.createElement('canvas');
     canvas.id = 'airAtmosphereFxCanvas';
     canvas.setAttribute('aria-hidden', 'true');
+    const isMobileInit = window.innerWidth <= 768;
     canvas.style.cssText = [
       'position:fixed',
       'inset:0',
@@ -77,8 +78,8 @@
       'height:100vh',
       'z-index:0',
       'pointer-events:none',
-      'mix-blend-mode:screen',
-      'opacity:0.95'
+      isMobileInit ? 'mix-blend-mode:normal' : 'mix-blend-mode:screen',
+      isMobileInit ? 'opacity:0.72' : 'opacity:0.95'
     ].join(';');
     document.body.prepend(canvas);
 
@@ -147,12 +148,14 @@
     }));
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const mobile = window.innerWidth <= 768;
+      dpr = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       w = Math.max(1, window.innerWidth);
       h = Math.max(1, window.innerHeight);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.style.mixBlendMode = mobile ? 'normal' : 'screen';
     }
 
     function currentElement() {
@@ -183,8 +186,16 @@
     let lastTs = performance.now();
     let t = 0;
     let smoothProgress = 0;
+    let lastDraw = 0;
 
     function frame(ts) {
+      const mobile = window.innerWidth <= 768;
+      if (mobile && ts - lastDraw < 33) {
+        window.requestAnimationFrame(frame);
+        return;
+      }
+      lastDraw = ts;
+
       const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
       lastTs = ts;
 

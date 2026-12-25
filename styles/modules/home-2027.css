@@ -705,8 +705,54 @@ body[data-element="air"] #openmic-photo-wheel .coverflow-header h2 {
 }
 
 /* ============================================================
-   VIBRANT, HIGH-CONTRAST MOBILE NAVIGATION DRAWER
+   MOBILE ANTI-FLICKER & GPU SILK LOCK (≤768px)
+   Eliminates tile flashing, white scroll flashes & GPU stalls
+   while keeping 100% of the vibrant look & gentle sunbeams!
    ============================================================ */
+@media (max-width: 768px) {
+  body[data-element="air"] .realistic-sky-bg,
+  .realistic-sky-bg {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+    filter: saturate(1.16) brightness(1.03) !important;
+  }
+  body[data-element="air"] .realistic-sky-bg::after {
+    animation: none !important;
+    opacity: 0.25 !important;
+  }
+  .hero-sanctuary-v2 .hero-emblem-container,
+  .hero-sanctuary-v2 .hero-emblem,
+  .home-hero-cue-line {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  #airAtmosphereFxCanvas {
+    mix-blend-mode: normal !important;
+    opacity: 0.72 !important;
+  }
+  /* Avoid stacking giant backdrop-filter blur layers over moving skies on phones */
+  #method.method-section,
+  #stay-in-loop {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(250, 248, 243, 0.94) !important;
+  }
+  #open-mic {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(242, 237, 226, 0.94) !important;
+  }
+  #horizons {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(255, 253, 248, 0.95) !important;
+  }
+  section#season-2027.home-season-band {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
 #mobile-nav-drawer.hidden {
   display: none !important;
 }

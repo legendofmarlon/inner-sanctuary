@@ -128,7 +128,7 @@
           orb.style.transform = `translate3d(${orbX.toFixed(1)}px, ${orbY.toFixed(1)}px, 0)`;
 
           moteTick += 1;
-          if (moteTick % 5 === 0) dropMote(orbX, orbY);
+          if (window.innerWidth > 768 && moteTick % 5 === 0) dropMote(orbX, orbY);
         } else {
           halo.classList.remove('is-active');
           orb.classList.remove('is-active');

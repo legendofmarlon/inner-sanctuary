@@ -2891,6 +2891,47 @@ body.events-season-page :is(a, button, summary, input, select, textarea):focus-v
   outline-offset: 3px !important;
 }
 
+/* Mobile Anti-Flicker & GPU Silk Lock (≤768px) */
+@media (max-width: 768px) {
+  .ev-poster-frame img,
+  .ev-door-bg,
+  .ev-vision-media img {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .ev-ambient-motes span {
+    filter: none !important;
+    animation-duration: 24s !important;
+  }
+  .ev-ambient-motes span:nth-child(n+4) {
+    display: none !important;
+  }
+  .ev-campaign-card--wide,
+  .ev-launch-ribbon.is-live-today,
+  .ev-hero-title em {
+    animation: none !important;
+  }
+  .ev-door-card::after,
+  .ev-poster-frame::after {
+    display: none !important;
+  }
+  .ev-pathways-shell,
+  .ev-roadmap,
+  .ev-mobile-bar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .ev-mobile-bar {
+    background: rgba(12, 24, 20, 0.96) !important;
+  }
+  .ev-pathways-shell {
+    background: rgba(24, 14, 25, 0.88) !important;
+  }
+  .ev-roadmap {
+    background: rgba(250, 247, 239, 0.94) !important;
+  }
+}
+
 /* ============================================================
    CLEAN CINEMA GLASS, AMBIENT GLOW & GOLD CTA SHIMMER (NO GRAIN)
    Added Dec 23, 2026 — Matches homepage A24 lightbox polish
