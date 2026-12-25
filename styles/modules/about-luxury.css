@@ -390,15 +390,110 @@ body :is(a, button):focus-visible {
   outline-offset: 3px !important;
 }
 
-/* Classic calm banner framing — clean, timeless editorial photography */
+/* Sweet-spot banner framing — 4 gentle gold motes, soft glow & a tad vibrant */
 .about-banner-frame {
-  border: 1px solid rgba(197, 154, 63, 0.36);
-  box-shadow: 0 24px 56px rgba(11, 51, 37, 0.14);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(212, 168, 72, 0.44);
+  box-shadow:
+    0 24px 58px rgba(11, 51, 37, 0.18),
+    0 0 36px rgba(212, 164, 60, 0.12);
 }
 
+.about-banner-img {
+  filter: saturate(1.09) brightness(1.03);
+  transition: filter 0.5s ease;
+}
+
+.about-banner-frame:hover .about-banner-img {
+  filter: saturate(1.13) brightness(1.05);
+}
+
+/* Soft breathing radial sun halo behind the left gold medallion */
+.about-banner-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 21% 46%, rgba(255, 224, 138, 0.24) 0%, rgba(255, 206, 98, 0.08) 26%, transparent 52%);
+  animation: aboutBannerHalo 7.5s ease-in-out infinite;
+}
+
+@keyframes aboutBannerHalo {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+
+/* 4 delicate sunlit gold pollen motes drifting softly upward */
+.about-banner-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.about-banner-motes i {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF6D2 0%, #E8BC58 60%, transparent 100%);
+  box-shadow: 0 0 10px rgba(248, 214, 128, 0.76);
+  opacity: 0;
+  animation: aboutBannerMote 9s ease-in-out infinite;
+}
+
+.about-banner-motes i:nth-child(1) { width: 5px; height: 5px; left: 26%; bottom: 18%; animation-delay: -1.5s; animation-duration: 8.5s; }
+.about-banner-motes i:nth-child(2) { width: 4px; height: 4px; left: 37%; bottom: 14%; animation-delay: -4.2s; animation-duration: 10s; }
+.about-banner-motes i:nth-child(3) { width: 6px; height: 6px; left: 16%; bottom: 26%; animation-delay: -6.1s; animation-duration: 9.2s; }
+.about-banner-motes i:nth-child(4) { width: 4px; height: 4px; left: 42%; bottom: 22%; animation-delay: -2.8s; animation-duration: 10.6s; }
+
+@keyframes aboutBannerMote {
+  0% { transform: translate3d(0, 0, 0) scale(0.72); opacity: 0; }
+  25% { opacity: 0.86; }
+  72% { opacity: 0.56; }
+  100% { transform: translate3d(14px, -68px, 0) scale(1.08); opacity: 0; }
+}
+
+/* Founders Lodge Banner — subtle warm amber glow & gentle vibrance */
 .about-founders-photo-wrap {
-  border: 1px solid rgba(197, 154, 63, 0.32);
-  box-shadow: 0 20px 48px rgba(17, 56, 42, 0.12);
+  overflow: hidden;
+  border: 1px solid rgba(212, 168, 72, 0.38);
+  box-shadow: 0 22px 52px rgba(17, 56, 42, 0.14);
+}
+
+.about-founders-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-founders-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(1.09) brightness(1.03) contrast(1.02);
+}
+
+.about-founders-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 32% at 50% 6%, rgba(255, 218, 132, 0.22) 0%, transparent 72%),
+    radial-gradient(circle at 14% 38%, rgba(255, 206, 118, 0.14) 0%, transparent 38%);
+  animation: aboutBannerHalo 6.8s ease-in-out infinite;
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .about-banner-frame::after,
+  .about-banner-motes,
+  .about-founders-media::before {
+    animation: none !important;
+  }
+  .about-banner-motes {
+    display: none !important;
+  }
 }
 
 /* Mobile Anti-Flicker & Smooth Scroll Lock */
