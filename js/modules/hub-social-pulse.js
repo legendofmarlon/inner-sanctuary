@@ -110,7 +110,43 @@
     });
   }
 
+  function initLatestReactions() {
+    const row = document.getElementById('hubLatestReactions');
+    if (!row) return;
+    const storeKey = 'sanctuary_latest_reactions_v1';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (_) {}
+
+    row.querySelectorAll('.hub-react-btn').forEach((btn) => {
+      const id = btn.dataset.reactId;
+      const emoji = btn.dataset.reactEmoji || '✨';
+      if (saved[id]) btn.classList.add('is-reacted');
+
+      btn.addEventListener('click', (ev) => {
+        const active = btn.classList.toggle('is-reacted');
+        saved[id] = active ? 1 : 0;
+        try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (_) {}
+        if (active) {
+          const spark = document.createElement('span');
+          spark.className = 'hub-latest-spark';
+          spark.textContent = emoji;
+          spark.style.left = ev.clientX + 'px';
+          spark.style.top = ev.clientY + 'px';
+          document.body.appendChild(spark);
+          window.setTimeout(() => spark.remove(), 950);
+        }
+      });
+    });
+
+    const latestMedia = document.getElementById('hubLatestMediaBtn');
+    const firstTile = document.querySelector('#hubSocialGrid .hub-social-tile');
+    if (latestMedia && firstTile) {
+      latestMedia.addEventListener('click', () => firstTile.click());
+    }
+  }
+
   function init() {
+    initLatestReactions();
     initFilters();
     initLightbox();
     initCopyTagBtn();
