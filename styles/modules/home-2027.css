@@ -1279,6 +1279,81 @@ section#season-2027 .home-season-btn--gold:hover::before {
   }
 }
 
+/* Slim Top Grantmaker Quick-Access Bar (Above Hero) */
+.home-grant-hero-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  max-width: 780px;
+  margin: 10px auto 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(252, 249, 242, 0.92);
+  border: 1px solid rgba(197, 154, 63, 0.48);
+  box-shadow: 0 10px 26px rgba(10, 32, 24, 0.14);
+  font-size: 0.78rem;
+  color: #163328;
+}
+
+.home-grant-hero-text code {
+  font-family: inherit;
+  font-weight: 800;
+  color: #11382A;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-grant-hero-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.home-grant-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 56, 42, 0.22);
+  background: rgba(255, 255, 255, 0.82);
+  color: #11382A;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.home-grant-hero-pill:hover {
+  transform: translateY(-1px);
+  border-color: #C9923A;
+  background: #FFFFFF;
+}
+
+.home-grant-hero-pill--gold {
+  background: linear-gradient(135deg, #164A38 0%, #1F5E48 100%);
+  border-color: #C9923A;
+  color: #FFFDF7;
+}
+
+.home-grant-hero-pill--gold:hover {
+  background: linear-gradient(135deg, #1C5B45 0%, #246B53 100%);
+  color: #FFFDF7;
+}
+
+@media (max-width: 600px) {
+  .home-grant-hero-bar {
+    border-radius: 18px;
+    padding: 9px 12px;
+    gap: 6px;
+  }
+}
+
 /* ============================================================
    EXECUTIVE GRANTMAKER QUICK-FACT STRIP (#for-grantmakers)
    Clean, warm cream & antique-gold due-diligence hub.

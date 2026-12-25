@@ -336,7 +336,7 @@
   <link rel="stylesheet" href="styles/modules/echo-upgrade.css?v=2.2">
   <link rel="stylesheet" href="styles/modules/echo-choreographer.css?v=1.0">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/home-2027.css?v=17.6">
+  <link rel="stylesheet" href="styles/modules/home-2027.css?v=17.7">
   <link rel="stylesheet" href="styles/modules/winter-frost.css?v=1.2">
   <link rel="stylesheet" href="styles/modules/theater-unbound.css?v=3.0">
 </head>
@@ -632,6 +632,16 @@
         <button type="button" class="home-launch-strip-close" aria-label="Dismiss launch announcement" onclick="var r=document.getElementById('homeDec20Ribbon');if(r){r.hidden=true;}try{sessionStorage.setItem('iswf_dec20_dismissed','1');}catch(e){}">&times;</button>
       </div>
       <script>try{if(sessionStorage.getItem('iswf_dec20_dismissed')==='1'){document.getElementById('homeDec20Ribbon').hidden=true;}}catch(e){}</script>
+
+      <!-- Slim Top Grantmaker Quick-Access Bar (Above Hero) -->
+      <div class="home-grant-hero-bar" role="region" aria-label="Quick access for grantmakers">
+        <span class="home-grant-hero-text">🏛️ <strong>Grantmakers:</strong> 501(c)(3) • EIN <code>39-3757168</code></span>
+        <div class="home-grant-hero-links">
+          <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="home-grant-hero-pill home-grant-hero-pill--gold">📄 1-Page PDF ↗</a>
+          <button type="button" onclick="openFunderModal(event, 'summary')" class="home-grant-hero-pill">Grants Hub</button>
+          <a href="mailto:hello@innersanctuarywellnessfoundation.org?subject=Grantmaker%20Inquiry%20%E2%80%94%20Inner%20Sanctuary%20(EIN%2039-3757168)" class="home-grant-hero-pill">✉️ IRS Letter / W-9</a>
+        </div>
+      </div>
       
       <!-- Emblem Medallion with Celestial Ring & 3D Shimmer Aura -->
       <div class="hero-emblem-container" id="hero-emblem-container" onclick="handleSpeakeasyKnock(event)" title="Inner Sanctuary Sacred Medallion • Tap 3 times for healing bells">
