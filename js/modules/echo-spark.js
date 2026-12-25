@@ -610,15 +610,6 @@
       const maxX = Math.max(16, window.innerWidth - 62);
       const maxY = Math.max(70, window.innerHeight - 68);
       posX = Math.min(maxX, Math.max(12, posX));
-      // Keep Echo gracefully inside the outer sanctuary margins on desktop when not dragged or chasing a star
-      if (window.innerWidth >= 1180 && !(typeof isDragging !== 'undefined' && isDragging) && !starChaseTarget) {
-        const safeLeftMax = 96;
-        const safeRightMin = window.innerWidth - 116;
-        if (posX > safeLeftMax && posX < safeRightMin) {
-          const snapTarget = posX < window.innerWidth * 0.5 ? 24 : window.innerWidth - 76;
-          posX += (snapTarget - posX) * 0.16;
-        }
-      }
       posY = Math.min(maxY, Math.max(70, posY));
 
       if (actor) {

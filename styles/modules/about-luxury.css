@@ -390,6 +390,213 @@ body :is(a, button):focus-visible {
   outline-offset: 3px !important;
 }
 
+/* ============================================================
+   LIVING BANNERS — Permanently Vivid, Glowing & Alive on Load
+   Visible immediately with ZERO scrolling or hovering needed.
+   Mobile stays static, vibrant & shake-free.
+   ============================================================ */
+.about-banner-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(232, 188, 88, 0.58) !important;
+  box-shadow:
+    0 24px 62px rgba(10, 32, 24, 0.30),
+    0 0 48px rgba(226, 178, 72, 0.22),
+    inset 0 1px 0 rgba(255, 245, 214, 0.48) !important;
+}
+
+.about-banner-img {
+  filter: saturate(1.14) brightness(1.05) contrast(1.03);
+  transform-origin: 24% 48%;
+  animation: aboutHeroBannerBreath 13s ease-in-out infinite alternate;
+  transition: filter 0.5s ease;
+}
+
+@keyframes aboutHeroBannerBreath {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.028); }
+}
+
+/* Soft breathing radial sun halo kissing the left gold medallion */
+.about-banner-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 21% 46%, rgba(255, 224, 138, 0.38) 0%, rgba(255, 206, 98, 0.16) 24%, transparent 52%),
+    radial-gradient(ellipse 42% 38% at 68% 44%, rgba(255, 228, 156, 0.12) 0%, transparent 70%);
+  animation: aboutBannerHalo 5.8s ease-in-out infinite;
+}
+
+/* Continuous diagonal warm sunlit gold-leaf sheen sweep */
+.about-banner-frame::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    transparent 34%,
+    rgba(255, 240, 192, 0.28) 47%,
+    rgba(255, 250, 228, 0.12) 53%,
+    transparent 64%
+  );
+  transform: translateX(-115%) rotate(6deg);
+  animation: aboutBannerSheen 6.8s ease-in-out infinite;
+}
+
+@keyframes aboutBannerHalo {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes aboutBannerSheen {
+  0% { transform: translateX(-115%) rotate(6deg); }
+  75%, 100% { transform: translateX(115%) rotate(6deg); }
+}
+
+/* 7 sunlit gold pollen motes already mid-air on frame 1 */
+.about-banner-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.about-banner-motes i {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8DC 0%, #F2C964 58%, transparent 100%);
+  box-shadow: 0 0 12px rgba(252, 218, 128, 0.88);
+  opacity: 0;
+  animation: aboutBannerMote 7.5s ease-in-out infinite;
+}
+
+.about-banner-motes i:nth-child(1) { width: 6px; height: 6px; left: 26%; bottom: 18%; animation-delay: -1.4s; animation-duration: 7.4s; }
+.about-banner-motes i:nth-child(2) { width: 5px; height: 5px; left: 37%; bottom: 14%; animation-delay: -3.2s; animation-duration: 8.6s; }
+.about-banner-motes i:nth-child(3) { width: 7px; height: 7px; left: 16%; bottom: 26%; animation-delay: -4.8s; animation-duration: 7.8s; }
+.about-banner-motes i:nth-child(4) { width: 5px; height: 5px; left: 42%; bottom: 22%; animation-delay: -2.1s; animation-duration: 9.0s; }
+.about-banner-motes i:nth-child(5) { width: 5px; height: 5px; left: 56%; bottom: 12%; animation-delay: -5.5s; animation-duration: 8.2s; }
+.about-banner-motes i:nth-child(6) { width: 6px; height: 6px; left: 74%; bottom: 20%; animation-delay: -0.9s; animation-duration: 8.8s; }
+.about-banner-motes i:nth-child(7) { width: 4px; height: 4px; left: 86%; bottom: 16%; animation-delay: -3.9s; animation-duration: 7.2s; }
+
+@keyframes aboutBannerMote {
+  0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+  20% { opacity: 0.95; }
+  75% { opacity: 0.72; }
+  100% { transform: translate3d(18px, -84px, 0) scale(1.15); opacity: 0; }
+}
+
+.about-banner-frame:hover .about-banner-img {
+  filter: saturate(1.22) brightness(1.08) contrast(1.04);
+}
+
+/* Founders Lodge Story Banner — Permanently Warm, Glowing & Alive */
+.about-founders-photo-wrap {
+  overflow: hidden;
+  border: 1.5px solid rgba(226, 178, 72, 0.56) !important;
+  box-shadow:
+    0 24px 60px rgba(17, 56, 42, 0.20),
+    0 0 42px rgba(226, 178, 72, 0.16),
+    inset 0 1px 0 rgba(255, 250, 232, 0.78) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.about-founders-photo-wrap:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 30px 70px rgba(17, 56, 42, 0.24),
+    0 0 54px rgba(226, 178, 72, 0.26) !important;
+}
+
+.about-founders-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-founders-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(1.16) brightness(1.05) contrast(1.04);
+  transform-origin: center 42%;
+  animation: aboutFoundersBreath 12s ease-in-out infinite alternate;
+  transition: filter 0.6s ease;
+}
+
+.about-founders-photo-wrap:hover .about-founders-media img {
+  filter: saturate(1.22) brightness(1.08) contrast(1.05);
+}
+
+/* Twinkling warm amber string-light halo kissing the lodge ceiling & lamp */
+.about-founders-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 36% at 50% 6%, rgba(255, 222, 136, 0.36) 0%, transparent 72%),
+    radial-gradient(circle at 14% 38%, rgba(255, 208, 118, 0.26) 0%, transparent 40%),
+    radial-gradient(circle at 86% 32%, rgba(255, 214, 134, 0.14) 0%, transparent 42%);
+  animation: aboutBannerHalo 5.2s ease-in-out infinite;
+}
+
+/* Continuous gentle golden light sweep across founders banner (no hover needed!) */
+.about-founders-media::after {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgba(255, 246, 212, 0.24) 49%,
+    rgba(255, 250, 232, 0.08) 54%,
+    transparent 64%
+  );
+  transform: translateX(-115%) rotate(7deg);
+  animation: aboutBannerSheen 8.2s ease-in-out -2.4s infinite;
+}
+
+@keyframes aboutFoundersBreath {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.036); }
+}
+
+.about-founders-caption {
+  padding: 13px 20px;
+  background: linear-gradient(180deg, rgba(252, 249, 242, 0.98) 0%, rgba(244, 238, 224, 0.98) 100%);
+  border-top: 1px solid rgba(201, 146, 58, 0.44);
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: #11382A;
+  text-align: center;
+}
+
+/* On mobile & reduced-motion: keep the permanent rich color grade & warm static glow, skip moving sweeps */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .about-banner-img,
+  .about-banner-frame::before,
+  .about-banner-frame::after,
+  .about-banner-motes,
+  .about-founders-media img,
+  .about-founders-media::before,
+  .about-founders-media::after {
+    animation: none !important;
+  }
+  .about-banner-motes,
+  .about-banner-frame::before,
+  .about-founders-media::after {
+    display: none !important;
+  }
+}
+
 /* Mobile Anti-Flicker & Smooth Scroll Lock */
 @media (max-width: 768px) {
   .about-title em {

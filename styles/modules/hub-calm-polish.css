@@ -1,0 +1,167 @@
+/* ============================================================
+   INNER SANCTUARY — COMMUNITY HUB CALM POLISH (Option A)
+   Zero theme overrides. Zero color whiplash. Zero mobile shake.
+   Just 3 surgical wins on top of the original beloved Hub:
+     1. Uncluttered twilight lodge hero opening
+     2. Slide-open Gratitude Wall composer drawer
+     3. Tabbed Cypher / Pass-the-Verse / Vinyl studio deck
+   ============================================================ */
+
+/* 1. Uncluttered Hero Lodge Opening — let the cabin art breathe */
+.hub-floating-pods-layer,
+.hub-lodge-hotspots {
+  display: none !important;
+}
+
+.hub-lodge-hero-content {
+  z-index: 6;
+}
+
+/* 2. Slide-Open Gratitude Wall Composer (matches native card palette) */
+.hub-calm-compose-bar {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 18px;
+}
+
+.hub-calm-compose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 154, 63, 0.58);
+  background: linear-gradient(135deg, #164A38 0%, #1E5D47 100%);
+  color: #FAF6EC;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(17, 56, 42, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hub-calm-compose-btn:hover {
+  transform: translateY(-2px);
+  border-color: #E8BC58;
+  box-shadow: 0 14px 32px rgba(17, 56, 42, 0.22);
+}
+
+#clubhouseGratitudeForm.hub-calm-collapsed {
+  display: none !important;
+}
+
+#clubhouseGratitudeForm.hub-calm-open {
+  display: block !important;
+  animation: hubCalmFade 0.28s ease both;
+}
+
+@keyframes hubCalmFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. Tabbed Creative Studio Deck (matches Wing 02 dark stage aesthetic) */
+.hub-calm-studio-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 26px auto 16px;
+  padding: 6px;
+  max-width: 620px;
+  border-radius: 999px;
+  background: rgba(16, 30, 24, 0.86);
+  border: 1px solid rgba(250, 210, 119, 0.34);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+.hub-calm-studio-tab {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(250, 246, 236, 0.82);
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hub-calm-studio-tab:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hub-calm-studio-tab.is-active {
+  background: linear-gradient(135deg, rgba(250, 210, 119, 0.24) 0%, rgba(197, 154, 63, 0.20) 100%);
+  border-color: rgba(250, 210, 119, 0.65);
+  color: #FCE6A2;
+}
+
+.hub-calm-studio-tab--vinyl {
+  color: #FAD277;
+}
+
+.hub-calm-studio-hidden {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .hub-calm-studio-tabs {
+    border-radius: 18px;
+  }
+  .hub-calm-studio-tab {
+    flex: 1 1 auto;
+    padding: 8px 12px;
+    font-size: 0.76rem;
+  }
+}
+
+/* 4. Make a Wish — Shooting Star Meteor Button & Sky Streaks */
+.hub-wish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 227, 154, 0.72);
+  background: rgba(16, 30, 38, 0.64);
+  color: #FCE6A2;
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), 0 0 18px rgba(252, 214, 118, 0.18);
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hub-wish-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(24, 42, 52, 0.86);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 28px rgba(252, 218, 128, 0.34);
+}
+
+.hub-wish-meteor {
+  position: fixed;
+  width: 140px;
+  height: 2.5px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 9995;
+  background: linear-gradient(90deg, rgba(255, 253, 245, 0) 0%, rgba(252, 226, 152, 0.82) 72%, #FFFFFF 100%);
+  box-shadow: 0 0 14px rgba(252, 226, 152, 0.85), 0 0 28px rgba(255, 248, 220, 0.55);
+  transform-origin: right center;
+  animation: hubWishStreak 1.15s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes hubWishStreak {
+  0% { transform: translate3d(-120px, -90px, 0) rotate(28deg) scaleX(0.4); opacity: 0; }
+  18% { opacity: 1; }
+  80% { opacity: 0.92; }
+  100% { transform: translate3d(520px, 275px, 0) rotate(28deg) scaleX(1.15); opacity: 0; }
+}
