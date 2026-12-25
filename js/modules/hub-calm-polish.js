@@ -77,42 +77,131 @@
     });
   }
 
+  function playWishChord() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.032, now + idx * 0.09 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 1.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.09);
+        osc.stop(now + idx * 0.09 + 1.85);
+      });
+    } catch (_) {}
+  }
+
+  function spawnWishEmber(x, y) {
+    const ember = document.createElement('span');
+    ember.className = 'hub-wish-ember';
+    ember.style.left = x.toFixed(1) + 'px';
+    ember.style.top = y.toFixed(1) + 'px';
+    document.body.appendChild(ember);
+    window.setTimeout(() => ember.remove(), 1150);
+  }
+
+  function spawnWishFlare(x, y) {
+    const flare = document.createElement('span');
+    flare.className = 'hub-wish-flare';
+    flare.style.left = x.toFixed(1) + 'px';
+    flare.style.top = y.toFixed(1) + 'px';
+    document.body.appendChild(flare);
+    window.setTimeout(() => flare.remove(), 1200);
+  }
+
   function launchWishMeteors() {
     const vw = window.innerWidth || 1200;
     const vh = window.innerHeight || 800;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const count = reduced ? 1 : 5;
-    let lastX = vw * 0.65;
-    let lastY = vh * 0.35;
+    const mobile = vw <= 768;
 
+    playWishChord();
+
+    // 1. Cinematic twilight veil so the shower blazes against the sky
+    const veil = document.createElement('div');
+    veil.className = 'hub-wish-veil';
+    document.body.appendChild(veil);
+    window.setTimeout(() => veil.remove(), 6350);
+
+    // 2. Hero comet streaking majestically across the upper sky
+    const heroStartX = vw * 0.06;
+    const heroStartY = vh * 0.22;
+    const hero = document.createElement('span');
+    hero.className = 'hub-wish-meteor is-hero';
+    hero.style.left = heroStartX.toFixed(0) + 'px';
+    hero.style.top = heroStartY.toFixed(0) + 'px';
+    document.body.appendChild(hero);
+    window.setTimeout(() => hero.remove(), 5550);
+
+    // 3. Companion meteor wave staggered across the sky
+    const count = reduced ? 2 : (mobile ? 5 : 8);
     for (let i = 0; i < count; i += 1) {
-      const delay = i * 150;
-      const startX = vw * (0.08 + Math.random() * 0.46);
-      const startY = vh * (0.06 + Math.random() * 0.34);
-      if (i === 0) {
-        lastX = Math.min(vw - 80, startX + 360);
-        lastY = Math.min(vh - 100, startY + 190);
-      }
+      const delay = 220 + i * 320;
+      const sx = vw * (0.04 + ((i * 0.13) % 0.56));
+      const sy = vh * (0.05 + ((i * 0.09) % 0.42));
       window.setTimeout(() => {
         const star = document.createElement('span');
         star.className = 'hub-wish-meteor';
-        star.style.left = startX.toFixed(0) + 'px';
-        star.style.top = startY.toFixed(0) + 'px';
+        star.style.left = sx.toFixed(0) + 'px';
+        star.style.top = sy.toFixed(0) + 'px';
         document.body.appendChild(star);
-        window.setTimeout(() => star.remove(), 1250);
+        window.setTimeout(() => star.remove(), 3550);
       }, delay);
     }
 
-    if (window.sanctuaryEcho) {
-      if (typeof window.sanctuaryEcho.chaseStarPoint === 'function') {
-        window.sanctuaryEcho.chaseStarPoint(lastX, lastY, 1200);
-      }
-      if (typeof window.sanctuaryEcho.burst === 'function') {
-        window.sanctuaryEcho.burst(14);
-      }
+    // 4. Send Echo flying & SPIRALING around the hero comet's glowing tail!
+    if (window.sanctuaryEcho && typeof window.sanctuaryEcho.chaseStarPoint === 'function') {
       if (typeof window.sanctuaryEcho.whisper === 'function') {
-        window.sanctuaryEcho.whisper('Wish sent into the sky. Breathe in — and let it travel. 🌠', 5200);
+        window.sanctuaryEcho.whisper('Catch that tail — your wish is crossing the sky! 🌠', 5600);
       }
+      const duration = reduced ? 1200 : 5150;
+      const t0 = performance.now();
+      let emberTick = 0;
+
+      const orbitStep = (ts) => {
+        const p = Math.min(1, (ts - t0) / duration);
+        // Smooth ease matching the hero comet's slow majestic diagonal arc
+        const ease = 1 - Math.pow(1 - p, 1.55);
+        const cx = heroStartX + vw * 0.78 * ease;
+        const cy = heroStartY + vh * 0.34 * ease;
+
+        // Playful fast spiraling orbit right around the comet's glowing tail!
+        const angle = p * Math.PI * 9.0;
+        const radiusX = mobile ? 36 : 64;
+        const radiusY = mobile ? 26 : 42;
+        const ox = cx - 44 + Math.cos(angle) * radiusX;
+        const oy = cy - 18 + Math.sin(angle) * radiusY;
+
+        window.sanctuaryEcho.chaseStarPoint(ox, oy, 260);
+
+        emberTick += 1;
+        if (!reduced && emberTick % (mobile ? 6 : 3) === 0) {
+          spawnWishEmber(cx - 22, cy - 8);
+        }
+        if (emberTick % 14 === 0 && typeof window.sanctuaryEcho.burst === 'function') {
+          window.sanctuaryEcho.burst(6);
+        }
+
+        if (p < 1) {
+          window.requestAnimationFrame(orbitStep);
+        } else {
+          spawnWishFlare(cx, cy);
+          if (typeof window.sanctuaryEcho.burst === 'function') {
+            window.sanctuaryEcho.burst(24);
+          }
+        }
+      };
+
+      window.requestAnimationFrame(orbitStep);
     }
   }
 

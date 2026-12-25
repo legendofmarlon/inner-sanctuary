@@ -543,11 +543,11 @@
 
       if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
         clearPerch();
-        posX += (starChaseTarget.x - posX) * 0.14;
-        posY += (starChaseTarget.y - posY) * 0.14;
-        if (Date.now() - lastTrailAt > 42) {
+        posX += (starChaseTarget.x - posX) * 0.34;
+        posY += (starChaseTarget.y - posY) * 0.34;
+        if (Date.now() - lastTrailAt > 26) {
           lastTrailAt = Date.now();
-          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.06, (starChaseTarget.y - posY) * 0.06, true);
+          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.08, (starChaseTarget.y - posY) * 0.08, true);
         }
       } else if (isBreathing) {
         clearPerch();
@@ -923,11 +923,11 @@
     function startBreathPacer() {
       if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
         clearPerch();
-        posX += (starChaseTarget.x - posX) * 0.14;
-        posY += (starChaseTarget.y - posY) * 0.14;
-        if (Date.now() - lastTrailAt > 42) {
+        posX += (starChaseTarget.x - posX) * 0.34;
+        posY += (starChaseTarget.y - posY) * 0.34;
+        if (Date.now() - lastTrailAt > 26) {
           lastTrailAt = Date.now();
-          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.06, (starChaseTarget.y - posY) * 0.06, true);
+          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.08, (starChaseTarget.y - posY) * 0.08, true);
         }
       } else if (isBreathing) {
         stopBreathPacer(false);
@@ -1097,11 +1097,11 @@
         if (wasDrag) return;
         if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
         clearPerch();
-        posX += (starChaseTarget.x - posX) * 0.14;
-        posY += (starChaseTarget.y - posY) * 0.14;
-        if (Date.now() - lastTrailAt > 42) {
+        posX += (starChaseTarget.x - posX) * 0.34;
+        posY += (starChaseTarget.y - posY) * 0.34;
+        if (Date.now() - lastTrailAt > 26) {
           lastTrailAt = Date.now();
-          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.06, (starChaseTarget.y - posY) * 0.06, true);
+          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.08, (starChaseTarget.y - posY) * 0.08, true);
         }
       } else if (isBreathing) {
           stopBreathPacer(false);
@@ -1140,11 +1140,11 @@
         if (e.key === 'Escape') {
           if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
         clearPerch();
-        posX += (starChaseTarget.x - posX) * 0.14;
-        posY += (starChaseTarget.y - posY) * 0.14;
-        if (Date.now() - lastTrailAt > 42) {
+        posX += (starChaseTarget.x - posX) * 0.34;
+        posY += (starChaseTarget.y - posY) * 0.34;
+        if (Date.now() - lastTrailAt > 26) {
           lastTrailAt = Date.now();
-          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.06, (starChaseTarget.y - posY) * 0.06, true);
+          spawnTrailMote(posX, posY, (starChaseTarget.x - posX) * 0.08, (starChaseTarget.y - posY) * 0.08, true);
         }
       } else if (isBreathing) {
             e.stopPropagation();
