@@ -25,7 +25,20 @@
     { sel: '#season-2027 .home-season-card--voices', label: 'Echo highlights • Mar 2027 Showcase' },
     { sel: '.hero-manifesto-v2 .hero-cta-group', label: 'Echo invites • Start here' },
     { sel: '#cinemaTheaterToggleBtn', label: 'Echo loves • Enter Theater Mode' },
-    { sel: '#btnSpeakeasyNav', label: 'Echo whispers • 3 knocks...' }
+    { sel: '#btnSpeakeasyNav', label: 'Echo whispers • 3 knocks...' },
+    // Newly added Sanctuary landmarks (Grantmakers, Wish Meteors, Flip Cards & Hub Studio)
+    { sel: '#homeDec20Ribbon', label: 'Echo highlights • $6,500 Voices campaign' },
+    { sel: '.home-grant-hero-bar', label: 'Echo recommends • Grantmakers start here' },
+    { sel: '#btnNavFunderDossier', label: 'Echo recommends • Open the glass Grants Hub' },
+    { sel: '#for-grantmakers .grantmaker-actions-row', label: 'Echo recommends • Due diligence in 15s' },
+    { sel: '#hubMakeWishBtn', label: 'Echo whispers • Tap me for meteors!' },
+    { sel: '#hubCalmComposeBtn', label: 'Echo loves • Share a gratitude note' },
+    { sel: '#hubCalmStudioTabs', label: 'Echo highlights • Switch studio vibes' },
+    { sel: '#clubhouse-constellation', label: 'Echo loves • Put a star in the sky' },
+    { sel: '[data-founder-card]', label: 'Echo whispers • Flip the founder photo!' },
+    { sel: '.about-contrast-strip', label: 'Echo highlights • Why this room feels different' },
+    { sel: '.about-signature-block', label: 'Echo loves • Signed by the founders' },
+    { sel: '#winterFrostToggle', label: 'Echo whispers • Toggle winter frost' }
   ];
 
   function initChoreographer() {
