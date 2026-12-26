@@ -1280,124 +1280,169 @@ section#season-2027 .home-season-btn--gold:hover::before {
 }
 
 /* ============================================================
-   TACTILE 3-PHOTO POLAROID WARMTH STRIP (#warmth-polaroids)
-   Real verified prints resting lightly on warm linen air.
-   Mobile turns into a calm, shake-free horizontal swipe rail.
+   CINEMATIC 3-FRAME LIVING GALLERY TRIPTYCH (#warmth-polaroids)
+   Full-bleed widescreen + tall portrait hero framing so faces
+   are NEVER cropped awkwardly. Vibrant glow & film-still scrim.
    ============================================================ */
-.polaroid-strip-section {
-  padding: 28px 0 42px;
+.cinema-triptych-section {
+  padding: 42px 0 54px;
 }
 
-.polaroid-strip-head {
+.cinema-triptych-head {
   text-align: center;
-  margin-bottom: 22px;
+  max-width: 680px;
+  margin: 0 auto 28px;
 }
 
-.polaroid-strip-kicker {
+.cinema-triptych-kicker {
   display: inline-block;
   font-size: 0.70rem;
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #FCE6A2;
-  background: rgba(14, 34, 26, 0.72);
-  border: 1px solid rgba(232, 194, 108, 0.44);
-  padding: 5px 14px;
+  background: rgba(12, 30, 24, 0.78);
+  border: 1px solid rgba(232, 194, 108, 0.50);
+  padding: 5px 15px;
   border-radius: 999px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
-.polaroid-strip-sub {
-  font-size: 0.90rem;
+.cinema-triptych-title {
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   color: #FFFDF7;
-  text-shadow: 0 2px 10px rgba(8, 22, 18, 0.72);
+  text-shadow: 0 2px 16px rgba(6, 18, 14, 0.72);
+  margin: 0 0 8px;
+  line-height: 1.16;
+}
+
+.cinema-triptych-sub {
+  font-size: 0.94rem;
+  color: rgba(255, 253, 247, 0.92);
+  text-shadow: 0 2px 10px rgba(6, 18, 14, 0.68);
   margin: 0;
 }
 
-.polaroid-strip-row {
+.cinema-triptych-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  max-width: 980px;
+  grid-template-columns: 1.25fr 0.88fr 1.25fr;
+  gap: 18px;
+  max-width: 1180px;
   margin: 0 auto;
-  align-items: center;
+  align-items: stretch;
 }
 
-.polaroid-card {
-  display: block;
-  text-decoration: none;
-  padding: 12px 12px 26px;
-  border-radius: 6px;
-  background: linear-gradient(170deg, #FFFDF8 0%, #F4EFE3 100%);
-  border: 1px solid rgba(197, 154, 63, 0.34);
-  box-shadow:
-    0 20px 44px rgba(10, 26, 20, 0.28),
-    0 2px 6px rgba(10, 26, 20, 0.14);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
-}
-
-.polaroid-card--1 { transform: rotate(-2.4deg); }
-.polaroid-card--2 { transform: rotate(1.2deg) translateY(-6px); }
-.polaroid-card--3 { transform: rotate(2.6deg); }
-
-.polaroid-card:hover {
-  transform: rotate(0deg) translateY(-10px) scale(1.03);
-  z-index: 4;
-  box-shadow:
-    0 30px 64px rgba(10, 26, 20, 0.36),
-    0 0 28px rgba(252, 222, 148, 0.28);
-}
-
-.polaroid-photo {
+.triptych-frame {
+  position: relative;
   overflow: hidden;
-  border-radius: 3px;
-  aspect-ratio: 4 / 3;
-  background: #142820;
-  margin-bottom: 12px;
+  display: block;
+  min-height: 360px;
+  border-radius: 22px;
+  text-decoration: none;
+  background: #0E1F19;
+  border: 1.5px solid rgba(232, 194, 108, 0.44);
+  box-shadow:
+    0 24px 58px rgba(6, 20, 16, 0.38),
+    0 0 36px rgba(232, 188, 92, 0.12),
+    inset 0 1px 0 rgba(255, 250, 232, 0.24);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease;
 }
 
-.polaroid-photo img {
+.triptych-frame--portrait {
+  min-height: 410px;
+  transform: translateY(-8px);
+}
+
+.triptych-frame::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 36%, rgba(255, 248, 224, 0.24) 50%, transparent 64%);
+  transform: translateX(-115%) rotate(7deg);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.triptych-frame:hover {
+  transform: translateY(-6px);
+  border-color: rgba(252, 224, 148, 0.86);
+  box-shadow:
+    0 32px 72px rgba(6, 20, 16, 0.48),
+    0 0 42px rgba(252, 214, 118, 0.28);
+}
+
+.triptych-frame--portrait:hover {
+  transform: translateY(-14px);
+}
+
+.triptych-frame:hover::before {
+  transform: translateX(115%) rotate(7deg);
+}
+
+.triptych-frame img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: saturate(1.06) contrast(1.02);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: saturate(1.12) contrast(1.04) brightness(1.02);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 }
 
-.polaroid-card:hover .polaroid-photo img {
-  transform: scale(1.05);
+.triptych-frame:hover img {
+  transform: scale(1.06);
+  filter: saturate(1.18) contrast(1.06) brightness(1.05);
 }
 
-.polaroid-caption {
-  display: block;
-  text-align: center;
+.triptych-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 22px;
+  background: linear-gradient(180deg, transparent 42%, rgba(8, 18, 14, 0.86) 100%);
+}
+
+.triptych-index {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: #F6D888;
+  margin-bottom: 4px;
+}
+
+.triptych-caption {
   font-family: var(--font-serif, 'Fraunces', Georgia, serif);
   font-style: italic;
-  font-size: 0.96rem;
-  color: #16362A;
+  font-size: 1.18rem;
   line-height: 1.25;
+  color: #FFFDF7;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
 }
 
-@media (max-width: 768px) {
-  .polaroid-strip-row {
-    display: flex;
-    overflow-x: auto;
-    gap: 16px;
-    padding: 8px 16px 16px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+@media (max-width: 900px) {
+  .cinema-triptych-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
   }
-  .polaroid-strip-row::-webkit-scrollbar {
-    display: none;
-  }
-  .polaroid-card {
-    flex: 0 0 78%;
-    scroll-snap-align: center;
+  .triptych-frame,
+  .triptych-frame--portrait {
+    min-height: 300px;
     transform: none !important;
   }
-  .polaroid-card:hover {
-    transform: none !important;
+  .triptych-frame--portrait {
+    min-height: 440px;
+  }
+  .triptych-frame::before {
+    display: none !important;
   }
 }
 
