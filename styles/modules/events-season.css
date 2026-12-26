@@ -2994,3 +2994,115 @@ body.events-season-page :is(a, button, summary, input, select, textarea):focus-v
     transition: none !important;
   }
 }
+
+/* ============================================================
+   EVENTS VIBRANCE & CLARITY POLISH (v10.3)
+   - Both full 2027 doorway cards framed cleanly above 900px fold
+   - Snappy .ev-reveal (no ghost fade during normal scrolling)
+   - Elevated Voices of a Seed & FAQ gold-rimmed glass framing
+   - Clear bottom HUD spacing (zero footer email overlap!)
+   ============================================================ */
+
+/* 1. Pull both complete doorway cards above the 1440x900 fold */
+.ev-hero {
+  padding-top: 24px !important;
+  padding-bottom: 34px !important;
+}
+
+.ev-hero-header {
+  margin-bottom: 22px !important;
+}
+
+.ev-hero-title {
+  font-size: clamp(2.1rem, 4vw, 3.15rem) !important;
+  margin-bottom: 10px !important;
+}
+
+.ev-hero-title em {
+  color: #8C5310 !important;
+}
+
+.ev-door-card {
+  padding: 24px 26px !important;
+}
+
+/* 2. Snappy vibrant reveals — zero invisible mid-scroll lag */
+.ev-reveal {
+  opacity: 0.90 !important;
+  transform: translateY(10px) !important;
+  transition: opacity 0.34s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.ev-reveal.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* 3. Elevate Voices of a Seed interlude into a glowing jewel band */
+.ev-seed-bridge {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 0%, rgba(232, 188, 92, 0.16) 0%, transparent 66%),
+    linear-gradient(170deg, #102D24 0%, #0C211B 100%) !important;
+  border-top: 1px solid rgba(232, 194, 108, 0.34);
+  border-bottom: 1px solid rgba(232, 194, 108, 0.34);
+}
+
+.ev-seed-bridge .ev-container {
+  padding: 36px 28px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 194, 108, 0.32);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 248, 224, 0.12);
+}
+
+.ev-seed-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* 4. Elevate FAQ accordion with warm cream & gold card craftsmanship */
+.ev-faq-item {
+  background: linear-gradient(160deg, #FFFDF8 0%, #F7F1E5 100%) !important;
+  border: 1px solid rgba(197, 154, 63, 0.36) !important;
+  border-radius: 16px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 8px 22px rgba(17, 56, 42, 0.06) !important;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease !important;
+}
+
+.ev-faq-item:hover {
+  border-color: rgba(201, 146, 58, 0.72) !important;
+  box-shadow: 0 12px 28px rgba(17, 56, 42, 0.11) !important;
+  transform: translateY(-1px);
+}
+
+.ev-faq-item[open] {
+  border-color: #C9923A !important;
+  border-left: 4px solid #C9923A !important;
+}
+
+/* 5. Clear bottom-edge HUD traffic jam — zero blocked footer email! */
+.ev-footer {
+  padding-bottom: 122px !important;
+}
+
+/* Tuck compact aesthetic preview dock cleanly away from act hopper */
+@media (min-width: 769px) {
+  body .sa-preview-dock {
+    bottom: 16px !important;
+    right: 16px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .ev-footer {
+    padding-bottom: 148px !important;
+  }
+  .ev-seed-bridge .ev-container {
+    padding: 26px 18px;
+  }
+}

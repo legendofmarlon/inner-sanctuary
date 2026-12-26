@@ -78,11 +78,11 @@ body.cinema-theater-mode .echo-roam-layer {
   opacity: 1;
 }
 
-/* Crisp readable recommendation pill floating right above the highlight */
+/* Crisp readable recommendation pill floating cleanly above the highlight */
 .echo-recommend-tag {
   position: absolute;
-  top: -15px;
-  left: 16px;
+  top: -24px;
+  left: 14px;
   padding: 4px 12px;
   border-radius: 999px;
   background: rgba(9, 26, 20, 0.94);
