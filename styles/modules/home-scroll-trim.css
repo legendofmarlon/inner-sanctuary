@@ -1,0 +1,108 @@
+/* ============================================================
+   INNER SANCTUARY — HOMEPAGE CALM SCROLL TRIM (v1.0)
+   Tucks lower secondary sections behind 3 warm cream & gold
+   expandable chapter bars. Auto-opens on #hash navigation.
+   Zero content lost. Zero mobile blur/shake overhead.
+   ============================================================ */
+
+.home-trim-door {
+  max-width: 960px;
+  margin: 22px auto;
+  padding: 0 16px;
+}
+
+.home-trim-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 24px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(197, 154, 63, 0.44);
+  background: linear-gradient(155deg, rgba(252, 249, 242, 0.96) 0%, rgba(242, 236, 224, 0.95) 100%);
+  color: #11382A;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(10, 32, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-trim-btn:hover {
+  transform: translateY(-2px);
+  border-color: #C9923A;
+  box-shadow: 0 18px 42px rgba(10, 32, 24, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.home-trim-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-trim-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8C5E18;
+}
+
+.home-trim-title {
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.12rem, 2.2vw, 1.42rem);
+  font-weight: 600;
+  color: #11382A;
+  line-height: 1.25;
+}
+
+.home-trim-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #164A38 0%, #1F5E48 100%);
+  border: 1px solid #C9923A;
+  color: #FFFDF7;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.home-trim-caret {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.home-trim-btn[aria-expanded="true"] .home-trim-caret {
+  transform: rotate(180deg);
+}
+
+.home-trim-collapsed {
+  display: none !important;
+}
+
+.home-trim-open {
+  animation: homeTrimReveal 0.3s ease both;
+}
+
+@keyframes homeTrimReveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .home-trim-btn {
+    padding: 15px 16px;
+    border-radius: 18px;
+    flex-wrap: wrap;
+  }
+  .home-trim-pill {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+  }
+}
