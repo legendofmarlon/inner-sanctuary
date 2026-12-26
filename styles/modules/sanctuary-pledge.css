@@ -1,35 +1,68 @@
 /* ============================================================
-   INNER SANCTUARY — THE "HOME WITHIN" PLEDGE (v1.1 DYNAMIC)
-   Full-bleed sanctuary aura, sweeping serif headline, golden
-   shimmer on "Home", and celebratory ring burst on claim.
-   Zero heavy blurs, mobile anti-shake safe.
+   INNER SANCTUARY — THE "HOME WITHIN" PLEDGE (v1.3 LIVING CINEMA)
+   Full-bleed dark-emerald cinema band matching #mission-video-statement
+   with dreamy living motion over Teshia & Marlon's lodge photo.
+   Mobile anti-shake safe.
    ============================================================ */
 
 .home-pledge-section {
   position: relative;
   overflow: hidden;
-  padding: 58px 0 68px;
+  padding: clamp(64px, 9vw, 108px) 0;
+  margin: 0 0 28px;
+  background: #0A1D16;
+  border-top: 1px solid rgba(232, 194, 108, 0.36);
+  border-bottom: 1px solid rgba(232, 194, 108, 0.36);
+  color: #FFFDF7;
+}
+
+.home-pledge-cinema-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.home-pledge-cinema-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  opacity: 0.40;
+  filter: saturate(1.16) contrast(1.05);
+  transform-origin: center 42%;
+  animation: pledgeCinemaDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes pledgeCinemaDrift {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.08) translate3d(-1.2%, -1%, 0); }
+}
+
+.home-pledge-cinema-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse 75% 60% at 50% 18%, rgba(232, 188, 92, 0.20) 0%, transparent 66%),
-    radial-gradient(ellipse 68% 55% at 50% 92%, rgba(26, 94, 70, 0.24) 0%, transparent 70%);
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(12, 34, 26, 0.46) 0%, rgba(6, 16, 13, 0.88) 100%),
+    linear-gradient(180deg, rgba(8, 22, 17, 0.72) 0%, rgba(8, 22, 17, 0.36) 50%, rgba(8, 22, 17, 0.78) 100%);
 }
 
 .home-pledge-card {
   position: relative;
+  z-index: 2;
   overflow: hidden;
   max-width: 1020px;
   margin: 0 auto;
-  padding: 48px 36px;
+  padding: 46px 34px;
   border-radius: 30px;
-  background:
-    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(242, 202, 118, 0.22) 0%, transparent 66%),
-    linear-gradient(158deg, rgba(252, 249, 242, 0.99) 0%, rgba(242, 236, 223, 0.98) 100%);
-  border: 2px solid rgba(212, 168, 72, 0.68);
+  background: rgba(10, 26, 20, 0.62);
+  border: 1.5px solid rgba(246, 216, 136, 0.48);
   box-shadow:
-    0 30px 76px rgba(10, 32, 24, 0.26),
-    0 0 54px rgba(232, 188, 92, 0.20),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  color: #1A3127;
+    0 30px 76px rgba(0, 0, 0, 0.48),
+    0 0 54px rgba(232, 188, 92, 0.14),
+    inset 0 1px 0 rgba(255, 248, 224, 0.16);
+  color: #FFFDF7;
   text-align: center;
 }
 
@@ -44,8 +77,8 @@
   transform: translateX(-50%);
   border-radius: 50%;
   pointer-events: none;
-  border: 1px solid rgba(201, 146, 58, 0.26);
-  box-shadow: 0 0 0 36px rgba(201, 146, 58, 0.06), 0 0 0 78px rgba(201, 146, 58, 0.03);
+  border: 1px solid rgba(246, 216, 136, 0.24);
+  box-shadow: 0 0 0 36px rgba(246, 216, 136, 0.05), 0 0 0 78px rgba(246, 216, 136, 0.025);
 }
 
 .home-pledge-kicker {
@@ -55,9 +88,9 @@
   font-weight: 800;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #8C5E18;
-  background: rgba(197, 154, 63, 0.14);
-  border: 1px solid rgba(197, 154, 63, 0.46);
+  color: #FCE6A2;
+  background: rgba(246, 216, 136, 0.14);
+  border: 1px solid rgba(246, 216, 136, 0.48);
   padding: 6px 16px;
   border-radius: 999px;
   margin-bottom: 14px;
@@ -68,10 +101,11 @@
   font-family: var(--font-serif, 'Fraunces', Georgia, serif);
   font-size: clamp(2.15rem, 4.6vw, 3.65rem);
   font-weight: 600;
-  color: #11382A;
+  color: #FFFDF7;
   margin: 0 0 14px;
   line-height: 1.08;
   letter-spacing: -0.015em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
   opacity: 0.88;
   transform: translateY(10px);
   transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -84,7 +118,7 @@
 
 .home-pledge-title em {
   font-style: italic;
-  background: linear-gradient(110deg, #8C5214 0%, #C9923A 46%, #E8BC58 56%, #8C5214 100%);
+  background: linear-gradient(110deg, #F6D888 0%, #FFF3C4 46%, #E8BC58 56%, #F6D888 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -176,7 +210,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6B5738;
+  color: #F6D888;
   margin-bottom: 8px;
 }
 
@@ -186,16 +220,17 @@
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.02em;
-  color: #11382A;
+  color: #FFFDF7;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
   margin-bottom: 14px;
 }
 
 .pledge-beat--2 em {
   font-style: italic;
   font-weight: 500;
-  color: #9C5D16;
+  color: #FCE39A;
   text-decoration: underline;
-  text-decoration-color: rgba(201, 146, 58, 0.52);
+  text-decoration-color: rgba(252, 227, 154, 0.58);
   text-underline-offset: 6px;
 }
 
@@ -203,7 +238,7 @@
   font-family: var(--font-serif, 'Fraunces', Georgia, serif);
   font-size: clamp(1.04rem, 2vw, 1.34rem);
   line-height: 1.65;
-  color: #2D463A;
+  color: rgba(250, 246, 238, 0.90);
 }
 
 .pledge-phrase {
@@ -216,27 +251,30 @@
 .pledge-phrase strong {
   font-weight: 800;
   letter-spacing: 0.03em;
-  color: #8C5618;
+  color: #FCE6A2;
 }
 
 .pledge-phrase.is-lit {
-  background: rgba(232, 188, 92, 0.22);
-  color: #11382A;
+  background: rgba(246, 216, 136, 0.24);
+  color: #FFFFFF;
   transform: scale(1.04);
-  box-shadow: 0 4px 14px rgba(201, 146, 58, 0.20);
+  box-shadow: 0 4px 16px rgba(232, 188, 92, 0.26);
 }
 
 .pledge-phrase.is-lit strong {
-  color: #11382A;
+  color: #FFFDF7;
 }
 
 .pledge-sep {
   margin: 0 4px;
-  color: #C9923A;
+  color: #F6D888;
   font-weight: 700;
 }
 
 @media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .home-pledge-cinema-bg img {
+    animation: none !important;
+  }
   .pledge-beat {
     opacity: 1 !important;
     transform: none !important;
