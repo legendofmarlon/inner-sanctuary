@@ -8,7 +8,40 @@
 
   const STORE_KEY = 'sanctuary_home_within_pledge_v1';
 
+  function initCollageShift() {
+    const wrap = document.getElementById('homePledgeCollage');
+    if (!wrap || window.innerWidth <= 1180) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const tiles = Array.from(wrap.querySelectorAll('.pledge-collage-tile'));
+    if (tiles.length < 4) return;
+    const pool = [
+      { src: 'images/founders-teshia-marlon.jpg', pos: 'center 35%' },
+      { src: 'images/openmic/dec10-unplugged-hearth-circle-wide.jpg', pos: 'center 48%' },
+      { src: 'images/openmic/dec10-unplugged-teshia-djembe-groove.jpg', pos: 'center 6%' },
+      { src: 'images/openmic/community-sanctuary-family.jpg', pos: 'center 36%' },
+      { src: 'images/openmic/dec10-unplugged-acoustic-quartet.jpg', pos: 'center 40%' },
+      { src: 'images/events/rooted-rising-breath-circle.jpg?v=2', pos: 'center 30%' }
+    ];
+    let step = 0;
+    window.setInterval(() => {
+      if (document.hidden || window.innerWidth <= 1180) return;
+      const tile = tiles[step % tiles.length];
+      const next = pool[(step + 4) % pool.length];
+      const img = tile.querySelector('img');
+      if (!img) return;
+      tile.classList.add('is-swapping');
+      window.setTimeout(() => {
+        img.src = next.src;
+        img.style.objectPosition = next.pos;
+        tile.classList.remove('is-swapping');
+      }, 620);
+      step += 1;
+    }, 6800);
+  }
+
   function init() {
+    initCollageShift();
     const formWrap = document.getElementById('homePledgeFormWrap');
     const certWrap = document.getElementById('homePledgeCert');
     const nameInput = document.getElementById('homePledgeName');
