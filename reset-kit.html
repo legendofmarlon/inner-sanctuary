@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Sanctuary Reset Kit | Breath Guide, Prompts &amp; Story Card — Inner Sanctuary</title>
+  <meta name="description" content="Download Inner Sanctuary's free Reset Kit: a 60-second breath guide, 5 gentle grounding journal prompts, a printable pocket card, and a 9:16 story invite maker." />
+  <link rel="canonical" href="https://innersanctuarywellnessfoundation.org/reset-kit" />
+  <meta property="og:title" content="Free Sanctuary Reset Kit | Inner Sanctuary Wellness Foundation" />
+  <meta property="og:description" content="A free 60-second breath guide, 5 grounding prompts, printable pocket reset card, and custom 2027 event story card." />
+  <meta property="og:image" content="https://innersanctuarywellnessfoundation.org/emblem.png" />
+  <meta name="twitter:image" content="https://innersanctuarywellnessfoundation.org/emblem.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Free Sanctuary Reset Kit",
+    "url": "https://innersanctuarywellnessfoundation.org/reset-kit",
+    "description": "Free 60-second breathwork guide, 5 grounding journal prompts, and printable pocket reset card from Inner Sanctuary Wellness Foundation (501(c)(3), EIN 39-3757168).",
+    "publisher": {
+      "@type": "NGO",
+      "name": "Inner Sanctuary Wellness Foundation",
+      "taxID": "39-3757168",
+      "url": "https://innersanctuarywellnessfoundation.org"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/modules/pulling-up-card.css?v=1.0" />
+  <link rel="stylesheet" href="styles/modules/sanctuary-signature-aesthetics.css?v=1.0" />
+  <style>
+    :root { --cream: #FCF9F2; --emerald: #11382A; --gold: #C9923A; --ink: #243830; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(232, 188, 92, 0.22) 0%, transparent 60%),
+        linear-gradient(180deg, #F5EFE2 0%, #EAE2D2 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .rk-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1080px; margin: 0 auto; padding: 18px 20px;
+    }
+    .rk-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--emerald); font-weight: 800; }
+    .rk-brand img { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--gold); }
+    .rk-nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .rk-nav-links a { text-decoration: none; color: var(--emerald); font-size: 0.86rem; font-weight: 700; }
+    .rk-wrap { max-width: 980px; margin: 0 auto; padding: 12px 20px 64px; }
+    .rk-hero {
+      text-align: center; padding: 36px 24px; border-radius: 28px;
+      background: rgba(252, 249, 242, 0.94); border: 1.5px solid rgba(197, 154, 63, 0.44);
+      box-shadow: 0 22px 54px rgba(17, 56, 42, 0.12); margin-bottom: 28px;
+    }
+    .rk-eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #8C5E18; }
+    h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(2.1rem, 4.5vw, 3.2rem); color: var(--emerald); margin: 10px 0 12px; line-height: 1.1; }
+    .rk-lead { max-width: 640px; margin: 0 auto 20px; font-size: 1.02rem; line-height: 1.65; color: #31463D; }
+    .rk-print-btn {
+      padding: 12px 24px; border-radius: 999px; border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #164A38 0%, #1F5E48 100%);
+      color: #FFFDF7; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .rk-card {
+      padding: 28px; border-radius: 24px; background: rgba(252, 249, 242, 0.96);
+      border: 1px solid rgba(197, 154, 63, 0.38); box-shadow: 0 18px 44px rgba(17, 56, 42, 0.10);
+      margin-bottom: 24px;
+    }
+    .rk-card h2 { font-family: 'Fraunces', Georgia, serif; color: var(--emerald); margin: 0 0 10px; font-size: 1.6rem; }
+    .rk-breath-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 0; }
+    .rk-orb {
+      width: 124px; height: 124px; border-radius: 50%;
+      background: radial-gradient(circle, #FFF8DC 0%, #E8BC58 45%, #164A38 100%);
+      box-shadow: 0 0 36px rgba(232, 188, 92, 0.42);
+      transition: transform 4s ease-in-out;
+      display: grid; place-items: center; color: #11382A; font-weight: 800; font-size: 0.92rem;
+    }
+    .rk-orb.is-inhale { transform: scale(1.26); }
+    .rk-prompts { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
+    .rk-prompts li {
+      padding: 14px 18px; border-radius: 16px; background: #FFFFFF;
+      border: 1px solid rgba(17, 56, 42, 0.10); border-left: 4px solid var(--gold);
+      font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 1.05rem; color: var(--emerald);
+    }
+    .rk-footer { text-align: center; font-size: 0.84rem; color: #3D5248; margin-top: 28px; }
+    .rk-footer a { color: var(--emerald); font-weight: 700; }
+    @media print {
+      .rk-nav, .rk-print-btn, #saPreviewDock, .sa-botanical-left, .sa-botanical-right, .pullup-card-section { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .rk-hero, .rk-card { box-shadow: none !important; border: 1px solid #C9923A !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="rk-nav" aria-label="Primary navigation">
+    <a href="index.html" class="rk-brand">
+      <img src="images/nav-emblem-96.png" width="38" height="38" alt="Inner Sanctuary Emblem" />
+      <span>Inner Sanctuary</span>
+    </a>
+    <div class="rk-nav-links">
+      <a href="index.html">Home</a>
+      <a href="events.html">2027 Events</a>
+      <a href="about.html">About</a>
+      <a href="community-hub.html">Community Hub</a>
+    </div>
+  </nav>
+
+  <main class="rk-wrap">
+    <header class="rk-hero">
+      <span class="rk-eyebrow">✦ Free Community Toolkit • 501(c)(3)</span>
+      <h1>The Sanctuary Reset Kit</h1>
+      <p class="rk-lead">
+        Take 60 quiet seconds wherever you are. A free breath guide, 5 gentle grounding prompts, a printable pocket card, and a custom 2027 story invite — no sign-up required.
+      </p>
+      <button type="button" class="rk-print-btn" onclick="window.print()">🖨️ Print / Save Reset Kit PDF</button>
+    </header>
+
+    <section class="rk-card" aria-label="60-Second Breath Pacer">
+      <h2>1. Sixty-Second Breath Pacer (4 – 4 – 6)</h2>
+      <p>Inhale gently for 4 seconds, hold softly for 4, and exhale slowly for 6. Let your shoulders drop on every release.</p>
+      <div class="rk-breath-stage">
+        <div id="rkOrb" class="rk-orb" aria-live="polite">Ready</div>
+        <button type="button" id="rkBreathBtn" class="rk-print-btn">▶ Start 60s Reset</button>
+      </div>
+    </section>
+
+    <section class="rk-card" aria-label="5 Grounding Prompts">
+      <h2>2. Five Grounding Journal Prompts</h2>
+      <ul class="rk-prompts">
+        <li>What am I carrying right now that I can set down for the next ten minutes?</li>
+        <li>Where in my body does calm feel easiest to notice today?</li>
+        <li>Who makes me feel like I don’t have to perform to belong?</li>
+        <li>What small creative act — humming, sketching, writing one line — would feel light right now?</li>
+        <li>What is one honest kindness I can offer myself before the day ends?</li>
+      </ul>
+    </section>
+
+    <!-- "I'm Pulling Up" 9:16 Story Card Maker -->
+    <section id="pulling-up-maker" class="pullup-card-section" aria-label="I'm Pulling Up Story Card Maker">
+      <div class="pullup-grid">
+        <div>
+          <span class="pullup-eyebrow">✦ Spread the Word</span>
+          <h2 class="pullup-title">“I’m Pulling Up” Story Maker</h2>
+          <p class="pullup-sub">Type your name, pick a 2027 gathering, and download a crisp 9:16 card to post on Instagram Stories or Facebook.</p>
+
+          <label for="pullupNameInput" class="pullup-label">Your Name or Handle</label>
+          <input id="pullupNameInput" type="text" class="pullup-input" maxlength="32" placeholder="e.g. Marlon" />
+
+          <span class="pullup-label">Choose Gathering</span>
+          <div class="pullup-event-pills" role="group" aria-label="Choose 2027 gathering">
+            <button type="button" class="pullup-event-pill is-active" data-pullup-event="voices" aria-pressed="true">🎤 Voices of SoCal</button>
+            <button type="button" class="pullup-event-pill" data-pullup-event="rooted" aria-pressed="false">🌿 Rooted &amp; Rising</button>
+          </div>
+
+          <div class="pullup-actions">
+            <button type="button" id="pullupDownloadBtn" class="pullup-btn pullup-btn--primary">💾 Download 9:16 PNG</button>
+            <button type="button" id="pullupCopyBtn" class="pullup-btn pullup-btn--ghost">📋 Copy Caption</button>
+          </div>
+        </div>
+        <div class="pullup-preview-wrap">
+          <canvas id="pullupStoryCanvas" class="pullup-canvas" width="1080" height="1920" aria-label="Live preview of your 9:16 story invite card"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rk-footer">
+      Inner Sanctuary Wellness Foundation • California 501(c)(3) Public Charity (EIN 39-3757168) •
+      <a href="events.html">Explore 2027 Events</a> •
+      <a href="https://www.instagram.com/ourinnersanctuary/" target="_blank" rel="noopener noreferrer">@ourinnersanctuary</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var orb = document.getElementById('rkOrb');
+      var btn = document.getElementById('rkBreathBtn');
+      if (!orb || !btn) return;
+      var timer = null;
+      var phases = [
+        { text: 'Inhale 4s', ms: 4000, big: true },
+        { text: 'Hold 4s', ms: 4000, big: true },
+        { text: 'Exhale 6s', ms: 6000, big: false }
+      ];
+      var i = 0;
+      function step() {
+        var p = phases[i % phases.length];
+        orb.textContent = p.text;
+        orb.classList.toggle('is-inhale', p.big);
+        i += 1;
+        timer = window.setTimeout(step, p.ms);
+      }
+      btn.addEventListener('click', function () {
+        if (timer) {
+          window.clearTimeout(timer);
+          timer = null;
+          orb.classList.remove('is-inhale');
+          orb.textContent = 'Ready';
+          btn.textContent = '▶ Start 60s Reset';
+        } else {
+          i = 0;
+          btn.textContent = '⏸ Pause Reset';
+          step();
+        }
+      });
+    })();
+  </script>
+  <script src="js/modules/pulling-up-card.js?v=1.0" defer></script>
+  <script src="js/modules/sanctuary-signature-aesthetics.js?v=1.0" defer></script>
+</body>
+</html>

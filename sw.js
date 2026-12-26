@@ -1,7 +1,7 @@
 // Inner Sanctuary Wellness Foundation — Progressive Web App Service Worker
 // Version: 1.0.0 (Sanctuary in Your Pocket)
 
-const CACHE_NAME = 'inner-sanctuary-cache-v237';
+const CACHE_NAME = 'inner-sanctuary-cache-v238';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const PRECACHE_ASSETS = [
   './community-hub.html',
   './past-events.html',
   './members.html',
+  './reset-kit.html',
   './styles.css',
   './styles/modules/home-2027.css',
   './styles/modules/winter-frost.css',

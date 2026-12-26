@@ -1,0 +1,245 @@
+/* ============================================================
+   INNER SANCTUARY — SIGNATURE AESTHETICS TRIO (v1.0)
+   Toggle individually or blend all 3 live:
+     1. .sa-herbarium  — Pressed gold botanicals & heirloom mats
+     2. .sa-clockwork  — Real-time California sky tint + lanterns
+     3. .sa-resonance  — Concentric golden sound-wave halos
+   Zero layout shift. Mobile anti-shake locked (<=768px calm).
+   ============================================================ */
+
+/* --- 1. LIVING HERBARIUM: Pressed Botanical Margins & Heirloom Mats --- */
+.sa-botanical-left,
+.sa-botanical-right {
+  position: fixed;
+  top: 50%;
+  width: 150px;
+  height: 460px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.sa-botanical-left {
+  left: -18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='460' viewBox='0 0 150 460' fill='none'%3E%3Cg stroke='%23E4BE66' stroke-opacity='0.52' stroke-width='1.15' stroke-linecap='round'%3E%3Cpath d='M18,448 C34,360 12,265 44,170 C62,115 48,55 72,14'/%3E%3Cpath d='M30,360 C64,344 82,318 96,296 C68,300 44,322 30,360 Z'/%3E%3Cpath d='M26,286 C58,268 78,242 90,220 C62,226 38,248 26,286 Z'/%3E%3Cpath d='M38,204 C74,186 98,158 112,136 C82,144 56,166 38,204 Z'/%3E%3Cpath d='M52,126 C84,110 104,88 114,68 C86,74 66,94 52,126 Z'/%3E%3Ccircle cx='72' cy='14' r='4.5' stroke='%23FCE39A' stroke-opacity='0.7'/%3E%3Ccircle cx='112' cy='136' r='3' fill='%23FCE39A' fill-opacity='0.45'/%3E%3Ccircle cx='96' cy='296' r='2.8' fill='%23FCE39A' fill-opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.sa-botanical-right {
+  right: -18px;
+  transform: translateY(-50%) scaleX(-1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='460' viewBox='0 0 150 460' fill='none'%3E%3Cg stroke='%23E4BE66' stroke-opacity='0.52' stroke-width='1.15' stroke-linecap='round'%3E%3Cpath d='M18,448 C34,360 12,265 44,170 C62,115 48,55 72,14'/%3E%3Cpath d='M30,360 C64,344 82,318 96,296 C68,300 44,322 30,360 Z'/%3E%3Cpath d='M26,286 C58,268 78,242 90,220 C62,226 38,248 26,286 Z'/%3E%3Cpath d='M38,204 C74,186 98,158 112,136 C82,144 56,166 38,204 Z'/%3E%3Cpath d='M52,126 C84,110 104,88 114,68 C86,74 66,94 52,126 Z'/%3E%3Ccircle cx='72' cy='14' r='4.5' stroke='%23FCE39A' stroke-opacity='0.7'/%3E%3Ccircle cx='112' cy='136' r='3' fill='%23FCE39A' fill-opacity='0.45'/%3E%3Ccircle cx='96' cy='296' r='2.8' fill='%23FCE39A' fill-opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body.sa-herbarium .sa-botanical-left,
+body.sa-herbarium .sa-botanical-right {
+  opacity: 0.92;
+}
+
+/* Heirloom double-hairline photo mats */
+body.sa-herbarium .about-founders-photo-wrap,
+body.sa-herbarium .about-leader-light-card,
+body.sa-herbarium .home-season-card,
+body.sa-herbarium .in-the-room-card {
+  outline: 1px solid rgba(212, 168, 72, 0.42);
+  outline-offset: 6px;
+}
+
+/* Editorial drop cap on About opening prose */
+body.sa-herbarium .about-story-prose > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: 3.1rem;
+  line-height: 0.88;
+  padding: 4px 10px 0 0;
+  color: #9C6A1D;
+  font-weight: 600;
+}
+
+/* --- 2. CALIFORNIA CLOCKWORK SKY: Time-of-Day Tint & Far Lanterns --- */
+.sa-clockwork-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease, background 1s ease;
+}
+
+body.sa-clockwork .sa-clockwork-veil {
+  opacity: 1;
+}
+
+body.sa-clockwork[data-sa-tod="morning"] .sa-clockwork-veil {
+  background: radial-gradient(ellipse 85% 55% at 78% 12%, rgba(255, 228, 168, 0.24) 0%, rgba(196, 232, 244, 0.12) 48%, transparent 78%);
+}
+
+body.sa-clockwork[data-sa-tod="afternoon"] .sa-clockwork-veil {
+  background: radial-gradient(ellipse 80% 52% at 50% 0%, rgba(132, 208, 244, 0.16) 0%, rgba(255, 246, 214, 0.10) 48%, transparent 78%);
+}
+
+body.sa-clockwork[data-sa-tod="sunset"] .sa-clockwork-veil {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 100%, rgba(244, 148, 96, 0.26) 0%, rgba(224, 128, 146, 0.14) 38%, transparent 72%),
+    linear-gradient(180deg, rgba(28, 34, 72, 0.18) 0%, rgba(242, 168, 112, 0.12) 100%);
+}
+
+body.sa-clockwork[data-sa-tod="night"] .sa-clockwork-veil {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(44, 62, 126, 0.28) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(10, 18, 42, 0.28) 0%, rgba(16, 22, 48, 0.18) 100%);
+}
+
+.sa-lantern-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.sa-clockwork .sa-lantern-layer {
+  opacity: 1;
+}
+
+.sa-lantern {
+  position: absolute;
+  width: 14px;
+  height: 18px;
+  border-radius: 5px 5px 7px 7px;
+  background: radial-gradient(circle at 50% 62%, #FFF7D6 0%, #F6C262 56%, rgba(218, 118, 48, 0.42) 100%);
+  box-shadow: 0 0 22px 6px rgba(252, 200, 108, 0.48), 0 0 46px 12px rgba(244, 148, 72, 0.22);
+  opacity: 0;
+  animation: saLanternRise 24s linear infinite;
+}
+
+.sa-lantern:nth-child(1) { left: 7%; bottom: -24px; animation-delay: -3s; animation-duration: 24s; }
+.sa-lantern:nth-child(2) { left: 91%; bottom: -24px; animation-delay: -11s; animation-duration: 28s; transform: scale(0.82); }
+.sa-lantern:nth-child(3) { left: 82%; bottom: -24px; animation-delay: -18s; animation-duration: 26s; transform: scale(0.68); }
+
+@keyframes saLanternRise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.72; }
+  82% { opacity: 0.62; }
+  100% { transform: translate3d(22px, -112vh, 0); opacity: 0; }
+}
+
+/* --- 3. VISUAL ALBUM RESONANCE: Concentric Sound-Wave Halos --- */
+body.sa-resonance .hero-emblem-wrap,
+body.sa-resonance .hero-medallion-wrap,
+body.sa-resonance .about-banner-frame,
+body.sa-resonance #season-2027 .home-season-card--voices {
+  position: relative;
+}
+
+body.sa-resonance .about-banner-frame::before,
+body.sa-resonance #season-2027 .home-season-card--voices::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(252, 224, 148, 0.42);
+  box-shadow: 0 0 0 26px rgba(252, 224, 148, 0.08), 0 0 0 58px rgba(252, 224, 148, 0.04);
+  animation: saResonancePulse 5.4s ease-in-out infinite;
+}
+
+@keyframes saResonancePulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
+  50% { transform: translate(-50%, -50%) scale(1.16); opacity: 0.92; }
+}
+
+body.sa-resonance .about-chapter-heading,
+body.sa-resonance .home-season-title {
+  letter-spacing: -0.015em;
+}
+
+body.sa-resonance .about-ornament-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+body.sa-resonance .about-ornament-divider::before,
+body.sa-resonance .about-ornament-divider::after {
+  content: '';
+  height: 1px;
+  width: 96px;
+  background: repeating-linear-gradient(90deg, rgba(201, 146, 58, 0.72) 0 18px, transparent 18px 24px);
+}
+
+/* --- Tiny Live Aesthetic Preview Switcher (Bottom-Right Corner) --- */
+.sa-preview-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 74px;
+  z-index: 9994;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(12, 26, 22, 0.86);
+  border: 1px solid rgba(232, 194, 108, 0.48);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+}
+
+.sa-chip-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(248, 242, 228, 0.78);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.sa-chip-btn:hover {
+  color: #FFFFFF;
+}
+
+.sa-chip-btn.is-on {
+  background: linear-gradient(135deg, rgba(232, 188, 92, 0.30) 0%, rgba(180, 132, 44, 0.24) 100%);
+  border-color: rgba(252, 224, 148, 0.72);
+  color: #FFFDF7;
+}
+
+/* Mobile Anti-Shake Safety */
+@media (max-width: 1180px) {
+  .sa-botanical-left,
+  .sa-botanical-right {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .sa-lantern-layer,
+  body.sa-resonance .about-banner-frame::before,
+  body.sa-resonance #season-2027 .home-season-card--voices::before {
+    display: none !important;
+    animation: none !important;
+  }
+  .sa-preview-dock {
+    right: 10px;
+    bottom: 132px;
+    padding: 4px;
+  }
+  .sa-chip-btn {
+    padding: 4px 8px;
+    font-size: 0.64rem;
+  }
+}
