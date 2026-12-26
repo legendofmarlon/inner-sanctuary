@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/modules/events-season.css?v=10.3" />
+  <link rel="stylesheet" href="styles/modules/events-season.css?v=10.4" />
   <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.1" />
   <link rel="stylesheet" href="styles/modules/winter-frost.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=4.0" />
@@ -219,6 +219,32 @@
     <!-- ============================================================
          ACT I — VOICES OF SOCAL (DEC 20 LAUNCH SPOTLIGHT • VELVET STAGE)
          ============================================================ -->
+    <!-- Monumental GirlTrek-Inspired Living Stage Video Statement -->
+    <section id="ev-living-statement" class="ev-living-statement" aria-label="Our 2027 Stage Promise">
+      <video class="ev-living-video" autoplay muted loop playsinline preload="metadata" poster="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" aria-hidden="true">
+        <source src="images/openmic/openmic-nov15-stone-hearth-celebration.webm" type="video/webm" />
+        <source src="images/openmic/openmic-nov15-stone-hearth-celebration.mp4" type="video/mp4" />
+      </video>
+      <div class="ev-living-scrim" aria-hidden="true"></div>
+      <div class="ev-container ev-living-inner">
+        <span class="ev-living-eyebrow">✦ 2027 Season Promise</span>
+        <h2 class="ev-living-headline">
+          <span>Free to gather.</span>
+          <em>Paid fairly to create.</em>
+        </h2>
+        <p class="ev-living-sub">
+          Every Voices of SoCal stage opens at $0 admission—backed by our $6,500 community campaign so local Southern California musicians, poets, and hosts get paid what they’re worth.
+        </p>
+        <div class="ev-living-strip">
+          <span>$0 Cover for Neighbors</span>
+          <span aria-hidden="true">•</span>
+          <span>$6,500 Artist Stipend Goal</span>
+          <span aria-hidden="true">•</span>
+          <span>0% Zeffy Platform Fees</span>
+        </div>
+      </div>
+    </section>
+
     <section id="voices-of-socal" class="ev-voices-section" aria-label="Voices of SoCal March 2027 Live Talent Show and FUN-raiser">
       <div class="ev-ambient-motes" aria-hidden="true">
         <span style="left:12%;width:12px;height:12px;animation-duration:17s;animation-delay:-3s;"></span>
@@ -977,5 +1003,20 @@
   <script src="js/modules/echo-choreographer.js?v=1.0" defer></script>
   <script src="js/modules/winter-frost.js?v=1.1" defer></script>
   <script src="js/modules/sanctuary-signature-aesthetics.js?v=1.1" defer></script>
+  <script>
+    (function () {
+      var st = document.getElementById('ev-living-statement');
+      if (!st || !('IntersectionObserver' in window)) {
+        if (st) st.classList.add('is-in');
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { st.classList.add('is-in'); io.unobserve(st); }
+        });
+      }, { threshold: 0.22 });
+      io.observe(st);
+    })();
+  </script>
 </body>
 </html>
