@@ -92,8 +92,33 @@ body[data-element="ether"] .echo-spark-layer {
   to   { transform: scale(4.2); opacity: 0; }
 }
 
+/* Toss & Bounce Physics Feel (prevents mobile scroll stealing Echo's flick!) */
+#echoSpriteBtn,
+.echo-sprite-btn {
+  touch-action: none !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.echo-spark-actor.is-tossing .echo-ember-svg {
+  filter: drop-shadow(0 0 18px var(--echo-glow)) brightness(1.15);
+  transition: filter 0.2s ease;
+}
+
+.echo-spark-actor.is-bouncing .echo-ember-svg {
+  animation: echoBounceSquish 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes echoBounceSquish {
+  0%   { transform: scale(1.24, 0.78); }
+  45%  { transform: scale(0.86, 1.18); }
+  75%  { transform: scale(1.06, 0.94); }
+  100% { transform: scale(1, 1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .echo-easter-ring { display: none !important; }
+  .echo-spark-actor.is-bouncing .echo-ember-svg { animation: none !important; }
 }
 
 /* Liquid Smoked-Crystal Glass Whisper Bubble — Crystal Clear Readability */

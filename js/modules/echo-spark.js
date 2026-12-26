@@ -377,6 +377,14 @@
     let isBubbleHovered = false;
     let isDraggingSprite = false;
     let pointerMovedDuringDrag = false;
+    let isTossing = false;
+    let tossVx = 0;
+    let tossVy = 0;
+    let dragSamples = [];
+    let lastTossWhisperAt = 0;
+    let lastBullseyeAt = 0;
+    let tossAudioCtx = null;
+    let bouncePopTimer = null;
     let lastTrailAt = 0;
     let whisperTimer = null;
     let rafId = null;
@@ -620,6 +628,56 @@
 
       const maxX = Math.max(16, window.innerWidth - 62);
       const maxY = Math.max(70, window.innerHeight - 68);
+
+      // Silky Flick & Toss Momentum + Soft Wall-Bounce + Medallion Bullseye
+      if (isTossing && !isDraggingSprite && !isBreathing && !prefersReducedMotion) {
+        posX += tossVx;
+        posY += tossVy;
+        tossVx *= 0.962;
+        tossVy *= 0.962;
+
+        const speed = Math.hypot(tossVx, tossVy);
+        if (speed > 2.2 && Date.now() - lastTrailAt > 28) {
+          lastTrailAt = Date.now();
+          spawnTrailMote(posX, posY, -tossVx * 0.16, -tossVy * 0.16, speed > 8);
+        }
+
+        let bounced = false;
+        if (posX <= 12) { posX = 12; tossVx = Math.abs(tossVx) * 0.72; bounced = true; }
+        else if (posX >= maxX) { posX = maxX; tossVx = -Math.abs(tossVx) * 0.72; bounced = true; }
+        if (posY <= 70) { posY = 70; tossVy = Math.abs(tossVy) * 0.72; bounced = true; }
+        else if (posY >= maxY) { posY = maxY; tossVy = -Math.abs(tossVy) * 0.72; bounced = true; }
+
+        if (bounced) {
+          triggerBouncePop();
+          spawnStardustBurst(5);
+          playEchoBounceTick(speed);
+          if (navigator.vibrate) { try { navigator.vibrate(10); } catch (_) {} }
+        }
+
+        // Easter Egg: Bullseye toss into Sacred Medallion or Make a Wish button!
+        if (speed > 2.0 && Date.now() - lastBullseyeAt > 2200) {
+          const hit = findTossBullseyeTarget();
+          if (hit) {
+            lastBullseyeAt = Date.now();
+            triggerEchoBullseye(hit.label, hit.cx, hit.cy);
+            // Joyful rebound off the target
+            const ang = Math.atan2((posY + 26) - hit.cy, (posX + 26) - hit.cx);
+            tossVx = Math.cos(ang) * Math.max(7.5, speed * 0.65);
+            tossVy = Math.sin(ang) * Math.max(7.5, speed * 0.65);
+          }
+        }
+
+        if (speed < 0.45) {
+          isTossing = false;
+          tossVx = 0;
+          tossVy = 0;
+          if (actor) actor.classList.remove('is-tossing');
+          targetX = posX;
+          targetY = posY;
+        }
+      }
+
       posX = Math.min(maxX, Math.max(12, posX));
       posY = Math.min(maxY, Math.max(70, posY));
 
@@ -1058,7 +1116,116 @@
       });
     }
 
-    // Draggable + single-tap (guide current section / cycle sparks) + double-tap (Element Burst)
+    // Draggable + Flick/Toss Physics + Medallion Bullseye + single-tap + double-tap
+    const GENTLE_TOSS_LINES = [
+      'Wheee — soft landing! 🌬️',
+      'Ooh, gentle breeze vibes ✨',
+      'Floating right where you need me.'
+    ];
+    const FAST_TOSS_LINES = [
+      'WHOA!! I dropped my stardust! 😂',
+      '10/10 launch — do it again! 🚀',
+      'Wheeee! Catch me if you can! ✨',
+      'Okayyy Olympic arm!! 😆'
+    ];
+
+    function triggerBouncePop() {
+      if (!actor) return;
+      actor.classList.remove('is-bouncing');
+      void actor.offsetWidth;
+      actor.classList.add('is-bouncing');
+      if (bouncePopTimer) clearTimeout(bouncePopTimer);
+      bouncePopTimer = setTimeout(() => actor.classList.remove('is-bouncing'), 340);
+    }
+
+    function playEchoBounceTick(speed) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!tossAudioCtx) tossAudioCtx = new AC();
+        if (tossAudioCtx.state !== 'running') return;
+        const now = tossAudioCtx.currentTime;
+        const osc = tossAudioCtx.createOscillator();
+        const gain = tossAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520 + Math.min(260, speed * 12), now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.09);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.032, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(tossAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (_) {}
+    }
+
+    function playEchoBullseyeChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!tossAudioCtx) tossAudioCtx = new AC();
+        if (tossAudioCtx.state === 'suspended') tossAudioCtx.resume().catch(() => {});
+        const now = tossAudioCtx.currentTime;
+        [432, 648, 864].forEach((freq, idx) => {
+          const osc = tossAudioCtx.createOscillator();
+          const gain = tossAudioCtx.createGain();
+          const t0 = now + idx * 0.065;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.052, t0 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.95);
+          osc.connect(gain);
+          gain.connect(tossAudioCtx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 1.0);
+        });
+      } catch (_) {}
+    }
+
+    function findTossBullseyeTarget() {
+      const ex = posX + 26;
+      const ey = posY + 26;
+      const candidates = [
+        { sel: '#hero-emblem-img', label: 'Direct hit on the Sacred Medallion — peace unlocked!' },
+        { sel: '#hubMakeWishBtn', label: 'Bullseye! Make a wish!' },
+        { sel: '.nav-emblem', label: 'Swish!! Right through the Sanctuary Emblem!' }
+      ];
+      for (const c of candidates) {
+        const el = document.querySelector(c.sel);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 20 || r.height < 20 || r.bottom < 0 || r.top > window.innerHeight) continue;
+        const cx = r.left + r.width * 0.5;
+        const cy = r.top + r.height * 0.5;
+        const hitRadius = Math.max(36, Math.min(r.width, r.height) * 0.55);
+        if (Math.hypot(ex - cx, ey - cy) <= hitRadius) {
+          return { cx, cy, label: c.label };
+        }
+      }
+      return null;
+    }
+
+    function triggerEchoBullseye(message, cx, cy) {
+      triggerBouncePop();
+      spawnStardustBurst(18);
+      playEchoBullseyeChime();
+      if (navigator.vibrate) { try { navigator.vibrate([18, 30, 24]); } catch (_) {} }
+      const ring = document.createElement('span');
+      ring.className = 'echo-easter-ring';
+      ring.style.left = `${cx}px`;
+      ring.style.top = `${cy}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 950);
+      showCard({
+        kicker: 'ECHO • BULLSEYE 🎯',
+        text: message,
+        compact: true,
+        durationMs: 3600
+      });
+    }
+
     if (spriteBtn && actor) {
       let dragStartX = 0;
       let dragStartY = 0;
@@ -1071,12 +1238,17 @@
       spriteBtn.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
         clearPerch();
+        isTossing = false;
+        tossVx = 0;
+        tossVy = 0;
+        actor.classList.remove('is-tossing');
         isDraggingSprite = true;
         pointerMovedDuringDrag = false;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
         dragOrigX = posX;
         dragOrigY = posY;
+        dragSamples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
         actor.classList.add('is-dragging');
         spriteBtn.setPointerCapture(e.pointerId);
       });
@@ -1091,6 +1263,11 @@
           posY = Math.min(window.innerHeight - 68, Math.max(70, dragOrigY + dy));
           targetX = posX;
           targetY = posY;
+          const nowTs = performance.now();
+          dragSamples.push({ x: e.clientX, y: e.clientY, t: nowTs });
+          while (dragSamples.length > 6 || (dragSamples.length > 2 && nowTs - dragSamples[0].t > 120)) {
+            dragSamples.shift();
+          }
           spawnTrailMote(posX, posY, dx * 0.05, dy * 0.05);
         }
       });
@@ -1105,7 +1282,35 @@
       spriteBtn.addEventListener('pointerup', (e) => {
         const wasDrag = pointerMovedDuringDrag;
         finishSpritePointer(e);
-        if (wasDrag) return;
+        if (wasDrag) {
+          if (!prefersReducedMotion && dragSamples.length >= 2) {
+            const first = dragSamples[0];
+            const last = dragSamples[dragSamples.length - 1];
+            const dt = Math.max(16, last.t - first.t);
+            const rawVx = ((last.x - first.x) / dt) * 16.6;
+            const rawVy = ((last.y - first.y) / dt) * 16.6;
+            const rawSpeed = Math.hypot(rawVx, rawVy);
+            if (rawSpeed > 2.4) {
+              const cap = 26;
+              const scale = rawSpeed > cap ? cap / rawSpeed : 1;
+              tossVx = rawVx * scale;
+              tossVy = rawVy * scale;
+              isTossing = true;
+              actor.classList.add('is-tossing');
+              if (Date.now() - lastTossWhisperAt > 2800 && !isBreathing) {
+                lastTossWhisperAt = Date.now();
+                const pool = rawSpeed >= 14 ? FAST_TOSS_LINES : GENTLE_TOSS_LINES;
+                showCard({
+                  kicker: rawSpeed >= 14 ? 'ECHO • WHEEEE!' : 'ECHO • DRIFTING',
+                  text: pool[Math.floor(Math.random() * pool.length)],
+                  compact: true,
+                  durationMs: 2600
+                });
+              }
+            }
+          }
+          return;
+        }
         if (Date.now() < starChaseUntil && starChaseTarget && !prefersReducedMotion) {
         clearPerch();
         posX += (starChaseTarget.x - posX) * 0.34;
