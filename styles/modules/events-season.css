@@ -3003,14 +3003,14 @@ body.events-season-page :is(a, button, summary, input, select, textarea):focus-v
    - Clear bottom HUD spacing (zero footer email overlap!)
    ============================================================ */
 
-/* 1. Pull both complete doorway cards above the 1440x900 fold */
+/* 1. Pull both complete doorway cards above the 1440x900 fold (clearing fixed 73px nav!) */
 .ev-hero {
-  padding-top: 24px !important;
-  padding-bottom: 34px !important;
+  padding-top: 86px !important;
+  padding-bottom: 24px !important;
 }
 
 .ev-hero-header {
-  margin-bottom: 22px !important;
+  margin-bottom: 16px !important;
 }
 
 .ev-hero-title {
