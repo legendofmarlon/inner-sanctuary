@@ -1,0 +1,44 @@
+{
+  "name": "Sanctuary Breath",
+  "short_name": "Breathe",
+  "id": "org.innersanctuarywellnessfoundation.breath",
+  "description": "Guided Air Breath Medallion with 60fps inhale/exhale pacing, silk breath ribbons, and 432Hz harmonic chimes — works offline right from your home screen.",
+  "start_url": "./breath.html",
+  "scope": "./breath.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c2338",
+  "theme_color": "#0c2338",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "health",
+    "lifestyle",
+    "wellness"
+  ]
+}

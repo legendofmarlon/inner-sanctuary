@@ -334,7 +334,7 @@
   <link rel="stylesheet" href="styles/modules/funder-dossier.css?v=2.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles/modules/sanctuary-cinema.css?v=3.6">
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=4.0">
-  <link rel="stylesheet" href="styles/modules/echo-upgrade.css?v=2.3">
+  <link rel="stylesheet" href="styles/modules/echo-upgrade.css?v=2.5">
   <link rel="stylesheet" href="styles/modules/echo-choreographer.css?v=1.1">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/home-2027.css?v=18.0">
@@ -871,7 +871,7 @@
           </p>
           <div class="home-pledge-cert-actions">
             <button type="button" id="homePledgeCopyBtn" class="home-pledge-cert-btn home-pledge-cert-btn--gold">📋 Copy &amp; Share</button>
-            <a href="downloads/sanctuary-breath-widget.html" download="Inner-Sanctuary-Air-Breath-Widget.html" class="home-pledge-cert-btn">🌬️ Air Breath Widget</a>
+            <a href="breath.html" class="home-pledge-cert-btn">🌬️ Air Breath App</a>
             <a href="reset-kit.html" class="home-pledge-cert-btn">🧘 Free 60s Reset Kit</a>
             <button type="button" id="homePledgeEditBtn" class="home-pledge-cert-btn">↺ Edit</button>
           </div>
@@ -1722,8 +1722,8 @@
               <button type="button" onclick="openPauseModal(event)" class="activation-btn-secondary" style="width: 100%; justify-content: center; padding: 12px 18px; font-size: 0.88rem;">
                 <span>🍃 Try a 60-Sec Pause Here</span>
               </button>
-              <a href="downloads/sanctuary-breath-widget.html" download="Inner-Sanctuary-Air-Breath-Widget.html" class="activation-btn-secondary" style="width: 100%; justify-content: center; padding: 10px 18px; font-size: 0.84rem; text-decoration: none; border-color: rgba(147, 197, 253, 0.55); background: rgba(147, 197, 253, 0.12); color: #0f304c;">
-                <span>🌬️ Download Air Breath Widget (Works Offline)</span>
+              <a href="breath.html" class="activation-btn-secondary" style="width: 100%; justify-content: center; padding: 10px 18px; font-size: 0.84rem; text-decoration: none; border-color: rgba(147, 197, 253, 0.55); background: rgba(147, 197, 253, 0.12); color: #0f304c;">
+                <span>📲 Open Air Breath App (Add to Home Screen)</span>
               </a>
             </div>
           </div>
@@ -2425,8 +2425,8 @@
         <span style="font-size: 0.78rem; color: #CBD7D0; text-align: center;">
           ⚡ 1-Tap Home Screen Install • Works Completely Offline
         </span>
-        <a href="downloads/sanctuary-breath-widget.html" download="Inner-Sanctuary-Air-Breath-Widget.html" style="margin-top: 4px; font-size: 0.82rem; font-weight: 700; color: #BAE6FD; text-decoration: none; border-bottom: 1px dashed rgba(186, 230, 253, 0.55); padding-bottom: 2px; text-align: center; align-self: center;">
-          🌬️ Download Standalone Air Breath Widget (HTML) ↓
+        <a href="breath.html" style="margin-top: 4px; font-size: 0.82rem; font-weight: 700; color: #BAE6FD; text-decoration: none; border-bottom: 1px dashed rgba(186, 230, 253, 0.55); padding-bottom: 2px; text-align: center; align-self: center;">
+          📲 Add Air Breath Medallion to Home Screen →
         </a>
       </div>
     </div>
@@ -2503,7 +2503,7 @@
           <ul class="footer-links">
             <li><a href="events.html" style="color: #FAD277; font-weight: 700;">🎟️ 2027 Events (Rooted &amp; Rising • Voices of SoCal)</a></li>
             <li><a href="reset-kit.html" style="color: #FCE6A2; font-weight: 700;">🧘 Free Reset Kit &amp; Story Maker</a></li>
-            <li><a href="downloads/sanctuary-breath-widget.html" download="Inner-Sanctuary-Air-Breath-Widget.html" style="color: #BAE6FD; font-weight: 700;">🌬️ Air Breath Medallion Widget (Free Download)</a></li>
+            <li><a href="breath.html" style="color: #BAE6FD; font-weight: 700;">🌬️ Air Breath App (Add to Home Screen)</a></li>
             <li><a href="about.html">About Inner Sanctuary</a></li>
             <li><a href="#remember">Pause. Breathe. Remember.</a></li>
             <li><a href="community-hub.html">✨ Interactive Community Hub ↗</a></li>
@@ -2566,7 +2566,7 @@
   <script src="js/modules/donor-spinwheel.js?v=1.0" defer></script>
   <script src="js/modules/community-popup.js?v=1.0" defer></script>
   <script src="js/modules/sanctuary-cinema.js?v=3.9"></script>
-  <script src="js/modules/echo-spark.js?v=3.17"></script>
+  <script src="js/modules/echo-spark.js?v=3.18"></script>
 
   <!-- Hidden Netlify Form Definition for Community Circle Newsletter Alerts -->
   <form name="sanctuary-newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -2886,7 +2886,7 @@
         <button type="button" id="pauseToggleBtn" onclick="togglePauseExperience()" class="btn btn-gold">
           <span id="pausePlayIcon">⏸</span> <span id="pauseBtnText">Pause</span>
         </button>
-        <a href="downloads/sanctuary-breath-widget.html" download="Inner-Sanctuary-Air-Breath-Widget.html" class="btn btn-outline" style="text-decoration: none;">🌬️ Save Widget</a>
+        <a href="breath.html" class="btn btn-outline" style="text-decoration: none;">📲 Add to Home Screen</a>
         <button type="button" onclick="closePauseModal()" class="btn btn-outline">Close Sanctuary</button>
       </div>
     </div>
@@ -3181,7 +3181,7 @@
           <button type="button" class="breath-cadence-btn" data-cadence="relax" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setBreathCadence('relax')" title="4s Inhale • 7s Hold • 8s Slow Release">4·7·8 Deep</button>
           <button type="button" class="breath-cadence-btn" data-cadence="coherent" onclick="window.sanctuaryCinema && window.sanctuaryCinema.setBreathCadence('coherent')" title="5s Inhale • 5s Exhale Balance">5·5 Flow</button>
           <button type="button" id="theaterBreathChimeToggle" class="breath-cadence-btn active" onclick="window.sanctuaryCinema && window.sanctuaryCinema.toggleBreathChimes()" title="Toggle soft harmonic chime cues on phase change">🔔 Chimes</button>
-          <a href="downloads/sanctuary-breath-widget.html" download="Inner-Sanctuary-Air-Breath-Widget.html" class="breath-cadence-btn" style="text-decoration: none; border-color: rgba(147, 197, 253, 0.55); color: #E0F2FE;" title="Download this standalone Air Breath Medallion Widget to keep offline">⬇️ Save Widget</a>
+          <a href="breath.html" class="breath-cadence-btn" style="text-decoration: none; border-color: rgba(147, 197, 253, 0.55); color: #E0F2FE;" title="Open standalone Air Breath App to add to your phone home screen">📲 Home Screen</a>
         </div>
       </div>
 

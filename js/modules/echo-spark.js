@@ -522,18 +522,29 @@
     function positionWhisperBubble() {
       if (!whisperBubble) return;
       if (isMobileViewport()) {
-        const bubbleW = Math.min(400, window.innerWidth - 24);
-        const centeredLeft = Math.round((window.innerWidth - bubbleW) * 0.5 - posX);
-        whisperBubble.classList.remove('is-left-side');
-        whisperBubble.classList.toggle('is-below', posY < 260);
-        whisperBubble.style.width = `${bubbleW}px`;
-        whisperBubble.style.left = `${centeredLeft}px`;
-        whisperBubble.style.right = 'auto';
+        // Portal out of #echoSparkActor so its transform/52px box never traps or smushes the bubble on phones
+        if (layer && whisperBubble.parentElement !== layer) {
+          layer.appendChild(whisperBubble);
+        }
+        whisperBubble.classList.remove('is-left-side', 'is-below');
+        whisperBubble.style.width = '';
+        whisperBubble.style.left = '';
+        whisperBubble.style.right = '';
+        whisperBubble.style.top = '';
+        whisperBubble.style.bottom = '';
+        whisperBubble.style.transform = '';
         return;
+      }
+      // Restore inside #echoSparkActor on desktop so bubble stays anchored beside Echo
+      if (actor && whisperBubble.parentElement !== actor) {
+        actor.insertBefore(whisperBubble, actor.firstChild);
       }
       whisperBubble.style.width = '';
       whisperBubble.style.left = '';
       whisperBubble.style.right = '';
+      whisperBubble.style.top = '';
+      whisperBubble.style.bottom = '';
+      whisperBubble.style.transform = '';
       whisperBubble.classList.toggle('is-left-side', posX < window.innerWidth * 0.48);
       whisperBubble.classList.toggle('is-below', posY < 260);
     }
