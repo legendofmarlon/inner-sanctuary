@@ -20,14 +20,19 @@
       { src: 'images/openmic/dec10-unplugged-hearth-circle-wide.jpg', pos: 'center 48%' },
       { src: 'images/openmic/dec10-unplugged-teshia-djembe-groove.jpg', pos: 'center 6%' },
       { src: 'images/openmic/community-sanctuary-family.jpg', pos: 'center 36%' },
-      { src: 'images/openmic/dec10-unplugged-acoustic-quartet.jpg', pos: 'center 40%' },
-      { src: 'images/events/rooted-rising-breath-circle.jpg?v=2', pos: 'center 30%' }
+      { src: 'images/openmic/dec10-unplugged-acoustic-quartet.jpg', pos: 'center 38%' },
+      { src: 'images/openmic/dec10-unplugged-guitar-trio-hearth.jpg', pos: 'center 42%' },
+      { src: 'images/openmic/dec10-unplugged-teshia-djembe-joy.jpg', pos: 'center 18%' },
+      { src: 'images/openmic/openmic-nov15-spoken-word-circle.jpg', pos: 'center 36%' },
+      { src: 'images/openmic/openmic-nov15-acoustic-duo-harmony.jpg', pos: 'center 32%' },
+      { src: 'images/openmic/openmic-community-joy.jpg', pos: 'center 30%' }
     ];
     let step = 0;
+    let nextIdx = 4;
     window.setInterval(() => {
       if (document.hidden || window.innerWidth <= 1180) return;
       const tile = tiles[step % tiles.length];
-      const next = pool[(step + 4) % pool.length];
+      const next = pool[nextIdx % pool.length];
       const img = tile.querySelector('img');
       if (!img) return;
       tile.classList.add('is-swapping');
@@ -37,7 +42,8 @@
         tile.classList.remove('is-swapping');
       }, 620);
       step += 1;
-    }, 6800);
+      nextIdx += 1;
+    }, 3600);
   }
 
   function init() {
