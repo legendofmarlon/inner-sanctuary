@@ -342,6 +342,7 @@
   <link rel="stylesheet" href="styles/modules/theater-unbound.css?v=3.0">
   <link rel="stylesheet" href="styles/modules/home-scroll-trim.css?v=1.0">
   <link rel="stylesheet" href="styles/modules/sanctuary-signature-aesthetics.css?v=1.1">
+  <link rel="stylesheet" href="styles/modules/sanctuary-pledge.css?v=1.0">
 </head>
 <body data-element="fire">
   <div class="cinema-film-veil" aria-hidden="true"></div>
@@ -793,6 +794,50 @@
             <span class="triptych-caption">Neighbors becoming family</span>
           </div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The "Home Within" Sanctuary Pledge -->
+  <section id="home-within-pledge" class="home-pledge-section" aria-label="The Home Within Sanctuary Pledge">
+    <div class="container">
+      <div class="home-pledge-card">
+        <span class="home-pledge-kicker">✦ The Sanctuary Pledge • Within You</span>
+        <h2 class="home-pledge-title">Come <em>Home</em> to What’s Already Inside You.</h2>
+        <p class="home-pledge-vow">
+          “I pause long enough to remember that home is already within me. Free from worry, free from lack, and free to create, love, and show up 100% as myself — and help hold that same door open for my neighbors.”
+        </p>
+
+        <div id="homePledgeFormWrap">
+          <div class="home-pledge-inputs">
+            <label for="homePledgeName" class="sr-only">First Name</label>
+            <input type="text" id="homePledgeName" class="home-pledge-input" maxlength="36" placeholder="Your First Name" />
+            <label for="homePledgeCity" class="sr-only">City or Neighborhood</label>
+            <input type="text" id="homePledgeCity" class="home-pledge-input" maxlength="36" placeholder="City (e.g. Santa Ana)" />
+          </div>
+
+          <div class="home-pledge-anchors" role="group" aria-label="Choose what you are claiming">
+            <button type="button" class="home-pledge-anchor is-active" data-pledge-anchor="✨ Free to Create, Love &amp; Be Myself" aria-pressed="true">✨ Free to Create, Love &amp; Be Myself</button>
+            <button type="button" class="home-pledge-anchor" data-pledge-anchor="🕊️ Free From Worry &amp; Hurry" aria-pressed="false">🕊️ Free From Worry &amp; Hurry</button>
+            <button type="button" class="home-pledge-anchor" data-pledge-anchor="🌱 Free From Lack" aria-pressed="false">🌱 Free From Lack</button>
+          </div>
+
+          <button type="button" id="homePledgeSubmit" class="home-pledge-submit">✦ Claim Home Within</button>
+        </div>
+
+        <div id="homePledgeCert" class="home-pledge-cert" aria-live="polite">
+          <div class="home-pledge-cert-seal">✦ SANCTUARY PLEDGE CLAIMED ✦</div>
+          <h3 id="homePledgeCertName" class="homePledge-cert-name home-pledge-cert-name">Neighbor</h3>
+          <div id="homePledgeCertAnchor" class="home-pledge-cert-anchor">✨ Free to Create, Love &amp; Be Myself</div>
+          <p style="margin:0;font-size:0.92rem;line-height:1.58;color:rgba(250,246,238,0.86);">
+            You don’t have to earn belonging or wait for tomorrow to exhale. Carry this peace into your week—and come create with us in person.
+          </p>
+          <div class="home-pledge-cert-actions">
+            <button type="button" id="homePledgeCopyBtn" class="home-pledge-cert-btn home-pledge-cert-btn--gold">📋 Copy &amp; Share</button>
+            <a href="reset-kit.html" class="home-pledge-cert-btn">🧘 Free 60s Reset Kit</a>
+            <button type="button" id="homePledgeEditBtn" class="home-pledge-cert-btn">↺ Edit</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3189,5 +3234,6 @@
   <script src="js/modules/echo-choreographer.js?v=1.3" defer></script>
   <script src="js/modules/home-scroll-trim.js?v=1.0" defer></script>
   <script src="js/modules/sanctuary-signature-aesthetics.js?v=1.1" defer></script>
+  <script src="js/modules/sanctuary-pledge.js?v=1.0" defer></script>
 </body>
 </html>

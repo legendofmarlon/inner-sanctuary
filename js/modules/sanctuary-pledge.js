@@ -1,0 +1,97 @@
+/**
+ * Inner Sanctuary — The "Home Within" Pledge Controller (v1.0)
+ * Interactive 10-second personal commitment rooted in inner peace,
+ * freedom from worry & lack, and freedom to create & love.
+ */
+(function () {
+  'use strict';
+
+  const STORE_KEY = 'sanctuary_home_within_pledge_v1';
+
+  function init() {
+    const formWrap = document.getElementById('homePledgeFormWrap');
+    const certWrap = document.getElementById('homePledgeCert');
+    const nameInput = document.getElementById('homePledgeName');
+    const cityInput = document.getElementById('homePledgeCity');
+    const submitBtn = document.getElementById('homePledgeSubmit');
+    const copyBtn = document.getElementById('homePledgeCopyBtn');
+    const editBtn = document.getElementById('homePledgeEditBtn');
+    const certName = document.getElementById('homePledgeCertName');
+    const certAnchor = document.getElementById('homePledgeCertAnchor');
+    const anchors = document.querySelectorAll('.home-pledge-anchor');
+
+    if (!formWrap || !certWrap || !submitBtn) return;
+
+    let selectedAnchor = anchors[0] ? anchors[0].dataset.pledgeAnchor : '✨ Free to Create, Love & Be Myself';
+
+    anchors.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedAnchor = btn.dataset.pledgeAnchor || selectedAnchor;
+        anchors.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+
+    function showCert(data) {
+      const displayWho = data.city ? `${data.name} • ${data.city}` : data.name;
+      if (certName) certName.textContent = displayWho;
+      if (certAnchor) certAnchor.textContent = data.anchor;
+      formWrap.classList.add('home-pledge-is-hidden');
+      certWrap.classList.add('is-shown');
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (saved && saved.name) showCert(saved);
+    } catch (_) {}
+
+    submitBtn.addEventListener('click', () => {
+      const rawName = (nameInput ? nameInput.value : '').trim();
+      const rawCity = (cityInput ? cityInput.value : '').trim();
+      const data = {
+        name: rawName || 'Sanctuary Neighbor',
+        city: rawCity,
+        anchor: selectedAnchor
+      };
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (_) {}
+      showCert(data);
+
+      if (window.sanctuaryEcho) {
+        if (typeof window.sanctuaryEcho.burst === 'function') window.sanctuaryEcho.burst(18);
+        if (typeof window.sanctuaryEcho.whisper === 'function') {
+          window.sanctuaryEcho.whisper('Home was never missing — it is already within you. Welcome back. 🕊️', 5600);
+        }
+      }
+    });
+
+    if (editBtn) {
+      editBtn.addEventListener('click', () => {
+        certWrap.classList.remove('is-shown');
+        formWrap.classList.remove('home-pledge-is-hidden');
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        let saved = { name: 'I', anchor: selectedAnchor };
+        try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || saved; } catch (_) {}
+        const msg = `I claimed my Sanctuary Pledge (${saved.anchor}) — remembering home is already within me. Free from worry, free to create & love. @ourinnersanctuary innersanctuarywellnessfoundation.org`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => {
+            copyBtn.textContent = '✓ Copied to Share!';
+            window.setTimeout(() => { copyBtn.textContent = '📋 Copy & Share'; }, 2000);
+          }).catch(() => {});
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
