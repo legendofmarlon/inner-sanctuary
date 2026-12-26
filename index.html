@@ -337,7 +337,7 @@
   <link rel="stylesheet" href="styles/modules/echo-upgrade.css?v=2.3">
   <link rel="stylesheet" href="styles/modules/echo-choreographer.css?v=1.1">
 <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.0">
-  <link rel="stylesheet" href="styles/modules/home-2027.css?v=17.9">
+  <link rel="stylesheet" href="styles/modules/home-2027.css?v=18.0">
   <link rel="stylesheet" href="styles/modules/winter-frost.css?v=1.2">
   <link rel="stylesheet" href="styles/modules/theater-unbound.css?v=3.0">
   <link rel="stylesheet" href="styles/modules/home-scroll-trim.css?v=1.0">
@@ -794,6 +794,32 @@
             <span class="triptych-caption">Neighbors becoming family</span>
           </div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monumental GirlTrek-Inspired Living Mission Video Statement -->
+  <section id="mission-video-statement" class="mission-video-band" aria-label="Our Living Mission">
+    <video class="mission-video-bg" autoplay muted loop playsinline preload="metadata" poster="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" aria-hidden="true">
+      <source src="images/openmic/openmic-nov15-stone-hearth-celebration.webm" type="video/webm" />
+      <source src="images/openmic/openmic-nov15-stone-hearth-celebration.mp4" type="video/mp4" />
+    </video>
+    <div class="mission-video-scrim" aria-hidden="true"></div>
+    <div class="container mission-video-inner">
+      <span class="mission-video-eyebrow">✦ Black-Founded • Black-Led • $0 Cover</span>
+      <h2 class="mission-video-headline">
+        <span>We don’t sell healing.</span>
+        <em>We hold the door open.</em>
+      </h2>
+      <p class="mission-video-sub">
+        Real breathwork, unhurried music, and genuine neighborhood care across Santa Ana &amp; Southern California—so everyone leaves lighter than they arrived.
+      </p>
+      <div class="mission-video-stats" aria-label="Foundation essentials">
+        <span>Free Admission Always</span>
+        <span aria-hidden="true">•</span>
+        <span>Artists Paid Fairly</span>
+        <span aria-hidden="true">•</span>
+        <span>501(c)(3) Public Charity</span>
       </div>
     </div>
   </section>
@@ -3235,5 +3261,23 @@
   <script src="js/modules/home-scroll-trim.js?v=1.0" defer></script>
   <script src="js/modules/sanctuary-signature-aesthetics.js?v=1.1" defer></script>
   <script src="js/modules/sanctuary-pledge.js?v=1.0" defer></script>
+  <script>
+    (function () {
+      var band = document.getElementById('mission-video-statement');
+      if (!band || !('IntersectionObserver' in window)) {
+        if (band) band.classList.add('is-in');
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            band.classList.add('is-in');
+            io.unobserve(band);
+          }
+        });
+      }, { threshold: 0.22 });
+      io.observe(band);
+    })();
+  </script>
 </body>
 </html>

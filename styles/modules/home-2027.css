@@ -1280,6 +1280,139 @@ section#season-2027 .home-season-btn--gold:hover::before {
 }
 
 /* ============================================================
+   MONUMENTAL LIVING MISSION VIDEO STATEMENT (#mission-video-statement)
+   Full-bleed muted ambient room video + sweeping editorial type.
+   Zero per-scroll parallax; 1-time crisp reveal. Mobile-silky.
+   ============================================================ */
+.mission-video-band {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(76px, 11vw, 132px) 0;
+  margin: 18px 0 34px;
+  background: #0D231B;
+  border-top: 1px solid rgba(232, 194, 108, 0.36);
+  border-bottom: 1px solid rgba(232, 194, 108, 0.36);
+  color: #FFFDF7;
+}
+
+.mission-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.44;
+  filter: saturate(1.12) contrast(1.06);
+  pointer-events: none;
+}
+
+.mission-video-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 48%, rgba(14, 38, 28, 0.38) 0%, rgba(7, 19, 15, 0.84) 100%),
+    linear-gradient(180deg, rgba(10, 26, 20, 0.62) 0%, rgba(10, 26, 20, 0.30) 50%, rgba(10, 26, 20, 0.72) 100%);
+}
+
+.mission-video-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  text-align: center;
+}
+
+.mission-video-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #F8DC92;
+  background: rgba(12, 30, 22, 0.72);
+  border: 1px solid rgba(248, 220, 146, 0.48);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  opacity: 0.85;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mission-video-headline {
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(2.55rem, 6.2vw, 4.9rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #FFFDF7;
+  margin: 0 0 22px;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.65);
+}
+
+.mission-video-headline span,
+.mission-video-headline em {
+  display: block;
+  opacity: 0.85;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease 0.08s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.mission-video-headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: #FCE39A;
+  transition-delay: 0.18s;
+}
+
+.mission-video-sub {
+  max-width: 620px;
+  margin: 0 auto 24px;
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  line-height: 1.65;
+  color: rgba(250, 246, 238, 0.90);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.62);
+}
+
+.mission-video-stats {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(12, 28, 22, 0.72);
+  border: 1px solid rgba(232, 194, 108, 0.38);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FCE6A2;
+}
+
+.mission-video-band.is-in .mission-video-eyebrow,
+.mission-video-band.is-in .mission-video-headline span,
+.mission-video-band.is-in .mission-video-headline em {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-video-bg {
+    display: none;
+  }
+  .mission-video-eyebrow,
+  .mission-video-headline span,
+  .mission-video-headline em {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
    CINEMATIC 3-FRAME LIVING GALLERY TRIPTYCH (#warmth-polaroids)
    Full-bleed widescreen + tall portrait hero framing so faces
    are NEVER cropped awkwardly. Vibrant glow & film-still scrim.
