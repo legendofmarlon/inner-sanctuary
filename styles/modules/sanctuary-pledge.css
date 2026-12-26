@@ -126,6 +126,128 @@
   }
 }
 
+/* Kinetic 3-Beat Manifesto Typography */
+.home-pledge-manifesto {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto 28px;
+  padding: 8px 10px 4px;
+}
+
+.pledge-quote-mark {
+  position: absolute;
+  top: -28px;
+  left: -8px;
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: 7.5rem;
+  line-height: 1;
+  color: rgba(201, 146, 58, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+
+.pledge-beat {
+  margin: 0;
+  opacity: 0.85;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-pledge-section.is-in .pledge-beat--1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.04s;
+}
+
+.home-pledge-section.is-in .pledge-beat--2 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.16s;
+}
+
+.home-pledge-section.is-in .pledge-beat--3 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.28s;
+}
+
+.pledge-beat--1 {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6B5738;
+  margin-bottom: 8px;
+}
+
+.pledge-beat--2 {
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.9rem, 4.4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #11382A;
+  margin-bottom: 14px;
+}
+
+.pledge-beat--2 em {
+  font-style: italic;
+  font-weight: 500;
+  color: #9C5D16;
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 146, 58, 0.52);
+  text-underline-offset: 6px;
+}
+
+.pledge-beat--3 {
+  font-family: var(--font-serif, 'Fraunces', Georgia, serif);
+  font-size: clamp(1.04rem, 2vw, 1.34rem);
+  line-height: 1.65;
+  color: #2D463A;
+}
+
+.pledge-phrase {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.pledge-phrase strong {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #8C5618;
+}
+
+.pledge-phrase.is-lit {
+  background: rgba(232, 188, 92, 0.22);
+  color: #11382A;
+  transform: scale(1.04);
+  box-shadow: 0 4px 14px rgba(201, 146, 58, 0.20);
+}
+
+.pledge-phrase.is-lit strong {
+  color: #11382A;
+}
+
+.pledge-sep {
+  margin: 0 4px;
+  color: #C9923A;
+  font-weight: 700;
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .pledge-beat {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .pledge-quote-mark {
+    font-size: 5rem;
+    top: -16px;
+  }
+}
+
 .home-pledge-vow {
   max-width: 660px;
   margin: 0 auto 24px;

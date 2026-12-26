@@ -24,6 +24,13 @@
 
     let selectedAnchor = anchors[0] ? anchors[0].dataset.pledgeAnchor : '✨ Free to Create, Love & Be Myself';
 
+    const phrases = document.querySelectorAll('.pledge-phrase[data-lit-for]');
+    function highlightPhrase(anchorVal) {
+      phrases.forEach((p) => {
+        p.classList.toggle('is-lit', p.dataset.litFor === anchorVal);
+      });
+    }
+
     anchors.forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedAnchor = btn.dataset.pledgeAnchor || selectedAnchor;
@@ -32,6 +39,13 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
+        highlightPhrase(selectedAnchor);
+      });
+      btn.addEventListener('mouseenter', () => {
+        highlightPhrase(btn.dataset.pledgeAnchor || selectedAnchor);
+      });
+      btn.addEventListener('mouseleave', () => {
+        highlightPhrase(selectedAnchor);
       });
     });
 
