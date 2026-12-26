@@ -38,7 +38,10 @@
     { sel: '[data-founder-card]', label: 'Echo whispers • Flip the founder photo!' },
     { sel: '.about-contrast-strip', label: 'Echo highlights • Why this room feels different' },
     { sel: '.about-signature-block', label: 'Echo loves • Signed by the founders' },
-    { sel: '#winterFrostToggle', label: 'Echo whispers • Toggle winter frost' }
+    { sel: '#winterFrostToggle', label: 'Echo whispers • Toggle winter frost' },
+    { sel: '#social-pulse-lounge .hub-latest-drop', label: 'Echo highlights • Latest highlight & reactions' },
+    { sel: '#homeTrimDoor-archive', label: 'Echo whispers • Unfold the archive' },
+    { sel: '#homeTrimDoor-vision', label: 'Echo highlights • Vision & sponsorships' }
   ];
 
   function initChoreographer() {

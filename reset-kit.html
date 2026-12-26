@@ -123,7 +123,10 @@
       <p>Inhale gently for 4 seconds, hold softly for 4, and exhale slowly for 6. Let your shoulders drop on every release.</p>
       <div class="rk-breath-stage">
         <div id="rkOrb" class="rk-orb" aria-live="polite">Ready</div>
-        <button type="button" id="rkBreathBtn" class="rk-print-btn">▶ Start 60s Reset</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" id="rkBreathBtn" class="rk-print-btn">▶ Start 60s Reset</button>
+          <button type="button" id="rkSoundBtn" class="rk-print-btn" aria-pressed="false" style="background:rgba(252,249,242,0.95);color:#11382A;">🔔 Soft 432Hz Calm</button>
+        </div>
       </div>
     </section>
 
@@ -205,6 +208,50 @@
           step();
         }
       });
+
+      // Pure Web Audio 432Hz warm singing-bowl calm tone (zero external download)
+      var soundBtn = document.getElementById('rkSoundBtn');
+      var audioCtx = null, osc1 = null, osc2 = null, masterGain = null, playing = false;
+      if (soundBtn) {
+        soundBtn.addEventListener('click', function () {
+          try {
+            if (!playing) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return;
+              audioCtx = audioCtx || new AC();
+              if (audioCtx.state === 'suspended') audioCtx.resume();
+              masterGain = audioCtx.createGain();
+              masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+              masterGain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 1.2);
+              osc1 = audioCtx.createOscillator();
+              osc2 = audioCtx.createOscillator();
+              osc1.type = 'sine';
+              osc2.type = 'sine';
+              osc1.frequency.setValueAtTime(216, audioCtx.currentTime);
+              osc2.frequency.setValueAtTime(432, audioCtx.currentTime);
+              osc1.connect(masterGain);
+              osc2.connect(masterGain);
+              masterGain.connect(audioCtx.destination);
+              osc1.start();
+              osc2.start();
+              playing = true;
+              soundBtn.setAttribute('aria-pressed', 'true');
+              soundBtn.textContent = '⏸ Pause 432Hz Calm';
+            } else {
+              if (masterGain && audioCtx) {
+                masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+              }
+              var o1 = osc1, o2 = osc2;
+              window.setTimeout(function () {
+                try { o1 && o1.stop(); o2 && o2.stop(); } catch (_) {}
+              }, 500);
+              playing = false;
+              soundBtn.setAttribute('aria-pressed', 'false');
+              soundBtn.textContent = '🔔 Soft 432Hz Calm';
+            }
+          } catch (_) {}
+        });
+      }
     })();
   </script>
   <script src="js/modules/pulling-up-card.js?v=1.0" defer></script>
