@@ -1,14 +1,13 @@
 /**
- * Inner Sanctuary — Signature Aesthetics Live Preview Controller (v1.0)
- * Toggle independently or blend all 3 together:
- *   1. Herbarium  — Gold-foil botanical margins & heirloom photo mats
- *   2. Clockwork  — Real-time California sky tint + distant lanterns
- *   3. Resonance  — Concentric golden sound-wave halos & measure rules
+ * Inner Sanctuary — Signature Aesthetics & Unified Vibe Controller (v1.1)
+ * Merges Frost, Herbarium, Sky & Resonance into ONE sleek collapsible "✨ Vibe" pill
+ * so every screen stays calm, spacious, and clutter-free.
  */
 (function () {
   'use strict';
 
   const STORE_KEY = 'sanctuary_aesthetics_v1';
+  const FROST_KEY = 'sanctuary_winter_frost_v1';
 
   function getTimeOfDay() {
     const h = new Date().getHours();
@@ -23,7 +22,6 @@
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) return JSON.parse(raw);
     } catch (_) {}
-    // Default all 3 ON so user previews the full magic right away!
     return { herbarium: true, clockwork: true, resonance: true };
   }
 
@@ -39,9 +37,8 @@
   }
 
   function init() {
-    if (!document.body || document.getElementById('saPreviewDock')) return;
+    if (!document.body || document.getElementById('saVibeWrap')) return;
 
-    // 1. Margin Botanicals
     const leftBot = document.createElement('div');
     leftBot.className = 'sa-botanical-left';
     leftBot.setAttribute('aria-hidden', 'true');
@@ -49,7 +46,6 @@
     rightBot.className = 'sa-botanical-right';
     rightBot.setAttribute('aria-hidden', 'true');
 
-    // 2. Clockwork Sky Veil + 3 Far Lanterns
     const veil = document.createElement('div');
     veil.className = 'sa-clockwork-veil';
     veil.setAttribute('aria-hidden', 'true');
@@ -65,14 +61,44 @@
 
     const state = loadState();
     applyState(state);
+    document.body.classList.add('sa-vibe-unified');
 
-    // 3. Compact Live Toggle Dock (try each solo or blend all 3!)
+    // Unified collapsible ✨ Vibe pill
+    const wrap = document.createElement('div');
+    wrap.id = 'saVibeWrap';
+    wrap.className = 'sa-vibe-wrap';
+
     const dock = document.createElement('div');
     dock.id = 'saPreviewDock';
     dock.className = 'sa-preview-dock';
     dock.setAttribute('role', 'group');
-    dock.setAttribute('aria-label', 'Preview aesthetic layers');
+    dock.setAttribute('aria-label', 'Atmosphere & Frost controls');
 
+    // 1. Frost toggle inside ✨ Vibe
+    const frostBtn = document.createElement('button');
+    frostBtn.type = 'button';
+    frostBtn.className = 'sa-chip-btn';
+    const syncFrostBtn = () => {
+      const on = document.body.classList.contains('winter-frost-active');
+      frostBtn.classList.toggle('is-on', on);
+      frostBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      frostBtn.textContent = on ? '❄️ Frost: On' : '❄️ Frost: Off';
+    };
+    frostBtn.addEventListener('click', () => {
+      const legacy = document.getElementById('winterFrostToggle');
+      if (legacy) {
+        legacy.click();
+      } else {
+        const next = !document.body.classList.contains('winter-frost-active');
+        document.body.classList.toggle('winter-frost-active', next);
+        try { localStorage.setItem(FROST_KEY, next ? '1' : '0'); } catch (_) {}
+      }
+      syncFrostBtn();
+    });
+    dock.appendChild(frostBtn);
+    window.setTimeout(syncFrostBtn, 120);
+
+    // 2. Signature Aesthetic toggles
     const items = [
       { key: 'herbarium', label: '🌿 Herbarium' },
       { key: 'clockwork', label: '🌅 Sky' },
@@ -95,7 +121,28 @@
       dock.appendChild(btn);
     });
 
-    document.body.appendChild(dock);
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'sa-vibe-trigger';
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.innerHTML = '<span>✨</span><span>Vibe</span>';
+    trigger.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      syncFrostBtn();
+      const open = wrap.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (ev) => {
+      if (!wrap.contains(ev.target)) {
+        wrap.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    wrap.appendChild(dock);
+    wrap.appendChild(trigger);
+    document.body.appendChild(wrap);
   }
 
   if (document.readyState === 'loading') {
