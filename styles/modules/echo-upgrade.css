@@ -110,15 +110,113 @@ body[data-element="ether"] .echo-spark-layer {
 }
 
 @keyframes echoBounceSquish {
-  0%   { transform: scale(1.24, 0.78); }
-  45%  { transform: scale(0.86, 1.18); }
-  75%  { transform: scale(1.06, 0.94); }
+  0%   { transform: scale(1.32, 0.72); }
+  40%  { transform: scale(0.82, 1.24); }
+  72%  { transform: scale(1.10, 0.92); }
   100% { transform: scale(1, 1); }
 }
 
+/* Anime / Manga Impact Starburst, Speed Lines, SFX Pop & Card Recoil */
+.echo-manga-burst {
+  position: fixed;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  pointer-events: none;
+  z-index: 8830;
+  background: radial-gradient(circle, #FFFFFF 0%, #FFF7CC 34%, var(--echo-mid, #F59E0B) 72%, transparent 100%);
+  clip-path: polygon(
+    50% 0%, 60% 30%, 92% 14%, 72% 40%, 100% 54%, 70% 62%,
+    84% 92%, 56% 74%, 46% 100%, 38% 72%, 8% 86%, 28% 58%,
+    0% 44%, 30% 36%, 18% 6%, 44% 26%
+  );
+  filter: drop-shadow(0 0 12px rgba(255, 244, 178, 0.9));
+  animation: echoMangaBurstPop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.echo-manga-burst.is-big {
+  width: 112px;
+  height: 112px;
+  margin-left: -56px;
+  margin-top: -56px;
+}
+
+@keyframes echoMangaBurstPop {
+  0%   { transform: rotate(var(--rot, 0deg)) scale(0.25); opacity: 1; }
+  45%  { transform: rotate(calc(var(--rot, 0deg) + 18deg)) scale(1.18); opacity: 1; }
+  100% { transform: rotate(calc(var(--rot, 0deg) + 32deg)) scale(1.45); opacity: 0; }
+}
+
+.echo-manga-sfx {
+  position: fixed;
+  pointer-events: none;
+  z-index: 8840;
+  font-family: "Impact", "Arial Black", "Plus Jakarta Sans", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #FFFDF7;
+  -webkit-text-stroke: 2px #0F1E1A;
+  paint-order: stroke fill;
+  text-shadow:
+    3px 3px 0 #0F1E1A,
+    0 0 14px rgba(252, 227, 154, 0.85);
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(var(--sfx-tilt, -10deg));
+  animation: echoMangaSfxPop 0.6s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
+}
+
+.echo-manga-sfx.is-big {
+  font-size: 1.48rem;
+  color: #FDE047;
+  -webkit-text-stroke: 2.5px #0F1E1A;
+}
+
+@keyframes echoMangaSfxPop {
+  0%   { transform: translate(-50%, -30%) rotate(var(--sfx-tilt, -10deg)) scale(0.25); opacity: 0; }
+  24%  { transform: translate(-50%, -62%) rotate(var(--sfx-tilt, -10deg)) scale(1.22); opacity: 1; }
+  65%  { transform: translate(-50%, -82%) rotate(var(--sfx-tilt, -10deg)) scale(1.0); opacity: 1; }
+  100% { transform: translate(-50%, -115%) rotate(var(--sfx-tilt, -10deg)) scale(0.92); opacity: 0; }
+}
+
+.echo-manga-speedline {
+  position: fixed;
+  width: 56px;
+  height: 2.5px;
+  margin-left: -28px;
+  margin-top: -1px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 8790;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 247, 0.88) 45%, var(--echo-core, #FDE68A) 100%);
+  transform: rotate(var(--line-angle, 0deg));
+  animation: echoSpeedStreak 0.24s ease-out forwards;
+}
+
+@keyframes echoSpeedStreak {
+  from { opacity: 0.9; transform: rotate(var(--line-angle, 0deg)) scaleX(1.25); }
+  to   { opacity: 0; transform: rotate(var(--line-angle, 0deg)) scaleX(0.35) translateX(-28px); }
+}
+
+.echo-card-hit {
+  animation: echoCardRecoil 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes echoCardRecoil {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(0.975) translateY(3px); }
+  65%  { transform: scale(1.012) translateY(-2px); }
+  100% { transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .echo-easter-ring { display: none !important; }
-  .echo-spark-actor.is-bouncing .echo-ember-svg { animation: none !important; }
+  .echo-easter-ring,
+  .echo-manga-burst,
+  .echo-manga-sfx,
+  .echo-manga-speedline { display: none !important; }
+  .echo-spark-actor.is-bouncing .echo-ember-svg,
+  .echo-card-hit { animation: none !important; }
 }
 
 /* Liquid Smoked-Crystal Glass Whisper Bubble — Crystal Clear Readability */

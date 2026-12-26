@@ -383,6 +383,9 @@
     let dragSamples = [];
     let lastTossWhisperAt = 0;
     let lastBullseyeAt = 0;
+    let lastCardBounceAt = 0;
+    let lastSpeedLineAt = 0;
+    let hitstopUntil = 0;
     let tossAudioCtx = null;
     let bouncePopTimer = null;
     let lastTrailAt = 0;
@@ -629,42 +632,70 @@
       const maxX = Math.max(16, window.innerWidth - 62);
       const maxY = Math.max(70, window.innerHeight - 68);
 
-      // Silky Flick & Toss Momentum + Soft Wall-Bounce + Medallion Bullseye
+      // Silky Flick & Toss Momentum + Card/Wall/Medallion Anime Manga Bounces!
       if (isTossing && !isDraggingSprite && !isBreathing && !prefersReducedMotion) {
-        posX += tossVx;
-        posY += tossVy;
-        tossVx *= 0.962;
-        tossVy *= 0.962;
-
-        const speed = Math.hypot(tossVx, tossVy);
-        if (speed > 2.2 && Date.now() - lastTrailAt > 28) {
-          lastTrailAt = Date.now();
-          spawnTrailMote(posX, posY, -tossVx * 0.16, -tossVy * 0.16, speed > 8);
+        const nowMs = Date.now();
+        if (nowMs < hitstopUntil) {
+          // 2-frame anime impact hitstop micro-freeze!
+        } else {
+          posX += tossVx;
+          posY += tossVy;
+          tossVx *= 0.964;
+          tossVy *= 0.964;
         }
 
+        const speed = Math.hypot(tossVx, tossVy);
+        if (speed > 2.2 && nowMs - lastTrailAt > 28) {
+          lastTrailAt = nowMs;
+          spawnTrailMote(posX, posY, -tossVx * 0.16, -tossVy * 0.16, speed > 8);
+        }
+        if (speed > 7.5 && nowMs - lastSpeedLineAt > 65) {
+          lastSpeedLineAt = nowMs;
+          spawnMangaSpeedLine(posX + 26, posY + 26, tossVx, tossVy);
+        }
+
+        // Wall Bounce + Anime Impact
         let bounced = false;
-        if (posX <= 12) { posX = 12; tossVx = Math.abs(tossVx) * 0.72; bounced = true; }
-        else if (posX >= maxX) { posX = maxX; tossVx = -Math.abs(tossVx) * 0.72; bounced = true; }
-        if (posY <= 70) { posY = 70; tossVy = Math.abs(tossVy) * 0.72; bounced = true; }
-        else if (posY >= maxY) { posY = maxY; tossVy = -Math.abs(tossVy) * 0.72; bounced = true; }
+        let impactX = posX + 26;
+        let impactY = posY + 26;
+        if (posX <= 12) { posX = 12; impactX = 12; tossVx = Math.abs(tossVx) * 0.78; bounced = true; }
+        else if (posX >= maxX) { posX = maxX; impactX = maxX + 52; tossVx = -Math.abs(tossVx) * 0.78; bounced = true; }
+        if (posY <= 70) { posY = 70; impactY = 70; tossVy = Math.abs(tossVy) * 0.78; bounced = true; }
+        else if (posY >= maxY) { posY = maxY; impactY = maxY + 52; tossVy = -Math.abs(tossVy) * 0.78; bounced = true; }
 
         if (bounced) {
           triggerBouncePop();
-          spawnStardustBurst(5);
+          spawnStardustBurst(6);
+          spawnMangaImpact(impactX, impactY, pickRandom(WALL_SFX), speed > 11);
           playEchoBounceTick(speed);
-          if (navigator.vibrate) { try { navigator.vibrate(10); } catch (_) {} }
+          if (speed > 12) hitstopUntil = nowMs + 34;
+          if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_) {} }
+        }
+
+        // Card Collision Bounce + Card Recoil + Anime SFX!
+        if (speed > 2.6 && nowMs - lastCardBounceAt > 190) {
+          const cardHit = checkCardBounce();
+          if (cardHit) {
+            lastCardBounceAt = nowMs;
+            triggerBouncePop();
+            spawnStardustBurst(7);
+            spawnMangaImpact(cardHit.ix, cardHit.iy, pickRandom(CARD_SFX), speed > 10);
+            playEchoBounceTick(speed * 1.1);
+            if (speed > 10) hitstopUntil = nowMs + 38;
+            if (navigator.vibrate) { try { navigator.vibrate(14); } catch (_) {} }
+          }
         }
 
         // Easter Egg: Bullseye toss into Sacred Medallion or Make a Wish button!
-        if (speed > 2.0 && Date.now() - lastBullseyeAt > 2200) {
+        if (speed > 2.0 && nowMs - lastBullseyeAt > 2200) {
           const hit = findTossBullseyeTarget();
           if (hit) {
-            lastBullseyeAt = Date.now();
+            lastBullseyeAt = nowMs;
+            hitstopUntil = nowMs + 65; // Juicy manga critical hitstop!
             triggerEchoBullseye(hit.label, hit.cx, hit.cy);
-            // Joyful rebound off the target
             const ang = Math.atan2((posY + 26) - hit.cy, (posX + 26) - hit.cx);
-            tossVx = Math.cos(ang) * Math.max(7.5, speed * 0.65);
-            tossVy = Math.sin(ang) * Math.max(7.5, speed * 0.65);
+            tossVx = Math.cos(ang) * Math.max(9.5, speed * 0.75);
+            tossVy = Math.sin(ang) * Math.max(9.5, speed * 0.75);
           }
         }
 
@@ -1128,6 +1159,106 @@
       'Wheeee! Catch me if you can! ✨',
       'Okayyy Olympic arm!! 😆'
     ];
+    const WALL_SFX = ['ZING!', 'WHOOSH!', 'BOING!', 'SNAP!'];
+    const CARD_SFX = ['BOING!', 'BONK!', 'POW!', 'PING!', 'BOP!'];
+    const BULLSEYE_SFX = ['BINGO!!', 'CRITICAL! ✨', 'SMASH!!'];
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function spawnMangaImpact(x, y, sfxText, isBig) {
+      if (prefersReducedMotion) return;
+      const cx = Math.max(24, Math.min(window.innerWidth - 24, x));
+      const cy = Math.max(40, Math.min(window.innerHeight - 24, y));
+
+      // Sharp jagged comic starburst flash
+      const burst = document.createElement('span');
+      burst.className = 'echo-manga-burst' + (isBig ? ' is-big' : '');
+      burst.style.left = `${cx}px`;
+      burst.style.top = `${cy}px`;
+      burst.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 45)}deg`);
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 380);
+
+      // Tilted manga onomatopoeia SFX text
+      if (sfxText) {
+        const sfx = document.createElement('span');
+        sfx.className = 'echo-manga-sfx' + (isBig ? ' is-big' : '');
+        sfx.textContent = sfxText;
+        sfx.style.left = `${cx}px`;
+        sfx.style.top = `${Math.max(36, cy - 16)}px`;
+        sfx.style.setProperty('--sfx-tilt', `${Math.round((Math.random() - 0.5) * 26)}deg`);
+        document.body.appendChild(sfx);
+        setTimeout(() => sfx.remove(), 620);
+      }
+    }
+
+    function spawnMangaSpeedLine(cx, cy, vx, vy) {
+      if (prefersReducedMotion) return;
+      const angle = (Math.atan2(vy, vx) * 180) / Math.PI;
+      const perp = ((Math.random() - 0.5) * 32);
+      const rad = ((angle + 90) * Math.PI) / 180;
+      const line = document.createElement('span');
+      line.className = 'echo-manga-speedline';
+      line.style.left = `${cx + Math.cos(rad) * perp}px`;
+      line.style.top = `${cy + Math.sin(rad) * perp}px`;
+      line.style.setProperty('--line-angle', `${angle.toFixed(1)}deg`);
+      document.body.appendChild(line);
+      setTimeout(() => line.remove(), 260);
+    }
+
+    const BOUNCE_CARD_SELECTOR = [
+      '.home-season-card',
+      '.home-pledge-card',
+      '.method-card',
+      '.clubhouse-station-card',
+      '.grantmaker-strip-card',
+      '.sanctuary-app-card',
+      '.rk-card',
+      '.hub-latest-drop',
+      '.triptych-frame'
+    ].join(', ');
+
+    function checkCardBounce() {
+      const rEcho = 24;
+      const ex = posX + 26;
+      const ey = posY + 26;
+      const cards = document.querySelectorAll(BOUNCE_CARD_SELECTOR);
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        if (rect.width < 80 || rect.height < 60 || rect.bottom < 0 || rect.top > window.innerHeight) continue;
+        // Skip huge full-width wrappers if Echo is deeply inside them
+        if (rect.width > window.innerWidth * 0.96 && rect.height > window.innerHeight * 0.72) continue;
+        const nearX = Math.max(rect.left, Math.min(ex, rect.right));
+        const nearY = Math.max(rect.top, Math.min(ey, rect.bottom));
+        const dx = ex - nearX;
+        const dy = ey - nearY;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= rEcho && dist >= 0) {
+          // Only bounce when touching the outer rim (never trap Echo inside)
+          const insideX = ex > rect.left + 10 && ex < rect.right - 10;
+          const insideY = ey > rect.top + 10 && ey < rect.bottom - 10;
+          if (insideX && insideY) continue;
+
+          if (Math.abs(dx) > Math.abs(dy)) {
+            tossVx = (dx >= 0 ? Math.abs(tossVx) : -Math.abs(tossVx)) * 0.84;
+            if (Math.abs(tossVx) < 4) tossVx = dx >= 0 ? 5.2 : -5.2;
+          } else {
+            tossVy = (dy >= 0 ? Math.abs(tossVy) : -Math.abs(tossVy)) * 0.84;
+            if (Math.abs(tossVy) < 4) tossVy = dy >= 0 ? 5.2 : -5.2;
+          }
+
+          card.classList.remove('echo-card-hit');
+          void card.offsetWidth;
+          card.classList.add('echo-card-hit');
+          setTimeout(() => card.classList.remove('echo-card-hit'), 320);
+
+          return { ix: nearX, iy: nearY };
+        }
+      }
+      return null;
+    }
 
     function triggerBouncePop() {
       if (!actor) return;
@@ -1210,6 +1341,7 @@
     function triggerEchoBullseye(message, cx, cy) {
       triggerBouncePop();
       spawnStardustBurst(18);
+      spawnMangaImpact(cx, cy, pickRandom(BULLSEYE_SFX), true);
       playEchoBullseyeChime();
       if (navigator.vibrate) { try { navigator.vibrate([18, 30, 24]); } catch (_) {} }
       const ring = document.createElement('span');
