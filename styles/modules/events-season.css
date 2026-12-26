@@ -3254,3 +3254,57 @@ body.events-season-page :is(a, button, summary, input, select, textarea):focus-v
     transition: none !important;
   }
 }
+/* ============================================================
+   CLEAN DYNAMIC TYPOGRAPHY SYSTEM ACROSS EVENTS PAGE (v10.5)
+   Balanced display headlines, refined measure & snappy rise.
+   ============================================================ */
+.ev-hero-title,
+.ev-living-headline,
+.ev-poster-title,
+.ev-door-title,
+.ev-seed-bridge h2,
+.ev-faq-head h2,
+.ev-talent-title,
+.ev-vision-title {
+  font-family: 'Fraunces', Georgia, serif !important;
+  letter-spacing: -0.02em !important;
+  text-wrap: balance;
+}
+
+.ev-hero-sub,
+.ev-lead,
+.ev-door-desc,
+.ev-living-sub,
+.ev-seed-bridge p,
+.ev-faq-head p {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  line-height: 1.64 !important;
+  text-wrap: pretty;
+}
+
+.ev-poster-title::after {
+  width: 56px;
+  height: 2px;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+/* Smooth 1-time editorial headline rise across all bands */
+.ev-type-rise {
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.48s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-type-rise.is-type-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .ev-type-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

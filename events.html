@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/modules/events-season.css?v=10.4" />
+  <link rel="stylesheet" href="styles/modules/events-season.css?v=10.5" />
   <link rel="stylesheet" href="styles/modules/sanctuary-journey.css?v=1.1" />
   <link rel="stylesheet" href="styles/modules/winter-frost.css?v=1.0" />
   <link rel="stylesheet" href="styles/modules/echo-spark.css?v=4.0" />
@@ -1006,16 +1006,23 @@
   <script>
     (function () {
       var st = document.getElementById('ev-living-statement');
-      if (!st || !('IntersectionObserver' in window)) {
+      var heads = document.querySelectorAll('.ev-poster-title, .ev-seed-bridge h2, .ev-faq-head h2');
+      heads.forEach(function (h) { h.classList.add('ev-type-rise'); });
+      if (!('IntersectionObserver' in window)) {
         if (st) st.classList.add('is-in');
+        heads.forEach(function (h) { h.classList.add('is-type-in'); });
         return;
       }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { st.classList.add('is-in'); io.unobserve(st); }
+          if (!e.isIntersecting) return;
+          if (e.target === st) st.classList.add('is-in');
+          else e.target.classList.add('is-type-in');
+          io.unobserve(e.target);
         });
-      }, { threshold: 0.22 });
-      io.observe(st);
+      }, { threshold: 0.20 });
+      if (st) io.observe(st);
+      heads.forEach(function (h) { io.observe(h); });
     })();
   </script>
 </body>
