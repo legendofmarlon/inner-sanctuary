@@ -1159,9 +1159,9 @@
       'Wheeee! Catch me if you can! ✨',
       'Okayyy Olympic arm!! 😆'
     ];
-    const WALL_SFX = ['ZING!', 'WHOOSH!', 'BOING!', 'SNAP!'];
-    const CARD_SFX = ['BOING!', 'BONK!', 'POW!', 'PING!', 'BOP!'];
-    const BULLSEYE_SFX = ['BINGO!!', 'CRITICAL! ✨', 'SMASH!!'];
+    const WALL_SFX = ['PAUSE!', 'PEACE!', 'LIGHT!', 'EXHALE!', 'RELEASE!'];
+    const CARD_SFX = ['FREEDOM!', 'LOVE!', 'EXPRESSION!', 'BREATHE!', 'HOME!', 'JOY!', 'CREATE!', 'REST!', 'BELONG!'];
+    const BULLSEYE_SFX = ['HOME WITHIN!! ✨', 'FREEDOM!!', 'PURE LOVE!! ✨'];
 
     function pickRandom(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
