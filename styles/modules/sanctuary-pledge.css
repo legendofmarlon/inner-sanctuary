@@ -1,57 +1,129 @@
 /* ============================================================
-   INNER SANCTUARY — THE "HOME WITHIN" PLEDGE (v1.0)
-   Warm cream heirloom card, emerald typography, antique gold.
+   INNER SANCTUARY — THE "HOME WITHIN" PLEDGE (v1.1 DYNAMIC)
+   Full-bleed sanctuary aura, sweeping serif headline, golden
+   shimmer on "Home", and celebratory ring burst on claim.
    Zero heavy blurs, mobile anti-shake safe.
    ============================================================ */
 
 .home-pledge-section {
-  padding: 28px 0 46px;
+  position: relative;
+  overflow: hidden;
+  padding: 58px 0 68px;
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 18%, rgba(232, 188, 92, 0.20) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 55% at 50% 92%, rgba(26, 94, 70, 0.24) 0%, transparent 70%);
 }
 
 .home-pledge-card {
   position: relative;
-  max-width: 960px;
+  overflow: hidden;
+  max-width: 1020px;
   margin: 0 auto;
-  padding: 38px 32px;
-  border-radius: 28px;
+  padding: 48px 36px;
+  border-radius: 30px;
   background:
-    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(232, 188, 92, 0.16) 0%, transparent 66%),
-    linear-gradient(158deg, rgba(252, 249, 242, 0.98) 0%, rgba(242, 236, 223, 0.97) 100%);
-  border: 1.5px solid rgba(197, 154, 63, 0.52);
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(242, 202, 118, 0.22) 0%, transparent 66%),
+    linear-gradient(158deg, rgba(252, 249, 242, 0.99) 0%, rgba(242, 236, 223, 0.98) 100%);
+  border: 2px solid rgba(212, 168, 72, 0.68);
   box-shadow:
-    0 24px 60px rgba(10, 32, 24, 0.18),
-    0 0 36px rgba(232, 188, 92, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    0 30px 76px rgba(10, 32, 24, 0.26),
+    0 0 54px rgba(232, 188, 92, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
   color: #1A3127;
   text-align: center;
 }
 
+/* Soft breathing concentric halo behind the card crest */
+.home-pledge-card::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -110px;
+  width: 340px;
+  height: 340px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(201, 146, 58, 0.26);
+  box-shadow: 0 0 0 36px rgba(201, 146, 58, 0.06), 0 0 0 78px rgba(201, 146, 58, 0.03);
+}
+
 .home-pledge-kicker {
+  position: relative;
   display: inline-block;
-  font-size: 0.70rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #8C5E18;
-  background: rgba(197, 154, 63, 0.13);
-  border: 1px solid rgba(197, 154, 63, 0.38);
-  padding: 5px 15px;
+  background: rgba(197, 154, 63, 0.14);
+  border: 1px solid rgba(197, 154, 63, 0.46);
+  padding: 6px 16px;
   border-radius: 999px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .home-pledge-title {
+  position: relative;
   font-family: var(--font-serif, 'Fraunces', Georgia, serif);
-  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  font-size: clamp(2.15rem, 4.6vw, 3.65rem);
   font-weight: 600;
   color: #11382A;
-  margin: 0 0 12px;
-  line-height: 1.15;
+  margin: 0 0 14px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  opacity: 0.88;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-pledge-section.is-in .home-pledge-title {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .home-pledge-title em {
   font-style: italic;
-  color: #8C5618;
+  background: linear-gradient(110deg, #8C5214 0%, #C9923A 46%, #E8BC58 56%, #8C5214 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pledgeGoldShimmer 7s ease-in-out infinite;
+}
+
+@keyframes pledgeGoldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Celebratory expanding gold ring when user clicks Claim */
+.home-pledge-burst-ring {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9995;
+  transform: translate(-50%, -50%) scale(0.3);
+  border: 2.5px solid rgba(252, 222, 148, 0.94);
+  box-shadow: 0 0 32px rgba(232, 188, 92, 0.72), inset 0 0 16px rgba(255, 248, 220, 0.55);
+  animation: homePledgeBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes homePledgeBurst {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(11); opacity: 0; }
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .home-pledge-title em {
+    animation: none !important;
+  }
+  .home-pledge-title {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 .home-pledge-vow {

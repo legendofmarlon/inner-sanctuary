@@ -48,7 +48,28 @@
       if (saved && saved.name) showCert(saved);
     } catch (_) {}
 
-    submitBtn.addEventListener('click', () => {
+    const section = document.getElementById('home-within-pledge');
+    if (section && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            section.classList.add('is-in');
+            io.unobserve(section);
+          }
+        });
+      }, { threshold: 0.2 });
+      io.observe(section);
+    } else if (section) {
+      section.classList.add('is-in');
+    }
+
+    submitBtn.addEventListener('click', (ev) => {
+      const ring = document.createElement('span');
+      ring.className = 'home-pledge-burst-ring';
+      ring.style.left = (ev.clientX || window.innerWidth / 2) + 'px';
+      ring.style.top = (ev.clientY || window.innerHeight / 2) + 'px';
+      document.body.appendChild(ring);
+      window.setTimeout(() => ring.remove(), 1000);
       const rawName = (nameInput ? nameInput.value : '').trim();
       const rawCity = (cityInput ? cityInput.value : '').trim();
       const data = {
