@@ -1,0 +1,216 @@
+/* ==========================================================================
+   SANCTUARY EDITORIAL SEAMS — Issue 01 Magazine Cohesion on Homepage
+   1. Transparent drifting serif ribbon above the "Home Within" Pledge
+   2. Slim "Read Issue 01" magazine teaser strip linking to our-work.html
+   3. Double-ruled editorial masthead above 2027 Gatherings
+   4. Transparent outlined closing-credits watermark across the footer top
+   ========================================================================== */
+
+/* 1. Single-Line Transparent Drifting Seam */
+.ed-seam-band {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0;
+  background: linear-gradient(180deg, rgba(11, 31, 23, 0.96) 0%, rgba(17, 56, 42, 0.92) 100%);
+  border-top: 1px solid rgba(245, 215, 127, 0.34);
+  border-bottom: 1px solid rgba(245, 215, 127, 0.34);
+  user-select: none;
+}
+
+.ed-drift-track {
+  display: flex;
+  align-items: baseline;
+  gap: 34px;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: edDriftLeft 36s linear infinite;
+}
+
+.ed-seam-band:hover .ed-drift-track,
+.ed-footer-watermark:hover .ed-drift-track {
+  animation-play-state: paused;
+}
+
+@keyframes edDriftLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes edDriftRight {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.ed-word-solid {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.75rem, 3.8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(255, 253, 247, 0.92);
+}
+
+.ed-word-outline {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(245, 215, 127, 0.62);
+}
+
+.ed-word-gold {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #F5D77F;
+}
+
+.ed-word-star {
+  font-size: clamp(0.95rem, 1.8vw, 1.3rem);
+  color: rgba(245, 215, 127, 0.68);
+  vertical-align: middle;
+}
+
+/* 2. Slim Warm-Cream "Read Issue 01" Magazine Teaser Strip */
+.ed-issue-teaser {
+  position: relative;
+  padding: 26px 0;
+  background: linear-gradient(90deg, #FAF7F0 0%, #F4ECE0 50%, #FAF7F0 100%);
+  border-top: 1px solid rgba(201, 146, 58, 0.34);
+  border-bottom: 1px solid rgba(201, 146, 58, 0.34);
+}
+
+.ed-issue-teaser-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ed-issue-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ed-issue-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #A6721F;
+}
+
+.ed-issue-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.22rem, 2.2vw, 1.62rem);
+  color: #11382A;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ed-issue-title em {
+  font-style: italic;
+  color: #9A6719;
+}
+
+.ed-issue-sub {
+  font-size: 0.86rem;
+  color: #4A5A52;
+}
+
+.ed-issue-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #11382A;
+  color: #FFFDF7 !important;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  border: 1.5px solid #C9923A;
+  box-shadow: 0 10px 24px rgba(17, 56, 42, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.18s ease;
+  white-space: nowrap;
+}
+
+.ed-issue-cta:hover {
+  transform: translateY(-2px);
+  background: #174B38;
+  box-shadow: 0 14px 30px rgba(17, 56, 42, 0.26);
+}
+
+/* 3. Double-Ruled Editorial Masthead above 2027 Gatherings */
+.ed-masthead-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 920px;
+  margin: 0 auto 20px;
+  padding: 9px 6px;
+  border-top: 1px solid rgba(245, 215, 127, 0.36);
+  border-bottom: 1px solid rgba(245, 215, 127, 0.36);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 215, 127, 0.92);
+}
+
+/* 4. Transparent Outlined Closing-Credits Watermark across Footer Top */
+.ed-footer-watermark {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 0 22px;
+  margin: -18px 0 28px;
+  border-bottom: 1px solid rgba(245, 215, 127, 0.22);
+  user-select: none;
+  pointer-events: auto;
+}
+
+.ed-footer-watermark .ed-drift-track {
+  animation: edDriftRight 46s linear infinite;
+}
+
+.ed-wm-word {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(245, 215, 127, 0.32);
+  letter-spacing: -0.015em;
+}
+
+.ed-wm-word--warm {
+  -webkit-text-stroke: 1.25px rgba(255, 253, 247, 0.24);
+}
+
+@media (max-width: 640px) {
+  .ed-issue-teaser-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ed-masthead-rule {
+    justify-content: center;
+    text-align: center;
+    gap: 6px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-drift-track {
+    animation: none !important;
+  }
+}
