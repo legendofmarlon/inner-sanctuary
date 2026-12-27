@@ -167,6 +167,37 @@
   color: rgba(245, 215, 127, 0.92);
 }
 
+/* Element-Reactive Moving Banners (automatically match active Vibe!) */
+body[data-element="air"] .ed-seam-band {
+  background: linear-gradient(180deg, rgba(11, 31, 48, 0.90) 0%, rgba(16, 48, 72, 0.88) 100%);
+  border-color: rgba(147, 197, 253, 0.45);
+}
+body[data-element="air"] .ed-word-gold { color: #BAE6FD; }
+body[data-element="air"] .ed-word-outline { -webkit-text-stroke-color: rgba(186, 230, 253, 0.68); }
+body[data-element="air"] .ed-drift-track { animation-duration: 26s; }
+
+body[data-element="water"] .ed-seam-band {
+  background: linear-gradient(180deg, rgba(8, 34, 42, 0.94) 0%, rgba(13, 52, 62, 0.90) 100%);
+  border-color: rgba(73, 197, 201, 0.45);
+}
+body[data-element="water"] .ed-word-gold { color: #99F6E4; }
+body[data-element="water"] .ed-word-outline { -webkit-text-stroke-color: rgba(153, 246, 228, 0.62); }
+body[data-element="water"] .ed-drift-track { animation-duration: 44s; }
+
+body[data-element="earth"] .ed-seam-band {
+  background: linear-gradient(180deg, rgba(12, 33, 24, 0.94) 0%, rgba(22, 54, 38, 0.92) 100%);
+  border-color: rgba(134, 239, 172, 0.4);
+}
+body[data-element="earth"] .ed-word-gold { color: #BBF7D0; }
+body[data-element="earth"] .ed-drift-track { animation-duration: 48s; }
+
+body[data-element="ether"] .ed-seam-band {
+  background: linear-gradient(180deg, rgba(24, 15, 42, 0.94) 0%, rgba(36, 22, 58, 0.90) 100%);
+  border-color: rgba(192, 132, 252, 0.42);
+}
+body[data-element="ether"] .ed-word-gold { color: #E9D5FF; }
+body[data-element="ether"] .ed-word-outline { -webkit-text-stroke-color: rgba(245, 215, 127, 0.58); }
+
 /* 4. Transparent Outlined Closing-Credits Watermark across Footer Top */
 .ed-footer-watermark {
   position: relative;

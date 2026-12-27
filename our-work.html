@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Work | Home Is Already Inside You — Inner Sanctuary</title>
+  <title>Our Work &amp; Freedom | Home Is Already Inside You — Inner Sanctuary</title>
   <meta name="description" content="Home isn't a building — it's inside you. See how Inner Sanctuary holds warm, honest rooms for breath, music, and real freedom across Santa Ana, Irvine, and Riverside." />
   <link rel="canonical" href="https://innersanctuarywellnessfoundation.org/our-work.html" />
   <link rel="icon" type="image/png" href="images/icon-192.png" />
@@ -611,32 +611,108 @@
 
     .ow-type-solid {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+      font-size: clamp(2.8rem, 7.2vw, 5.8rem);
       font-weight: 700;
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      color: rgba(17, 56, 42, 0.9);
+      line-height: 0.98;
+      letter-spacing: -0.028em;
+      color: rgba(17, 56, 42, 0.92);
     }
 
     .ow-type-outline {
       font-family: "Fraunces", Georgia, serif;
       font-style: italic;
-      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+      font-size: clamp(2.8rem, 7.2vw, 5.8rem);
       font-weight: 700;
-      line-height: 1.02;
+      line-height: 0.98;
       letter-spacing: -0.02em;
       color: transparent;
-      -webkit-text-stroke: 1.5px rgba(17, 56, 42, 0.42);
+      -webkit-text-stroke: 1.6px rgba(17, 56, 42, 0.44);
     }
 
     .ow-type-gold {
       font-family: "Fraunces", Georgia, serif;
       font-style: italic;
-      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+      font-size: clamp(2.8rem, 7.2vw, 5.8rem);
       font-weight: 700;
-      line-height: 1.02;
+      line-height: 0.98;
       letter-spacing: -0.02em;
       color: #B47E22;
+    }
+
+    /* High/Low Scale Micro-Stack (Whisper -> GIANT -> Whisper) */
+    .ow-type-micro {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.25;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(17, 56, 42, 0.62);
+      transform: translateY(-0.6em);
+    }
+
+    /* Echo Mirror Ghost Line underneath */
+    .ow-drift-track--echo {
+      margin-top: -0.55em;
+      opacity: 0.22;
+      animation: owDriftLeft 34s linear infinite;
+    }
+
+    /* Freedom DNA 4-Strand Editorial Strip */
+    .ow-dna-band {
+      margin: 48px auto 0;
+      padding: 26px 24px;
+      border-top: 1px solid rgba(201, 146, 58, 0.35);
+      border-bottom: 1px solid rgba(201, 146, 58, 0.35);
+      background: linear-gradient(90deg, rgba(250, 247, 240, 0) 0%, rgba(245, 215, 127, 0.14) 50%, rgba(250, 247, 240, 0) 100%);
+      text-align: center;
+    }
+
+    .ow-dna-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9A6719;
+      margin-bottom: 14px;
+    }
+
+    .ow-dna-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .ow-dna-item {
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(255, 253, 247, 0.85);
+      border: 1px solid rgba(201, 146, 58, 0.28);
+    }
+
+    .ow-dna-item strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .ow-dna-item span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 780px) {
+      .ow-dna-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .ow-type-dot {
@@ -1121,8 +1197,8 @@
     <div class="container">
       <div class="ow-snapshot-grid">
         <div class="ow-stat-card">
-          <div class="ow-stat-value">Home Within</div>
-          <div class="ow-stat-label">Peace you carry everywhere you go</div>
+          <div class="ow-stat-value">Freedom Within</div>
+          <div class="ow-stat-label">It’s in our DNA — carried everywhere</div>
         </div>
         <div class="ow-stat-card">
           <div class="ow-stat-value">Real Rooms</div>
@@ -1192,31 +1268,60 @@
     </section>
   </main>
 
-  <!-- #1 — Transparent Drifting Editorial Typography Ribbon -->
-  <section class="ow-centerfold" aria-label="Home Is Already Within Me">
-    <div class="ow-cf-kicker">✦ Hover to Pause • Carry Peace Everywhere ✦</div>
+  <!-- Freedom Is In Our DNA Strip -->
+  <section class="ow-dna-band" aria-label="Freedom in our DNA">
+    <div class="container">
+      <div class="ow-dna-kicker">✦ The Verdict Is In • Freedom Is In Our DNA ✦</div>
+      <div class="ow-dna-grid">
+        <div class="ow-dna-item"><strong>Free From Worry</strong><span>Exhale what isn’t yours</span></div>
+        <div class="ow-dna-item"><strong>Free From Hurry</strong><span>Move at human speed</span></div>
+        <div class="ow-dna-item"><strong>Free From Lack</strong><span>Home is already here</span></div>
+        <div class="ow-dna-item"><strong>Free to Be You</strong><span>100% — no shrinking</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- #1 — High/Low Scale "Echo" Mirror Drifting Typography Ribbon -->
+  <section class="ow-centerfold" aria-label="Freedom Is In Our DNA — Home Is Already Within Me">
+    <div class="ow-cf-kicker">✦ Hover to Pause • Issue 01 • Freedom In Our DNA ✦</div>
     <div class="ow-drift-wrap" aria-hidden="true">
       <div class="ow-drift-track ow-drift-track--left">
-        <span class="ow-type-solid">HOME IS ALREADY</span>
-        <span class="ow-type-gold">WITHIN ME.</span>
+        <span class="ow-type-solid">FREEDOM</span>
+        <span class="ow-type-micro"><span>IS IN</span><span>OUR DNA</span></span>
+        <span class="ow-type-gold">HOME WITHIN.</span>
         <span class="ow-type-dot">✦</span>
         <span class="ow-type-outline">FREE TO BE.</span>
-        <span class="ow-type-dot">✦</span>
-        <span class="ow-type-solid">HOME IS ALREADY</span>
-        <span class="ow-type-gold">WITHIN ME.</span>
+        <span class="ow-type-micro"><span>OC &amp;</span><span>SOCAL</span></span>
+        <span class="ow-type-solid">FREEDOM</span>
+        <span class="ow-type-micro"><span>IS IN</span><span>OUR DNA</span></span>
+        <span class="ow-type-gold">HOME WITHIN.</span>
         <span class="ow-type-dot">✦</span>
         <span class="ow-type-outline">FREE TO BE.</span>
-        <span class="ow-type-dot">✦</span>
+        <span class="ow-type-micro"><span>OC &amp;</span><span>SOCAL</span></span>
+      </div>
+      <div class="ow-drift-track ow-drift-track--echo">
+        <span class="ow-type-outline">FREEDOM</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-outline">HOME WITHIN.</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-outline">FREE TO BE.</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-outline">FREEDOM</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-outline">HOME WITHIN.</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-outline">FREE TO BE.</span>
+        <span class="ow-type-dot">•</span>
       </div>
       <div class="ow-drift-track ow-drift-track--right">
         <span class="ow-type-outline">CARRY PEACE</span>
-        <span class="ow-type-dot">•</span>
+        <span class="ow-type-micro"><span>NO</span><span>SHRINKING</span></span>
         <span class="ow-type-solid">EVERYWHERE</span>
         <span class="ow-type-dot">•</span>
         <span class="ow-type-gold">YOU GO.</span>
         <span class="ow-type-dot">•</span>
         <span class="ow-type-outline">CARRY PEACE</span>
-        <span class="ow-type-dot">•</span>
+        <span class="ow-type-micro"><span>NO</span><span>SHRINKING</span></span>
         <span class="ow-type-solid">EVERYWHERE</span>
         <span class="ow-type-dot">•</span>
         <span class="ow-type-gold">YOU GO.</span>
