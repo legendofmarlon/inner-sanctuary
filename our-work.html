@@ -335,7 +335,8 @@
       overflow: hidden;
     }
 
-    .ow-story-media img {
+    .ow-story-media img,
+    .ow-story-media video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -344,7 +345,8 @@
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ow-story:hover .ow-story-media img { transform: scale(1.035); }
+    .ow-story:hover .ow-story-media img,
+    .ow-story:hover .ow-story-media video { transform: scale(1.035); }
 
     .ow-story-body {
       padding: 40px 40px;
@@ -1133,8 +1135,8 @@
         <!-- 02 -->
         <article id="ch-02" class="ow-story ow-story--flip ow-reveal">
           <div class="ow-story-media">
-            <img src="images/openmic/dec10-unplugged-teshia-djembe-groove.jpg" alt="Joyful live djembe rhythm at an Inner Sanctuary gathering" style="object-position: center 8%;" />
-            <span class="ow-fig-cap">FIG. 02 • Dec 10 • Live Rhythm</span>
+            <video src="images/magazine/sanctuary-moment.mp4" poster="images/magazine/djembe-joy-guitar.jpg" autoplay muted loop playsinline preload="metadata" style="object-position: center 25%;" aria-label="Live guitar and rhythm moment at Inner Sanctuary"></video>
+            <span class="ow-fig-cap">FIG. 02 • Live Guitar &amp; Rhythm</span>
           </div>
           <div class="ow-story-body">
             <span class="ow-story-num">02</span>
@@ -1176,8 +1178,8 @@
     </div>
     <div class="ow-collage-grid">
       <figure class="ow-tile ow-tile--video">
-        <video src="images/magazine/sanctuary-moment.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Live moment from Inner Sanctuary"></video>
-        <figcaption class="ow-tile-cap">● Live Moment</figcaption>
+        <video src="images/openmic/sanctuary-clubhouse-chill-reel.mp4" poster="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Clubhouse chill reel from Inner Sanctuary"></video>
+        <figcaption class="ow-tile-cap">● Clubhouse Reel</figcaption>
       </figure>
       <figure class="ow-tile ow-tile--holiday">
         <img src="images/magazine/holiday-pause-card.jpg" alt="Thank You for Pausing With Us — Happy Holidays from Marlon and Teshia" style="object-position: center center;" />
