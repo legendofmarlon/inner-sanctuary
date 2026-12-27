@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Work &amp; Impact | Inner Sanctuary Wellness Foundation</title>
-  <meta name="description" content="Explore Inner Sanctuary Wellness Foundation's four core programs across Santa Ana, Irvine, and Riverside: Rooted &amp; Rising, Voices of SoCal, Permission to Pause, and substance-free Open Mic &amp; Jam Circles. 501(c)(3), EIN 39-3757168." />
+  <meta name="description" content="Explore Inner Sanctuary Wellness Foundation's four core programs across Santa Ana, Irvine, and Riverside: Rooted &amp; Rising, Voices of SoCal, Permission to Pause, and Sanctuary Open Mic &amp; Jam Circles. 501(c)(3), EIN 39-3757168." />
   <link rel="canonical" href="https://innersanctuarywellnessfoundation.org/our-work.html" />
   <link rel="icon" type="image/png" href="images/icon-192.png" />
   <meta property="og:title" content="Our Work &amp; Impact — Inner Sanctuary Wellness Foundation" />
-  <meta property="og:description" content="Four flagship programs advancing free breathwork, creative care, and fair pay for local artists across Orange County &amp; the Inland Empire." />
+  <meta property="og:description" content="Four flagship programs advancing breathwork, creative care, and fair pay for local artists across Orange County &amp; the Inland Empire." />
   <meta property="og:image" content="https://innersanctuarywellnessfoundation.org/images/openmic/dec10-unplugged-hearth-circle-wide.jpg" />
   <script type="application/ld+json">
   {
@@ -27,21 +27,25 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #FAF7F0;
+      --cream-warm: #F4EFE4;
       --card: #FFFFFF;
       --forest: #11382A;
-      --forest-deep: #0B241B;
+      --forest-deep: #091F17;
       --ink: #1B2721;
       --muted: #526159;
       --gold: #C9923A;
+      --gold-bright: #F5D77F;
       --gold-soft: #F6ECD6;
-      --border: rgba(201, 146, 58, 0.36);
+      --border: rgba(201, 146, 58, 0.34);
     }
 
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     html, body {
       margin: 0;
@@ -50,22 +54,25 @@
       color: var(--ink);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     .container {
-      width: min(92vw, 1120px);
+      width: min(92vw, 1140px);
       margin: 0 auto;
     }
 
-    /* Clean Top Navigation */
+    /* Glass Top Navigation */
     .ow-nav {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 40;
-      background: rgba(11, 36, 27, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201, 146, 58, 0.35);
+      background: rgba(9, 31, 23, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201, 146, 58, 0.28);
       padding: 12px 0;
     }
 
@@ -84,15 +91,15 @@
       color: #FFFDF7;
       text-decoration: none;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      font-size: 0.9rem;
     }
 
     .ow-brand img {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
+      border: 1.5px solid var(--gold-bright);
       background: #FAF8F5;
     }
 
@@ -104,67 +111,107 @@
     }
 
     .ow-nav-pill {
-      color: rgba(250, 247, 240, 0.9);
+      color: rgba(250, 247, 240, 0.92);
       text-decoration: none;
       font-size: 0.8rem;
       font-weight: 600;
       padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid rgba(250, 247, 240, 0.16);
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .ow-nav-pill:hover {
-      border-color: var(--gold);
+      border-color: var(--gold-bright);
       color: #FFFDF7;
-      background: rgba(201, 146, 58, 0.18);
+      background: rgba(201, 146, 58, 0.2);
     }
 
     .ow-nav-pill--gold {
-      background: var(--gold);
+      background: linear-gradient(135deg, #D9A446, #F5D77F);
       color: var(--forest-deep);
-      border-color: var(--gold);
+      border-color: transparent;
       font-weight: 800;
     }
 
-    /* Editorial Hero */
+    /* Full-Bleed Living Video Hero (mirrors our homepage Living Mission Band!) */
     .ow-hero {
-      background:
-        radial-gradient(circle at 82% 20%, rgba(201, 146, 58, 0.22), transparent 44%),
-        linear-gradient(160deg, #0D2B20 0%, #11382A 58%, #0A2018 100%);
+      position: relative;
+      min-height: min(88vh, 720px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--forest-deep);
       color: #FFFDF7;
-      padding: 64px 0 54px;
+      padding: 112px 0 88px;
       border-bottom: 3px solid var(--gold);
     }
 
+    .ow-hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: saturate(1.12) brightness(0.76);
+      transform: scale(1.03);
+    }
+
+    .ow-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 78% 28%, rgba(201, 146, 58, 0.28), transparent 46%),
+        linear-gradient(125deg, rgba(9, 31, 23, 0.90) 0%, rgba(13, 43, 32, 0.72) 52%, rgba(9, 25, 19, 0.60) 100%);
+    }
+
+    .ow-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
     .ow-eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 215, 127, 0.14);
+      border: 1px solid rgba(245, 215, 127, 0.48);
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: #F5D77F;
-      margin-bottom: 12px;
+      color: var(--gold-bright);
+      margin-bottom: 20px;
     }
 
     .ow-hero h1 {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2.15rem, 4.8vw, 3.4rem);
-      line-height: 1.08;
-      margin: 0 0 16px;
-      max-width: 780px;
+      font-size: clamp(2.8rem, 6.8vw, 5.1rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
     }
 
     .ow-hero h1 em {
+      display: block;
       font-style: italic;
-      color: #F5D77F;
+      color: var(--gold-bright);
     }
 
     .ow-hero-sub {
-      margin: 0 0 26px;
-      max-width: 680px;
-      font-size: 1.04rem;
-      color: rgba(250, 247, 240, 0.88);
+      margin: 0 0 30px;
+      max-width: 640px;
+      font-size: clamp(1rem, 1.5vw, 1.16rem);
+      line-height: 1.62;
+      color: rgba(250, 247, 240, 0.92);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
     }
 
     .ow-hero-actions {
@@ -177,31 +224,33 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.88rem;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      font-size: 0.9rem;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .ow-btn:hover { transform: translateY(-1px); }
+    .ow-btn:hover { transform: translateY(-2px); }
 
     .ow-btn--gold {
       background: linear-gradient(135deg, #D9A446, #F5D77F);
-      color: #10261D;
-      box-shadow: 0 10px 26px rgba(201, 146, 58, 0.3);
+      color: #0E231B;
+      box-shadow: 0 12px 30px rgba(201, 146, 58, 0.36);
     }
 
-    .ow-btn--outline {
-      background: rgba(255, 255, 255, 0.08);
+    .ow-btn--glass {
+      background: rgba(255, 255, 255, 0.11);
       color: #FFFDF7;
-      border: 1px solid rgba(250, 247, 240, 0.35);
+      border: 1px solid rgba(255, 253, 247, 0.36);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
-    /* 4-Tile Verified Snapshot Strip */
+    /* Floating Cream Glass Snapshot Strip */
     .ow-snapshot {
-      margin-top: -28px;
+      margin-top: -38px;
       position: relative;
       z-index: 4;
     }
@@ -213,20 +262,22 @@
     }
 
     .ow-stat-card {
-      background: var(--card);
+      background: rgba(255, 253, 247, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-top: 4px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px 16px;
-      box-shadow: 0 14px 34px rgba(17, 56, 42, 0.09);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 18px 42px rgba(9, 31, 23, 0.12);
     }
 
     .ow-stat-value {
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--forest);
-      line-height: 1.2;
+      line-height: 1.18;
       margin-bottom: 4px;
     }
 
@@ -238,140 +289,168 @@
 
     /* Section Headings */
     .ow-section {
-      padding: 58px 0 0;
+      padding: 76px 0 0;
     }
 
     .ow-section-head {
       max-width: 720px;
-      margin-bottom: 26px;
+      margin-bottom: 36px;
     }
 
     .ow-kicker {
       font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .ow-section-head h2 {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.95rem, 3.8vw, 2.9rem);
       color: var(--forest);
-      margin: 0 0 8px;
-      line-height: 1.15;
+      margin: 0 0 10px;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
     }
 
     .ow-section-head p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 1rem;
     }
 
-    /* 2x2 Flagship Program Grid */
-    .ow-programs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .ow-program-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
+    /* Alternating Magazine Editorial Program Stories */
+    .ow-stories {
       display: flex;
       flex-direction: column;
-      box-shadow: 0 14px 36px rgba(17, 56, 42, 0.07);
+      gap: 34px;
     }
 
-    .ow-program-media {
+    .ow-story {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      gap: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(17, 56, 42, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ow-story:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 28px 64px rgba(17, 56, 42, 0.12);
+    }
+
+    .ow-story--flip .ow-story-media { order: 2; }
+    .ow-story--flip .ow-story-body { order: 1; }
+
+    .ow-story-media {
       position: relative;
-      height: 220px;
+      min-height: 360px;
       background: var(--forest-deep);
       overflow: hidden;
     }
 
-    .ow-program-media img {
+    .ow-story-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 28%;
+      object-position: center 26%;
       display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ow-program-num {
+    .ow-story:hover .ow-story-media img {
+      transform: scale(1.035);
+    }
+
+    .ow-story-tag {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      padding: 5px 12px;
+      top: 18px;
+      left: 18px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(11, 36, 27, 0.86);
-      color: #F5D77F;
-      border: 1px solid rgba(201, 146, 58, 0.55);
+      background: rgba(9, 31, 23, 0.86);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 215, 127, 0.5);
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
-    .ow-program-body {
-      padding: 22px 22px 24px;
+    .ow-story-body {
+      padding: 36px 38px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      flex: 1;
+      justify-content: center;
+      gap: 14px;
     }
 
-    .ow-program-body h3 {
+    .ow-story-num {
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.42rem;
+      font-style: italic;
+      font-size: 2.3rem;
+      line-height: 1;
+      color: rgba(201, 146, 58, 0.45);
+      font-weight: 700;
+    }
+
+    .ow-story-body h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
       color: var(--forest);
       margin: 0;
-      line-height: 1.22;
+      line-height: 1.16;
     }
 
-    .ow-program-body p {
+    .ow-story-body p {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
+      line-height: 1.66;
       color: var(--ink);
     }
 
-    .ow-meta-list {
+    .ow-story-meta {
       display: grid;
       gap: 6px;
-      margin: 4px 0 6px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       background: var(--cream);
-      border: 1px solid rgba(201, 146, 58, 0.25);
-      border-radius: 12px;
-      font-size: 0.82rem;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      font-size: 0.84rem;
     }
 
-    .ow-meta-row strong {
-      color: var(--forest);
-    }
+    .ow-story-meta strong { color: var(--forest); }
 
-    .ow-program-links {
+    .ow-story-links {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: auto;
-      padding-top: 6px;
+      margin-top: 6px;
     }
 
     .ow-link-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 10px 18px;
       border-radius: 999px;
       background: var(--forest);
       color: #FFFDF7;
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 700;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .ow-link-pill:hover {
+      transform: translateY(-1px);
+      background: #174b38;
     }
 
     .ow-link-pill--soft {
@@ -380,125 +459,154 @@
       border: 1px solid var(--border);
     }
 
-    /* Regional Reach Strip */
+    .ow-link-pill--soft:hover {
+      background: #efe0bf;
+    }
+
+    /* Regional Footprint Cards */
     .ow-regions {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
     .ow-region-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 16px;
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 30px rgba(17, 56, 42, 0.05);
     }
 
     .ow-region-card h3 {
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.15rem;
+      font-size: 1.28rem;
       color: var(--forest);
     }
 
     .ow-region-card p {
       margin: 0;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    /* Community Quote */
+    /* Full-Bleed Feeling Quote Band */
     .ow-quote-band {
-      background: var(--forest);
-      color: #FFFDF7;
-      border-radius: 24px;
-      padding: 36px 32px;
-      border: 1px solid var(--gold);
       position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(201, 146, 58, 0.24), transparent 48%),
+        linear-gradient(150deg, #0D2B20 0%, #11382A 65%, #091F17 100%);
+      color: #FFFDF7;
+      border-radius: 30px;
+      padding: 52px 44px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 26px 60px rgba(9, 31, 23, 0.18);
+    }
+
+    .ow-quote-mark {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 4rem;
+      line-height: 0.6;
+      color: rgba(245, 215, 127, 0.45);
+      margin-bottom: 12px;
+      display: block;
     }
 
     .ow-quote-band blockquote {
-      margin: 0 0 12px;
+      margin: 0 0 16px;
       font-family: "Fraunces", Georgia, serif;
       font-style: italic;
-      font-size: clamp(1.2rem, 2.5vw, 1.62rem);
-      line-height: 1.42;
-      max-width: 820px;
+      font-size: clamp(1.38rem, 2.9vw, 2.05rem);
+      line-height: 1.35;
+      max-width: 860px;
     }
 
     .ow-quote-band cite {
       font-style: normal;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      color: #F5D77F;
-      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    /* Published Reports & Funder Downloads */
+    /* Funder Briefs Row */
     .ow-reports-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .ow-report-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 4px solid var(--forest);
-      border-radius: 16px;
-      padding: 22px 20px;
+      border-radius: 20px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      box-shadow: 0 14px 34px rgba(17, 56, 42, 0.06);
     }
 
     .ow-report-card h3 {
       margin: 0;
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       color: var(--forest);
     }
 
     .ow-report-card p {
-      margin: 0 0 6px;
-      font-size: 0.86rem;
+      margin: 0 0 8px;
+      font-size: 0.88rem;
       color: var(--muted);
       flex: 1;
     }
 
     .ow-footer {
-      margin-top: 64px;
-      padding: 28px 0 36px;
+      margin-top: 76px;
+      padding: 32px 0 40px;
       background: var(--forest-deep);
       color: rgba(250, 247, 240, 0.78);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       text-align: center;
       border-top: 2px solid var(--gold);
     }
 
     .ow-footer a {
-      color: #F5D77F;
+      color: var(--gold-bright);
       text-decoration: none;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .ow-snapshot-grid,
       .ow-regions {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .ow-programs-grid,
-      .ow-reports-grid {
+      .ow-story {
         grid-template-columns: 1fr;
       }
+      .ow-story--flip .ow-story-media,
+      .ow-story--flip .ow-story-body {
+        order: initial;
+      }
+      .ow-story-media { min-height: 250px; }
+      .ow-story-body { padding: 26px 24px 28px; }
+      .ow-reports-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .ow-snapshot-grid,
       .ow-regions {
         grid-template-columns: 1fr;
       }
-      .ow-hero { padding: 48px 0 46px; }
-      .ow-quote-band { padding: 26px 20px; }
+      .ow-hero {
+        min-height: 76vh;
+        padding: 118px 0 72px;
+      }
+      .ow-quote-band { padding: 34px 24px; }
     }
   </style>
 </head>
@@ -521,16 +629,24 @@
   </nav>
 
   <header class="ow-hero">
-    <div class="container">
-      <span class="ow-eyebrow">✦ Our Work &amp; Community Impact • 501(c)(3) Public Charity</span>
-      <h1>Free to Gather. <em>Built for Freedom.</em></h1>
+    <video class="ow-hero-video" autoplay muted loop playsinline preload="metadata" poster="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" aria-hidden="true">
+      <source src="images/openmic/openmic-nov15-stone-hearth-celebration.webm" type="video/webm" />
+      <source src="images/openmic/openmic-nov15-stone-hearth-celebration.mp4" type="video/mp4" />
+    </video>
+    <div class="ow-hero-scrim" aria-hidden="true"></div>
+    <div class="container ow-hero-inner">
+      <span class="ow-eyebrow">✦ Our Work &amp; Impact • California 501(c)(3)</span>
+      <h1>
+        Spaces Built
+        <em>for Freedom.</em>
+      </h1>
       <p class="ow-hero-sub">
-        Inner Sanctuary Wellness Foundation turns neighborhood rooms across Orange County and the Inland Empire into trauma-informed, substance-free sanctuaries—where breathwork, honest art, and fair pay for local creators open the door for everyone.
+        Across Orange County and the Inland Empire, we gather neighbors for somatic breathwork, unhurried music, and genuine creative expression—holding warm, substance-free rooms where people come home to themselves and local artists are honored and paid fairly.
       </p>
       <div class="ow-hero-actions">
         <a href="#programs" class="ow-btn ow-btn--gold">Explore Our 4 Programs ↓</a>
-        <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="ow-btn ow-btn--outline">📄 1-Page Executive Summary (PDF) ↗</a>
-        <a href="reports/inner-sanctuary-grant-pitch-deck.pdf" target="_blank" rel="noopener noreferrer" class="ow-btn ow-btn--outline">📊 7-Slide Grant Brief (PDF) ↗</a>
+        <a href="reports/inner-sanctuary-fiduciary-one-pager.pdf" target="_blank" rel="noopener noreferrer" class="ow-btn ow-btn--glass">📄 1-Page Summary (PDF) ↗</a>
+        <a href="reports/inner-sanctuary-grant-pitch-deck.pdf" target="_blank" rel="noopener noreferrer" class="ow-btn ow-btn--glass">📊 Grant Brief (PDF) ↗</a>
       </div>
     </div>
   </header>
@@ -543,16 +659,16 @@
           <div class="ow-stat-label">IRS 501(c)(3) Public Charity • IRC 170(b)(1)(A)(vi)</div>
         </div>
         <div class="ow-stat-card">
-          <div class="ow-stat-value">$0 Cover Always</div>
-          <div class="ow-stat-label">Free admission at every community gathering</div>
+          <div class="ow-stat-value">Black-Founded &amp; Led</div>
+          <div class="ow-stat-label">Culturally grounded somatic &amp; creative care</div>
         </div>
         <div class="ow-stat-card">
           <div class="ow-stat-value">OC &amp; Inland Empire</div>
           <div class="ow-stat-label">Santa Ana • Irvine • Riverside • Online 24/7</div>
         </div>
         <div class="ow-stat-card">
-          <div class="ow-stat-value">Black-Founded &amp; Led</div>
-          <div class="ow-stat-label">Culturally grounded somatic &amp; creative care</div>
+          <div class="ow-stat-value">Artists Paid Fairly</div>
+          <div class="ow-stat-label">Honoring creative labor inside every showcase</div>
         </div>
       </div>
     </div>
@@ -561,90 +677,94 @@
   <main class="container">
     <section id="programs" class="ow-section" aria-label="Core flagship programs">
       <div class="ow-section-head">
-        <div class="ow-kicker">Core Initiatives</div>
-        <h2>Four Flagship Programs</h2>
-        <p>Designed for clarity—whether you are a neighbor pulling up for the first time, a local partner, or a grantmaker evaluating fit.</p>
+        <div class="ow-kicker">Four Core Pillars</div>
+        <h2>How We Hold the Door Open</h2>
+        <p>Clear, living programs designed for neighbors seeking real rest, creators seeking a true stage, and partners ready to build alongside us.</p>
       </div>
 
-      <div class="ow-programs-grid">
-        <!-- Program 01 -->
-        <article class="ow-program-card">
-          <div class="ow-program-media">
+      <div class="ow-stories">
+        <!-- Story 01 -->
+        <article class="ow-story">
+          <div class="ow-story-media">
             <img src="images/events/rooted-and-rising-poster.jpg" alt="Rooted and Rising Black History Month Wellness Retreat artwork" />
-            <span class="ow-program-num">Program 01 • Feb 2027</span>
+            <span class="ow-story-tag">February 2027 • Retreat</span>
           </div>
-          <div class="ow-program-body">
+          <div class="ow-story-body">
+            <span class="ow-story-num">01</span>
             <h3>Rooted &amp; Rising: Black History Month Wellness Retreat</h3>
-            <p>A restorative community wellness gathering honoring Black heritage, unhurried rest, and mutual care—featuring guided breathwork, somatic grounding, storytelling, and real belonging.</p>
-            <div class="ow-meta-list">
-              <div class="ow-meta-row"><strong>Focus:</strong> Culturally grounded rest, nervous-system care &amp; storytelling</div>
-              <div class="ow-meta-row"><strong>Where:</strong> Southern California • $0 Entry</div>
-              <div class="ow-meta-row"><strong>Outcome:</strong> Accessible, stigma-free healing space rooted in community joy</div>
+            <p>A restorative gathering honoring Black heritage, unhurried rest, and mutual care—bringing together guided breathwork, somatic grounding, storytelling, and real belonging.</p>
+            <div class="ow-story-meta">
+              <div><strong>Focus:</strong> Culturally grounded rest, nervous-system care &amp; storytelling</div>
+              <div><strong>Where:</strong> Southern California • Community-centered retreat</div>
+              <div><strong>Impact:</strong> Stigma-free space rooted in heritage, breath, and joy</div>
             </div>
-            <div class="ow-program-links">
+            <div class="ow-story-links">
               <a href="rooted-and-rising.html" class="ow-link-pill">Explore Retreat →</a>
               <a href="rooted-and-rising.html#rootedInterestPanel" class="ow-link-pill ow-link-pill--soft">Join Interest List</a>
             </div>
           </div>
         </article>
 
-        <!-- Program 02 -->
-        <article class="ow-program-card">
-          <div class="ow-program-media">
+        <!-- Story 02 -->
+        <article class="ow-story ow-story--flip">
+          <div class="ow-story-media">
             <img src="images/events/voices-of-socal-poster.jpg" alt="Voices of SoCal March 2027 community showcase artwork" />
-            <span class="ow-program-num">Program 02 • Mar 2027</span>
+            <span class="ow-story-tag">March 2027 • Showcase</span>
           </div>
-          <div class="ow-program-body">
+          <div class="ow-story-body">
+            <span class="ow-story-num">02</span>
             <h3>Voices of SoCal: Community Wellness &amp; Creative Showcase</h3>
-            <p>Our signature substance-free showcase uniting live music, open mic expression, somatic breathwork, and the Pause Activation Booth under one roof—backed by our <strong>$6,500 Zeffy artist stipend goal</strong>.</p>
-            <div class="ow-meta-list">
-              <div class="ow-meta-row"><strong>Focus:</strong> Artist mental health, paid local stages &amp; community expression</div>
-              <div class="ow-meta-row"><strong>Where:</strong> Orange County / SoCal • $0 Cover Charge</div>
-              <div class="ow-meta-row"><strong>Funding Goal:</strong> $6,500 via Zeffy (0% platform fees)</div>
+            <p>Our signature substance-free showcase uniting live music, open mic expression, breathwork, and our Pause Activation Booth—backed by our <strong>$6,500 Zeffy artist stipend campaign</strong>.</p>
+            <div class="ow-story-meta">
+              <div><strong>Focus:</strong> Artist mental health, paid local stages &amp; creative joy</div>
+              <div><strong>Where:</strong> Orange County &amp; Southern California</div>
+              <div><strong>Campaign:</strong> $6,500 stipend goal via Zeffy (0% platform fees)</div>
             </div>
-            <div class="ow-program-links">
+            <div class="ow-story-links">
               <a href="voices-of-socal.html" class="ow-link-pill">Explore Showcase →</a>
               <a href="events.html" class="ow-link-pill ow-link-pill--soft">Support $6,500 Goal</a>
             </div>
           </div>
         </article>
 
-        <!-- Program 03 -->
-        <article class="ow-program-card">
-          <div class="ow-program-media">
+        <!-- Story 03 -->
+        <article class="ow-story">
+          <div class="ow-story-media">
             <img src="images/sky-air-8k.jpg" alt="Open sky horizon representing Permission to Pause breathwork tools" style="object-position: center center;" />
-            <span class="ow-program-num">Program 03 • Year-Round</span>
+            <span class="ow-story-tag">Year-Round • Somatic Tools</span>
           </div>
-          <div class="ow-program-body">
+          <div class="ow-story-body">
+            <span class="ow-story-num">03</span>
             <h3>Permission to Pause: Mobile Booths &amp; Digital Breath Tools</h3>
-            <p>Mobile reflection booths bringing 60-second nervous-system resets, guided breathwork, Spark Cards, and anchor-word bracelets to neighborhood walks, campuses, and community events—extended 24/7 by our free offline <strong>Breathe</strong> app.</p>
-            <div class="ow-meta-list">
-              <div class="ow-meta-row"><strong>Focus:</strong> Micro-resets, somatic literacy &amp; everyday stress relief</div>
-              <div class="ow-meta-row"><strong>Where:</strong> Partner sites across OC &amp; IE + Online 24/7</div>
-              <div class="ow-meta-row"><strong>Digital Access:</strong> Free Home Screen Breathe App &amp; Printable Reset Kit</div>
+            <p>Mobile reflection booths bringing 60-second nervous-system resets, guided breathwork, Spark Cards, and anchor-word bracelets into neighborhood walks, campuses, and events—extended 24/7 by our <strong>Breathe</strong> Home Screen app.</p>
+            <div class="ow-story-meta">
+              <div><strong>Focus:</strong> Micro-resets, somatic literacy &amp; everyday stillness</div>
+              <div><strong>Where:</strong> Partner sites across OC &amp; IE + Online 24/7</div>
+              <div><strong>Tools:</strong> Home Screen Breathe App &amp; Printable Reset Kit</div>
             </div>
-            <div class="ow-program-links">
+            <div class="ow-story-links">
               <a href="breath.html" class="ow-link-pill">Open Breathe App →</a>
-              <a href="reset-kit.html" class="ow-link-pill ow-link-pill--soft">Free 60s Reset Kit</a>
+              <a href="reset-kit.html" class="ow-link-pill ow-link-pill--soft">60s Reset Kit</a>
             </div>
           </div>
         </article>
 
-        <!-- Program 04 -->
-        <article class="ow-program-card">
-          <div class="ow-program-media">
+        <!-- Story 04 -->
+        <article class="ow-story ow-story--flip">
+          <div class="ow-story-media">
             <img src="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" alt="Neighbors gathered inside Our Sanctuary Clubhouse for an unplugged open mic circle" />
-            <span class="ow-program-num">Program 04 • Clubhouse</span>
+            <span class="ow-story-tag">Clubhouse • Third Space</span>
           </div>
-          <div class="ow-program-body">
+          <div class="ow-story-body">
+            <span class="ow-story-num">04</span>
             <h3>Sanctuary Open Mic &amp; Unplugged Jam Circles</h3>
-            <p>Intimate, alcohol-free open mics and spontaneous acoustic jam sessions hosted with SoCal Creatives Collective at <strong>1501 W Alton Ave in Santa Ana</strong>—building third-space belonging without pressure or substances.</p>
-            <div class="ow-meta-list">
-              <div class="ow-meta-row"><strong>Focus:</strong> Substance-free third space, poetry &amp; spontaneous music</div>
-              <div class="ow-meta-row"><strong>Where:</strong> Our Sanctuary Clubhouse • 1501 W Alton Ave, Santa Ana</div>
-              <div class="ow-meta-row"><strong>Outcome:</strong> Lower isolation &amp; real neighbor-to-neighbor connection</div>
+            <p>Intimate, alcohol-free open mics and spontaneous acoustic jam sessions hosted with SoCal Creatives Collective at <strong>1501 W Alton Ave in Santa Ana</strong>—building real third-space belonging with zero pressure.</p>
+            <div class="ow-story-meta">
+              <div><strong>Focus:</strong> Substance-free connection, poetry &amp; live acoustic rhythm</div>
+              <div><strong>Where:</strong> Our Sanctuary Clubhouse • 1501 W Alton Ave, Santa Ana</div>
+              <div><strong>Impact:</strong> Lower isolation &amp; neighbors becoming family</div>
             </div>
-            <div class="ow-program-links">
+            <div class="ow-story-links">
               <a href="past-events.html" class="ow-link-pill">See Past Gatherings →</a>
               <a href="community-hub.html" class="ow-link-pill ow-link-pill--soft">Visit Online Hub</a>
             </div>
@@ -674,15 +794,16 @@
         </div>
         <div class="ow-region-card">
           <h3>Online 24/7</h3>
-          <p>Free offline Breathe Home Screen app, 60s Reset Kit, Story Maker &amp; Community Hub.</p>
+          <p>Breathe Home Screen app, 60s Reset Kit, Story Maker &amp; Community Hub.</p>
         </div>
       </div>
     </section>
 
     <section class="ow-section" aria-label="Community voice">
       <div class="ow-quote-band">
+        <span class="ow-quote-mark" aria-hidden="true">“</span>
         <blockquote>
-          “In a room full of strangers, I felt safer than I have in months. No pressure, no substances—just pure voice, breath, and neighborhood warmth.”
+          In a room full of strangers, I felt safer than I have in months. No pressure, no substances—just pure voice, breath, and neighborhood warmth.”
         </blockquote>
         <cite>— Elena S. • Nov 15 Sanctuary Clubhouse</cite>
       </div>
