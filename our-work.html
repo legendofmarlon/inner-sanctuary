@@ -545,6 +545,304 @@
       scroll-margin-top: 84px;
     }
 
+    /* #1 — Full-Bleed Centerfold Pull-Out Poster (with real magazine fold creases!) */
+    .ow-centerfold {
+      position: relative;
+      margin: 68px 0;
+      padding: 88px 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(245, 215, 127, 0.18) 0%, transparent 56%),
+        radial-gradient(circle at 18% 82%, rgba(201, 146, 58, 0.18) 0%, transparent 45%),
+        linear-gradient(155deg, #092118 0%, #11382A 52%, #071912 100%);
+      color: #FFFDF7;
+      text-align: center;
+      overflow: hidden;
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.36);
+    }
+
+    /* Subtle physical magazine center crease */
+    .ow-centerfold::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent 49.4%, rgba(0, 0, 0, 0.24) 50%, rgba(255, 255, 255, 0.06) 50.6%, transparent 51.4%),
+        linear-gradient(180deg, transparent 49.5%, rgba(0, 0, 0, 0.16) 50%, rgba(255, 255, 255, 0.04) 50.5%, transparent 51.2%);
+    }
+
+    .ow-centerfold-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 46px 28px;
+      border: 1.5px solid rgba(245, 215, 127, 0.45);
+      border-radius: 6px;
+    }
+
+    .ow-centerfold-inner::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(245, 215, 127, 0.22);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .ow-cf-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 18px;
+    }
+
+    .ow-cf-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.02;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    .ow-cf-title em {
+      display: block;
+      font-style: italic;
+      color: var(--gold-bright);
+    }
+
+    .ow-cf-sub {
+      margin: 0 auto 28px;
+      max-width: 480px;
+      font-size: 1rem;
+      color: rgba(250, 247, 240, 0.88);
+    }
+
+    .ow-cf-btn {
+      position: relative;
+      z-index: 3;
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D9A446, #F5D77F);
+      color: #0E231B;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(201, 146, 58, 0.36);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .ow-cf-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(201, 146, 58, 0.48);
+    }
+
+    /* #2 — 35mm Disposable-Film Strip Contact Sheet */
+    .ow-film-section {
+      padding: 12px 0 64px;
+      overflow: hidden;
+    }
+
+    .ow-film-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .ow-film-strip-wrap {
+      position: relative;
+      background: #141210;
+      padding: 20px 0;
+      border-top: 2px solid #2A241E;
+      border-bottom: 2px solid #2A241E;
+      box-shadow: 0 22px 50px rgba(17, 56, 42, 0.16);
+      overflow: hidden;
+    }
+
+    .ow-sprockets {
+      height: 12px;
+      margin: 0 0 12px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0 14px,
+        #FAF7F0 14px 28px,
+        transparent 28px 46px
+      );
+      opacity: 0.22;
+    }
+
+    .ow-sprockets--bottom {
+      margin: 12px 0 0;
+    }
+
+    .ow-film-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: owFilmGlide 38s linear infinite;
+      padding: 0 12px;
+    }
+
+    .ow-film-strip-wrap:hover .ow-film-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes owFilmGlide {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ow-film-frame {
+      position: relative;
+      width: 268px;
+      flex: 0 0 auto;
+      background: #1E1A16;
+      padding: 8px 8px 24px;
+      border-radius: 3px;
+      transition: transform 0.28s ease;
+    }
+
+    .ow-film-frame:hover {
+      transform: scale(1.04);
+      z-index: 2;
+    }
+
+    .ow-film-frame img {
+      width: 100%;
+      height: 176px;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      filter: sepia(0.14) saturate(1.08) contrast(1.04);
+      transition: filter 0.28s ease;
+    }
+
+    .ow-film-frame:hover img {
+      filter: sepia(0) saturate(1.16) contrast(1.06);
+    }
+
+    .ow-film-meta {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #F5D77F;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* #6 — Collector's Silent Issue Stamp Pill + Completion Stamp */
+    .ow-stamp-pill {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(11, 36, 27, 0.92);
+      color: var(--gold-bright);
+      border: 1.5px solid rgba(245, 215, 127, 0.52);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .ow-stamp-pill.is-bump {
+      transform: scale(1.14);
+      background: #174B38;
+    }
+
+    .ow-stamp-pill.is-complete {
+      background: linear-gradient(135deg, #D9A446, #F5D77F);
+      color: #0E231B;
+      border-color: #FFFDF7;
+    }
+
+    .ow-stamp-toast {
+      position: fixed;
+      right: 16px;
+      bottom: 66px;
+      z-index: 52;
+      width: min(88vw, 310px);
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(11, 36, 27, 0.98), rgba(7, 25, 18, 0.98));
+      border: 1.5px solid var(--gold-bright);
+      color: #FFFDF7;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+      display: none;
+      text-align: center;
+    }
+
+    .ow-stamp-toast.is-open {
+      display: block;
+      animation: owStampDrop 0.42s cubic-bezier(0.18, 1.35, 0.32, 1) forwards;
+    }
+
+    @keyframes owStampDrop {
+      0%   { transform: translateY(18px) scale(0.86) rotate(-4deg); opacity: 0; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .ow-stamp-seal {
+      display: inline-block;
+      padding: 6px 14px;
+      margin-bottom: 8px;
+      border: 2px dashed var(--gold-bright);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+
+    .ow-stamp-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: rgba(255, 253, 247, 0.72);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ow-film-track { animation: none; }
+      .ow-reveal { opacity: 1; transform: none; transition: none; }
+    }
+
     /* Quote Band */
     .ow-quote-band {
       position: relative;
@@ -805,7 +1103,88 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+  </main>
 
+  <!-- #1 — Full-Bleed Centerfold Pull-Out Poster -->
+  <section class="ow-centerfold" aria-label="Issue 01 Centerfold Pull-Out Poster">
+    <div class="ow-centerfold-inner">
+      <div class="ow-cf-kicker">✦ Centerfold • Pull-Out Poster • Issue 01 ✦</div>
+      <h2 class="ow-cf-title">
+        HOME IS ALREADY
+        <em>WITHIN ME.</em>
+      </h2>
+      <p class="ow-cf-sub">
+        Save this as your lock screen — a quiet reminder that peace travels everywhere you go.
+      </p>
+      <button type="button" id="owSaveCenterfoldBtn" class="ow-cf-btn">📲 Save Phone Wallpaper (PNG)</button>
+    </div>
+  </section>
+
+  <!-- #2 — 35mm Disposable-Film Strip Contact Sheet -->
+  <section class="ow-film-section" aria-label="35mm Sanctuary Film Strip">
+    <div class="ow-film-label">✦ Contact Sheet • Hover Any Frame to Pause ✦</div>
+    <div class="ow-film-strip-wrap">
+      <div class="ow-sprockets" aria-hidden="true"></div>
+      <div class="ow-film-track">
+        <figure class="ow-film-frame">
+          <img src="images/founders-teshia-marlon.jpg" alt="Teshia and Marlon at the Sanctuary" />
+          <figcaption class="ow-film-meta"><span>24A</span><span>Teesh &amp; Marlon</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame">
+          <img src="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" alt="Hearth circle in Santa Ana" />
+          <figcaption class="ow-film-meta"><span>25A</span><span>Santa Ana Circle</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame">
+          <img src="images/teshia-campbell-flip.jpg" alt="Teshia smiling" style="object-position: center 12%;" />
+          <figcaption class="ow-film-meta"><span>26A</span><span>Pure Joy</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame">
+          <img src="images/openmic/dec10-unplugged-teshia-djembe-groove.jpg" alt="Live rhythm on djembe" style="object-position: center 8%;" />
+          <figcaption class="ow-film-meta"><span>27A</span><span>Live Rhythm</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame">
+          <img src="images/marlon-smith-flip.jpg" alt="Marlon smiling by the ocean" style="object-position: center 18%;" />
+          <figcaption class="ow-film-meta"><span>28A</span><span>Ocean Reset</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame">
+          <img src="images/openmic/community-sanctuary-family.jpg" alt="Sanctuary family smiling together" style="object-position: center 35%;" />
+          <figcaption class="ow-film-meta"><span>29A</span><span>Sanctuary Family</span></figcaption>
+        </figure>
+        <!-- Duplicate set for seamless infinite film loop -->
+        <figure class="ow-film-frame" aria-hidden="true">
+          <img src="images/founders-teshia-marlon.jpg" alt="" />
+          <figcaption class="ow-film-meta"><span>24A</span><span>Teesh &amp; Marlon</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame" aria-hidden="true">
+          <img src="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" alt="" />
+          <figcaption class="ow-film-meta"><span>25A</span><span>Santa Ana Circle</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame" aria-hidden="true">
+          <img src="images/teshia-campbell-flip.jpg" alt="" style="object-position: center 12%;" />
+          <figcaption class="ow-film-meta"><span>26A</span><span>Pure Joy</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame" aria-hidden="true">
+          <img src="images/openmic/dec10-unplugged-teshia-djembe-groove.jpg" alt="" style="object-position: center 8%;" />
+          <figcaption class="ow-film-meta"><span>27A</span><span>Live Rhythm</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame" aria-hidden="true">
+          <img src="images/marlon-smith-flip.jpg" alt="" style="object-position: center 18%;" />
+          <figcaption class="ow-film-meta"><span>28A</span><span>Ocean Reset</span></figcaption>
+        </figure>
+        <figure class="ow-film-frame" aria-hidden="true">
+          <img src="images/openmic/community-sanctuary-family.jpg" alt="" style="object-position: center 35%;" />
+          <figcaption class="ow-film-meta"><span>29A</span><span>Sanctuary Family</span></figcaption>
+        </figure>
+      </div>
+      <div class="ow-sprockets ow-sprockets--bottom" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="ow-section" style="padding-top: 12px;" aria-label="Chapters 3 and 4">
+      <div class="ow-stories">
         <!-- 03 -->
         <article id="ch-03" class="ow-story ow-reveal">
           <div class="ow-story-media">
@@ -925,8 +1304,27 @@
       </p>
     </div>
   </footer>
+  <!-- #6 — Collector's Silent Issue Stamp Pill & Reader Toast -->
+  <button type="button" id="owStampPill" class="ow-stamp-pill" aria-label="Issue 01 Reader Stamp progress">
+    <span>★</span>
+    <span id="owStampText">Issue 01 • 0 / 4</span>
+  </button>
+
+  <div id="owStampToast" class="ow-stamp-toast" role="status" aria-live="polite">
+    <button type="button" id="owStampClose" class="ow-stamp-close" aria-label="Close stamp card">✕</button>
+    <div class="ow-stamp-seal">★ Issue 01 Reader ★</div>
+    <p style="margin:0 0 12px;font-size:0.88rem;line-height:1.5;color:rgba(255,253,247,0.92);">
+      You flipped through every spread. Carry home with you wherever you go.
+    </p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <a href="breath.html" class="ow-link-pill" style="background:#F5D77F;color:#0E231B;font-size:0.78rem;padding:8px 14px;">Open Breathe</a>
+      <a href="reset-kit.html" class="ow-link-pill" style="background:rgba(255,255,255,0.12);border:1px solid rgba(245,215,127,0.45);font-size:0.78rem;padding:8px 14px;">Reset Kit</a>
+    </div>
+  </div>
+
   <script>
     (function () {
+      // Golden reading progress bar
       var bar = document.getElementById('owReadProgress');
       if (bar) {
         var onScroll = function () {
@@ -936,19 +1334,139 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
       }
+
+      // Reveal spreads + silent collector's Issue 01 Stamp tracker
+      var stamped = new Set();
+      var stampPill = document.getElementById('owStampPill');
+      var stampText = document.getElementById('owStampText');
+      var stampToast = document.getElementById('owStampToast');
+      var stampClose = document.getElementById('owStampClose');
+      var shownComplete = false;
+
+      function bumpStamp() {
+        if (!stampPill) return;
+        stampPill.classList.remove('is-bump');
+        void stampPill.offsetWidth;
+        stampPill.classList.add('is-bump');
+        setTimeout(function () { stampPill.classList.remove('is-bump'); }, 260);
+      }
+
+      function markChapterRead(id) {
+        if (!id || stamped.has(id)) return;
+        stamped.add(id);
+        if (stampText) {
+          stampText.textContent = stamped.size >= 4
+            ? 'Issue 01 Reader ★'
+            : 'Issue 01 • ' + stamped.size + ' / 4';
+        }
+        bumpStamp();
+        if (stamped.size >= 4 && !shownComplete) {
+          shownComplete = true;
+          if (stampPill) stampPill.classList.add('is-complete');
+          if (stampToast) stampToast.classList.add('is-open');
+        }
+      }
+
+      if (stampPill) {
+        stampPill.addEventListener('click', function () {
+          if (stampToast) stampToast.classList.toggle('is-open');
+        });
+      }
+      if (stampClose && stampToast) {
+        stampClose.addEventListener('click', function () {
+          stampToast.classList.remove('is-open');
+        });
+      }
+
       var reveals = document.querySelectorAll('.ow-reveal');
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-in');
+              if (entry.target.id && entry.target.id.indexOf('ch-') === 0) {
+                markChapterRead(entry.target.id);
+              }
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.16 });
         reveals.forEach(function (el) { io.observe(el); });
       } else {
         reveals.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      // #1 — 1-Tap Centerfold Phone Wallpaper Generator (1080x1920 PNG, zero audio)
+      var saveBtn = document.getElementById('owSaveCenterfoldBtn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function () {
+          var c = document.createElement('canvas');
+          c.width = 1080;
+          c.height = 1920;
+          var ctx = c.getContext('2d');
+
+          var bg = ctx.createLinearGradient(0, 0, 1080, 1920);
+          bg.addColorStop(0, '#071B13');
+          bg.addColorStop(0.5, '#11382A');
+          bg.addColorStop(1, '#06150F');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 1080, 1920);
+
+          var glow = ctx.createRadialGradient(540, 880, 40, 540, 880, 620);
+          glow.addColorStop(0, 'rgba(245, 215, 127, 0.24)');
+          glow.addColorStop(1, 'rgba(245, 215, 127, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, 1080, 1920);
+
+          // Soft stars
+          for (var i = 0; i < 65; i++) {
+            var sx = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+            var sy = (Math.sin(i * 78.233) * 24634.6345) % 1;
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(245,215,127,0.45)' : 'rgba(255,253,247,0.32)';
+            ctx.beginPath();
+            ctx.arc(Math.abs(sx) * 1080, Math.abs(sy) * 1920, 1.5 + (i % 3), 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Double gold editorial frame
+          ctx.strokeStyle = 'rgba(245, 215, 127, 0.52)';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(72, 110, 936, 1700);
+          ctx.strokeStyle = 'rgba(245, 215, 127, 0.24)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(94, 132, 892, 1656);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#F5D77F';
+          ctx.font = 'bold 28px Arial, sans-serif';
+          ctx.fillText('ISSUE 01  •  INNER SANCTUARY', 540, 720);
+
+          ctx.fillStyle = '#FFFDF7';
+          ctx.font = 'bold 104px Georgia, serif';
+          ctx.fillText('HOME IS', 540, 880);
+          ctx.fillText('ALREADY', 540, 995);
+
+          ctx.fillStyle = '#F5D77F';
+          ctx.font = 'italic bold 108px Georgia, serif';
+          ctx.fillText('WITHIN ME.', 540, 1125);
+
+          ctx.fillStyle = 'rgba(250, 247, 240, 0.85)';
+          ctx.font = '32px Arial, sans-serif';
+          ctx.fillText('Carry peace everywhere you go.', 540, 1240);
+
+          ctx.fillStyle = 'rgba(245, 215, 127, 0.78)';
+          ctx.font = '24px Arial, sans-serif';
+          ctx.fillText('@ourinnersanctuary  •  innersanctuarywellnessfoundation.org', 540, 1710);
+
+          var a = document.createElement('a');
+          a.download = 'Inner-Sanctuary-Home-Within-Wallpaper.png';
+          a.href = c.toDataURL('image/png');
+          a.click();
+
+          var prev = saveBtn.textContent;
+          saveBtn.textContent = 'Saved Wallpaper ✓';
+          setTimeout(function () { saveBtn.textContent = prev; }, 2200);
+        });
       }
     })();
   </script>
