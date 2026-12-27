@@ -649,107 +649,153 @@
       box-shadow: 0 16px 36px rgba(201, 146, 58, 0.48);
     }
 
-    /* #2 — 35mm Disposable-Film Strip Contact Sheet */
-    .ow-film-section {
-      padding: 12px 0 64px;
+    /* #2 — Vibrant Colorful Cinematic Magazine Collage */
+    .ow-collage-section {
+      position: relative;
+      padding: 64px 0 72px;
+      margin-bottom: 18px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(235, 140, 74, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at 52% 88%, rgba(168, 85, 247, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 75% 70%, rgba(245, 215, 127, 0.22) 0%, transparent 42%),
+        linear-gradient(160deg, #FBF5E8 0%, #F4ECE0 50%, #EEF4F0 100%);
+      border-top: 1px solid rgba(201, 146, 58, 0.30);
+      border-bottom: 1px solid rgba(201, 146, 58, 0.30);
       overflow: hidden;
     }
 
-    .ow-film-label {
+    .ow-collage-head {
       text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .ow-collage-kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(17, 56, 42, 0.08);
+      border: 1px solid rgba(201, 146, 58, 0.45);
       font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 14px;
+      color: var(--forest);
+      margin-bottom: 10px;
     }
 
-    .ow-film-strip-wrap {
+    .ow-collage-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      color: var(--forest);
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .ow-collage-title em {
+      font-style: italic;
+      color: #B45309;
+    }
+
+    .ow-collage-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: 170px;
+      gap: 16px;
+      width: min(94vw, 1180px);
+      margin: 0 auto;
+    }
+
+    .ow-tile {
       position: relative;
-      background: #141210;
-      padding: 20px 0;
-      border-top: 2px solid #2A241E;
-      border-bottom: 2px solid #2A241E;
-      box-shadow: 0 22px 50px rgba(17, 56, 42, 0.16);
+      margin: 0;
+      border-radius: 22px;
       overflow: hidden;
+      background: #132A21;
+      border: 3px solid #FFFDF7;
+      box-shadow:
+        0 18px 40px rgba(17, 56, 42, 0.16),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
     }
 
-    .ow-sprockets {
-      height: 12px;
-      margin: 0 0 12px;
-      background-image: repeating-linear-gradient(
-        90deg,
-        transparent 0 14px,
-        #FAF7F0 14px 28px,
-        transparent 28px 46px
-      );
-      opacity: 0.22;
+    .ow-tile:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.025);
+      box-shadow: 0 28px 56px rgba(17, 56, 42, 0.26);
+      z-index: 4;
     }
 
-    .ow-sprockets--bottom {
-      margin: 12px 0 0;
-    }
-
-    .ow-film-track {
-      display: flex;
-      gap: 18px;
-      width: max-content;
-      animation: owFilmGlide 38s linear infinite;
-      padding: 0 12px;
-    }
-
-    .ow-film-strip-wrap:hover .ow-film-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes owFilmGlide {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .ow-film-frame {
-      position: relative;
-      width: 268px;
-      flex: 0 0 auto;
-      background: #1E1A16;
-      padding: 8px 8px 24px;
-      border-radius: 3px;
-      transition: transform 0.28s ease;
-    }
-
-    .ow-film-frame:hover {
-      transform: scale(1.04);
-      z-index: 2;
-    }
-
-    .ow-film-frame img {
+    .ow-tile img,
+    .ow-tile video {
       width: 100%;
-      height: 176px;
+      height: 100%;
       object-fit: cover;
       object-position: center 22%;
       display: block;
-      filter: sepia(0.14) saturate(1.08) contrast(1.04);
-      transition: filter 0.28s ease;
+      filter: saturate(1.12) contrast(1.03);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
     }
 
-    .ow-film-frame:hover img {
-      filter: sepia(0) saturate(1.16) contrast(1.06);
+    .ow-tile:hover img,
+    .ow-tile:hover video {
+      transform: scale(1.05);
+      filter: saturate(1.22) contrast(1.05);
     }
 
-    .ow-film-meta {
+    .ow-tile::after {
+      content: "";
       position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 5px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.62rem;
+      inset: 52% 0 0 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(9, 24, 19, 0.66) 100%);
+      pointer-events: none;
+    }
+
+    .ow-tile-cap {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 2;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--chip-bg, rgba(245, 215, 127, 0.94));
+      color: var(--chip-ink, #10261D);
+      font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
-      color: #F5D77F;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      opacity: 0.85;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .ow-tile--video { grid-column: span 4; grid-row: span 2; --tilt: -1.2deg; --chip-bg: #FDE047; --chip-ink: #11241C; }
+    .ow-tile--holiday { grid-column: span 4; grid-row: span 2; --tilt: 1.1deg; --chip-bg: #BAE6FD; --chip-ink: #0C2538; }
+    .ow-tile--djembe { grid-column: span 4; grid-row: span 2; --tilt: -0.9deg; --chip-bg: #FDBA74; --chip-ink: #2B1306; }
+    .ow-tile--hearth { grid-column: span 5; grid-row: span 2; --tilt: 0.8deg; --chip-bg: #F5D77F; --chip-ink: #10261D; }
+    .ow-tile--family { grid-column: span 4; grid-row: span 2; --tilt: -1.0deg; --chip-bg: #BBF7D0; --chip-ink: #0A2917; }
+    .ow-tile--founders { grid-column: span 3; grid-row: span 2; --tilt: 1.3deg; --chip-bg: #E9D5FF; --chip-ink: #24103B; }
+
+    @media (max-width: 920px) {
+      .ow-collage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 220px;
+      }
+      .ow-tile--video,
+      .ow-tile--holiday,
+      .ow-tile--djembe,
+      .ow-tile--hearth,
+      .ow-tile--family,
+      .ow-tile--founders {
+        grid-column: span 1;
+        grid-row: span 1;
+        --tilt: 0deg;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ow-collage-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 260px;
+      }
     }
 
     /* #6 — Collector's Silent Issue Stamp Pill + Completion Stamp */
@@ -1122,63 +1168,37 @@
     </div>
   </section>
 
-  <!-- #2 — 35mm Disposable-Film Strip Contact Sheet -->
-  <section class="ow-film-section" aria-label="35mm Sanctuary Film Strip">
-    <div class="ow-film-label">✦ Contact Sheet • Hover Any Frame to Pause ✦</div>
-    <div class="ow-film-strip-wrap">
-      <div class="ow-sprockets" aria-hidden="true"></div>
-      <div class="ow-film-track">
-        <figure class="ow-film-frame">
-          <img src="images/founders-teshia-marlon.jpg" alt="Teshia and Marlon at the Sanctuary" />
-          <figcaption class="ow-film-meta"><span>24A</span><span>Teesh &amp; Marlon</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame">
-          <img src="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" alt="Hearth circle in Santa Ana" />
-          <figcaption class="ow-film-meta"><span>25A</span><span>Santa Ana Circle</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame">
-          <img src="images/teshia-campbell-flip.jpg" alt="Teshia smiling" style="object-position: center 12%;" />
-          <figcaption class="ow-film-meta"><span>26A</span><span>Pure Joy</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame">
-          <img src="images/openmic/dec10-unplugged-teshia-djembe-groove.jpg" alt="Live rhythm on djembe" style="object-position: center 8%;" />
-          <figcaption class="ow-film-meta"><span>27A</span><span>Live Rhythm</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame">
-          <img src="images/marlon-smith-flip.jpg" alt="Marlon smiling by the ocean" style="object-position: center 18%;" />
-          <figcaption class="ow-film-meta"><span>28A</span><span>Ocean Reset</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame">
-          <img src="images/openmic/community-sanctuary-family.jpg" alt="Sanctuary family smiling together" style="object-position: center 35%;" />
-          <figcaption class="ow-film-meta"><span>29A</span><span>Sanctuary Family</span></figcaption>
-        </figure>
-        <!-- Duplicate set for seamless infinite film loop -->
-        <figure class="ow-film-frame" aria-hidden="true">
-          <img src="images/founders-teshia-marlon.jpg" alt="" />
-          <figcaption class="ow-film-meta"><span>24A</span><span>Teesh &amp; Marlon</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame" aria-hidden="true">
-          <img src="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" alt="" />
-          <figcaption class="ow-film-meta"><span>25A</span><span>Santa Ana Circle</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame" aria-hidden="true">
-          <img src="images/teshia-campbell-flip.jpg" alt="" style="object-position: center 12%;" />
-          <figcaption class="ow-film-meta"><span>26A</span><span>Pure Joy</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame" aria-hidden="true">
-          <img src="images/openmic/dec10-unplugged-teshia-djembe-groove.jpg" alt="" style="object-position: center 8%;" />
-          <figcaption class="ow-film-meta"><span>27A</span><span>Live Rhythm</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame" aria-hidden="true">
-          <img src="images/marlon-smith-flip.jpg" alt="" style="object-position: center 18%;" />
-          <figcaption class="ow-film-meta"><span>28A</span><span>Ocean Reset</span></figcaption>
-        </figure>
-        <figure class="ow-film-frame" aria-hidden="true">
-          <img src="images/openmic/community-sanctuary-family.jpg" alt="" style="object-position: center 35%;" />
-          <figcaption class="ow-film-meta"><span>29A</span><span>Sanctuary Family</span></figcaption>
-        </figure>
-      </div>
-      <div class="ow-sprockets ow-sprockets--bottom" aria-hidden="true"></div>
+  <!-- #2 — Vibrant Colorful Cinematic Magazine Collage -->
+  <section class="ow-collage-section" aria-label="Colorful Sanctuary Collage">
+    <div class="ow-collage-head">
+      <span class="ow-collage-kicker">✦ Moments From the Room • Real Life ✦</span>
+      <h2 class="ow-collage-title">Color, Warmth &amp; <em>Living Proof</em></h2>
+    </div>
+    <div class="ow-collage-grid">
+      <figure class="ow-tile ow-tile--video">
+        <video src="images/magazine/sanctuary-moment.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Live moment from Inner Sanctuary"></video>
+        <figcaption class="ow-tile-cap">● Live Moment</figcaption>
+      </figure>
+      <figure class="ow-tile ow-tile--holiday">
+        <img src="images/magazine/holiday-pause-card.jpg" alt="Thank You for Pausing With Us — Happy Holidays from Marlon and Teshia" style="object-position: center center;" />
+        <figcaption class="ow-tile-cap">Thank You for Pausing</figcaption>
+      </figure>
+      <figure class="ow-tile ow-tile--djembe">
+        <img src="images/magazine/djembe-joy-guitar.jpg" alt="Joyful rhythm on djembe with live acoustic guitar" style="object-position: center 14%;" />
+        <figcaption class="ow-tile-cap">Live Rhythm &amp; Joy</figcaption>
+      </figure>
+      <figure class="ow-tile ow-tile--hearth">
+        <img src="images/openmic/dec10-unplugged-hearth-circle-wide.jpg" alt="Neighbors gathered by the stone hearth in Santa Ana" />
+        <figcaption class="ow-tile-cap">By the Stone Hearth</figcaption>
+      </figure>
+      <figure class="ow-tile ow-tile--family">
+        <img src="images/openmic/community-sanctuary-family.jpg" alt="Inner Sanctuary community family smiling together" style="object-position: center 35%;" />
+        <figcaption class="ow-tile-cap">Sanctuary Family</figcaption>
+      </figure>
+      <figure class="ow-tile ow-tile--founders">
+        <img src="images/founders-teshia-marlon.jpg" alt="Founders Teshia Campbell and Marlon Smith" style="object-position: center 22%;" />
+        <figcaption class="ow-tile-cap">Teesh &amp; Marlon</figcaption>
+      </figure>
     </div>
   </section>
 
