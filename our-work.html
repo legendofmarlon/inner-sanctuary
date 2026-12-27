@@ -547,108 +547,145 @@
       scroll-margin-top: 84px;
     }
 
-    /* #1 — Full-Bleed Centerfold Pull-Out Poster (with real magazine fold creases!) */
+    /* #1 — Sleek Transparent Drifting Editorial Typography Ribbon (half the height, 10x the vibe!) */
     .ow-centerfold {
       position: relative;
-      margin: 68px 0;
-      padding: 88px 24px;
+      margin: 44px 0 36px;
+      padding: 36px 0 32px;
       background:
-        radial-gradient(circle at 50% 42%, rgba(245, 215, 127, 0.18) 0%, transparent 56%),
-        radial-gradient(circle at 18% 82%, rgba(201, 146, 58, 0.18) 0%, transparent 45%),
-        linear-gradient(155deg, #092118 0%, #11382A 52%, #071912 100%);
-      color: #FFFDF7;
-      text-align: center;
+        radial-gradient(ellipse 68% 80% at 50% 50%, rgba(245, 215, 127, 0.22) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(250, 247, 240, 0) 0%, rgba(244, 237, 222, 0.72) 50%, rgba(250, 247, 240, 0) 100%);
+      border-top: 1px solid rgba(201, 146, 58, 0.35);
+      border-bottom: 1px solid rgba(201, 146, 58, 0.35);
       overflow: hidden;
-      border-top: 2px solid var(--gold);
-      border-bottom: 2px solid var(--gold);
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.36);
-    }
-
-    /* Subtle physical magazine center crease */
-    .ow-centerfold::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, transparent 49.4%, rgba(0, 0, 0, 0.24) 50%, rgba(255, 255, 255, 0.06) 50.6%, transparent 51.4%),
-        linear-gradient(180deg, transparent 49.5%, rgba(0, 0, 0, 0.16) 50%, rgba(255, 255, 255, 0.04) 50.5%, transparent 51.2%);
-    }
-
-    .ow-centerfold-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 46px 28px;
-      border: 1.5px solid rgba(245, 215, 127, 0.45);
-      border-radius: 6px;
-    }
-
-    .ow-centerfold-inner::after {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(245, 215, 127, 0.22);
-      border-radius: 3px;
-      pointer-events: none;
+      text-align: center;
     }
 
     .ow-cf-kicker {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-bottom: 18px;
+      color: var(--gold);
+      margin-bottom: 12px;
     }
 
-    .ow-cf-title {
+    .ow-drift-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .ow-drift-track {
+      display: flex;
+      align-items: baseline;
+      gap: 36px;
+      width: max-content;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .ow-drift-track--left {
+      animation: owDriftLeft 34s linear infinite;
+    }
+
+    .ow-drift-track--right {
+      animation: owDriftRight 42s linear infinite;
+    }
+
+    .ow-centerfold:hover .ow-drift-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes owDriftLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes owDriftRight {
+      0%   { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .ow-type-solid {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
       font-weight: 700;
       line-height: 1.02;
-      margin: 0 0 16px;
-      letter-spacing: -0.02em;
-      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+      letter-spacing: -0.025em;
+      color: rgba(17, 56, 42, 0.9);
     }
 
-    .ow-cf-title em {
-      display: block;
+    .ow-type-outline {
+      font-family: "Fraunces", Georgia, serif;
       font-style: italic;
-      color: var(--gold-bright);
+      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(17, 56, 42, 0.42);
     }
 
-    .ow-cf-sub {
-      margin: 0 auto 28px;
-      max-width: 480px;
-      font-size: 1rem;
-      color: rgba(250, 247, 240, 0.88);
+    .ow-type-gold {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: #B47E22;
+    }
+
+    .ow-type-dot {
+      font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+      color: rgba(201, 146, 58, 0.7);
+      vertical-align: middle;
+    }
+
+    .ow-cf-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .ow-cf-btn {
       position: relative;
       z-index: 3;
       appearance: none;
-      border: none;
+      border: 1px solid rgba(201, 146, 58, 0.55);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 13px 24px;
+      padding: 10px 20px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #D9A446, #F5D77F);
-      color: #0E231B;
+      background: rgba(255, 253, 247, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--forest);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      box-shadow: 0 12px 30px rgba(201, 146, 58, 0.36);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 22px rgba(17, 56, 42, 0.08);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.2s ease;
     }
 
     .ow-cf-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(201, 146, 58, 0.48);
+      background: var(--forest);
+      color: #FFFDF7;
+      border-color: var(--forest);
+      box-shadow: 0 12px 28px rgba(17, 56, 42, 0.18);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ow-drift-track { animation: none !important; }
     }
 
     /* #2 — Vibrant Colorful Cinematic Magazine Collage */
@@ -1155,18 +1192,39 @@
     </section>
   </main>
 
-  <!-- #1 — Full-Bleed Centerfold Pull-Out Poster -->
-  <section class="ow-centerfold" aria-label="Issue 01 Centerfold Pull-Out Poster">
-    <div class="ow-centerfold-inner">
-      <div class="ow-cf-kicker">✦ Centerfold • Pull-Out Poster • Issue 01 ✦</div>
-      <h2 class="ow-cf-title">
-        HOME IS ALREADY
-        <em>WITHIN ME.</em>
-      </h2>
-      <p class="ow-cf-sub">
-        Save this as your lock screen — a quiet reminder that peace travels everywhere you go.
-      </p>
-      <button type="button" id="owSaveCenterfoldBtn" class="ow-cf-btn">📲 Save Phone Wallpaper (PNG)</button>
+  <!-- #1 — Transparent Drifting Editorial Typography Ribbon -->
+  <section class="ow-centerfold" aria-label="Home Is Already Within Me">
+    <div class="ow-cf-kicker">✦ Hover to Pause • Carry Peace Everywhere ✦</div>
+    <div class="ow-drift-wrap" aria-hidden="true">
+      <div class="ow-drift-track ow-drift-track--left">
+        <span class="ow-type-solid">HOME IS ALREADY</span>
+        <span class="ow-type-gold">WITHIN ME.</span>
+        <span class="ow-type-dot">✦</span>
+        <span class="ow-type-outline">FREE TO BE.</span>
+        <span class="ow-type-dot">✦</span>
+        <span class="ow-type-solid">HOME IS ALREADY</span>
+        <span class="ow-type-gold">WITHIN ME.</span>
+        <span class="ow-type-dot">✦</span>
+        <span class="ow-type-outline">FREE TO BE.</span>
+        <span class="ow-type-dot">✦</span>
+      </div>
+      <div class="ow-drift-track ow-drift-track--right">
+        <span class="ow-type-outline">CARRY PEACE</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-solid">EVERYWHERE</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-gold">YOU GO.</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-outline">CARRY PEACE</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-solid">EVERYWHERE</span>
+        <span class="ow-type-dot">•</span>
+        <span class="ow-type-gold">YOU GO.</span>
+        <span class="ow-type-dot">•</span>
+      </div>
+    </div>
+    <div class="ow-cf-actions">
+      <button type="button" id="owSaveCenterfoldBtn" class="ow-cf-btn">📲 Save Lock-Screen Wallpaper (PNG)</button>
     </div>
   </section>
 
