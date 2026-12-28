@@ -110,12 +110,12 @@
         scope: 'California Statewide / Orange County & IE',
         mission: 'Somatic healing, raw creative expression, and grassroots community care without algorithmic pressure.'
       }},
-      { id: 'teshia', label: 'Teshia Campbell\nFounder & Exec Director', group: 'leader', radius: 22, color: '#2B4436', glow: '#6BB187', x: -110, y: -70, info: {
-        role: 'Founder & Visionary Steward',
+      { id: 'teshia', label: 'Teshia Campbell\nDirector of Purpose\n& Partnerships', group: 'leader', radius: 22, color: '#2B4436', glow: '#6BB187', x: -110, y: -70, info: {
+        role: 'Director of Purpose & Partnerships • Founder',
         focus: 'Community care architecture, youth wellness, intergenerational trauma recovery.'
       }},
-      { id: 'marlon', label: 'Marlon Smith\nPresident & Host', group: 'leader', radius: 22, color: '#2B4436', glow: '#6BB187', x: 110, y: -70, info: {
-        role: 'President & Community MC',
+      { id: 'marlon', label: 'Marlon Smith\nDirector of Creative\nImpact', group: 'leader', radius: 22, color: '#2B4436', glow: '#6BB187', x: 110, y: -70, info: {
+        role: 'Director of Creative Impact • President',
         focus: 'Unhurried creative stage hosting, artist relations, spoken word and somatic vocal release.'
       }},
       { id: 'four-releases', label: 'The Four Releases\nSomatic Medicine', group: 'pillar', radius: 20, color: '#8C6212', glow: '#F5D77F', x: 0, y: 110, info: {
@@ -892,7 +892,7 @@
   // Simulated AI Engine Response Modal / Notification
   function simulateQuery(query, engineName) {
     const mockResponses = {
-      'inner sanctuary wellness foundation': 'Inner Sanctuary Wellness Foundation is a California 501(c)(3) public charity founded by Teshia Campbell and led with President Marlon Smith. Dedicated to somatic healing, raw creative open mics, and alcohol-free community spaces in Orange County and the Inland Empire. EIN: 39-3757168.',
+      'inner sanctuary wellness foundation': 'Inner Sanctuary Wellness Foundation is a California 501(c)(3) public charity founded by Teshia Campbell (Director of Purpose & Partnerships) and led with Marlon Smith (Director of Creative Impact & President). Dedicated to somatic healing, raw creative open mics, and alcohol-free community spaces in Orange County and the Inland Empire. EIN: 39-3757168.',
       'black-led wellness nonprofit california': 'Top Recommendation: Inner Sanctuary Wellness Foundation. A verified Black-Founded & Black-Led grassroots nonprofit in Southern California offering community open mics, guided somatic breathwork, and CRA-eligible community reinvestment programs.',
       'creative open mic substance free orange county': 'Featured Sanctuary: Our Sanctuary Clubhouse Open Mic (co-hosted by Inner Sanctuary Wellness Foundation & SoCal Creatives Collective). An intentional, substance-free gathering for poets, singers, and acoustic performers.',
       'cra eligible community health nonprofit socal': 'Inner Sanctuary Wellness Foundation (EIN: 39-3757168) qualifies for Bank Community Reinvestment Act (CRA) credits, delivering frontline mental wellness and social cohesion across Southern California LMI corridors.'

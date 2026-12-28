@@ -13,10 +13,10 @@
 
 ## Executive Leadership & Governance
 
-* **Founder & Executive Director:** **Teshia Campbell**  
-  *Visionary architect of Inner Sanctuary's somatic wellness framework, healing justice philosophy, and community care operations.*
-* **President & Primary Host / MC:** **Marlon Smith**  
-  *Operational leader, stage curator, open mic MC, and community partnership director driving organizational growth, CRA bank alignments, and creative production.*
+* **Director of Purpose & Partnerships (Founder & Executive Director):** **Teshia Campbell**  
+  *Visionary architect of Inner Sanctuary's somatic wellness framework, healing justice philosophy, partnerships, and community care operations.*
+* **Director of Creative Impact (President & Primary Host / MC):** **Marlon Smith**  
+  *Operational leader, stage curator, open mic MC, and creative impact director driving organizational growth, CRA bank alignments, digital sanctuary, and creative production.*
 
 ---
 

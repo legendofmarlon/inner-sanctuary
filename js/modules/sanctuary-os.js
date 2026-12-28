@@ -1223,7 +1223,7 @@
   }
 
   function copyTaxExemption() {
-    const text = "Inner Sanctuary Wellness Foundation is an official California 501(c)(3) public charity (Federal EIN: 39-3757168). Contributions are 100% tax-deductible to the extent allowed by law under IRC Section 170. Leadership: Teshia Campbell (Founder & Exec Director), Marlon Smith (President).";
+    const text = "Inner Sanctuary Wellness Foundation is an official California 501(c)(3) public charity (Federal EIN: 39-3757168). Contributions are 100% tax-deductible to the extent allowed by law under IRC Section 170. Leadership: Teshia Campbell (Director of Purpose & Partnerships • Founder), Marlon Smith (Director of Creative Impact • President).";
     copyToClipboard(text, '✓ Copied 501(c)(3) Tax Exemption Clause');
   }
 

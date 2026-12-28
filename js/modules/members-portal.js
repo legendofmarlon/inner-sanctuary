@@ -80,7 +80,7 @@
     {
       id: 'host-teshia',
       display_name: 'Teshia Campbell',
-      role_label: 'Founder & Executive Director',
+      role_label: 'Director of Purpose & Partnerships',
       anchor_word: 'PRESENCE',
       element: 'earth',
       bio: 'Holding space across Orange County for restorative community gathering, sober creative expression, and unhurried belonging.'
@@ -88,7 +88,7 @@
     {
       id: 'host-marlon',
       display_name: 'Marlon Smith',
-      role_label: 'President & Host / MC',
+      role_label: 'Director of Creative Impact',
       anchor_word: 'COURAGE',
       element: 'fire',
       bio: 'Hosting monthly Open Mic & Jam Sessions — making sure every voice, acoustic instrument, and poem lands in a loving room.'
