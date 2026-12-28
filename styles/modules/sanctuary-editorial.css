@@ -305,3 +305,120 @@ body[data-element="ether"] .ed-word-outline { -webkit-text-stroke-color: rgba(24
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   FUTURE HORIZONS & PARTNERSHIPS — Living Magazine Refresh (#horizons)
+   ========================================================================== */
+#horizons.horizons-magazine {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(201, 146, 58, 0.12), transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(17, 56, 42, 0.08), transparent 42%),
+    linear-gradient(180deg, #FAF7F0 0%, #F4ECE0 100%) !important;
+  border-top: 1px solid rgba(201, 146, 58, 0.34) !important;
+  border-bottom: 1px solid rgba(201, 146, 58, 0.34) !important;
+}
+
+#horizons.horizons-magazine .horizons-masthead {
+  color: #F5D77F !important;
+  background: rgba(11, 31, 23, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 215, 127, 0.48);
+  border-radius: 999px;
+  padding: 10px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 28px rgba(6, 18, 13, 0.28);
+}
+
+#horizons.horizons-magazine .horizons-kicker {
+  color: #7A4F10;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#horizons.horizons-magazine .horizons-title {
+  color: #11382A;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.15rem, 4vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+#horizons.horizons-magazine .horizons-title em {
+  font-style: italic;
+  color: #8F6014;
+}
+
+#horizons.horizons-magazine .horizons-lead {
+  font-size: 1.06rem;
+  color: #34443C;
+  line-height: 1.78;
+  max-width: 68ch;
+  margin: 0 auto;
+}
+
+#horizons.horizons-magazine .horizon-card {
+  background: #FFFDF7;
+  border: 1.5px solid rgba(197, 154, 63, 0.36);
+  border-radius: 22px;
+  box-shadow: 0 20px 44px rgba(17, 56, 42, 0.10);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#horizons.horizons-magazine .horizon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 56px rgba(17, 56, 42, 0.16);
+  border-color: rgba(197, 154, 63, 0.65);
+}
+
+#horizons.horizons-magazine .horizon-title {
+  font-family: "Fraunces", Georgia, serif;
+  color: #11382A;
+  letter-spacing: -0.015em;
+}
+
+#horizons.horizons-magazine .horizon-status-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(197, 154, 63, 0.42);
+}
+
+/* Theater / Night atmosphere harmony */
+[data-atmosphere="night"] #horizons.horizons-magazine {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(245, 215, 127, 0.16), transparent 42%),
+    linear-gradient(180deg, rgba(10, 28, 21, 0.94) 0%, rgba(16, 42, 32, 0.92) 100%) !important;
+}
+
+[data-atmosphere="night"] #horizons.horizons-magazine .horizons-masthead,
+[data-atmosphere="night"] #horizons.horizons-magazine .horizons-kicker,
+[data-atmosphere="night"] #horizons.horizons-magazine .horizons-title em {
+  color: #F5D77F !important;
+}
+
+[data-atmosphere="night"] #horizons.horizons-magazine .horizons-title {
+  color: #FFFDF7 !important;
+}
+
+[data-atmosphere="night"] #horizons.horizons-magazine .horizons-lead {
+  color: rgba(250, 247, 240, 0.88) !important;
+}
+
+[data-atmosphere="night"] #horizons.horizons-magazine .horizon-card {
+  background: rgba(15, 38, 29, 0.94);
+  border-color: rgba(245, 215, 127, 0.34);
+}
+
+[data-atmosphere="night"] #horizons.horizons-magazine .horizon-title {
+  color: #FFFDF7 !important;
+}
+
+[data-atmosphere="night"] #horizons.horizons-magazine .horizon-card li {
+  color: rgba(250, 247, 240, 0.86) !important;
+}
